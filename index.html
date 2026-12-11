@@ -175,6 +175,53 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 #topR { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
 #fxr { font-size: 17px; font-weight: 600; opacity: .95; margin-right: 18px; }
 #fxr b { font-weight: 500; opacity: .75; margin-right: 3px; }
+/* ---------- радіо / ТВ ---------- */
+#mBtn {
+  font-size: 17px; font-weight: 700; padding: 6px 14px; margin-right: 16px; border-radius: 17px;
+  background: rgba(255,255,255,.16); white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis;
+}
+#mBtn.play { background: #ff8a4c; color: #fff; }
+#mWrap {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 60;
+  background: rgba(0,0,0,.55); display: none;
+}
+#mWrap.open { display: block; }
+#mBox {
+  position: absolute; left: 5%; right: 5%; top: 5%; bottom: 5%;
+  padding: 18px 20px; background: rgba(18,24,36,.94); border-radius: 22px;
+  display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+}
+#mHead { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-bottom: 12px; }
+.mTab { font-size: 22px; font-weight: 700; padding: 8px 20px; border-radius: 14px; margin-right: 10px; opacity: .6; cursor: pointer; }
+.mTab.on { background: rgba(255,255,255,.16); opacity: 1; }
+#mStop { margin-left: auto; font-size: 18px; font-weight: 700; padding: 8px 16px; border-radius: 14px; background: #ff8a4c; cursor: pointer; display: none; }
+#mStop.on { display: block; }
+#mClose { margin-left: 12px; font-size: 26px; width: 46px; height: 46px; line-height: 44px; text-align: center; border-radius: 23px; background: rgba(255,255,255,.14); cursor: pointer; }
+#mList { -webkit-flex: 1 1 auto; flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.mItem {
+  display: inline-block; vertical-align: top; width: 31.3%; margin: 0 1% 12px; box-sizing: border-box;
+  padding: 14px 14px 12px; border-radius: 16px; background: rgba(255,255,255,.1); cursor: pointer;
+}
+.mItem:active { background: rgba(255,255,255,.25); }
+.mItem.on { background: #ff8a4c; }
+.mItem b { display: block; font-size: 20px; font-weight: 700; }
+.mItem small { display: block; font-size: 15px; opacity: .7; margin-top: 3px; }
+#mNote { font-size: 14px; opacity: .55; margin-top: 8px; }
+#tv { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 70; background: #000; display: none; }
+#tv.open { display: block; }
+#tv video { width: 100%; height: 100%; background: #000; }
+#tvBar {
+  position: absolute; top: 14px; left: 14px; right: 14px;
+  display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; pointer-events: none;
+}
+#tvName { font-size: 20px; font-weight: 700; text-shadow: 0 1px 4px #000; }
+#tvMsg { margin-left: 14px; font-size: 16px; opacity: .8; text-shadow: 0 1px 4px #000; }
+#tvClose, #tvList {
+  pointer-events: auto; font-size: 18px; font-weight: 700; padding: 10px 18px; border-radius: 16px;
+  background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); cursor: pointer; margin-left: 10px;
+}
+#tvList { margin-left: auto; }
+@media (orientation: portrait) { .mItem { width: 48%; } }
 .moon { width: 19px; height: 19px; vertical-align: -3px; margin: 0 5px 0 1px; }
 
 /* ---------- годинник ---------- */
@@ -388,7 +435,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   <div id="left">
     <div id="top">
       <div id="place"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="placeName">Київ</span></div>
-      <div id="topR"><span id="fxr"></span><span id="upd"></span></div>
+      <div id="topR"><span id="mBtn">▶ Радіо · ТВ</span><span id="fxr"></span><span id="upd"></span></div>
     </div>
     <div id="clock"><span id="hm">--:--</span><span id="ss">--</span></div>
     <div id="date">&nbsp;</div>
@@ -416,6 +463,15 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 <div id="flash"></div>
 <div id="night"><div id="nTime"></div><div id="nInfo"></div><div id="nHint">торкніться, щоб показати все</div></div>
 
+<div id="mWrap"><div id="mBox">
+  <div id="mHead"><div class="mTab on" id="tabR">Радіо</div><div class="mTab" id="tabT">ТВ</div><div id="mStop">■ Стоп</div><div id="mClose">✕</div></div>
+  <div id="mList"></div>
+  <div id="mNote"></div>
+</div></div>
+<div id="tv"><video id="tvV" playsinline webkit-playsinline controls></video>
+  <div id="tvBar"><span id="tvName"></span><span id="tvMsg"></span><span id="tvList">☰ Канали</span><span id="tvClose">✕ Закрити</span></div>
+</div>
+<audio id="aud" preload="none"></audio>
 <div id="modalWrap">
   <div id="modal" class="glass">
     <h2>Налаштування</h2>
@@ -1203,6 +1259,125 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   });
   $('optFx').addEventListener('click', function () { settings.fx = !settings.fx; store('hc_settings', settings); syncOpts(); renderFx(); });
   $('modalWrap').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+
+  /* ================= радіо і ТВ (лише відкриті потоки українських мовників) ================= */
+  var RADIO = [
+    ['Українське радіо', 'Суспільне', 'https://radio.ukr.radio/ur1-mp3-m'],
+    ['Радіо Промінь', 'Суспільне · музика', 'https://radio.ukr.radio/ur3-mp3-m'],
+    ['Радіо Культура', 'Суспільне', 'https://radio.ukr.radio/ur2-mp3-m'],
+    ['Хіт FM', 'хіти', 'https://online.hitfm.ua/HitFM'],
+    ['Хіт FM Українські', 'українські хіти', 'https://online.hitfm.ua/HitFM_Ukr'],
+    ['Kiss FM', 'танцювальна', 'https://online.kissfm.ua/KissFM'],
+    ['Kiss FM Українська', 'українська танцювальна', 'https://online.kissfm.ua/KissFM_Ukr'],
+    ['Radio ROKS', 'рок', 'https://online.radioroks.ua/RadioROKS'],
+    ['ROKS Український рок', 'рок', 'https://online.radioroks.ua/RadioROKS_Ukr'],
+    ['Мелодія FM', 'ретро, естрада', 'https://online.melodiafm.ua/MelodiaFM'],
+    ['Radio Relax', 'спокійна', 'https://online.radiorelax.ua/RadioRelax'],
+    ['Radio Jazz', 'джаз', 'https://online.radiojazz.ua/RadioJazz'],
+    ['Lounge FM', 'лаунж', 'https://cast.mediaonline.net.ua/loungefm320'],
+    ['DJ FM Dance', 'танцювальна', 'https://cast.brg.ua/djfmdance_main_public_mp3_hq'],
+    ['Radio Gold', 'золоті хіти', 'https://online.radioplayer.ua/RadioGold'],
+    ['Радіо Байрактар', 'українська музика', 'https://online.radiobayraktar.ua/RadioBayraktar']
+  ];
+  var TV = [
+    ['Перший', 'Суспільне', 'https://api-tv.ipnet.ua/api/v1/manifest/2118742505.m3u8'],
+    ['Суспільне Київ', 'Суспільне', 'https://cdn15.live-tv.cloud/suspilne/suspkyiv/playlist.m3u8'],
+    ['Суспільне Культура', 'Суспільне', 'https://cdn15.live-tv.cloud/suspilne/kultura-abr/playlist.m3u8'],
+    ['24 Канал', 'новини', 'https://streamvideol1.luxnet.ua/news24/smil:news24.stream.smil/playlist.m3u8'],
+    ['Еспресо', 'новини', 'https://api-tv.ipnet.ua/api/v1/manifest/2118742594.m3u8'],
+    ['5 канал', 'новини', 'https://api-tv.ipnet.ua/api/v1/manifest/2118742539.m3u8'],
+    ['Київ', 'місто', 'https://api-tv.ipnet.ua/api/v1/manifest/1293296300.m3u8'],
+    ['Рада', 'парламент', 'https://cdn15.live-tv.cloud/ua_infinitas_tv/rada-abr/playlist.m3u8'],
+    ['Армія TV', 'ЗСУ', 'https://api-tv.ipnet.ua/api/v1/manifest/2118742632.m3u8'],
+    ['Lux FM TV', 'музика', 'https://streamvideo.luxnet.ua/lux/smil:lux.stream.smil/playlist.m3u8'],
+    ['Музвар', 'українська музика', 'https://cdn15.live-tv.cloud/ua_infinitas_tv/muzvar-abr/playlist.m3u8'],
+    ['NASHE Music', 'музика', 'https://cdn15.live-tv.cloud/ua_infinitas_tv/nashemus-abr/playlist.m3u8']
+  ];
+  var media = { tab: 'r', radio: -1, tv: -1, tvTimer: null };
+  var aud = $('aud'), tvV = $('tvV');
+
+  function mRender() {
+    var list = media.tab === 'r' ? RADIO : TV, cur = media.tab === 'r' ? media.radio : media.tv, h = '', i;
+    for (i = 0; i < list.length; i++)
+      h += '<div class="mItem' + (i === cur ? ' on' : '') + '" data-m="' + i + '"><b>' + esc(list[i][0]) + '</b><small>' + esc(list[i][1]) + '</small></div>';
+    $('mList').innerHTML = h;
+    $('tabR').className = 'mTab' + (media.tab === 'r' ? ' on' : '');
+    $('tabT').className = 'mTab' + (media.tab === 't' ? ' on' : '');
+    $('mStop').className = media.radio >= 0 ? 'on' : '';
+    $('mNote').textContent = media.tab === 'r'
+      ? 'Відкриті потоки українських радіостанцій. Звук грає, поки відкритий годинник.'
+      : 'Відкриті потоки українських телеканалів. Відео сильніше навантажує iPad — дивіться, коли він на зарядці.';
+  }
+  function mOpen() { $('mWrap').className = 'open'; mRender(); }
+  function mClose() { $('mWrap').className = ''; }
+  function mBtn() {
+    $('mBtn').className = media.radio >= 0 ? 'play' : '';
+    $('mBtn').textContent = media.radio >= 0 ? '♫ ' + RADIO[media.radio][0] : '▶ Радіо · ТВ';
+  }
+  function radioPlay(i) {
+    if (media.radio === i) { radioStop(); return; }
+    tvStop();
+    media.radio = i;
+    aud.src = RADIO[i][2];
+    var p = aud.play(); if (p && p['catch']) p['catch'](function () {});
+    mBtn(); mRender();
+  }
+  function radioStop() {
+    media.radio = -1;
+    aud.pause(); aud.removeAttribute('src'); try { aud.load(); } catch (e) {}
+    mBtn(); mRender();
+  }
+  /* обрив зв'язку — спробувати знову через 5 с */
+  aud.addEventListener('error', function () {
+    if (media.radio < 0) return;
+    var i = media.radio;
+    setTimeout(function () { if (media.radio === i) { aud.src = RADIO[i][2]; aud.play(); } }, 5000);
+  });
+
+  function tvPlay(i) {
+    radioStop();
+    media.tv = i;
+    mClose();
+    $('tv').className = 'open';
+    $('tvName').textContent = TV[i][0];
+    $('tvMsg').textContent = 'Завантаження…';
+    $('fx').style.display = 'none'; /* поки ТВ — без анімації погоди */
+    tvV.src = TV[i][2];
+    var p = tvV.play(); if (p && p['catch']) p['catch'](function () {});
+    clearInterval(media.tvTimer);
+    media.tvTimer = setInterval(function () { nightPeekUntil = Date.now() + 60000; }, 30000); /* нічний режим не перекриває ТВ */
+    nightPeekUntil = Date.now() + 60000;
+  }
+  function tvStop() {
+    if (media.tv < 0) return;
+    media.tv = -1;
+    tvV.pause(); tvV.removeAttribute('src'); try { tvV.load(); } catch (e) {}
+    $('tv').className = '';
+    $('fx').style.display = '';
+    clearInterval(media.tvTimer);
+  }
+  tvV.addEventListener('playing', function () { $('tvMsg').textContent = ''; });
+  tvV.addEventListener('error', function () { $('tvMsg').textContent = 'Канал зараз недоступний — оберіть інший'; });
+
+  $('mBtn').addEventListener('click', function (e) { e.stopPropagation(); mOpen(); });
+  $('mWrap').addEventListener('click', function (e) {
+    var el = e.target;
+    if (el === this) { mClose(); return; }
+    while (el && el !== this) {
+      if (el.id === 'mClose') { mClose(); return; }
+      if (el.id === 'tabR') { media.tab = 'r'; mRender(); return; }
+      if (el.id === 'tabT') { media.tab = 't'; mRender(); return; }
+      if (el.id === 'mStop') { radioStop(); return; }
+      if (el.getAttribute && el.getAttribute('data-m') !== null) {
+        var i = +el.getAttribute('data-m');
+        if (media.tab === 'r') radioPlay(i); else tvPlay(i);
+        return;
+      }
+      el = el.parentNode;
+    }
+  });
+  $('tvClose').addEventListener('click', tvStop);
+  $('tvList').addEventListener('click', function () { tvStop(); media.tab = 't'; mOpen(); });
   /* дотик уночі — показати все на 1 хвилину */
   $('night').addEventListener('click', function () { nightPeekUntil = Date.now() + 60000; checkNight(new Date()); });
 
