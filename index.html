@@ -206,7 +206,8 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 #mTitle { -webkit-flex: 1 1 auto; flex: 1 1 auto; font-size: 24px; font-weight: 700; }
 .mItem.dead { opacity: .45; }
 #mCheck { text-decoration: underline; cursor: pointer; margin-left: 6px; }
-.mTab { font-size: 19px; font-weight: 700; padding: 14px 14px; border-radius: 14px; margin-bottom: 6px; white-space: nowrap; opacity: .7; cursor: pointer; }
+.ic { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -5px; margin-right: 10px; }
+.mTab { font-size: 18px; font-weight: 700; padding: 11px 12px; border-radius: 14px; margin-bottom: 6px; white-space: nowrap; opacity: .7; cursor: pointer; }
 .mTab:active { background: rgba(255,255,255,.25); }
 .mTab.on { background: rgba(255,255,255,.16); opacity: 1; }
 .mGroup { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .55; margin: 6px 1% 8px; }
@@ -246,26 +247,37 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   #mSide { width: 165px; }
   #mSide .dbtn { width: 44px; }
   #mSide .dval { width: 40px; font-size: 15px; }
-  .mTab { font-size: 17px; padding: 13px 10px; }
+  .mTab { font-size: 16px; padding: 12px 8px; }
+  .mTab .ic { margin-right: 7px; }
 }
 .moon { width: 19px; height: 19px; vertical-align: -3px; margin: 0 5px 0 1px; }
 
 /* ---------- годинник ---------- */
-/* рядок «що грає» — лише коли грає радіо */
-#np {
-  display: none; margin-top: 6px; height: 34px; border-radius: 17px;
-  background: rgba(255,138,76,.28); border: 1px solid rgba(255,160,110,.45);
-  -webkit-align-items: center; align-items: center; cursor: pointer;
-}
-#np.on { display: -webkit-flex; display: flex; }
-#npBox { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; padding-left: 14px; }
-#npText { display: inline-block; font-size: 17px; font-weight: 500; line-height: 34px; }
-#npText b { font-weight: 700; }
+/* міні-плеєр — з'являється, лише коли грає радіо */
+#pl { display: none; margin: 4px 0 12px; padding: 8px 8px 8px 16px; -webkit-align-items: center; align-items: center; }
+#pl.on { display: -webkit-flex; display: flex; }
+#plInfo { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; margin-right: 8px; }
+#plName { font-size: 19px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#npBox { overflow: hidden; white-space: nowrap; }
+#npText { display: inline-block; font-size: 17px; font-weight: 500; opacity: .9; line-height: 24px; }
 #npText.run { -webkit-animation: npRun linear infinite; animation: npRun linear infinite; }
 @-webkit-keyframes npRun { from { -webkit-transform: translateX(0); } to { -webkit-transform: translateX(-50%); } }
 @keyframes npRun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-#npStop { -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 44px; height: 34px; line-height: 34px; text-align: center; font-size: 16px; border-left: 1px solid rgba(255,255,255,.25); }
-#np.on + #clock { margin-top: 0; }
+.pb { -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 46px; height: 46px; border-radius: 23px; margin-left: 6px; background: rgba(255,255,255,.14); cursor: pointer; }
+.pb:active { background: rgba(255,255,255,.35); }
+.pb.big { width: 54px; height: 54px; border-radius: 27px; background: #ff8a4c; }
+.pb svg { width: 22px; height: 22px; margin: 12px; fill: #fff; }
+.pb.big svg { width: 26px; height: 26px; margin: 14px; }
+.pb .ln { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+/* поки грає плеєр — погода компактніша */
+#app.pl #nowIcon, #app.pl #nowIcon svg { width: 70px; height: 70px; }
+#app.pl #nowTemp { font-size: 66px; margin: 0 14px 0 6px; }
+#app.pl #nowDesc { font-size: 26px; }
+#app.pl #details { margin: 8px 0 10px; }
+#app.pl .chip span { font-size: 20px; }
+#app.pl .hr svg { width: 30px; height: 30px; margin: 3px auto 2px; }
+#app.pl #hourly { padding: 8px 6px 6px; }
+@media (orientation: portrait) { #pl { margin: 2px 0 8px; padding: 6px 6px 6px 14px; } #app.pl #details { margin: 6px 0 4px; } #app.pl .chip { margin-bottom: 4px; } }
 #clock {
   margin-top: 6px;
   display: -webkit-flex; display: flex;
@@ -323,7 +335,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 }
 .hr .t { font-size: 17px; font-weight: 600; opacity: .9; }
 .hr.first .t { opacity: 1; }
-.hr svg { width: 38px; height: 38px; display: block; margin: 5px auto 3px; }
+.hr svg { width: 34px; height: 34px; display: block; margin: 4px auto 2px; }
 .hr .v { font-size: 22px; font-weight: 600; }
 .hr .p { font-size: 14px; font-weight: 700; color: #9ad6ff; height: 17px; margin-top: 2px; }
 
@@ -383,7 +395,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 .dr:first-child { border-top: 0; }
 .dr .dn { width: 108px; font-size: 23px; font-weight: 600; white-space: nowrap; }
 .dr .dn i { font-style: normal; opacity: .7; font-weight: 500; margin-left: 5px; font-size: 19px; }
-.dr svg { width: 40px; height: 40px; display: block; margin-left: 6px; }
+.dr svg { width: 36px; height: 36px; display: block; margin-left: 6px; }
 .dr .dp { width: 46px; font-size: 16px; font-weight: 700; color: #9ad6ff; text-align: center; }
 .dr .lo, .dr .hi { width: 50px; font-size: 23px; font-weight: 600; }
 .dr .lo { opacity: .75; text-align: right; padding-right: 8px; width: 58px; }
@@ -487,11 +499,18 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       <div id="place"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="placeName">Київ</span></div>
       <div id="topR"><span id="mBtn">▶ Радіо · ТВ</span><span id="fxr"></span><span id="upd"></span></div>
     </div>
-    <div id="np"><div id="npBox"><span id="npText"></span></div><span id="npStop">■</span></div>
     <div id="clock"><span id="hm">--:--</span><span id="ss">--</span></div>
     <div id="date">&nbsp;</div>
     <div id="sub">&nbsp;</div>
     <div class="spacer"></div>
+    <div id="pl" class="glass">
+      <div id="plInfo"><div id="plName"></div><div id="npBox"><span id="npText"></span></div></div>
+      <div class="pb" id="plPrev"><svg viewBox="0 0 24 24"><path d="M6 5v14" class="ln"/><path d="M19 5L9 12l10 7z"/></svg></div>
+      <div class="pb big" id="plPlay"><svg viewBox="0 0 24 24" id="plPlayIc"></svg></div>
+      <div class="pb" id="plNext"><svg viewBox="0 0 24 24"><path d="M18 5v14" class="ln"/><path d="M5 5l10 7-10 7z"/></svg></div>
+      <div class="pb" id="plStop"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></div>
+      <div class="pb" id="plList"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" class="ln"/></svg></div>
+    </div>
     <div id="now">
       <div id="nowIcon"></div>
       <div id="nowTemp"></div>
@@ -516,9 +535,11 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 
 <div id="mWrap"><div id="mBox">
   <div id="mSide">
-    <div class="mTab on" data-t="r">📻 Радіо UA</div><div class="mTab" data-t="w">🌍 Радіо світ</div>
-    <div class="mTab" data-t="m">🎵 ТВ музика</div><div class="mTab" data-t="e">🎸 ТВ світ</div>
-    <div class="mTab" data-t="n">📺 Новини</div><div class="mTab" data-t="k">🎬 Кіно · діти</div>
+    <div class="mTab on" data-t="r"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg>Радіо UA</div><div class="mTab" data-t="w"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg>Радіо Європа</div>
+    <div class="mTab" data-t="u"><svg viewBox="0 0 24 24" class="ic"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Радіо США</div><div class="mTab" data-t="m"><svg viewBox="0 0 24 24" class="ic"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>ТВ музика UA</div>
+    <div class="mTab" data-t="e"><svg viewBox="0 0 24 24" class="ic"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 22h8"/><circle cx="12" cy="12" r="4"/><path d="M8 12h8"/></svg>ТВ Європа</div><div class="mTab" data-t="a"><svg viewBox="0 0 24 24" class="ic"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M8 22h8"/><path d="M12 8.5l1.1 2.3 2.4.3-1.8 1.6.5 2.4L12 14l-2.2 1.1.5-2.4-1.8-1.6 2.4-.3z"/></svg>ТВ США</div>
+    <div class="mTab" data-t="n"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>Новини</div><div class="mTab" data-t="f"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="9" width="18" height="11" rx="1.5"/><path d="M3 9l2-5 16 0-2 5M9 4l-2 5M15 4l-2 5"/></svg>Кіно</div>
+    <div class="mTab" data-t="k"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".8"/><circle cx="15" cy="10" r=".8"/><path d="M8.5 14.5c1.8 2 5.2 2 7 0"/></svg>Мультфільми</div>
     <div id="mSideEnd"><div class="dimRow"><span class="lbl">☀ Яскравість</span><span class="dbtn" data-dim="-1">−</span><span class="dval"></span><span class="dbtn" data-dim="1">+</span></div><div id="mQ"></div><div id="mStop">■ Стоп</div></div>
   </div>
   <div id="mMain">
@@ -1028,8 +1049,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     $('nowIcon').innerHTML = icon(c.weather_code, c.is_day);
     $('nowTemp').textContent = deg(c.temperature_2m);
     $('nowDesc').textContent = WMO[c.weather_code] || '—';
-    $('nowFeels').textContent = 'Відчувається як ' + deg(c.apparent_temperature) +
-      ' · ↑' + deg(D.temperature_2m_max[di]) + ' ↓' + deg(D.temperature_2m_min[di]);
+    $('nowFeels').textContent = 'Відчувається як ' + deg(c.apparent_temperature); /* макс/мін — у рядку «Сьогодні» праворуч */
 
     var sr = D.sunrise[di] ? D.sunrise[di].substr(11, 5) : '—';
     var ss = D.sunset[di] ? D.sunset[di].substr(11, 5) : '—';
@@ -1050,11 +1070,12 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     var hi = 0;
     for (i = 0; i < H.time.length; i++) { if (H.time[i].substr(0, 13) === curHour) { hi = i; break; } }
     var count = window.innerWidth > window.innerHeight ? 9 : 11, h = '';
-    for (i = hi; i < hi + count && i < H.time.length; i++) {
+    /* «зараз» уже показано великим блоком — погодинно починаємо з наступної години */
+    for (i = hi + 1; i <= hi + count && i < H.time.length; i++) {
       var p = H.precipitation_probability ? H.precipitation_probability[i] : 0;
-      h += '<div class="hr' + (i === hi ? ' first' : '') + '"><div class="t">' + (i === hi ? 'Зараз' : H.time[i].substr(11, 2)) + '</div>' +
+      h += '<div class="hr"><div class="t">' + H.time[i].substr(11, 2) + ':00</div>' +
         icon(H.weather_code[i], H.is_day ? H.is_day[i] : 1) +
-        '<div class="v">' + deg(i === hi ? c.temperature_2m : H.temperature_2m[i]) + '</div>' +
+        '<div class="v">' + deg(H.temperature_2m[i]) + '</div>' +
         '<div class="p">' + ((p >= 20 || H.weather_code[i] >= 51) && p !== null ? p + '%' : '') + '</div></div>';
     }
     $('hourly').innerHTML = h;
@@ -1348,6 +1369,10 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     x.rf = FIPID[id]; /* Radio France віддає назву пісні */
     return x;
   }
+  function f181(id, name, desc) { return st(name, desc, ['https://listen.181fm.com/181-' + id + '_128k.mp3', '', 128, 0]); }
+  var RPU = 'https://stream.radioparadise.com/';
+  var SR = 'https://lotus.stingray.com/manifest/';
+  function sray(code, name, desc, id) { return st(name, desc, [SR + code + '-montreal/samsungtvplus/master.m3u8'], id); }
   var SW = 'https://stream.srg-ssr.ch/m/', TQ = 'https://sdn-global-live-streaming-packager-cache.3qsdn.com/';
   var CH = {
     r: [
@@ -1428,6 +1453,71 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       st('Klara', 'Бельгія · класика', ['https://live.vrtcdn.be/groupb/live/9c429b62-e160-417a-b438-cdf985bcd352/live.isml/.m3u8'], 'Klara.be'),
       st('LRT Klasika', 'Литва · класика', ['https://stream-live.lrt.lt/klasika/master.m3u8'], 'LRTKlasika.lt')
     ],
+    u: [
+      'Інді та еклектика',
+      st('Radio Paradise', 'Каліфорнія · усе найкраще', [RPU + 'mp3-192', RPU + 'aac-320', 192, 320]),
+      st('Radio Paradise Mellow', 'спокійний мікс', [RPU + 'mellow-192', RPU + 'mellow-320', 192, 320]),
+      st('Radio Paradise Global', 'музика світу', [RPU + 'global-192', '', 192, 0]),
+      { name: 'KEXP', desc: 'Сіетл · інді, альтернатива', sd: 'https://kexp.streamguys1.com/kexp160.aac', sdb: 160, kexp: true },
+      st('WFMU', 'Нью-Джерсі · вільний формат', ['https://stream0.wfmu.org/freeform-128k', '', 128, 0]),
+      'Рок',
+      st('Radio Paradise Rock', 'рок', [RPU + 'rock-192', RPU + 'rock-320', 192, 320]),
+      f181('eagle', '181.fm The Eagle', 'класичний рок'),
+      f181('rock40', '181.fm Rock 40', 'рок-хіти'),
+      f181('buzz', '181.fm The Buzz', 'альтернатива'),
+      f181('90salt', '181.fm 90s Alternative', 'альтернатива 90-х'),
+      f181('hairband', '181.fm Hairband', 'рок 80-х'),
+      f181('beatles', '181.fm Beatles', 'The Beatles'),
+      'Поп і ретро',
+      f181('power', '181.fm Power 181', 'топ-40'),
+      f181('awesome80s', '181.fm Awesome 80s', 'хіти 80-х'),
+      f181('90sdance', '181.fm 90s Dance', 'денс 90-х'),
+      f181('greatoldies', '181.fm Great Oldies', 'хіти 50–60-х'),
+      f181('yachtrock', '181.fm Yacht Rock', 'софт-рок 70–80-х'),
+      st('Classic Vinyl HD', 'ретро з вінілу', ['https://icecast.walmradio.com:8443/classic', '', 320, 0]),
+      'Джаз і блюз',
+      st('WWOZ', 'Новий Орлеан · джаз, блюз', ['https://wwoz-sc.streamguys1.com/wwoz-hi.mp3', '', 128, 0]),
+      st('WALM Jazz', 'джаз', ['https://icecast.walmradio.com:8443/jazz', '', 320, 0]),
+      f181('acidjazz', '181.fm Acid Jazz', 'ейсід-джаз'),
+      f181('breeze', '181.fm The Breeze', 'спокійна, смус-джаз'),
+      'Соул, R&B, хіп-хоп',
+      f181('soul', '181.fm Soul', 'соул'),
+      f181('thebox', '181.fm The Box', 'R&B, хіп-хоп'),
+      f181('oldschool', '181.fm Old School', 'класичний хіп-хоп'),
+      'Кантрі',
+      f181('highway', '181.fm Highway', 'кантрі'),
+      f181('kickincountry', '181.fm Kickin’ Country', 'сучасне кантрі'),
+      f181('80scountry', '181.fm 80s Country', 'кантрі 80-х'),
+      'Спокійна і класика',
+      f181('chilled', '181.fm Chilled', 'чилаут'),
+      f181('classical', '181.fm Classical', 'класика'),
+      f181('classicalguitar', '181.fm Classical Guitar', 'класична гітара')
+    ],
+    a: [
+      'Поп і хіти',
+      st('Vevo Pop', 'поп-кліпи', ['https://amg00056-amg00056c9-rakuten-fr-3243.playouts.now.amagi.tv/playlist/amg00056-vevotvfast-vevopopfr-rakutenfr/playlist.m3u8'], 'VevoPop.us'),
+      sray('ose-107ads', 'Stingray Hit List', 'хіти', 'StingrayHitList.ca'),
+      sray('ose-104ads', 'Stingray Pop Adult', 'поп для дорослих', 'StingrayPopAdult.ca'),
+      st('California Music Channel', 'кліпи', ['https://cmc-cmctv-cineverse.amagi.tv/playlist.m3u8'], 'CaliforniaMusicChannel.us'),
+      'Рок',
+      sray('ose-101ads', 'Stingray Classic Rock', 'класичний рок', 'StingrayClassicRock.ca'),
+      sray('ose-102ads', 'Stingray Rock Alternative', 'альтернатива', 'StingrayRockAlternative.ca'),
+      'Ретро',
+      sray('ose-115ads', 'Stingray Flashback 70s', 'хіти 70-х', 'StingrayFlashback70s.ca'),
+      sray('ose-128ads', 'Stingray Everything 80s', 'хіти 80-х', 'StingrayEverything80s.ca'),
+      sray('ose-142ads', 'Stingray Nothin’ But 90s', 'хіти 90-х', 'StingrayNothinBut90s.ca'),
+      sray('ose-021ads', 'Stingray Jukebox Oldies', 'хіти 50–60-х', 'StingrayJukeboxOldies.ca'),
+      'Джаз і соул',
+      sray('ose-140ads', 'Stingray Smooth Jazz', 'смус-джаз', 'StingraySmoothJazz.ca'),
+      sray('djazz-djaads', 'Stingray DJAZZ', 'джаз-концерти', 'StingrayDJAZZ.ca'),
+      sray('ose-134ads', 'Stingray Soul Storm', 'соул, R&B', 'StingraySoulStorm.ca'),
+      'Кантрі',
+      sray('ose-108ads', 'Stingray Hot Country', 'кантрі', 'StingrayHotCountry.ca'),
+      'Спокійна, класика, концерти',
+      sray('ose-137ads', 'Stingray Easy Listening', 'легка музика', 'StingrayEasyListening.ca'),
+      sray('classica-cla008', 'Stingray Classica', 'класика, опера', 'StingrayClassica.ca'),
+      sray('qello-qello001', 'Qello Concerts', 'концерти', 'QelloConcertsbyStingray.ca')
+    ],
     m: [
       st('Музвар', 'українська музика', [TV_ + 'ua_infinitas_tv/muzvar-abr/playlist.m3u8'], 'Muzvar.ua'),
       st('NASHE Music', 'кліпи', [TV_ + 'ua_infinitas_tv/nashemus-abr/playlist.m3u8'], 'NASHEMusic.ua'),
@@ -1443,15 +1533,34 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       st('5 канал', 'новини', [IP + '2118742539.m3u8'], 'Channel5.ua'),
       st('Київ', 'місто', [IP + '1293296300.m3u8'], 'Kyiv.ua'),
       st('Рада', 'парламент', [TV_ + 'ua_infinitas_tv/rada-abr/playlist.m3u8'], 'RadaTV.ua'),
-      st('Армія TV', 'ЗСУ', [IP + '2118742632.m3u8'], 'ArmyTV.ua')
+      st('Армія TV', 'ЗСУ', [IP + '2118742632.m3u8'], 'ArmyTV.ua'),
+      'Спорт',
+      st('Суспільне Спорт', 'спорт', [TV_ + 'suspilne/sport-abr/playlist.m3u8'], 'SuspilneSport.ua')
     ],
-    k: [
-      st('Піксель', 'мультфільми, дитячий', [TV_ + 'ua_infinitas_tv/pixel-abr/playlist.m3u8'], 'PixelTV.ua'),
+    f: [
+      'Українською',
       st('НТН', 'фільми, серіали', [TV_ + 'ua_infinitas_tv/ntn-abr/playlist.m3u8'], 'NTN.ua'),
       st('Інтер+', 'фільми, шоу', [TV_ + 'ua_infinitas_tv/inter-abr/playlist.m3u8'], 'InterPlus.ua'),
       st('К2', 'розважальний', [TV_ + 'ua_infinitas_tv/k2-abr/playlist.m3u8'], 'K2.ua'),
       st('Ісландія', 'розважальний', [TV_ + 'ua_infinitas_tv/islandiya-abr/playlist.m3u8'], 'Islandia.ua'),
-      st('Суспільне Спорт', 'спорт', [TV_ + 'suspilne/sport-abr/playlist.m3u8'], 'SuspilneSport.ua')
+      'Англійською',
+      st('MovieSphere', 'фільми Lionsgate', ['https://amg00353-lionsgatestudio-moviesphere-xumo-zh5u0.amagi.tv/playlist.m3u8'], 'MovieSphere.us'),
+      st('Gravitas Movies', 'фільми', ['https://d6dg3ebeih71x.cloudfront.net/Gravitas_Movies.m3u8'], 'GravitasMovies.us'),
+      st('MyTime Movies', 'фільми', ['https://appletree-mytimeau-samsung.amagi.tv/playlist.m3u8'], 'MyTimeMovieNetworkEast.us'),
+      st('OuterSphere', 'фантастика', ['https://d3o593mz1glx8d.cloudfront.net/OuterSphere_US.m3u8'], 'OuterSphere.us'),
+      st('Charge!', 'бойовики', ['https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8'], 'Charge.us')
+    ],
+    k: [
+      'Українською',
+      st('Піксель', 'мультфільми', [TV_ + 'ua_infinitas_tv/pixel-abr/playlist.m3u8'], 'PixelTV.ua'),
+      'Англійською',
+      st('Moonbug Kids', 'для малюків', ['https://moonbug-rokuus.amagi.tv/playlist.m3u8'], 'MoonbugKids.uk'),
+      st('Kartoon Channel', 'мультфільми', ['https://lightning-fnf-samsungaus.amagi.tv/playlist.m3u8'], 'KartoonChannel.us'),
+      st('MeTV Toons', 'класичні мультфільми', ['https://sr-live-weigel1.akamaized.net/out/v1/0d1dbf29e64e47bc991796cc24fbeb97/index_2.m3u8'], 'MeTVToons.us'),
+      st('Ryan and Friends', 'дитячі шоу', ['https://ryanandfriends-samsungau.amagi.tv/playlist.m3u8'], 'RyanandFriends.us'),
+      st('ZooMoo', 'про тварин', ['https://zoomoo-samsungau.amagi.tv/playlist.m3u8'], 'ZooMoo.sg'),
+      st('Yu-Gi-Oh!', 'аніме', ['https://amg01796-amg01796c19-rakuten-gb-7486.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-yugioh2en-rakutengb/playlist.m3u8'], 'YuGiOh.us'),
+      st('RetroCrush', 'ретро-аніме', ['https://linear-899.frequency.stream/dist/cineverse/899/hls/master/playlist.m3u8'], 'RetroCrush.us')
     ]
   };
   var NOTES = {
@@ -1460,11 +1569,15 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     e: 'Безкоштовні європейські музичні телеканали з відкритим потоком.',
     m: 'Безкоштовних українських музичних телеканалів у відкритому доступі небагато — тут усі, що зараз працюють.',
     n: 'Відкриті потоки українських телеканалів. Відео сильніше навантажує iPad — краще дивитися на зарядці.',
-    k: 'Фільмових каналів у вільному доступі майже немає (вони платні) — тут безкоштовні канали з фільмами, мультфільмами і спортом.'
+    u: 'Тематичні американські станції англійською. Назву пісні показує KEXP; Radio Paradise — до 320 кбіт/с.',
+    a: 'Безкоштовні американські й канадські музичні канали (Stingray, Vevo) англійською.',
+    f: 'Безкоштовних фільмових каналів небагато: українські та англомовні FAST-канали з фільмами.',
+    k: 'Мультфільми й дитячі канали: українською та англійською.'
   };
   if (!settings.rq) settings.rq = 'hd';
   var media = { tab: 'r', radio: null, tv: null, tvTimer: null };
   var aud = $('aud'), tvV = $('tvV');
+  function isRadioTab(t) { return t === 'r' || t === 'w' || t === 'u'; }
   function radioUrl(x) { var q = settings.rq === 'hd' && x.hd ? 'hd' : 'sd'; return chk.alt[x.name + '|' + q] || x[q]; }
   function tvUrl(x) { return chk.alt[x.name + '|sd'] || x.sd; }
 
@@ -1474,15 +1587,15 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       x = list[i];
       if (typeof x === 'string') { h += '<div class="mGroup">' + esc(x) + '</div>'; continue; }
       var cur = x === media.radio || x === media.tv;
-      var isR = media.tab === 'r' || media.tab === 'w';
+      var isR = isRadioTab(media.tab);
       var br = isR ? ' · ' + (settings.rq === 'hd' && x.hd ? x.hdb : x.sdb) + ' кбіт/с' : '';
       h += '<div class="mItem' + (cur ? ' on' : '') + (chk.bad[x.name] ? ' dead' : '') + '" data-m="' + i + '"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + br + '</small></div>';
     }
     $('mList').innerHTML = h;
     var tabs = document.querySelectorAll('.mTab');
     for (i = 0; i < tabs.length; i++) tabs[i].className = 'mTab' + (tabs[i].getAttribute('data-t') === media.tab ? ' on' : '');
-    $('mTitle').textContent = { r: 'Українське радіо', w: 'Радіо світу', m: 'Українські музичні канали', e: 'Європейські музичні канали', n: 'Новини та інформація', k: 'Кіно, мультфільми, спорт' }[media.tab];
-    $('mQ').className = media.tab === 'r' || media.tab === 'w' ? '' : 'hide';
+    $('mTitle').textContent = { r: 'Українське радіо', w: 'Радіо Європи', u: 'Радіо США', m: 'Українські музичні канали', e: 'Європейські музичні канали', a: 'Американські музичні канали', n: 'Новини та спорт', f: 'Кіно', k: 'Мультфільми' }[media.tab];
+    $('mQ').className = isRadioTab(media.tab) ? '' : 'hide';
     $('mQ').textContent = 'Якість: ' + (settings.rq === 'hd' ? 'висока' : 'економна');
     $('mStop').className = media.radio ? 'on' : '';
     $('mNote').innerHTML = esc(NOTES[media.tab]) + '<br>' + (chk.running ? 'Перевіряю потоки… ' + chk.running :
@@ -1497,15 +1610,20 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     media.song = '';
     npShow();
     clearInterval(media.npTimer);
-    if (media.radio && media.radio.rf) { npFetch(); media.npTimer = setInterval(npFetch, 30000); }
+    if (media.radio && (media.radio.rf || media.radio.kexp)) { npFetch(); media.npTimer = setInterval(npFetch, 30000); }
+    setTimeout(npShow, 50); /* після зміни розміру погоди перерахувати прокрутку */
   }
   /* верхній рядок: станція — виконавець · пісня (де мовник це віддає), інакше жанр і якість */
+  var PLAY_IC = '<path d="M7 4l13 8-13 8z"/>', PAUSE_IC = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
   function npShow() {
     var x = media.radio;
-    $('np').className = x ? 'on' : '';
+    $('pl').className = x ? 'glass on' : 'glass';
+    $('app').className = x ? 'pl' : '';
     if (!x) { $('npText').className = ''; return; }
+    $('plName').textContent = x.name;
+    $('plPlayIc').innerHTML = media.paused ? PLAY_IC : PAUSE_IC;
     var q = settings.rq === 'hd' && x.hd ? x.hdb : x.sdb;
-    var html = '♫ <b>' + esc(x.name) + '</b> — ' + (media.song ? esc(media.song) : esc(x.desc) + ' · ' + q + ' кбіт/с');
+    var html = media.paused ? 'пауза' : media.song ? '♫ ' + esc(media.song) : esc(x.desc) + ' · ' + q + ' кбіт/с';
     var t = $('npText');
     t.className = ''; t.style.webkitAnimationDuration = t.style.animationDuration = '';
     t.innerHTML = html;
@@ -1519,7 +1637,16 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   }
   function npFetch() {
     var x = media.radio;
-    if (!x || !x.rf || document.hidden) return;
+    if (!x || !(x.rf || x.kexp) || document.hidden || media.paused) return;
+    if (x.kexp) {
+      getJSON('https://api.kexp.org/v2/plays/?limit=1', function (d) {
+        var r = d && d.results && d.results[0];
+        if (media.radio !== x || !r) return;
+        var song = r.play_type === 'trackplay' && r.artist ? r.artist + ' · ' + r.song : '';
+        if (song !== media.song) { media.song = song; npShow(); }
+      }, function () {});
+      return;
+    }
     getJSON('https://api.radiofrance.fr/livemeta/live/' + x.rf + '/fip_player', function (d) {
       if (media.radio !== x || !d || !d.now) return;
       var song = d.now.thirdLine && d.now.secondLine ? d.now.thirdLine + ' · ' + d.now.secondLine : '';
@@ -1531,14 +1658,15 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     var p = aud.play(); if (p && p['catch']) p['catch'](function () {});
   }
   function radioPlay(x) {
-    if (media.radio === x) { radioStop(); return; }
+    if (media.radio === x && !media.paused) { radioStop(); return; }
     tvStop();
-    media.radio = x;
+    media.radio = x; media.paused = false;
+    if (isRadioTab(media.tab)) media.rtab = media.tab;
     radioStart();
     mBtn(); mRender();
   }
   function radioStop() {
-    media.radio = null;
+    media.radio = null; media.paused = false;
     aud.pause(); aud.removeAttribute('src'); try { aud.load(); } catch (e) {}
     mBtn(); mRender();
   }
@@ -1623,7 +1751,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   function loadIptv(cb) {
     if (iptv) { cb(); return; }
     iptv = {};
-    var files = ['countries/ua.m3u', 'categories/music.m3u'], f = 0;
+    var files = ['countries/ua.m3u', 'categories/music.m3u', 'categories/movies.m3u', 'categories/kids.m3u', 'categories/animation.m3u'], f = 0;
     (function nextFile() {
       if (f >= files.length) { cb(); return; }
       fetchM3u('https://iptv-org.github.io/iptv/' + files[f++], nextFile);
@@ -1707,7 +1835,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     if (!force && (media.radio || media.tv)) return; /* не заважати слухати */
     var jobs = [], k, i;
     for (k in CH) for (i = 0; i < CH[k].length; i++)
-      if (typeof CH[k][i] !== 'string') jobs.push([CH[k][i], k === 'r' || k === 'w']);
+      if (typeof CH[k][i] !== 'string') jobs.push([CH[k][i], isRadioTab(k)]);
     var n = 0;
     chk.fixed = 0;
     (function step() {
@@ -1726,9 +1854,28 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   setInterval(function () { checkStreams(false); }, 6 * 3600000);
 
   $('mBtn').addEventListener('click', function (e) { e.stopPropagation(); mOpen(); });
-  $('np').addEventListener('click', function (e) {
+  /* кнопки міні-плеєра */
+  function plStep(dir) {
+    var list = CH[media.rtab || 'r'], i = list.indexOf(media.radio), n = list.length, k;
+    for (k = 0; k < n; k++) {
+      i = (i + dir + n) % n;
+      if (typeof list[i] !== 'string') { radioPlay(list[i]); return; }
+    }
+  }
+  $('pl').addEventListener('click', function (e) {
     e.stopPropagation();
-    if (e.target.id === 'npStop') radioStop(); else { media.tab = media.radio && media.radio.rf ? 'w' : media.tab; mOpen(); }
+    var el = e.target;
+    while (el && el !== this && !el.id) el = el.parentNode;
+    var id = el && el.id;
+    if (id === 'plStop') radioStop();
+    else if (id === 'plPrev') plStep(-1);
+    else if (id === 'plNext') plStep(1);
+    else if (id === 'plPlay') {
+      if (media.paused) { media.paused = false; radioStart(); } /* після паузи — знову наживо */
+      else { media.paused = true; aud.pause(); }
+      npShow();
+    }
+    else { media.tab = media.rtab || 'r'; mOpen(); }
   });
   $('mWrap').addEventListener('click', function (e) {
     var el = e.target;
@@ -1746,14 +1893,14 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       if (el.getAttribute && el.getAttribute('data-t')) { media.tab = el.getAttribute('data-t'); mRender(); $('mList').scrollTop = 0; return; }
       if (el.getAttribute && el.getAttribute('data-m') !== null) {
         var x = CH[media.tab][+el.getAttribute('data-m')];
-        if (media.tab === 'r' || media.tab === 'w') radioPlay(x); else tvPlay(x);
+        if (isRadioTab(media.tab)) radioPlay(x); else tvPlay(x);
         return;
       }
       el = el.parentNode;
     }
   });
   $('tvClose').addEventListener('click', tvStop);
-  $('tvList').addEventListener('click', function () { var t = media.tab; tvStop(); media.tab = t === 'r' || t === 'w' ? 'n' : t; mOpen(); });
+  $('tvList').addEventListener('click', function () { var t = media.tab; tvStop(); media.tab = isRadioTab(t) ? 'n' : t; mOpen(); });
   /* дотик уночі — показати все на 1 хвилину */
   $('night').addEventListener('click', function () { nightPeekUntil = Date.now() + 60000; checkNight(new Date()); });
 
