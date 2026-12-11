@@ -67,7 +67,7 @@ html, body {
   font-size: 24vw; font-weight: 200; line-height: 1; letter-spacing: -.03em; opacity: .62;
   font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum";
 }
-#nInfo { font-size: 26px; font-weight: 400; opacity: .42; margin-top: 2vh; }
+#nInfo { font-size: 32px; font-weight: 400; opacity: .42; margin-top: 2vh; }
 #nHint { font-size: 14px; opacity: .22; margin-top: 4vh; }
 body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 @media (orientation: portrait) { #nTime { font-size: 30vw; } }
@@ -142,7 +142,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   margin-right: 26px;
 }
 #right {
-  -webkit-flex: 0 0 340px; flex: 0 0 340px; width: 340px;
+  -webkit-flex: 0 0 372px; flex: 0 0 372px; width: 372px;
   display: -webkit-flex; display: flex;
   -webkit-flex-direction: column; flex-direction: column;
 }
@@ -162,22 +162,22 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   display: -webkit-flex; display: flex;
   -webkit-align-items: center; align-items: center;
   -webkit-justify-content: space-between; justify-content: space-between;
-  height: 30px;
+  height: 34px;
   position: relative; z-index: 3; /* великі цифри годинника не перекривають дотик */
 }
 #place {
   display: -webkit-flex; display: flex;
   -webkit-align-items: center; align-items: center;
-  font-size: 19px; font-weight: 600; letter-spacing: .01em;
+  font-size: 23px; font-weight: 600; letter-spacing: .01em;
   padding: 4px 10px 4px 0;
 }
-#place svg { width: 16px; height: 16px; margin-right: 7px; opacity: .9; }
-#upd { font-size: 13px; opacity: .62; font-weight: 500; }
+#place svg { width: 19px; height: 19px; margin-right: 7px; opacity: .9; }
+#upd { font-size: 16px; opacity: .8; font-weight: 500; }
 #upd.err { color: #ffc2b0; opacity: .95; }
 #topR { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
-#fxr { font-size: 13px; font-weight: 600; opacity: .85; margin-right: 16px; }
-#fxr b { font-weight: 500; opacity: .6; margin-right: 3px; }
-.moon { width: 15px; height: 15px; vertical-align: -2px; margin: 0 5px 0 1px; }
+#fxr { font-size: 17px; font-weight: 600; opacity: .95; margin-right: 18px; }
+#fxr b { font-weight: 500; opacity: .75; margin-right: 3px; }
+.moon { width: 19px; height: 19px; vertical-align: -3px; margin: 0 5px 0 1px; }
 
 /* ---------- годинник ---------- */
 #clock {
@@ -195,35 +195,35 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   font-size: 3.4vw; font-weight: 400; opacity: .65; margin: 1.6vw 0 0 1.2vw;
   font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum";
 }
-#date { font-size: 31px; font-weight: 500; margin-top: 18px; letter-spacing: .005em; }
-#sub  { font-size: 15px; opacity: .7; margin-top: 6px; font-weight: 500; }
+#date { font-size: 36px; font-weight: 500; margin-top: 16px; letter-spacing: .005em; }
+#sub  { font-size: 19px; opacity: .88; margin-top: 6px; font-weight: 500; }
 
 /* ---------- поточна погода ---------- */
 #now {
   display: -webkit-flex; display: flex;
   -webkit-align-items: center; align-items: center;
 }
-#nowIcon { width: 86px; height: 86px; margin-left: -6px; }
-#nowIcon svg { width: 86px; height: 86px; display: block; }
+#nowIcon { width: 92px; height: 92px; margin-left: -6px; }
+#nowIcon svg { width: 92px; height: 92px; display: block; }
 #nowTemp {
-  font-size: 78px; font-weight: 200; line-height: 1; margin: 0 18px 0 8px; letter-spacing: -.02em;
+  font-size: 86px; font-weight: 300; line-height: 1; margin: 0 18px 0 8px; letter-spacing: -.02em;
 }
-#nowDesc  { font-size: 24px; font-weight: 600; }
-#nowFeels { font-size: 15px; opacity: .8; margin-top: 5px; font-weight: 500; }
-#nowHint  { font-size: 15px; color: #b3e0ff; margin-top: 5px; font-weight: 600; }
+#nowDesc  { font-size: 30px; font-weight: 600; }
+#nowFeels { font-size: 19px; opacity: .92; margin-top: 5px; font-weight: 500; }
+#nowHint  { font-size: 19px; color: #b8e3ff; margin-top: 5px; font-weight: 600; }
 
 #details {
   display: -webkit-flex; display: flex;
   -webkit-flex-wrap: wrap; flex-wrap: wrap;
   margin: 12px 0 16px;
 }
-.chip { margin: 0 18px 4px 0; }
-.aqi { display: inline-block; width: 9px; height: 9px; border-radius: 5px; margin-right: 6px; vertical-align: 1px; }
+.chip { margin: 0 24px 8px 0; }
+.aqi { display: inline-block; width: 11px; height: 11px; border-radius: 5px; margin-right: 6px; vertical-align: 1px; }
 .chip b {
-  display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; white-space: nowrap;
-  text-transform: uppercase; opacity: .62; margin-bottom: 3px;
+  display: block; font-size: 13px; font-weight: 700; letter-spacing: .06em; white-space: nowrap;
+  text-transform: uppercase; opacity: .78; margin-bottom: 3px;
 }
-.chip span { font-size: 17px; font-weight: 500; white-space: nowrap; }
+.chip span { font-size: 22px; font-weight: 500; white-space: nowrap; }
 
 /* ---------- погодинно ---------- */
 #hourly {
@@ -235,11 +235,11 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0;
   text-align: center;
 }
-.hr .t { font-size: 13px; font-weight: 600; opacity: .75; }
+.hr .t { font-size: 17px; font-weight: 600; opacity: .9; }
 .hr.first .t { opacity: 1; }
-.hr svg { width: 34px; height: 34px; display: block; margin: 6px auto 4px; }
-.hr .v { font-size: 17px; font-weight: 600; }
-.hr .p { font-size: 11px; font-weight: 700; color: #8fd0ff; height: 14px; margin-top: 2px; }
+.hr svg { width: 38px; height: 38px; display: block; margin: 5px auto 3px; }
+.hr .v { font-size: 22px; font-weight: 600; }
+.hr .p { font-size: 14px; font-weight: 700; color: #9ad6ff; height: 17px; margin-top: 2px; }
 
 /* ---------- календар ---------- */
 #cal { padding: 16px 14px 12px; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
@@ -249,19 +249,26 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   -webkit-align-items: baseline; align-items: baseline;
   padding: 0 6px 10px;
 }
-#calTitle { font-size: 20px; font-weight: 700; }
-#calWeek  { font-size: 12px; font-weight: 600; opacity: .6; }
+#calTitle { font-size: 24px; font-weight: 700; }
+#calWeek  { font-size: 15px; font-weight: 600; opacity: .8; }
 .cgrid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
 .cgrid div {
-  width: 14.2857%; height: 33px; line-height: 33px; text-align: center;
-  font-size: 16px; font-weight: 500;
+  width: 14.2857%; height: 36px; line-height: 36px; text-align: center;
+  font-size: 20px; font-weight: 500;
 }
-.cgrid .wd { height: 22px; line-height: 22px; font-size: 11px; font-weight: 700; opacity: .55; letter-spacing: .05em; }
+.cgrid .wd { height: 26px; line-height: 26px; font-size: 14px; font-weight: 700; opacity: .75; letter-spacing: .05em; }
 .cgrid .we { color: #ffc0b0; }
 .cgrid .wd.we { opacity: .8; }
-.cgrid .out { opacity: .28; }
+.cgrid .out { opacity: .35; }
+.cgrid div.hol { color: #ffb08a; position: relative; font-weight: 700; }
+.cgrid div.hol:after {
+  content: ''; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; margin-left: -2px;
+  border-radius: 3px; background: #ffb08a;
+}
+#calNext { font-size: 17px; font-weight: 500; opacity: .92; padding: 8px 6px 2px; border-top: 1px solid rgba(255,255,255,.1); margin-top: 6px; }
+#calNext b { color: #ffb08a; font-weight: 700; }
 .cgrid .today span {
-  display: inline-block; width: 31px; height: 31px; line-height: 31px; border-radius: 16px;
+  display: inline-block; width: 35px; height: 35px; line-height: 35px; border-radius: 18px;
   background: #fff; color: #142033; font-weight: 700;
 }
 
@@ -280,16 +287,16 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   border-top: 1px solid rgba(255,255,255,.09);
 }
 .dr:first-child { border-top: 0; }
-.dr .dn { width: 74px; font-size: 16px; font-weight: 600; white-space: nowrap; }
-.dr .dn i { font-style: normal; opacity: .55; font-weight: 500; margin-left: 4px; font-size: 14px; }
-.dr svg { width: 30px; height: 30px; display: block; }
-.dr .dp { width: 38px; font-size: 11px; font-weight: 700; color: #8fd0ff; text-align: center; }
-.dr .lo, .dr .hi { width: 36px; font-size: 16px; font-weight: 600; }
-.dr .lo { opacity: .6; text-align: right; padding-right: 8px; width: 44px; }
+.dr .dn { width: 108px; font-size: 23px; font-weight: 600; white-space: nowrap; }
+.dr .dn i { font-style: normal; opacity: .7; font-weight: 500; margin-left: 5px; font-size: 19px; }
+.dr svg { width: 40px; height: 40px; display: block; margin-left: 6px; }
+.dr .dp { width: 46px; font-size: 16px; font-weight: 700; color: #9ad6ff; text-align: center; }
+.dr .lo, .dr .hi { width: 50px; font-size: 23px; font-weight: 600; }
+.dr .lo { opacity: .75; text-align: right; padding-right: 8px; width: 58px; }
 .dr .hi { text-align: right; }
 .bar {
-  -webkit-flex: 1 1 auto; flex: 1 1 auto;
-  position: relative; height: 5px; border-radius: 3px; background: rgba(255,255,255,.16);
+  -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 30px;
+  position: relative; height: 6px; border-radius: 3px; background: rgba(255,255,255,.16);
 }
 .bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
 .bar b {
@@ -353,11 +360,13 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 /* невисокий екран (Safari з панелями) */
 @media (orientation: landscape) and (max-height: 700px) {
   #hm { font-size: 15.5vw; }
-  #date { font-size: 27px; margin-top: 12px; }
-  #nowIcon, #nowIcon svg { width: 70px; height: 70px; }
-  #nowTemp { font-size: 64px; }
-  .cgrid div { height: 30px; line-height: 30px; }
-  .hr svg { width: 28px; height: 28px; margin: 4px auto 2px; }
+  #date { font-size: 30px; margin-top: 10px; }
+  #nowIcon, #nowIcon svg { width: 72px; height: 72px; }
+  #nowTemp { font-size: 70px; }
+  .cgrid div { height: 31px; line-height: 31px; }
+  .cgrid .wd { height: 22px; line-height: 22px; }
+  .hr svg { width: 30px; height: 30px; margin: 3px auto 2px; }
+  #details { margin: 8px 0 10px; }
 }
 </style>
 </head>
@@ -391,6 +400,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     <div id="cal" class="glass">
       <div id="calHead"><div id="calTitle"></div><div id="calWeek"></div></div>
       <div class="cgrid" id="calGrid"></div>
+      <div id="calNext"></div>
     </div>
     <div id="daily" class="glass"></div>
   </div>
@@ -563,6 +573,48 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   /* ================= годинник і календар ================= */
   var lastDateKey = '', lastMinute = -1;
 
+  /* ---------- державні свята України (з 2024: 15 липня, 1 жовтня, 25 грудня) ---------- */
+  function orthodoxEaster(y) {
+    var a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7;
+    var m = Math.floor((d + e + 114) / 31), day = ((d + e + 114) % 31) + 1;
+    return new Date(y, m - 1, day + 13); /* юліанська дата → григоріанська (1900–2099) */
+  }
+  var holCache = {};
+  function holidays(y) {
+    if (holCache[y]) return holCache[y];
+    var h = {}, list = [
+      [1, 1, 'Новий рік'], [3, 8, 'Міжнародний жіночий день'], [5, 1, 'День праці'],
+      [5, 8, 'День пам\u2019яті та перемоги над нацизмом'], [6, 28, 'День Конституції'],
+      [7, 15, 'День Української Державності'], [8, 24, 'День Незалежності'],
+      [10, 1, 'День захисників і захисниць'], [12, 25, 'Різдво Христове']
+    ];
+    for (var i = 0; i < list.length; i++) h[(list[i][0] - 1) + '-' + list[i][1]] = list[i][2];
+    var e = orthodoxEaster(y), t = new Date(y, e.getMonth(), e.getDate() + 49);
+    h[e.getMonth() + '-' + e.getDate()] = 'Великдень';
+    h[t.getMonth() + '-' + t.getDate()] = 'Трійця';
+    holCache[y] = h;
+    return h;
+  }
+  function holidayOf(d) { return holidays(d.getFullYear())[d.getMonth() + '-' + d.getDate()] || ''; }
+  function renderNextHoliday(now) {
+    var base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    for (var i = 0; i < 400; i++) {
+      var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i), name = holidayOf(d);
+      if (name) {
+        var when = i === 0 ? 'сьогодні' : (i === 1 ? 'завтра' : 'через ' + i + ' ' + plural(i, 'день', 'дні', 'днів'));
+        $('calNext').innerHTML = (i === 0 ? 'Сьогодні свято: ' : '') + '<b>' + esc(name) + '</b>' +
+          (i === 0 ? '' : ' · ' + d.getDate() + ' ' + MONTHS_GEN[d.getMonth()] + ', ' + when);
+        return;
+      }
+    }
+  }
+  function plural(n, one, few, many) {
+    var m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+
   function renderCalendar(now) {
     var y = now.getFullYear(), m = now.getMonth(), today = now.getDate();
     $('calTitle').textContent = MONTHS_NOM[m] + ' ' + y;
@@ -578,12 +630,14 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       var cls = [];
       if (d.getMonth() !== m) cls.push('out');
       if (i % 7 >= 5) cls.push('we');
+      if (holidayOf(d)) cls.push('hol');
       var isToday = d.getMonth() === m && d.getDate() === today;
       if (isToday) cls.push('today');
       h += '<div class="' + cls.join(' ') + '">' + (isToday ? '<span>' + d.getDate() + '</span>' : d.getDate()) + '</div>';
       if (i === 34 && new Date(start.getFullYear(), start.getMonth(), start.getDate() + 35).getMonth() !== m) break; /* 5 рядків, якщо вистачає */
     }
     $('calGrid').innerHTML = h;
+    renderNextHoliday(now);
   }
 
   function tick() {
@@ -818,7 +872,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     /* погодинно */
     var hi = 0;
     for (i = 0; i < H.time.length; i++) { if (H.time[i].substr(0, 13) === curHour) { hi = i; break; } }
-    var count = window.innerWidth > window.innerHeight ? 11 : 12, h = '';
+    var count = window.innerWidth > window.innerHeight ? 9 : 11, h = '';
     for (i = hi; i < hi + count && i < H.time.length; i++) {
       var p = H.precipitation_probability ? H.precipitation_probability[i] : 0;
       h += '<div class="hr' + (i === hi ? ' first' : '') + '"><div class="t">' + (i === hi ? 'Зараз' : H.time[i].substr(11, 2)) + '</div>' +
@@ -830,7 +884,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     $('nowHint').textContent = precipHint(c, H, hi, curDay);
 
     /* 7 днів */
-    var n = Math.min(7, D.time.length - di);
+    var n = Math.min(DAYS_SHOWN, D.time.length - di);
     var lo = 99, hiT = -99;
     for (i = di; i < di + n; i++) { lo = Math.min(lo, D.temperature_2m_min[i]); hiT = Math.max(hiT, D.temperature_2m_max[i]); }
     var span = Math.max(1, hiT - lo), rows = '';
@@ -855,6 +909,8 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     setStatus(false);
     renderFx();
   }
+
+  var DAYS_SHOWN = 5; /* скільки днів у бічній панелі (можна 3…7) */
 
   /* ================= анімація погоди ================= */
   var fxKey = '', lightningTimer = null;
