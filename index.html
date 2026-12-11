@@ -17,7 +17,7 @@
   Параметри в адресі (необов'язково): ?city=Львів&lat=49.84&lon=24.03
 -->
 <style>
-:root { --acc: #ff8a4c; } /* колір акценту — змінюється в налаштуваннях */
+:root { --acc: #ff8a4c; --acc-t: #ff8a4c; } /* колір акценту — змінюється в налаштуваннях */
 html, body {
   margin: 0; padding: 0; height: 100%; overflow: hidden;
   background: #0d1520; color: #fff;
@@ -213,7 +213,7 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
 #mTop { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-bottom: 10px; }
 #mTitle { -webkit-flex: 1 1 auto; flex: 1 1 auto; font-size: 24px; font-weight: 700; }
 .mItem.dead { opacity: .45; }
-#mCheck { color: var(--acc); text-decoration: underline; cursor: pointer; margin-left: 6px; }
+#mCheck { color: var(--acc-t); text-decoration: underline; cursor: pointer; margin-left: 6px; }
 .ic { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -5px; margin-right: 10px; }
 .mTab { font-size: 18px; font-weight: 700; padding: 11px 12px; border-radius: 14px; margin-bottom: 6px; white-space: nowrap; opacity: .7; cursor: pointer; }
 .mTab:active { background: rgba(255,255,255,.25); }
@@ -373,16 +373,16 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
   font-size: 20px; font-weight: 500;
 }
 .cgrid .wd { height: 26px; line-height: 26px; font-size: 14px; font-weight: 700; opacity: .75; letter-spacing: .05em; }
-.cgrid .we { color: var(--acc); }
+.cgrid .we { color: var(--acc-t); }
 .cgrid .wd.we { opacity: .8; }
 .cgrid .out { opacity: .35; }
-.cgrid div.hol { color: var(--acc); position: relative; font-weight: 700; }
+.cgrid div.hol { color: var(--acc-t); position: relative; font-weight: 700; }
 .cgrid div.hol:after {
   content: ''; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; margin-left: -2px;
   border-radius: 3px; background: var(--acc);
 }
 #calNext { font-size: 17px; font-weight: 500; opacity: .92; padding: 8px 6px 2px; border-top: 1px solid rgba(255,255,255,.1); margin-top: 6px; }
-#calNext b { color: var(--acc); font-weight: 700; }
+#calNext b { color: var(--acc-t); font-weight: 700; }
 .cgrid .today span {
   display: inline-block; width: 35px; height: 35px; line-height: 35px; border-radius: 18px;
   background: var(--acc); color: #fff; font-weight: 700;
@@ -404,7 +404,7 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
 }
 .dr:first-child { border-top: 0; }
 .dr .dn { width: 108px; font-size: 23px; font-weight: 600; white-space: nowrap; }
-.dr .dn.we { color: var(--acc); }
+.dr .dn.we { color: var(--acc-t); }
 .dr .dn i { font-style: normal; opacity: .7; font-weight: 500; margin-left: 5px; font-size: 19px; }
 .dr svg { width: 36px; height: 36px; display: block; margin-left: 6px; }
 .dr .dp { width: 46px; font-size: 16px; font-weight: 700; color: #9ad6ff; text-align: center; }
@@ -435,7 +435,7 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
   padding: 22px 22px 18px; background: rgba(22,28,40,.82);
 }
 #modal h2 { margin: 0 0 14px; font-size: 21px; font-weight: 700; }
-#modal label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
+#modal label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--acc-t); margin-bottom: 6px; }
 .row { display: -webkit-flex; display: flex; }
 #q {
   -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0;
@@ -1410,15 +1410,25 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
     $('fontOpts').innerHTML = out;
   }
   var ACCENTS = [
-    ['#ff8a4c', 'Помаранчевий'], ['#2f9bff', 'Блакитний'], ['#3d6bff', 'Синій'], ['#14b8a6', 'Бірюзовий'],
-    ['#2fbf5b', 'Зелений'], ['#8b5cf6', 'Фіолетовий'], ['#ff4f8b', 'Рожевий'], ['#ef4444', 'Червоний'], ['#e0a100', 'Гірчичний']
+    ['#ff8a4c', '', 'Помаранчевий'], ['#f59e0b', '', 'Бурштиновий'], ['#e0a100', '', 'Гірчичний'], ['#ff6f61', '', 'Кораловий'],
+    ['#ef4444', '', 'Червоний'], ['#b3263e', '#f0657c', 'Бордовий'], ['#d6336c', '#f0628f', 'Малиновий'], ['#ff4f8b', '', 'Рожевий'],
+    ['#a78bfa', '', 'Лавандовий'], ['#8b5cf6', '#a98bff', 'Фіолетовий'], ['#5b5bd6', '#9a9af0', 'Індиго'], ['#3d6bff', '#7d9dff', 'Синій'],
+    ['#2f9bff', '', 'Блакитний'], ['#0ea5e9', '', 'Небесний'], ['#14b8a6', '', 'Бірюзовий'], ['#059669', '#34d399', 'Смарагдовий'],
+    ['#2fbf5b', '', 'Зелений'], ['#84cc16', '', 'Лаймовий'], ['#8b6a4f', '#c9a27f', 'Кавовий'], ['#a68a64', '', 'Пісочний'],
+    ['#6b7685', '#b4bcc8', 'Графітовий'], ['#8f9bab', '', 'Сріблястий']
   ];
   function applyAccent() {
-    try { document.documentElement.style.setProperty('--acc', settings.acc || '#ff8a4c'); } catch (e) {}
+    var c = settings.acc || '#ff8a4c', t = c, i;
+    /* для тексту на темному тлі темні кольори (графіт, бордо…) мають світліший відтінок */
+    for (i = 0; i < ACCENTS.length; i++) if (ACCENTS[i][0] === c && ACCENTS[i][1]) t = ACCENTS[i][1];
+    try {
+      document.documentElement.style.setProperty('--acc', c);
+      document.documentElement.style.setProperty('--acc-t', t);
+    } catch (e) {}
   }
   function renderAccents() {
     var c = settings.acc || '#ff8a4c', out = '', i;
-    for (i = 0; i < ACCENTS.length; i++) out += '<span class="bgc' + (ACCENTS[i][0] === c ? ' on' : '') + '" data-a="' + ACCENTS[i][0] + '"><i style="background:' + ACCENTS[i][0] + ';box-shadow:0 0 0 1.5px #fff"></i>' + ACCENTS[i][1] + '</span>';
+    for (i = 0; i < ACCENTS.length; i++) out += '<span class="bgc' + (ACCENTS[i][0] === c ? ' on' : '') + '" data-a="' + ACCENTS[i][0] + '"><i style="background:' + ACCENTS[i][0] + ';box-shadow:0 0 0 1.5px #fff"></i>' + ACCENTS[i][2] + '</span>';
     $('accOpts').innerHTML = out;
   }
   function renderBgCats() {
@@ -2238,7 +2248,37 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
   /* повернулися у вкладку після сну — оновити */
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && Date.now() - lastOk > 10 * 60000) fetchWeather();
+    if (!document.hidden) checkUpdate();
   });
+
+  /* ===== автооновлення: якщо на GitHub завантажили новий index.html — сторінка оновиться сама ===== */
+  var selfHash = null, updWaiting = false, updLastCheck = 0;
+  function textHash(t) { var h = 5381, i; for (i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return h; }
+  function fetchSelf(cb) {
+    if (location.protocol === 'file:') return;
+    var x = new XMLHttpRequest();
+    x.open('GET', location.pathname + '?v=' + Date.now(), true); /* унікальна адреса — оминає кеш */
+    x.timeout = 15000;
+    x.onreadystatechange = function () {
+      if (x.readyState === 4 && x.status === 200 && x.responseText.indexOf('id="clock"') > 0) cb(textHash(x.responseText));
+    };
+    x.send();
+  }
+  function busy() { return media.radio || media.tv || $('modalWrap').className === 'open' || $('mWrap').className === 'open'; }
+  function checkUpdate() {
+    if (updWaiting) { if (!busy()) location.reload(); return; }
+    if (Date.now() - updLastCheck < 10 * 60000) return;
+    updLastCheck = Date.now();
+    fetchSelf(function (h) {
+      if (selfHash === null) { selfHash = h; return; }
+      if (h !== selfHash) {
+        updWaiting = true; /* не перериваємо радіо/ТВ і відкриті меню — оновимось, щойно звільниться */
+        if (!busy()) location.reload();
+      }
+    });
+  }
+  setTimeout(checkUpdate, 20000); /* запамʼятати поточну версію */
+  setInterval(checkUpdate, 60000); /* перевірка раз на 10 хв, очікування — щохвилини */
 
   /* ================= старт ================= */
   var startedAt = new Date();
