@@ -938,7 +938,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       h += '<div class="hr' + (i === hi ? ' first' : '') + '"><div class="t">' + (i === hi ? 'Зараз' : H.time[i].substr(11, 2)) + '</div>' +
         icon(H.weather_code[i], H.is_day ? H.is_day[i] : 1) +
         '<div class="v">' + deg(i === hi ? c.temperature_2m : H.temperature_2m[i]) + '</div>' +
-        '<div class="p">' + (p >= 20 ? p + '%' : '') + '</div></div>';
+        '<div class="p">' + ((p >= 20 || H.weather_code[i] >= 51) && p !== null ? p + '%' : '') + '</div></div>';
     }
     $('hourly').innerHTML = h;
     $('nowHint').textContent = precipHint(c, H, hi, curDay);
@@ -960,7 +960,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
         dot = '<b style="left:' + pos.toFixed(1) + '%"></b>';
       }
       rows += '<div class="dr"><div class="dn">' + name + '</div>' + icon(D.weather_code[i], 1) +
-        '<div class="dp">' + (pp >= 20 ? pp + '%' : '') + '</div>' +
+        '<div class="dp">' + ((pp >= 20 || D.weather_code[i] >= 51) && pp !== null ? pp + '%' : '') + '</div>' +
         '<div class="lo">' + deg(tmin) + '</div>' +
         '<div class="bar"><i style="left:' + left.toFixed(1) + '%;width:' + width.toFixed(1) + '%;background-image:linear-gradient(90deg,' + tempColor(tmin) + ',' + tempColor(tmax) + ')"></i>' + dot + '</div>' +
         '<div class="hi">' + deg(tmax) + '</div></div>';
