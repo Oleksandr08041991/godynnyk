@@ -149,9 +149,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 .spacer { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-height: 8px; }
 
 .glass {
-  background: rgba(16, 22, 34, .30);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  backdrop-filter: blur(20px) saturate(150%);
+  background: rgba(12, 18, 30, .5); /* без backdrop-filter: розмиття дуже вантажить A7 */
   border: 1px solid rgba(255,255,255,.13);
   border-radius: 22px;
   text-shadow: none;
@@ -246,11 +244,19 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 #calHead {
   display: -webkit-flex; display: flex;
   -webkit-justify-content: space-between; justify-content: space-between;
-  -webkit-align-items: baseline; align-items: baseline;
-  padding: 0 6px 10px;
+  -webkit-align-items: center; align-items: center;
+  padding: 0 0 8px 6px;
 }
 #calTitle { font-size: 24px; font-weight: 700; }
-#calWeek  { font-size: 15px; font-weight: 600; opacity: .8; }
+#calNav { display: -webkit-flex; display: flex; }
+.cnav {
+  width: 40px; height: 34px; line-height: 30px; text-align: center; margin-left: 6px;
+  font-size: 28px; font-weight: 300; border-radius: 10px; background: rgba(255,255,255,.12);
+}
+.cnav:active { background: rgba(255,255,255,.3); }
+.cgrid div.sel { box-shadow: inset 0 0 0 2px rgba(255,255,255,.85); border-radius: 10px; }
+.cgrid div[data-d] { cursor: pointer; }
+#calNext.picked { color: #fff; opacity: 1; }
 .cgrid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
 .cgrid div {
   width: 14.2857%; height: 36px; line-height: 36px; text-align: center;
@@ -398,7 +404,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   </div>
   <div id="right">
     <div id="cal" class="glass">
-      <div id="calHead"><div id="calTitle"></div><div id="calWeek"></div></div>
+      <div id="calHead"><div id="calTitle"></div><div id="calNav"><div class="cnav" id="calBack">‹</div><div class="cnav" id="calFwd">›</div></div></div>
       <div class="cgrid" id="calGrid"></div>
       <div id="calNext"></div>
     </div>
@@ -419,6 +425,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     <div class="opt" id="optNight"><div class="box"></div>Нічний режим (23:00–06:30)</div>
     <div class="opt" id="optSec"><div class="box"></div>Показувати секунди</div>
     <div class="opt" id="optFx"><div class="box"></div>Анімація погоди (дощ, сніг, туман…)</div>
+    <div class="opt" id="optBg"><div class="box">↻</div><span id="optBgText"></span></div>
     <div id="credits">Погода і повітря — Open-Meteo.com · Курс — НБУ · Фото — Unsplash.<br>Торкніться порожнього місця на екрані, щоб змінити фото.</div>
     <div id="modalFoot"><button class="btn" id="closeBtn">Готово</button></div>
   </div>
@@ -565,6 +572,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   if (settings.night === undefined) settings.night = true;
   if (settings.sec === undefined) settings.sec = true;
   if (settings.fx === undefined) settings.fx = true;
+  if (settings.bgMin === undefined) settings.bgMin = 10; /* хвилин між фото: 0 = не змінювати */
   var place = load('hc_place') || { name: 'Київ', lat: 50.4501, lon: 30.5234 };
   if (qparam('lat') && qparam('lon')) {
     place = { name: qparam('city') || 'Моє місто', lat: parseFloat(qparam('lat')), lon: parseFloat(qparam('lon')) };
@@ -597,6 +605,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   }
   function holidayOf(d) { return holidays(d.getFullYear())[d.getMonth() + '-' + d.getDate()] || ''; }
   function renderNextHoliday(now) {
+    $('calNext').className = '';
     var base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     for (var i = 0; i < 400; i++) {
       var d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i), name = holidayOf(d);
@@ -615,15 +624,18 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     return many;
   }
 
+  /* ---------- інтерактивний календар ---------- */
+  var cal = { y: null, m: null, sel: null, timer: null };
+  function sameDay(a, b) { return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+
   function renderCalendar(now) {
-    var y = now.getFullYear(), m = now.getMonth(), today = now.getDate();
+    if (cal.y === null) { cal.y = now.getFullYear(); cal.m = now.getMonth(); }
+    var y = cal.y, m = cal.m;
     $('calTitle').textContent = MONTHS_NOM[m] + ' ' + y;
-    $('calWeek').textContent = isoWeek(now) + '-й тиждень';
     var h = '', i;
     var heads = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
     for (i = 0; i < 7; i++) h += '<div class="wd' + (i >= 5 ? ' we' : '') + '">' + heads[i] + '</div>';
-    var first = new Date(y, m, 1);
-    var lead = (first.getDay() + 6) % 7;
+    var lead = (new Date(y, m, 1).getDay() + 6) % 7;
     var start = new Date(y, m, 1 - lead);
     for (i = 0; i < 42; i++) {
       var d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
@@ -631,14 +643,56 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       if (d.getMonth() !== m) cls.push('out');
       if (i % 7 >= 5) cls.push('we');
       if (holidayOf(d)) cls.push('hol');
-      var isToday = d.getMonth() === m && d.getDate() === today;
+      var isToday = sameDay(d, now);
       if (isToday) cls.push('today');
-      h += '<div class="' + cls.join(' ') + '">' + (isToday ? '<span>' + d.getDate() + '</span>' : d.getDate()) + '</div>';
+      if (sameDay(d, cal.sel)) cls.push('sel');
+      h += '<div class="' + cls.join(' ') + '" data-d="' + d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate() + '">' +
+        (isToday ? '<span>' + d.getDate() + '</span>' : d.getDate()) + '</div>';
       if (i === 34 && new Date(start.getFullYear(), start.getMonth(), start.getDate() + 35).getMonth() !== m) break; /* 5 рядків, якщо вистачає */
     }
     $('calGrid').innerHTML = h;
-    renderNextHoliday(now);
+    if (cal.sel) renderPicked(now); else renderNextHoliday(now);
   }
+
+  /* що показати під календарем для вибраної дати */
+  function renderPicked(now) {
+    var d = cal.sel, name = holidayOf(d);
+    var base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var diff = Math.round((d - base) / 86400000);
+    var rel = diff === 0 ? 'сьогодні' : diff === 1 ? 'завтра' : diff === -1 ? 'вчора' :
+      diff > 0 ? 'через ' + diff + ' ' + plural(diff, 'день', 'дні', 'днів') : (-diff) + ' ' + plural(-diff, 'день', 'дні', 'днів') + ' тому';
+    var day = cap(DAYS[d.getDay()]) + ', ' + d.getDate() + ' ' + MONTHS_GEN[d.getMonth()] + (d.getFullYear() !== now.getFullYear() ? ' ' + d.getFullYear() : '');
+    $('calNext').className = 'picked';
+    $('calNext').innerHTML = name
+      ? '<b>' + esc(name) + '</b> · ' + day + ', ' + rel
+      : day + ' · ' + rel + ' · свят немає';
+  }
+
+  /* будь-який дотик до календаря відкладає повернення до сьогодні на 20 с */
+  function calTouched() {
+    clearTimeout(cal.timer);
+    cal.timer = setTimeout(calReset, 20000);
+  }
+  function calReset() {
+    var now = new Date();
+    cal.y = now.getFullYear(); cal.m = now.getMonth(); cal.sel = null;
+    $('calNext').className = '';
+    renderCalendar(now);
+  }
+  function calShift(delta) {
+    var d = new Date(cal.y, cal.m + delta, 1);
+    cal.y = d.getFullYear(); cal.m = d.getMonth();
+    renderCalendar(new Date());
+    calTouched();
+  }
+  function calPick(key) {
+    var p = key.split('-');
+    cal.sel = new Date(+p[0], +p[1], +p[2]);
+    cal.y = cal.sel.getFullYear(); cal.m = cal.sel.getMonth(); /* дотик до сірого дня сусіднього місяця — перейти туди */
+    renderCalendar(new Date());
+    calTouched();
+  }
+
 
   function tick() {
     var now = new Date();
@@ -659,8 +713,9 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       $('date').textContent = cap(DAYS[now.getDay()]) + ', ' + now.getDate() + ' ' + MONTHS_GEN[now.getMonth()];
       var yLen = (new Date(now.getFullYear(), 11, 31) - new Date(now.getFullYear(), 0, 1)) / 86400000 + 1;
       var mp = moonPhase(now);
-      $('sub').innerHTML = now.getFullYear() + ' · день ' + dayOfYear(now) + ' з ' + Math.round(yLen) +
+      $('sub').innerHTML = isoWeek(now) + '-й тиждень · день ' + dayOfYear(now) + ' з ' + Math.round(yLen) +
         ' · ' + moonSvg(mp) + moonName(mp) + ' (' + Math.round((1 - Math.cos(2 * Math.PI * mp)) / 2 * 100) + '%)';
+      if (!cal.sel) { cal.y = now.getFullYear(); cal.m = now.getMonth(); }
       renderCalendar(now);
       if (weather) renderWeather(); /* «Сьогодні/Завтра» зсуваються */
     }
@@ -690,9 +745,13 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     if (on) {
       renderNightInfo(now);
       /* після затемнення ховаємо фото й анімацію — iPad відпочиває */
-      nightHideTimer = setTimeout(function () { document.body.className = 'isnight'; }, 3200);
+      nightHideTimer = setTimeout(function () {
+        document.body.className = 'isnight';
+        clearTimeout(lightningTimer); $('fx').innerHTML = ''; fxKey = 'night';
+      }, 3200);
     } else {
       document.body.className = '';
+      if (fxKey === 'night') { fxKey = ''; renderFx(); }
     }
   }
   function renderNightInfo(now) {
@@ -746,9 +805,10 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   var air = load('hc_air');
   if (air && (air._lat !== place.lat || air._lon !== place.lon)) air = null;
   function fetchAir() {
+    if (air && air._at && Date.now() - air._at < 55 * 60000) return;
     getJSON('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + place.lat + '&longitude=' + place.lon + '&current=european_aqi,pm2_5', function (d) {
       if (d && d.current && d.current.european_aqi !== null && d.current.european_aqi !== undefined) {
-        air = { aqi: d.current.european_aqi, _lat: place.lat, _lon: place.lon };
+        air = { aqi: d.current.european_aqi, _lat: place.lat, _lon: place.lon, _at: Date.now() };
         store('hc_air', air);
         if (weather) renderWeather();
       }
@@ -923,10 +983,10 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     var isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
     if (code >= 95) return 'storm';
     if ((code >= 71 && code <= 77) || code === 85 || code === 86 || (isRain && t <= 0)) {
-      return 'snow:' + ({ 71: 22, 77: 22, 85: 30, 73: 38, 75: 58, 86: 58 }[code] || 30);
+      return 'snow:' + ({ 71: 18, 77: 18, 85: 24, 73: 28, 75: 38, 86: 38 }[code] || 24);
     }
     if (code >= 51 && code <= 57) return 'drizzle';
-    if (isRain) return 'rain:' + ({ 61: 32, 80: 32, 63: 50, 81: 55, 66: 40, 67: 60, 65: 75, 82: 80 }[code] || 45);
+    if (isRain) return 'rain:' + ({ 61: 24, 80: 24, 63: 34, 81: 36, 66: 30, 67: 40, 65: 45, 82: 48 }[code] || 32);
     if (code === 45 || code === 48) return 'fog';
     if (code === 2 || code === 3) return 'clouds';
     return day ? 'sun' : 'stars';
@@ -944,14 +1004,15 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   }
 
   function renderFx() {
+    if (document.body.className === 'isnight') return;
     var key = fxType();
     if (key === fxKey) return;
     fxKey = key;
     clearTimeout(lightningTimer);
     var kind = key.split(':')[0], n = +(key.split(':')[1] || 0), h = '', i, d, s, dl;
     if (kind === 'rain') h = rainHtml(n, false);
-    else if (kind === 'drizzle') h = rainHtml(28, true);
-    else if (kind === 'storm') { h = rainHtml(70, false); scheduleLightning(); }
+    else if (kind === 'drizzle') h = rainHtml(20, true);
+    else if (kind === 'storm') { h = rainHtml(45, false); scheduleLightning(); }
     else if (kind === 'snow') {
       for (i = 0; i < n; i++) {
         s = rnd(2.5, 7); d = rnd(9, 18) * (5 / (s + 2)); /* дрібні — повільніші */
@@ -996,7 +1057,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 
   /* ================= фон ================= */
   var bg = { cat: null, idx: 0, layer: 0, at: 0, loading: false, token: 0 };
-  var photoW = Math.min(2048, Math.round(Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1)));
+  var photoW = Math.min(1600, Math.round(Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1)));
 
   function bgCategory() {
     var w = weather;
@@ -1024,7 +1085,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       bg.idx = Math.floor(Math.random() * list.length);
       var g = GRADS[cat];
       $('bgBase').style.backgroundImage = 'linear-gradient(160deg,' + g[0] + ' 0%,' + g[1] + ' 100%)';
-    } else if (next || Date.now() - bg.at > 30 * 60000) {
+    } else if (next || (settings.bgMin && Date.now() - bg.at > settings.bgMin * 60000 - 5000)) {
       bg.idx = (bg.idx + 1) % list.length;
     } else {
       return;
@@ -1053,7 +1114,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 
   function showPhoto(list, idx, tries) {
     if (tries >= list.length) return; /* лишається градієнт */
-    var url = 'https://images.unsplash.com/photo-' + list[idx] + '?w=' + photoW + '&q=72&fm=jpg&fit=max';
+    var url = 'https://images.unsplash.com/photo-' + list[idx] + '?w=' + photoW + '&q=70&fm=jpg&fit=max';
     var img = new Image();
     var token = ++bg.token;
     bg.loading = true;
@@ -1088,6 +1149,8 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     $('optSec').className = 'opt' + (settings.sec ? ' on' : '');
     $('optNight').firstChild.textContent = settings.night ? '✓' : '';
     $('optSec').firstChild.textContent = settings.sec ? '✓' : '';
+    $('optBgText').textContent = 'Зміна фото: ' + (settings.bgMin ? 'кожні ' + settings.bgMin + ' хв' : 'вимкнено') + ' (торкніться, щоб змінити)';
+    $('optBg').className = 'opt' + (settings.bgMin ? ' on' : '');
     $('optFx').className = 'opt' + (settings.fx ? ' on' : '');
     $('optFx').firstChild.textContent = settings.fx ? '✓' : '';
   }
@@ -1133,6 +1196,11 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   $('closeBtn').addEventListener('click', closeModal);
   $('optNight').addEventListener('click', function () { settings.night = !settings.night; store('hc_settings', settings); syncOpts(); checkNight(new Date()); });
   $('optSec').addEventListener('click', function () { settings.sec = !settings.sec; store('hc_settings', settings); syncOpts(); });
+  $('optBg').addEventListener('click', function () {
+    var opts = [5, 10, 30, 60, 0], i = opts.indexOf(settings.bgMin);
+    settings.bgMin = opts[(i + 1) % opts.length];
+    store('hc_settings', settings); syncOpts();
+  });
   $('optFx').addEventListener('click', function () { settings.fx = !settings.fx; store('hc_settings', settings); syncOpts(); renderFx(); });
   $('modalWrap').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
   /* дотик уночі — показати все на 1 хвилину */
@@ -1143,6 +1211,10 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     while (el && el !== this) {
       if (el.id === 'place') { openModal(); return; }
       if (el.id === 'upd') { fetchWeather(); $('upd').textContent = 'Оновлюю…'; return; }
+      if (el.id === 'calBack') { calShift(-1); return; }
+      if (el.id === 'calFwd') { calShift(1); return; }
+      if (el.getAttribute && el.getAttribute('data-d')) { calPick(el.getAttribute('data-d')); return; }
+      if (el.id === 'cal') { calTouched(); return; }
       el = el.parentNode;
     }
     /* порожнє місце — наступне фото */
@@ -1151,7 +1223,8 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 
   /* поворот екрана — перемалювати кількість годин */
   window.addEventListener('orientationchange', function () { setTimeout(renderWeather, 300); });
-  window.addEventListener('resize', function () { renderWeather(); });
+  var resizeTimer = null;
+  window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(renderWeather, 400); });
 
   /* повернулися у вкладку після сну — оновити */
   document.addEventListener('visibilitychange', function () {
@@ -1167,7 +1240,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   fetchWeather();
   fetchRates();
   /* змінювати фото кожні 30 хв навіть без зміни погоди */
-  setInterval(function () { if (!bg.loading) updateBackground(false); }, 5 * 60000);
+  setInterval(function () { if (!bg.loading && !document.body.className) updateBackground(false); }, 60000);
 })();
 </script>
 </body>
