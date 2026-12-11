@@ -299,7 +299,9 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
 #hm {
   font-size: 17.5vw; font-weight: 600; letter-spacing: -.03em;
   /* товщі цифри — жирнішим шрифтом, без обведення (обведення давало сірий шов по краю) */
-  text-shadow: 0 2px 22px rgba(0,0,0,.35);
+  /* чіткий край: тонка тінь замість розмитого ореолу */
+  text-shadow: 0 1px 1px rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.22);
+  -webkit-font-kerning: normal; font-kerning: normal;
   font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum";
 }
 #ss {
@@ -1144,7 +1146,7 @@ html[data-classic] #modal label { color: #fff; opacity: .6; }
       h += '<div class="hr"><div class="t">' + H.time[i].substr(11, 2) + ':00</div>' +
         icon(H.weather_code[i], H.is_day ? H.is_day[i] : 1) +
         '<div class="v">' + deg(H.temperature_2m[i]) + '</div>' +
-        '<div class="p">' + ((p >= 20 || H.weather_code[i] >= 51) && p !== null ? p + '%' : '') + '</div></div>';
+        '<div class="p">' + (p !== null && p !== undefined ? p + '%' : '') + '</div></div>';
     }
     $('hourly').innerHTML = h;
     setTimeout(fitClock, 30);
@@ -1168,7 +1170,7 @@ html[data-classic] #modal label { color: #fff; opacity: .6; }
       }
       var wkd = dd.getDay() === 0 || dd.getDay() === 6;
       rows += '<div class="dr"><div class="dn' + (wkd ? ' we' : '') + '">' + name + '</div>' + icon(D.weather_code[i], 1) +
-        '<div class="dp">' + ((pp >= 20 || D.weather_code[i] >= 51) && pp !== null ? pp + '%' : '') + '</div>' +
+        '<div class="dp">' + (pp !== null && pp !== undefined ? pp + '%' : '') + '</div>' +
         '<div class="lo">' + deg(tmin) + '</div>' +
         '<div class="bar"><i style="left:' + left.toFixed(1) + '%;width:' + width.toFixed(1) + '%;background-image:linear-gradient(90deg,' + tempColor(tmin) + ',' + tempColor(tmax) + ')"></i>' + dot + '</div>' +
         '<div class="hi">' + deg(tmax) + '</div></div>';
