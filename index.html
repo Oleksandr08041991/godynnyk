@@ -17,6 +17,7 @@
   Параметри в адресі (необов'язково): ?city=Львів&lat=49.84&lon=24.03
 -->
 <style>
+:root { --acc: #ff8a4c; } /* колір акценту — змінюється в налаштуваннях */
 html, body {
   margin: 0; padding: 0; height: 100%; overflow: hidden;
   background: #0d1520; color: #fff;
@@ -70,6 +71,7 @@ html, body {
 #nInfo { font-size: 32px; font-weight: 400; opacity: .42; margin-top: 2vh; }
 #nHint { font-size: 14px; opacity: .22; margin-top: 4vh; }
 body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
+body.isnight #npText.run { -webkit-animation: none; animation: none; }
 @media (orientation: portrait) { #nTime { font-size: 30vw; } }
 
 /* ---------- анімація погоди (лише transform/opacity — легко для старого iPad) ---------- */
@@ -173,14 +175,20 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 #upd { font-size: 16px; opacity: .8; font-weight: 500; }
 #upd.err { color: #ffc2b0; opacity: .95; }
 #topR { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
-#fxr { font-size: 17px; font-weight: 600; opacity: .95; margin-right: 18px; }
+#fxr { font-size: 17px; font-weight: 600; opacity: .95; margin-right: 14px; white-space: nowrap; }
+#upd { white-space: nowrap; }
 #fxr b { font-weight: 500; opacity: .75; margin-right: 3px; }
 /* ---------- радіо / ТВ ---------- */
 #mBtn {
-  font-size: 17px; font-weight: 700; padding: 6px 14px; margin-right: 16px; border-radius: 17px;
-  background: rgba(255,255,255,.16); white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis;
+  font-size: 18px; font-weight: 700; padding: 0 16px 0 12px; height: 40px; line-height: 40px; margin-right: 14px; border-radius: 20px;
+  background: var(--acc); cursor: pointer; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis;
 }
-#mBtn.play { background: #ff8a4c; color: #fff; }
+#mBtn svg { width: 22px; height: 22px; vertical-align: -5px; margin-right: 8px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#mBtn:active { opacity: .8; }
+#mBtn.play { background: var(--acc); color: #fff; box-shadow: 0 0 0 3px #fff; }
+#setBtn { width: 40px; height: 40px; border-radius: 20px; margin-left: 12px; background: rgba(255,255,255,.16); cursor: pointer; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
+#setBtn:active { background: rgba(255,255,255,.35); }
+#setBtn svg { width: 24px; height: 24px; margin: 8px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
 #mWrap {
   position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 60;
   background: rgba(0,0,0,.55); display: none;
@@ -205,15 +213,15 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 #mTop { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-bottom: 10px; }
 #mTitle { -webkit-flex: 1 1 auto; flex: 1 1 auto; font-size: 24px; font-weight: 700; }
 .mItem.dead { opacity: .45; }
-#mCheck { text-decoration: underline; cursor: pointer; margin-left: 6px; }
+#mCheck { color: var(--acc); text-decoration: underline; cursor: pointer; margin-left: 6px; }
 .ic { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -5px; margin-right: 10px; }
 .mTab { font-size: 18px; font-weight: 700; padding: 11px 12px; border-radius: 14px; margin-bottom: 6px; white-space: nowrap; opacity: .7; cursor: pointer; }
 .mTab:active { background: rgba(255,255,255,.25); }
-.mTab.on { background: rgba(255,255,255,.16); opacity: 1; }
+.mTab.on { background: var(--acc); opacity: 1; }
 .mGroup { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .55; margin: 6px 1% 8px; }
-#mQ { font-size: 16px; font-weight: 700; padding: 12px 14px; border-radius: 14px; text-align: center; background: rgba(255,255,255,.14); cursor: pointer; white-space: nowrap; }
+#mQ { font-size: 16px; font-weight: 700; padding: 12px 14px; border-radius: 14px; text-align: center; background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 2px var(--acc); cursor: pointer; white-space: nowrap; }
 #mQ.hide { display: none; }
-#mStop { margin-top: 8px; text-align: center; font-size: 18px; font-weight: 700; padding: 8px 16px; border-radius: 14px; background: #ff8a4c; cursor: pointer; display: none; }
+#mStop { margin-top: 8px; text-align: center; font-size: 18px; font-weight: 700; padding: 8px 16px; border-radius: 14px; background: var(--acc); cursor: pointer; display: none; }
 #mStop.on { display: block; }
 #mClose { -webkit-flex: 0 0 auto; flex: 0 0 auto; margin-left: 12px; font-size: 26px; width: 46px; height: 46px; line-height: 44px; text-align: center; border-radius: 23px; background: rgba(255,255,255,.14); cursor: pointer; }
 /* список гортається пальцем з інерцією, без вузької смуги прокрутки */
@@ -224,7 +232,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   padding: 14px 14px 12px; border-radius: 16px; background: rgba(255,255,255,.1); cursor: pointer;
 }
 .mItem:active { background: rgba(255,255,255,.25); }
-.mItem.on { background: #ff8a4c; }
+.mItem.on { background: var(--acc); }
 .mItem b { display: block; font-size: 20px; font-weight: 700; }
 .mItem small { display: block; font-size: 15px; opacity: .7; margin-top: 3px; }
 #mNote { font-size: 14px; opacity: .55; margin-top: 8px; }
@@ -239,7 +247,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 #tvMsg { margin-left: 14px; font-size: 16px; opacity: .8; text-shadow: 0 1px 4px #000; }
 #tvClose, #tvList {
   pointer-events: auto; font-size: 18px; font-weight: 700; padding: 10px 18px; border-radius: 16px;
-  background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.3); cursor: pointer; margin-left: 10px;
+  background: rgba(0,0,0,.55); border: 2px solid var(--acc); cursor: pointer; margin-left: 10px;
 }
 #tvList { margin-left: auto; }
 @media (orientation: portrait) {
@@ -265,7 +273,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 @keyframes npRun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .pb { -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 56px; height: 56px; border-radius: 28px; margin-left: 8px; background: rgba(255,255,255,.14); cursor: pointer; }
 .pb:active { background: rgba(255,255,255,.35); }
-.pb.big { width: 66px; height: 66px; border-radius: 33px; background: #ff8a4c; }
+.pb.big { width: 66px; height: 66px; border-radius: 33px; background: var(--acc); }
 .pb svg { width: 26px; height: 26px; margin: 15px; fill: #fff; }
 .pb.big svg { width: 30px; height: 30px; margin: 18px; }
 .pb .ln { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
@@ -356,7 +364,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   font-size: 28px; font-weight: 300; border-radius: 10px; background: rgba(255,255,255,.12);
 }
 .cnav:active { background: rgba(255,255,255,.3); }
-.cgrid div.sel { box-shadow: inset 0 0 0 2px #ff8a4c; border-radius: 10px; }
+.cgrid div.sel { box-shadow: inset 0 0 0 2px var(--acc); border-radius: 10px; }
 .cgrid div[data-d] { cursor: pointer; }
 #calNext.picked { color: #fff; opacity: 1; }
 .cgrid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
@@ -365,19 +373,19 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   font-size: 20px; font-weight: 500;
 }
 .cgrid .wd { height: 26px; line-height: 26px; font-size: 14px; font-weight: 700; opacity: .75; letter-spacing: .05em; }
-.cgrid .we { color: #ffb183; }
+.cgrid .we { color: var(--acc); }
 .cgrid .wd.we { opacity: .8; }
 .cgrid .out { opacity: .35; }
-.cgrid div.hol { color: #ff8a4c; position: relative; font-weight: 700; }
+.cgrid div.hol { color: var(--acc); position: relative; font-weight: 700; }
 .cgrid div.hol:after {
   content: ''; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; margin-left: -2px;
-  border-radius: 3px; background: #ff8a4c;
+  border-radius: 3px; background: var(--acc);
 }
 #calNext { font-size: 17px; font-weight: 500; opacity: .92; padding: 8px 6px 2px; border-top: 1px solid rgba(255,255,255,.1); margin-top: 6px; }
-#calNext b { color: #ff8a4c; font-weight: 700; }
+#calNext b { color: var(--acc); font-weight: 700; }
 .cgrid .today span {
   display: inline-block; width: 35px; height: 35px; line-height: 35px; border-radius: 18px;
-  background: #fff; color: #142033; font-weight: 700;
+  background: var(--acc); color: #fff; font-weight: 700;
 }
 
 /* ---------- 7 днів ---------- */
@@ -396,6 +404,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 }
 .dr:first-child { border-top: 0; }
 .dr .dn { width: 108px; font-size: 23px; font-weight: 600; white-space: nowrap; }
+.dr .dn.we { color: var(--acc); }
 .dr .dn i { font-style: normal; opacity: .7; font-weight: 500; margin-left: 5px; font-size: 19px; }
 .dr svg { width: 36px; height: 36px; display: block; margin-left: 6px; }
 .dr .dp { width: 46px; font-size: 16px; font-weight: 700; color: #9ad6ff; text-align: center; }
@@ -409,7 +418,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 .bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
 .bar b {
   position: absolute; top: -3px; width: 11px; height: 11px; margin-left: -5px;
-  border-radius: 6px; background: #fff; border: 2px solid rgba(20,30,45,.55);
+  border-radius: 6px; background: #fff; border: 2px solid var(--acc);
 }
 
 /* ---------- налаштування ---------- */
@@ -426,7 +435,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   padding: 22px 22px 18px; background: rgba(22,28,40,.82);
 }
 #modal h2 { margin: 0 0 14px; font-size: 21px; font-weight: 700; }
-#modal label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-bottom: 6px; }
+#modal label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; }
 .row { display: -webkit-flex; display: flex; }
 #q {
   -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0;
@@ -440,10 +449,10 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   background: rgba(255,255,255,.18); border: 0; border-radius: 12px; padding: 10px 16px; margin-left: 10px;
   -webkit-appearance: none; cursor: pointer;
 }
-.btn.main { background: #fff; color: #17233a; }
+.btn.main, #closeBtn { background: var(--acc); color: #fff; }
 #res { margin: 10px 0 4px; max-height: 260px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 #res div { padding: 11px 12px; border-radius: 10px; font-size: 17px; cursor: pointer; }
-#res div:active { background: rgba(255,255,255,.14); }
+#res div:active { background: var(--acc); }
 #res small { opacity: .6; margin-left: 6px; font-size: 13px; }
 #res .msg { opacity: .7; cursor: default; }
 /* програмне затемнення екрана (Safari не може керувати підсвіткою iPad) */
@@ -451,16 +460,16 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 .dimRow { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
 .dimRow .lbl { -webkit-flex: 1 1 auto; flex: 1 1 auto; font-size: 16px; font-weight: 600; }
 .dbtn { width: 48px; height: 44px; line-height: 42px; text-align: center; font-size: 26px; font-weight: 600; border-radius: 12px; background: rgba(255,255,255,.16); cursor: pointer; }
-.dbtn:active { background: rgba(255,255,255,.35); }
+.dbtn:active, .cnav:active, #mClose:active, #setBtn:active, .pb:active { background: var(--acc); }
 .dval { width: 58px; text-align: center; font-size: 17px; font-weight: 700; }
 #mSide .dimRow { -webkit-flex-wrap: wrap; flex-wrap: wrap; margin-bottom: 10px; }
 #mSide .dimRow .lbl { width: 100%; margin-bottom: 6px; opacity: .8; }
 .opt { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 14px; font-size: 16px; cursor: pointer; }
 .opt .box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid rgba(255,255,255,.55); margin-right: 10px; text-align: center; line-height: 20px; font-size: 15px; font-weight: 700; }
-.opt.on .box { background: #fff; color: #17233a; border-color: #fff; }
-#bgCats, #showOpts, #fontOpts { margin: 6px -4px 0; }
+.opt.on .box { background: var(--acc); color: #fff; border-color: var(--acc); }
+#bgCats, #showOpts, #fontOpts, #accOpts { margin: 6px -4px 0; }
 .bgc { display: inline-block; font-size: 15px; font-weight: 600; padding: 8px 12px; margin: 4px; border-radius: 18px; background: rgba(255,255,255,.12); cursor: pointer; }
-.bgc.on { background: #fff; color: #17233a; }
+.bgc.on { background: var(--acc); color: #fff; }
 .bgc i { display: inline-block; width: 12px; height: 12px; border-radius: 6px; margin-right: 6px; vertical-align: -1px; }
 #credits { font-size: 12px; opacity: .5; margin-top: 16px; line-height: 1.5; }
 #modalFoot { display: -webkit-flex; display: flex; -webkit-justify-content: flex-end; justify-content: flex-end; margin-top: 12px; }
@@ -518,7 +527,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   <div id="left">
     <div id="top">
       <div id="place"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="placeName">Київ</span></div>
-      <div id="topR"><span id="mBtn">▶ Радіо · ТВ</span><span id="fxr"></span><span id="upd"></span></div>
+      <div id="topR"><span id="mBtn"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg>Радіо · ТВ</span><span id="fxr"></span><span id="upd"></span><span id="setBtn" title="Налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></span></div>
     </div>
     <div id="clock"><span id="hm">--:--</span><span id="ss">--</span></div>
     <div id="date">&nbsp;</div>
@@ -587,6 +596,8 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     <div class="opt" id="optLock"><div class="box"></div>Закріпити поточні шпалери (не змінювати)</div>
     <label style="margin-top:16px">Показувати на екрані</label>
     <div id="showOpts" class="chips"></div>
+    <label style="margin-top:16px">Колір акценту</label>
+    <div id="accOpts"></div>
     <label style="margin-top:16px">Шрифт</label>
     <div id="fontOpts"></div>
     <label style="margin-top:16px">Шпалери</label>
@@ -861,6 +872,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   }
 
 
+  var lastSec = null;
   function tick() {
     var now = new Date();
     var hh = now.getHours(), mm = now.getMinutes();
@@ -872,7 +884,8 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       /* щоденне перезавантаження сторінки о 03:17 — проти витоків пам'яті в старому Safari */
       if (hh === 3 && mm === 17 && (now - startedAt) > 3600000) safeReload();
     }
-    $('ss').textContent = settings.sec ? pad(now.getSeconds()) : '';
+    var sv = settings.sec && document.body.className !== 'isnight' ? pad(now.getSeconds()) : '';
+    if (sv !== lastSec) { lastSec = sv; $('ss').textContent = sv; }
     checkNight(now);
     var key = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
     if (key !== lastDateKey) {
@@ -1049,7 +1062,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     var el = $('upd');
     if (!lastOk) { el.textContent = err ? 'Немає з’єднання з погодою' : ''; el.className = err ? 'err' : ''; return; }
     var t = new Date(lastOk);
-    el.textContent = (err ? 'Немає мережі · дані з ' : 'Оновлено о ') + pad(t.getHours()) + ':' + pad(t.getMinutes());
+    el.textContent = (err ? 'Немає мережі · ' : '↻ ') + pad(t.getHours()) + ':' + pad(t.getMinutes());
     el.className = err ? 'err' : '';
   }
 
@@ -1127,7 +1140,8 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
         var pos = Math.max(0, Math.min(100, (c.temperature_2m - lo) / span * 100));
         dot = '<b style="left:' + pos.toFixed(1) + '%"></b>';
       }
-      rows += '<div class="dr"><div class="dn">' + name + '</div>' + icon(D.weather_code[i], 1) +
+      var wkd = dd.getDay() === 0 || dd.getDay() === 6;
+      rows += '<div class="dr"><div class="dn' + (wkd ? ' we' : '') + '">' + name + '</div>' + icon(D.weather_code[i], 1) +
         '<div class="dp">' + ((pp >= 20 || D.weather_code[i] >= 51) && pp !== null ? pp + '%' : '') + '</div>' +
         '<div class="lo">' + deg(tmin) + '</div>' +
         '<div class="bar"><i style="left:' + left.toFixed(1) + '%;width:' + width.toFixed(1) + '%;background-image:linear-gradient(90deg,' + tempColor(tmin) + ',' + tempColor(tmax) + ')"></i>' + dot + '</div>' +
@@ -1246,6 +1260,15 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   ];
   var VN = 8;
   var VTOT = VN * 10;
+  function vRand(seed) { var x = seed * 9301 + 49297; return function () { x = (x * 9301 + 49297) % 233280; return x / 233280; }; }
+  /* плавна лінія через точки (квадратичні криві через середини) */
+  function vCurve(pts) {
+    var d = 'M' + pts[0][0] + ',' + pts[0][1], i;
+    for (i = 1; i < pts.length - 1; i++) {
+      d += ' Q' + pts[i][0] + ',' + pts[i][1] + ' ' + Math.round((pts[i][0] + pts[i + 1][0]) / 2) + ',' + Math.round((pts[i][1] + pts[i + 1][1]) / 2);
+    }
+    return d + ' L' + pts[i][0] + ',' + pts[i][1];
+  }
   function vectorSvg(idx) {
     var p = VPAL[Math.floor(idx / VN) % VPAL.length], kind = idx % VN, r = vRand(idx + 7), W = 1600, H = 1200, b = '', i, j, pts, y;
     var sky = '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + p[0] + '"/><stop offset="1" stop-color="' + p[2] + '"/></linearGradient></defs><rect width="1600" height="1200" fill="url(#g)"/>';
@@ -1296,7 +1319,12 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
     ['fxr', 'Курс валют'], ['upd', 'Час оновлення'], ['mbtn', 'Кнопка Радіо · ТВ']
   ];
   /* годинник займає звільнене місце (приховані блоки, вимкнений плеєр) */
+  var fitTimer = null;
   function fitClock() {
+    clearTimeout(fitTimer);
+    fitTimer = setTimeout(fitClockNow, 120);
+  }
+  function fitClockNow() {
     var hm = $('hm'), ss = $('ss'), clock = $('clock'), left = $('left'), app = $('app');
     var ZB = ['date', 'now', 'details', 'hourly'], zi;
     for (zi = 0; zi < ZB.length; zi++) $(ZB[zi]).style.zoom = '';
@@ -1380,6 +1408,18 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
       out += '<span class="bgc' + (FONTS[i][0] === f ? ' on' : '') + '" data-f="' + FONTS[i][0] + '" style="font-family:' + fam.replace(/"/g, '&quot;') + '">' + FONTS[i][1] + ' 12:45</span>';
     }
     $('fontOpts').innerHTML = out;
+  }
+  var ACCENTS = [
+    ['#ff8a4c', 'Помаранчевий'], ['#2f9bff', 'Блакитний'], ['#3d6bff', 'Синій'], ['#14b8a6', 'Бірюзовий'],
+    ['#2fbf5b', 'Зелений'], ['#8b5cf6', 'Фіолетовий'], ['#ff4f8b', 'Рожевий'], ['#ef4444', 'Червоний'], ['#e0a100', 'Гірчичний']
+  ];
+  function applyAccent() {
+    try { document.documentElement.style.setProperty('--acc', settings.acc || '#ff8a4c'); } catch (e) {}
+  }
+  function renderAccents() {
+    var c = settings.acc || '#ff8a4c', out = '', i;
+    for (i = 0; i < ACCENTS.length; i++) out += '<span class="bgc' + (ACCENTS[i][0] === c ? ' on' : '') + '" data-a="' + ACCENTS[i][0] + '"><i style="background:' + ACCENTS[i][0] + ';box-shadow:0 0 0 1.5px #fff"></i>' + ACCENTS[i][1] + '</span>';
+    $('accOpts').innerHTML = out;
   }
   function renderBgCats() {
     var h = '', c = settings.bgCat || 'auto', i;
@@ -1502,6 +1542,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   if (settings.bright === undefined) settings.bright = 100;
   function applyBright() {
     $('dimmer').style.opacity = (1 - settings.bright / 100).toFixed(2);
+    $('dimmer').style.display = settings.bright >= 100 ? 'none' : 'block'; /* зайвий повноекранний шар не малюється */
     var v = document.querySelectorAll('.dval'), i;
     for (i = 0; i < v.length; i++) v[i].textContent = settings.bright + '%';
   }
@@ -1515,7 +1556,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   applyBright();
 
   function syncOpts() {
-    renderBgCats(); renderShow(); renderFonts();
+    renderBgCats(); renderShow(); renderFonts(); renderAccents();
     $('optNight').className = 'opt' + (settings.night ? ' on' : '');
     $('optSec').className = 'opt' + (settings.sec ? ' on' : '');
     $('optNight').firstChild.textContent = settings.night ? '✓' : '';
@@ -1595,6 +1636,13 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   });
   applyHide();
   applyFont();
+  applyAccent();
+  $('accOpts').addEventListener('click', function (e) {
+    var el = e.target, a = el.getAttribute('data-a') || (el.parentNode.getAttribute && el.parentNode.getAttribute('data-a'));
+    if (!a) return;
+    settings.acc = a; store('hc_settings', settings);
+    applyAccent(); renderAccents();
+  });
   $('fontOpts').addEventListener('click', function (e) {
     var el = e.target, f = el.getAttribute('data-f');
     if (!f) return;
@@ -1869,7 +1917,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   function mClose() { $('mWrap').className = ''; }
   function mBtn() {
     $('mBtn').className = media.radio ? 'play' : '';
-    $('mBtn').textContent = media.radio ? '♫ Радіо · ТВ' : '▶ Радіо · ТВ';
+    $('mBtn').innerHTML = '<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg>' + (media.radio ? 'Грає · меню' : 'Радіо · ТВ');
     media.song = '';
     npShow();
     clearInterval(media.npTimer);
@@ -2170,7 +2218,7 @@ body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
   $('app').addEventListener('click', function (e) {
     var el = e.target;
     while (el && el !== this) {
-      if (el.id === 'place') { openModal(); return; }
+      if (el.id === 'place' || el.id === 'setBtn') { openModal(); return; }
       if (el.id === 'upd') { fetchWeather(); $('upd').textContent = 'Оновлюю…'; return; }
       if (el.id === 'calBack') { calShift(-1); return; }
       if (el.id === 'calFwd') { calShift(1); return; }
