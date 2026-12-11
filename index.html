@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Годинник">
 <meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon.png">
 <title>Годинник</title>
 <!--
   Годинник · календар · погода для старого iPad (Safari iOS 9–12).
@@ -44,13 +45,86 @@ html, body {
 }
 .bg.on { opacity: 1; }
 #shade {
-  background-image: linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.10) 32%, rgba(0,0,0,.16) 62%, rgba(0,0,0,.58) 100%);
+  background-image: linear-gradient(180deg, rgba(0,0,0,.48) 0%, rgba(0,0,0,.18) 32%, rgba(0,0,0,.24) 62%, rgba(0,0,0,.62) 100%);
 }
+/* додаткове затемнення для світлих фото (сніг, туман) — рахується за яскравістю */
+#dim {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0b1220; opacity: 0;
+  -webkit-transition: opacity 2.4s ease; transition: opacity 2.4s ease;
+}
+/* нічний режим: чорний екран, лише теплі приглушені цифри */
 #night {
   background: #000; opacity: 0; pointer-events: none; z-index: 40;
-  -webkit-transition: opacity 4s; transition: opacity 4s;
+  -webkit-transition: opacity 3s; transition: opacity 3s;
+  display: -webkit-flex; display: flex;
+  -webkit-flex-direction: column; flex-direction: column;
+  -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: center; justify-content: center;
+  color: #ff9a52; text-align: center; cursor: pointer;
 }
-#night.on { opacity: .55; }
+#night.on { opacity: 1; pointer-events: auto; }
+#nTime {
+  font-size: 24vw; font-weight: 200; line-height: 1; letter-spacing: -.03em; opacity: .62;
+  font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum";
+}
+#nInfo { font-size: 26px; font-weight: 400; opacity: .42; margin-top: 2vh; }
+#nHint { font-size: 14px; opacity: .22; margin-top: 4vh; }
+body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
+@media (orientation: portrait) { #nTime { font-size: 30vw; } }
+
+/* ---------- анімація погоди (лише transform/opacity — легко для старого iPad) ---------- */
+#fx, #flash {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1; pointer-events: none; overflow: hidden;
+}
+.rainbox {
+  position: absolute; top: -10%; left: -15%; width: 130%; height: 120%;
+  -webkit-transform: rotate(10deg); transform: rotate(10deg);
+}
+.drop {
+  position: absolute; top: -18%; width: 2px; border-radius: 1px;
+  background-image: linear-gradient(180deg, rgba(220,235,255,0) 0%, rgba(220,235,255,.6) 100%);
+  -webkit-animation: fall linear infinite; animation: fall linear infinite;
+}
+@-webkit-keyframes fall { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(0,140vh,0); } }
+@keyframes fall { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,140vh,0); } }
+.flake {
+  position: absolute; top: -4%;
+  -webkit-animation: snowfall linear infinite; animation: snowfall linear infinite;
+}
+.flake i {
+  display: block; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 4px rgba(255,255,255,.6);
+  -webkit-animation: sway ease-in-out infinite alternate; animation: sway ease-in-out infinite alternate;
+}
+@-webkit-keyframes snowfall { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(0,110vh,0); } }
+@keyframes snowfall { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,110vh,0); } }
+@-webkit-keyframes sway { from { -webkit-transform: translate3d(-16px,0,0); } to { -webkit-transform: translate3d(16px,0,0); } }
+@keyframes sway { from { transform: translate3d(-16px,0,0); } to { transform: translate3d(16px,0,0); } }
+.band {
+  position: absolute; left: -40%; width: 180%;
+  -webkit-animation: drift ease-in-out infinite alternate; animation: drift ease-in-out infinite alternate;
+}
+@-webkit-keyframes drift { from { -webkit-transform: translate3d(-10%,0,0); } to { -webkit-transform: translate3d(10%,0,0); } }
+@keyframes drift { from { transform: translate3d(-10%,0,0); } to { transform: translate3d(10%,0,0); } }
+.glow {
+  position: absolute; top: -38vmax; left: 18%; width: 90vmax; height: 90vmax; border-radius: 50%;
+  background-image: radial-gradient(circle, rgba(255,238,190,.55) 0%, rgba(255,225,160,.2) 32%, rgba(255,225,160,0) 62%);
+  -webkit-animation: breathe 8s ease-in-out infinite alternate; animation: breathe 8s ease-in-out infinite alternate;
+}
+@-webkit-keyframes breathe { from { opacity: .5; -webkit-transform: scale(1); } to { opacity: 1; -webkit-transform: scale(1.08); } }
+@keyframes breathe { from { opacity: .5; transform: scale(1); } to { opacity: 1; transform: scale(1.08); } }
+.star {
+  position: absolute; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 6px 1px rgba(255,255,255,.75);
+  -webkit-animation: twinkle ease-in-out infinite alternate; animation: twinkle ease-in-out infinite alternate;
+}
+@-webkit-keyframes twinkle { from { opacity: .05; } to { opacity: .95; } }
+@keyframes twinkle { from { opacity: .05; } to { opacity: .95; } }
+#flash { background: #e4ecff; opacity: 0; }
+#flash.go { -webkit-animation: flash 1.2s ease-out; animation: flash 1.2s ease-out; }
+@-webkit-keyframes flash { 0% { opacity: 0; } 4% { opacity: .5; } 10% { opacity: .04; } 16% { opacity: .38; } 100% { opacity: 0; } }
+@keyframes flash { 0% { opacity: 0; } 4% { opacity: .5; } 10% { opacity: .04; } 16% { opacity: .38; } 100% { opacity: 0; } }
 
 /* ---------- каркас ---------- */
 #app {
@@ -59,7 +133,7 @@ html, body {
   -webkit-flex-direction: row; flex-direction: row;
   padding: 26px 30px 28px 34px;
   cursor: pointer; /* щоб iOS віддавав click на порожні місця */
-  text-shadow: 0 1px 14px rgba(0,0,0,.35);
+  text-shadow: 0 1px 3px rgba(0,0,0,.3), 0 1px 16px rgba(0,0,0,.4);
 }
 #left {
   -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0;
@@ -100,6 +174,10 @@ html, body {
 #place svg { width: 16px; height: 16px; margin-right: 7px; opacity: .9; }
 #upd { font-size: 13px; opacity: .62; font-weight: 500; }
 #upd.err { color: #ffc2b0; opacity: .95; }
+#topR { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+#fxr { font-size: 13px; font-weight: 600; opacity: .85; margin-right: 16px; }
+#fxr b { font-weight: 500; opacity: .6; margin-right: 3px; }
+.moon { width: 15px; height: 15px; vertical-align: -2px; margin: 0 5px 0 1px; }
 
 /* ---------- годинник ---------- */
 #clock {
@@ -110,11 +188,11 @@ html, body {
   white-space: nowrap;
 }
 #hm {
-  font-size: 17.5vw; font-weight: 200; letter-spacing: -.03em;
+  font-size: 17.5vw; font-weight: 300; letter-spacing: -.03em;
   font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum";
 }
 #ss {
-  font-size: 3.4vw; font-weight: 300; opacity: .6; margin: 1.6vw 0 0 1.2vw;
+  font-size: 3.4vw; font-weight: 400; opacity: .65; margin: 1.6vw 0 0 1.2vw;
   font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum";
 }
 #date { font-size: 31px; font-weight: 500; margin-top: 18px; letter-spacing: .005em; }
@@ -132,18 +210,20 @@ html, body {
 }
 #nowDesc  { font-size: 24px; font-weight: 600; }
 #nowFeels { font-size: 15px; opacity: .8; margin-top: 5px; font-weight: 500; }
+#nowHint  { font-size: 15px; color: #b3e0ff; margin-top: 5px; font-weight: 600; }
 
 #details {
   display: -webkit-flex; display: flex;
   -webkit-flex-wrap: wrap; flex-wrap: wrap;
   margin: 12px 0 16px;
 }
-.chip { margin: 0 26px 4px 0; }
+.chip { margin: 0 18px 4px 0; }
+.aqi { display: inline-block; width: 9px; height: 9px; border-radius: 5px; margin-right: 6px; vertical-align: 1px; }
 .chip b {
-  display: block; font-size: 11px; font-weight: 700; letter-spacing: .09em;
+  display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; white-space: nowrap;
   text-transform: uppercase; opacity: .62; margin-bottom: 3px;
 }
-.chip span { font-size: 18px; font-weight: 500; }
+.chip span { font-size: 17px; font-weight: 500; white-space: nowrap; }
 
 /* ---------- погодинно ---------- */
 #hourly {
@@ -287,12 +367,13 @@ html, body {
 <div class="bg" id="bgA"></div>
 <div class="bg" id="bgB"></div>
 <div id="shade"></div>
+<div id="dim"></div>
 
 <div id="app">
   <div id="left">
     <div id="top">
       <div id="place"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="placeName">Київ</span></div>
-      <div id="upd"></div>
+      <div id="topR"><span id="fxr"></span><span id="upd"></span></div>
     </div>
     <div id="clock"><span id="hm">--:--</span><span id="ss">--</span></div>
     <div id="date">&nbsp;</div>
@@ -301,7 +382,7 @@ html, body {
     <div id="now">
       <div id="nowIcon"></div>
       <div id="nowTemp"></div>
-      <div><div id="nowDesc">Завантаження погоди…</div><div id="nowFeels"></div></div>
+      <div><div id="nowDesc">Завантаження погоди…</div><div id="nowFeels"></div><div id="nowHint"></div></div>
     </div>
     <div id="details"></div>
     <div id="hourly" class="glass"></div>
@@ -315,7 +396,9 @@ html, body {
   </div>
 </div>
 
-<div id="night"></div>
+<div id="fx"></div>
+<div id="flash"></div>
+<div id="night"><div id="nTime"></div><div id="nInfo"></div><div id="nHint">торкніться, щоб показати все</div></div>
 
 <div id="modalWrap">
   <div id="modal" class="glass">
@@ -323,9 +406,10 @@ html, body {
     <label for="q">Місто</label>
     <div class="row"><input id="q" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Наприклад, Львів"><button class="btn main" id="findBtn">Знайти</button></div>
     <div id="res"></div>
-    <div class="opt" id="optNight"><div class="box"></div>Затемнювати вночі (23:00–06:30)</div>
+    <div class="opt" id="optNight"><div class="box"></div>Нічний режим (23:00–06:30)</div>
     <div class="opt" id="optSec"><div class="box"></div>Показувати секунди</div>
-    <div id="credits">Погода — Open-Meteo.com · Фото — Unsplash.<br>Торкніться порожнього місця на екрані, щоб змінити фото.</div>
+    <div class="opt" id="optFx"><div class="box"></div>Анімація погоди (дощ, сніг, туман…)</div>
+    <div id="credits">Погода і повітря — Open-Meteo.com · Курс — НБУ · Фото — Unsplash.<br>Торкніться порожнього місця на екрані, щоб змінити фото.</div>
     <div id="modalFoot"><button class="btn" id="closeBtn">Готово</button></div>
   </div>
 </div>
@@ -354,19 +438,19 @@ html, body {
 
   /* Фото Unsplash, підібрані під погоду (ідентифікатори images.unsplash.com) */
   var PHOTOS = {
-    clear_day: ['1605158080227-fd61e78bdc8b', '1653306307919-ac6cde30ff12', '1743220879718-cf018157e48b', '1518717202715-9fa9d099f58a', '1493364391862-bb90969a4cc1', '1599561251802-6e232cacc745'],
-    clear_winter: ['1486496146582-9ffcd0b2b2b7', '1452302372225-a5ba1edd65ca', '1674401969289-d87ee295f77a', '1612133344950-ecbbb8afe651', '1678942931423-a3a5c28041de', '1707220561924-83d5fee566a2', '1704815737135-b0982904509f'],
-    clear_night: ['1595520519880-a86c48ea536c', '1606247357835-d27fe83fc6a3', '1488866022504-f2584929ca5f'],
-    cloudy_day: ['1603437873662-dc1f44901825', '1595865749889-b37a43c4eba4', '1496450681664-3df85efbd29f', '1501630834273-4b5604d2ee31', '1626019866260-d9e0bb648634', '1592698117601-70c282996f9c'],
-    cloudy_night: ['1782811559476-bc7b23098548', '1753804304375-f23036ed9710', '1769529984758-eb56ff033dfb', '1769529984861-3c71b5a05fbb', '1769529984844-e9d36c8e1073', '1771898786784-a83f9047c399', '1641158011726-603838915153', '1654458471324-fccfed1e24aa'],
-    overcast: ['1591552265137-99c59d9f4927', '1530743373890-f3c506b0b5b1', '1569241095162-e3b9a583b9d3', '1499956827185-0d63ee78a910', '1493130952181-47e36589f64d'],
-    winter_grey: ['1609942898661-df968ca69709', '1610011722905-a2d4b5fca8c0', '1548262783-202c5b633d80', '1641743442454-ac29749547d2', '1612434714352-2041a83e0273', '1675373420153-809b8d1da50c'],
-    rain: ['1470432581262-e7880e8fe79a', '1493314894560-5c412a56c17c', '1727373217103-d64866ce6ee8', '1433863448220-78aaa064ff47', '1691440732313-410d1865065f', '1498847559558-1e4b1a7f7a2f'],
-    rain_night: ['1643287146701-93c795880dda', '1511634829096-045a111727eb', '1600276871076-49d461d70795'],
-    snow: ['1547754980-3df97fed72a8', '1766233420372-ecd70a7448fa', '1638359662007-997ab22d68a0', '1485594050903-8e8ee7b071a8', '1612646785979-e1a8362ffa66'],
-    snow_night: ['1763393434899-bd2837aab221', '1706974587457-16ee29d957b1', '1707246519904-82761aaa1efa', '1548577806-c617765d8f32', '1511131341194-24e2eeeebb09'],
-    fog: ['1758023822490-d67991c886ca', '1486707471592-8e7eb7e36f78', '1502252430442-aac78f397426', '1732130318657-c8740c0f5215', '1454105511235-eda89ad84214', '1448375240586-882707db888b'],
-    storm: ['1559087867-ce4c91325525', '1763568972598-02eeb63efce1', '1500674425229-f692875b0ab7', '1594760467013-64ac2b80b7d3', '1504123010103-b1f3fe484a32', '1605727216801-e27ce1d0cc28']
+    clear_day: ['1605158080227-fd61e78bdc8b', '1653306307919-ac6cde30ff12', '1743220879718-cf018157e48b', '1518717202715-9fa9d099f58a', '1493364391862-bb90969a4cc1', '1599561251802-6e232cacc745', '1712183102284-13dea33453ed', '1673984013262-52ebaa46e47f', '1632714394543-f7f797db5ee5', '1753900886106-7bf12942c121', '1586254525138-905ae908ba08', '1640597480733-0abae3fae21f', '1593924044702-0e345f97242c'],
+    clear_winter: ['1486496146582-9ffcd0b2b2b7', '1452302372225-a5ba1edd65ca', '1674401969289-d87ee295f77a', '1612133344950-ecbbb8afe651', '1678942931423-a3a5c28041de', '1707220561924-83d5fee566a2', '1704815737135-b0982904509f', '1696173559607-834ac45b0eaf', '1593435713463-e8bf5bea9786', '1487322971970-d7ab08ec80e9', '1603274745490-0bcc2a66d846', '1764471443868-13826d90189b', '1767789067007-d1188a0aaab6', '1519552928909-67ca7aef9265'],
+    clear_night: ['1595520519880-a86c48ea536c', '1606247357835-d27fe83fc6a3', '1488866022504-f2584929ca5f', '1709804889528-66d4e8f269f4', '1774444487684-a796af0c2841', '1519681894595-7fc78e06f2d7', '1774462578811-358d5a76b566', '1662099003540-77e506ffea27', '1733169128556-6faa85ba76e1', '1720675009618-a38716724700'],
+    cloudy_day: ['1603437873662-dc1f44901825', '1595865749889-b37a43c4eba4', '1496450681664-3df85efbd29f', '1501630834273-4b5604d2ee31', '1626019866260-d9e0bb648634', '1592698117601-70c282996f9c', '1599209248411-5124adbb1da2', '1463947628408-f8581a2f4aca', '1663774718003-14c125ac0d1a', '1601529686322-350562cc5d67', '1669325392997-226569c8651c', '1612297773118-49190ad628b3'],
+    cloudy_night: ['1782811559476-bc7b23098548', '1753804304375-f23036ed9710', '1769529984758-eb56ff033dfb', '1769529984861-3c71b5a05fbb', '1769529984844-e9d36c8e1073', '1771898786784-a83f9047c399', '1641158011726-603838915153', '1654458471324-fccfed1e24aa', '1796566621659-40e889fbc744', '1785805693010-434d367591b9', '1638093955198-b2ff13c0f9ec', '1722851152653-1182e178a81f'],
+    overcast: ['1591552265137-99c59d9f4927', '1530743373890-f3c506b0b5b1', '1569241095162-e3b9a583b9d3', '1499956827185-0d63ee78a910', '1493130952181-47e36589f64d', '1484291704816-654a85f64ff3', '1708552592233-5934a64eaec0', '1617072635743-341157295f31', '1519388716510-71eb27a41512', '1653773526974-6dc0e45a89fc', '1507117284279-0a8ff5eec422', '1595867005771-4d3e811d0886', '1594480464691-7d223cab32b9'],
+    winter_grey: ['1609942898661-df968ca69709', '1610011722905-a2d4b5fca8c0', '1548262783-202c5b633d80', '1641743442454-ac29749547d2', '1612434714352-2041a83e0273', '1675373420153-809b8d1da50c', '1648835500315-74f200ef6cbb', '1609860200862-280ef414ed6a', '1687711975098-9a104b935fe8', '1707056905269-27b6593ede29', '1704409479477-09e5770e03a9', '1707056905272-8d19f297010f', '1609608074083-64d8ae1d1768', '1674671874888-7da65a59d79c'],
+    rain: ['1470432581262-e7880e8fe79a', '1493314894560-5c412a56c17c', '1727373217103-d64866ce6ee8', '1433863448220-78aaa064ff47', '1691440732313-410d1865065f', '1498847559558-1e4b1a7f7a2f', '1576514864427-f0809d2b66eb', '1774966961772-c73ad3a60b10', '1513689559427-a303dfc617d2', '1667330353533-102a7fb9f3fe', '1682246764648-16080eee861d', '1637177307677-c655f5088b78'],
+    rain_night: ['1643287146701-93c795880dda', '1511634829096-045a111727eb', '1600276871076-49d461d70795', '1770756248904-6031ad07223f', '1529281528138-fbe93b7d25a4', '1775144583501-1e20e7b9b4e4', '1752486345389-ed3b299f34af', '1734114650955-65c0d594b78b', '1773547775137-113e29e71c41'],
+    snow: ['1547754980-3df97fed72a8', '1766233420372-ecd70a7448fa', '1638359662007-997ab22d68a0', '1485594050903-8e8ee7b071a8', '1612646785979-e1a8362ffa66', '1660605483431-60ab69c6fdfb', '1732183940953-4fabd045d5e3', '1664029934400-b7bb1f5744e8'],
+    snow_night: ['1763393434899-bd2837aab221', '1706974587457-16ee29d957b1', '1707246519904-82761aaa1efa', '1548577806-c617765d8f32', '1511131341194-24e2eeeebb09', '1680990623196-e079f9e10e8e', '1700870138663-b59a4d228a44', '1700378179368-120d236b3f5e', '1642803763148-2c26cbae0b02'],
+    fog: ['1758023822490-d67991c886ca', '1486707471592-8e7eb7e36f78', '1502252430442-aac78f397426', '1732130318657-c8740c0f5215', '1454105511235-eda89ad84214', '1448375240586-882707db888b', '1634023233766-0c16b151bfb0', '1671485927315-f56c7a65a051', '1759434192768-fe3facebd5f6', '1669820509976-e1b0d9216c25', '1627218168355-beae18346810', '1552316291-18b75845df4e', '1693967308919-dfe3fe89aa2a'],
+    storm: ['1559087867-ce4c91325525', '1763568972598-02eeb63efce1', '1500674425229-f692875b0ab7', '1594760467013-64ac2b80b7d3', '1504123010103-b1f3fe484a32', '1605727216801-e27ce1d0cc28', '1584820537082-8e19daff36bd', '1560928863-e140ee0fc733', '1757190412360-96775a62d9f3', '1500740516770-92bd004b996e']
   };
   /* Градієнти — поки фото вантажиться або коли немає інтернету */
   var GRADS = {
@@ -470,6 +554,7 @@ html, body {
   var settings = load('hc_settings') || {};
   if (settings.night === undefined) settings.night = true;
   if (settings.sec === undefined) settings.sec = true;
+  if (settings.fx === undefined) settings.fx = true;
   var place = load('hc_place') || { name: 'Київ', lat: 50.4501, lon: 30.5234 };
   if (qparam('lat') && qparam('lon')) {
     place = { name: qparam('city') || 'Моє місто', lat: parseFloat(qparam('lat')), lon: parseFloat(qparam('lon')) };
@@ -507,17 +592,21 @@ html, body {
     if (mm !== lastMinute) {
       lastMinute = mm;
       $('hm').textContent = pad(hh) + ':' + pad(mm);
-      checkNight(now);
+      $('nTime').textContent = pad(hh) + ':' + pad(mm);
+      renderNightInfo(now);
       /* щоденне перезавантаження сторінки о 03:17 — проти витоків пам'яті в старому Safari */
       if (hh === 3 && mm === 17 && (now - startedAt) > 3600000) safeReload();
     }
     $('ss').textContent = settings.sec ? pad(now.getSeconds()) : '';
+    checkNight(now);
     var key = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
     if (key !== lastDateKey) {
       lastDateKey = key;
       $('date').textContent = cap(DAYS[now.getDay()]) + ', ' + now.getDate() + ' ' + MONTHS_GEN[now.getMonth()];
       var yLen = (new Date(now.getFullYear(), 11, 31) - new Date(now.getFullYear(), 0, 1)) / 86400000 + 1;
-      $('sub').textContent = now.getFullYear() + ' · день ' + dayOfYear(now) + ' з ' + Math.round(yLen);
+      var mp = moonPhase(now);
+      $('sub').innerHTML = now.getFullYear() + ' · день ' + dayOfYear(now) + ' з ' + Math.round(yLen) +
+        ' · ' + moonSvg(mp) + moonName(mp) + ' (' + Math.round((1 - Math.cos(2 * Math.PI * mp)) / 2 * 100) + '%)';
       renderCalendar(now);
       if (weather) renderWeather(); /* «Сьогодні/Завтра» зсуваються */
     }
@@ -535,10 +624,114 @@ html, body {
     x.send();
   }
 
+  /* ---------- нічний режим ---------- */
+  var nightPeekUntil = 0, nightHideTimer = null;
   function checkNight(now) {
     var mins = now.getHours() * 60 + now.getMinutes();
-    var on = settings.night && (mins >= 23 * 60 || mins < 6 * 60 + 30);
-    $('night').className = on ? 'on' : '';
+    var on = (qparam('night') === '1' || (settings.night && (mins >= 23 * 60 || mins < 6 * 60 + 30))) && Date.now() > nightPeekUntil; /* ?night=1 — перегляд */
+    var cls = on ? 'on' : '';
+    if ($('night').className === cls) return;
+    $('night').className = cls;
+    clearTimeout(nightHideTimer);
+    if (on) {
+      renderNightInfo(now);
+      /* після затемнення ховаємо фото й анімацію — iPad відпочиває */
+      nightHideTimer = setTimeout(function () { document.body.className = 'isnight'; }, 3200);
+    } else {
+      document.body.className = '';
+    }
+  }
+  function renderNightInfo(now) {
+    var t = cap(DAYS[now.getDay()]) + ', ' + now.getDate() + ' ' + MONTHS_GEN[now.getMonth()];
+    if (weather) t += ' · ' + deg(weather.current.temperature_2m) + ' ' + (WMO[weather.current.weather_code] || '').toLowerCase();
+    $('nInfo').textContent = t;
+  }
+
+  /* ---------- фаза Місяця (розрахунок, без інтернету) ---------- */
+  function moonPhase(d) {
+    var p = ((d.getTime() / 86400000 + 2440587.5 - 2451550.1) / 29.530588853) % 1;
+    return p < 0 ? p + 1 : p;
+  }
+  function moonName(p) {
+    if (p < 0.033 || p > 0.967) return 'Новий місяць';
+    if (p < 0.216) return 'Молодий місяць';
+    if (p < 0.284) return 'Перша чверть';
+    if (p < 0.466) return 'Зростаючий місяць';
+    if (p < 0.534) return 'Повня';
+    if (p < 0.716) return 'Спадний місяць';
+    if (p < 0.784) return 'Остання чверть';
+    return 'Старий місяць';
+  }
+  function moonSvg(p) {
+    var r = 9, k = Math.cos(2 * Math.PI * p), rx = (r * Math.abs(k)).toFixed(2), waxing = p < 0.5, d;
+    if (waxing) d = 'M10 1A9 9 0 0 1 10 19A' + rx + ' 9 0 0 ' + (k > 0 ? 0 : 1) + ' 10 1Z';
+    else d = 'M10 1A9 9 0 0 0 10 19A' + rx + ' 9 0 0 ' + (k > 0 ? 1 : 0) + ' 10 1Z';
+    return '<svg class="moon" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="rgba(255,255,255,.18)"/><path fill="#f6f1dc" d="' + d + '"/></svg>';
+  }
+
+  /* ---------- курс НБУ ---------- */
+  var rates = load('hc_rates');
+  function fmtRate(v) { return v.toFixed(2).replace('.', ','); }
+  function renderRates() {
+    if (!rates) return;
+    $('fxr').innerHTML = '<b>USD</b>' + fmtRate(rates.usd) + '&nbsp;&nbsp; <b>EUR</b>' + fmtRate(rates.eur);
+  }
+  function fetchRates() {
+    getJSON('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json', function (list) {
+      var r = {};
+      for (var i = 0; i < (list || []).length; i++) {
+        if (list[i].cc === 'USD') r.usd = list[i].rate;
+        if (list[i].cc === 'EUR') r.eur = list[i].rate;
+      }
+      if (r.usd && r.eur) { rates = r; store('hc_rates', r); renderRates(); }
+    });
+    setTimeout(fetchRates, 3 * 3600000);
+  }
+
+  /* ---------- якість повітря (European AQI) ---------- */
+  var air = load('hc_air');
+  if (air && (air._lat !== place.lat || air._lon !== place.lon)) air = null;
+  function fetchAir() {
+    getJSON('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + place.lat + '&longitude=' + place.lon + '&current=european_aqi,pm2_5', function (d) {
+      if (d && d.current && d.current.european_aqi !== null && d.current.european_aqi !== undefined) {
+        air = { aqi: d.current.european_aqi, _lat: place.lat, _lon: place.lon };
+        store('hc_air', air);
+        if (weather) renderWeather();
+      }
+    });
+  }
+  function aqiInfo(v) {
+    if (v <= 20) return ['добре', '#4fdcb0'];
+    if (v <= 40) return ['задовільне', '#a8e05f'];
+    if (v <= 60) return ['помірне', '#ffd24a'];
+    if (v <= 80) return ['погане', '#ff9a4a'];
+    if (v <= 100) return ['дуже погане', '#ff5a5a'];
+    return ['жахливе', '#c463ff'];
+  }
+
+  /* ---------- підказка про опади ---------- */
+  function precipKind(code, t) {
+    if (code >= 95) return 'Гроза';
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'Сніг';
+    if (code >= 51 && code <= 57) return t <= 0 ? 'Сніг' : 'Мряка';
+    if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return t <= 0 ? 'Мокрий сніг' : 'Дощ';
+    return '';
+  }
+  function precipHint(c, H, hi, curDay) {
+    var nowK = precipKind(c.weather_code, c.temperature_2m), i, end = Math.min(H.time.length, hi + 25);
+    function when(i) { return (H.time[i].substr(0, 10) !== curDay ? 'завтра ' : '') + 'близько ' + H.time[i].substr(11, 5); }
+    if (nowK) {
+      for (i = hi + 1; i < end; i++) {
+        if (!precipKind(H.weather_code[i], H.temperature_2m[i])) return nowK + ' закінчиться ' + when(i);
+      }
+      return nowK + ' триватиме найближчу добу';
+    }
+    for (i = hi + 1; i < end; i++) {
+      var k = precipKind(H.weather_code[i], H.temperature_2m[i]);
+      var p = H.precipitation_probability ? H.precipitation_probability[i] : 100;
+      if (k && p >= 40) return k + ' почнеться ' + when(i);
+    }
+    return 'Без опадів найближчу добу';
   }
 
   /* ================= погода ================= */
@@ -561,6 +754,7 @@ html, body {
       store('hc_weather', d);
       renderWeather();
       updateBackground(false);
+      fetchAir();
       refreshTimer = setTimeout(fetchWeather, 15 * 60000);
     }, onFail);
     function onFail() {
@@ -618,8 +812,8 @@ html, body {
       '<div class="chip"><b>Вітер</b><span>' + Math.round(c.wind_speed_10m) + ' м/с ' + wd + '</span></div>' +
       '<div class="chip"><b>Вологість</b><span>' + Math.round(c.relative_humidity_2m) + '%</span></div>' +
       '<div class="chip"><b>Тиск</b><span>' + Math.round(c.pressure_msl * 0.750062) + ' мм</span></div>' +
-      '<div class="chip"><b>Схід · Захід</b><span>' + sr + ' · ' + ss + '</span></div>' +
-      (dayLen ? '<div class="chip"><b>День</b><span>' + dayLen + '</span></div>' : '');
+      (air ? '<div class="chip"><b>Повітря</b><span><i class="aqi" style="background:' + aqiInfo(air.aqi)[1] + '"></i>' + Math.round(air.aqi) + ' ' + aqiInfo(air.aqi)[0] + '</span></div>' : '') +
+      '<div class="chip"><b>Сонце' + (dayLen ? ' · ' + dayLen : '') + '</b><span>' + sr + '–' + ss + '</span></div>';
 
     /* погодинно */
     var hi = 0;
@@ -633,6 +827,7 @@ html, body {
         '<div class="p">' + (p >= 20 ? p + '%' : '') + '</div></div>';
     }
     $('hourly').innerHTML = h;
+    $('nowHint').textContent = precipHint(c, H, hi, curDay);
 
     /* 7 днів */
     var n = Math.min(7, D.time.length - di);
@@ -658,6 +853,89 @@ html, body {
     }
     $('daily').innerHTML = rows;
     setStatus(false);
+    renderFx();
+  }
+
+  /* ================= анімація погоди ================= */
+  var fxKey = '', lightningTimer = null;
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function fxType() {
+    if (qparam('demo')) return qparam('demo'); /* перегляд: ?demo=snow:40, rain:50, drizzle, storm, fog, clouds, sun, stars */
+    if (!settings.fx || !weather) return 'none';
+    var code = weather.current.weather_code, t = weather.current.temperature_2m, day = weather.current.is_day !== 0;
+    var isRain = (code >= 51 && code <= 67) || (code >= 80 && code <= 82);
+    if (code >= 95) return 'storm';
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86 || (isRain && t <= 0)) {
+      return 'snow:' + ({ 71: 22, 77: 22, 85: 30, 73: 38, 75: 58, 86: 58 }[code] || 30);
+    }
+    if (code >= 51 && code <= 57) return 'drizzle';
+    if (isRain) return 'rain:' + ({ 61: 32, 80: 32, 63: 50, 81: 55, 66: 40, 67: 60, 65: 75, 82: 80 }[code] || 45);
+    if (code === 45 || code === 48) return 'fog';
+    if (code === 2 || code === 3) return 'clouds';
+    return day ? 'sun' : 'stars';
+  }
+
+  function rainHtml(n, light) {
+    var h = '<div class="rainbox">';
+    for (var i = 0; i < n; i++) {
+      var dur = light ? rnd(1.1, 1.6) : rnd(0.55, 0.85);
+      h += '<div class="drop" style="left:' + rnd(0, 100).toFixed(1) + '%;height:' + Math.round(light ? rnd(18, 32) : rnd(45, 90)) +
+        'px;opacity:' + rnd(0.35, 0.95).toFixed(2) + ';-webkit-animation-duration:' + dur.toFixed(2) + 's;animation-duration:' + dur.toFixed(2) +
+        's;-webkit-animation-delay:-' + rnd(0, dur).toFixed(2) + 's;animation-delay:-' + rnd(0, dur).toFixed(2) + 's"></div>';
+    }
+    return h + '</div>';
+  }
+
+  function renderFx() {
+    var key = fxType();
+    if (key === fxKey) return;
+    fxKey = key;
+    clearTimeout(lightningTimer);
+    var kind = key.split(':')[0], n = +(key.split(':')[1] || 0), h = '', i, d, s, dl;
+    if (kind === 'rain') h = rainHtml(n, false);
+    else if (kind === 'drizzle') h = rainHtml(28, true);
+    else if (kind === 'storm') { h = rainHtml(70, false); scheduleLightning(); }
+    else if (kind === 'snow') {
+      for (i = 0; i < n; i++) {
+        s = rnd(2.5, 7); d = rnd(9, 18) * (5 / (s + 2)); /* дрібні — повільніші */
+        dl = rnd(0, d);
+        var sw = rnd(2.5, 5);
+        h += '<div class="flake" style="left:' + rnd(0, 100).toFixed(1) + '%;-webkit-animation-duration:' + d.toFixed(1) + 's;animation-duration:' + d.toFixed(1) +
+          's;-webkit-animation-delay:-' + dl.toFixed(1) + 's;animation-delay:-' + dl.toFixed(1) + 's"><i style="width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) +
+          'px;opacity:' + rnd(0.5, 0.95).toFixed(2) + ';-webkit-animation-duration:' + sw.toFixed(1) + 's;animation-duration:' + sw.toFixed(1) + 's"></i></div>';
+      }
+    } else if (kind === 'fog' || kind === 'clouds') {
+      var bands = kind === 'fog'
+        ? [[50, 42, 0.42, 60], [66, 40, 0.36, 85], [30, 36, 0.26, 110]]
+        : [[-6, 36, 0.22, 80], [12, 28, 0.16, 120]];
+      for (i = 0; i < bands.length; i++) {
+        var b = bands[i];
+        h += '<div class="band" style="top:' + b[0] + '%;height:' + b[1] + '%;background-image:radial-gradient(ellipse at center, rgba(255,255,255,' + b[2] +
+          ') 0%, rgba(255,255,255,0) 68%);-webkit-animation-duration:' + b[3] + 's;animation-duration:' + b[3] + 's;-webkit-animation-delay:-' + (b[3] * i / 3).toFixed(0) +
+          's;animation-delay:-' + (b[3] * i / 3).toFixed(0) + 's"></div>';
+      }
+    } else if (kind === 'sun') {
+      h = '<div class="glow"></div>';
+    } else if (kind === 'stars') {
+      for (i = 0; i < 22; i++) {
+        s = rnd(1.5, 3); d = rnd(2.5, 6);
+        h += '<div class="star" style="left:' + rnd(2, 98).toFixed(1) + '%;top:' + rnd(2, 55).toFixed(1) + '%;width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) +
+          'px;-webkit-animation-duration:' + d.toFixed(1) + 's;animation-duration:' + d.toFixed(1) + 's;-webkit-animation-delay:-' + rnd(0, d).toFixed(1) +
+          's;animation-delay:-' + rnd(0, d).toFixed(1) + 's"></div>';
+      }
+    }
+    $('fx').innerHTML = h;
+  }
+
+  function scheduleLightning() {
+    lightningTimer = setTimeout(function () {
+      var f = $('flash');
+      f.className = '';
+      void f.offsetWidth; /* перезапуск CSS-анімації */
+      f.className = 'go';
+      scheduleLightning();
+    }, rnd(6000, 16000));
   }
 
   /* ================= фон ================= */
@@ -698,6 +976,25 @@ html, body {
     showPhoto(list, bg.idx, 0);
   }
 
+  /* яскравість фото по крихітній копії 24px: світле фото — сильніше затемнення */
+  function measureBrightness(id) {
+    try {
+      var t = new Image();
+      t.crossOrigin = 'anonymous';
+      t.onload = function () {
+        try {
+          var c = document.createElement('canvas'); c.width = 16; c.height = 12;
+          var x = c.getContext('2d'); x.drawImage(t, 0, 0, 16, 12);
+          var d = x.getImageData(0, 0, 16, 12).data, sum = 0;
+          for (var i = 0; i < d.length; i += 4) sum += (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255;
+          var lum = sum / (d.length / 4);
+          $('dim').style.opacity = Math.max(0, Math.min(0.42, (lum - 0.38) * 1.1)).toFixed(2);
+        } catch (e) {}
+      };
+      t.src = 'https://images.unsplash.com/photo-' + id + '?w=24&q=40&fm=jpg';
+    } catch (e) {}
+  }
+
   function showPhoto(list, idx, tries) {
     if (tries >= list.length) return; /* лишається градієнт */
     var url = 'https://images.unsplash.com/photo-' + list[idx] + '?w=' + photoW + '&q=72&fm=jpg&fit=max';
@@ -711,6 +1008,7 @@ html, body {
       var nextL = bg.layer === 0 ? $('bgB') : $('bgA');
       var prevL = bg.layer === 0 ? $('bgA') : $('bgB');
       nextL.style.backgroundImage = 'url("' + url + '")';
+      measureBrightness(list[idx]);
       /* дати браузеру намалювати шар до початку переходу */
       setTimeout(function () {
         nextL.className = 'bg on';
@@ -734,6 +1032,8 @@ html, body {
     $('optSec').className = 'opt' + (settings.sec ? ' on' : '');
     $('optNight').firstChild.textContent = settings.night ? '✓' : '';
     $('optSec').firstChild.textContent = settings.sec ? '✓' : '';
+    $('optFx').className = 'opt' + (settings.fx ? ' on' : '');
+    $('optFx').firstChild.textContent = settings.fx ? '✓' : '';
   }
   function openModal() {
     $('q').value = '';
@@ -767,7 +1067,7 @@ html, body {
     place = { name: r.name, lat: r.latitude, lon: r.longitude };
     store('hc_place', place);
     $('placeName').textContent = place.name;
-    weather = null; lastOk = 0;
+    weather = null; lastOk = 0; air = null;
     $('upd').textContent = 'Завантаження…';
     closeModal();
     fetchWeather();
@@ -777,7 +1077,10 @@ html, body {
   $('closeBtn').addEventListener('click', closeModal);
   $('optNight').addEventListener('click', function () { settings.night = !settings.night; store('hc_settings', settings); syncOpts(); checkNight(new Date()); });
   $('optSec').addEventListener('click', function () { settings.sec = !settings.sec; store('hc_settings', settings); syncOpts(); });
+  $('optFx').addEventListener('click', function () { settings.fx = !settings.fx; store('hc_settings', settings); syncOpts(); renderFx(); });
   $('modalWrap').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
+  /* дотик уночі — показати все на 1 хвилину */
+  $('night').addEventListener('click', function () { nightPeekUntil = Date.now() + 60000; checkNight(new Date()); });
 
   $('app').addEventListener('click', function (e) {
     var el = e.target;
@@ -804,7 +1107,9 @@ html, body {
   $('placeName').textContent = place.name;
   tick();
   if (weather) { renderWeather(); updateBackground(false); }
+  renderRates();
   fetchWeather();
+  fetchRates();
   /* змінювати фото кожні 30 хв навіть без зміни погоди */
   setInterval(function () { if (!bg.loading) updateBackground(false); }, 5 * 60000);
 })();
