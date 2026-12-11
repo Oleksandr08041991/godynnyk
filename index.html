@@ -136,6 +136,7 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
   padding: 26px 30px 28px 34px;
   cursor: pointer; /* щоб iOS віддавав click на порожні місця */
   text-shadow: 0 1px 3px rgba(0,0,0,.3), 0 1px 16px rgba(0,0,0,.4);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 #left {
   -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0;
@@ -271,8 +272,10 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
 #npText.run { -webkit-animation: npRun linear infinite; animation: npRun linear infinite; }
 @-webkit-keyframes npRun { from { -webkit-transform: translateX(0); } to { -webkit-transform: translateX(-50%); } }
 @keyframes npRun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.pb { -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 56px; height: 56px; border-radius: 28px; margin-left: 8px; background: rgba(255,255,255,.14); cursor: pointer; }
+.pb { position: relative; -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 56px; height: 56px; border-radius: 28px; margin-left: 8px; background: rgba(255,255,255,.14); cursor: pointer; }
 .pb:active { background: rgba(255,255,255,.35); }
+.pb:after { content: ''; position: absolute; top: -10px; bottom: -10px; left: -4px; right: -4px; } /* зона дотику більша за кружечок */
+.pb svg { pointer-events: none; }
 .pb.big { width: 66px; height: 66px; border-radius: 33px; background: var(--acc); }
 .pb svg { width: 26px; height: 26px; margin: 15px; fill: #fff; }
 .pb.big svg { width: 30px; height: 30px; margin: 18px; }
@@ -294,9 +297,9 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
   white-space: nowrap;
 }
 #hm {
-  font-size: 17.5vw; font-weight: 500; letter-spacing: -.03em;
-  /* товщі цифри без зміни розміру: обведення тим самим кольором (на ширину не впливає) */
-  -webkit-text-stroke: .022em currentColor; paint-order: stroke fill;
+  font-size: 17.5vw; font-weight: 600; letter-spacing: -.03em;
+  /* товщі цифри — жирнішим шрифтом, без обведення (обведення давало сірий шов по краю) */
+  text-shadow: 0 2px 22px rgba(0,0,0,.35);
   font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum";
 }
 #ss {
@@ -1513,7 +1516,7 @@ html[data-classic] #modal label { color: #fff; opacity: .6; }
     $('bgCats').innerHTML = h;
   }
   var bg = { cat: null, idx: 0, layer: 0, at: 0, loading: false, token: 0 };
-  var photoW = Math.min(1600, Math.round(Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1)));
+  var photoW = Math.min(2048, Math.round(Math.max(screen.width, screen.height) * (window.devicePixelRatio || 1)));
 
   function bgCategory() {
     var w = weather;
@@ -1600,7 +1603,7 @@ html[data-classic] #modal label { color: #fff; opacity: .6; }
 
   function showPhoto(list, idx, tries) {
     if (tries >= list.length) return; /* лишається градієнт */
-    var url = 'https://images.unsplash.com/photo-' + list[idx] + '?w=' + photoW + '&q=70&fm=jpg&fit=max';
+    var url = 'https://images.unsplash.com/photo-' + list[idx] + '?w=' + photoW + '&q=82&fm=jpg&fit=max';
     var img = new Image();
     var token = ++bg.token;
     bg.loading = true;
@@ -2258,9 +2261,14 @@ html[data-classic] #modal label { color: #fff; opacity: .6; }
   }
   $('pl').addEventListener('click', function (e) {
     e.stopPropagation();
-    var el = e.target;
-    while (el && el !== this && !el.id) el = el.parentNode;
-    var id = el && el.id;
+    /* шукаємо саму кнопку (.pb), а не значок у ній — інакше пауза відкривала меню */
+    var el = e.target, id = '';
+    while (el && el !== this) {
+      if (el.className && typeof el.className === 'string' && el.className.indexOf('pb') === 0) { id = el.id; break; }
+      if (el.id === 'plInfo') { id = 'plInfo'; break; }
+      el = el.parentNode;
+    }
+    if (!id) return; /* проміжки між кнопками — нічого не робити */
     if (id === 'plStop') radioStop();
     else if (id === 'plPrev') plStep(-1);
     else if (id === 'plNext') plStep(1);
@@ -2269,7 +2277,7 @@ html[data-classic] #modal label { color: #fff; opacity: .6; }
       else { media.paused = true; aud.pause(); }
       npShow();
     }
-    else { media.tab = media.rtab || 'r'; mOpen(); }
+    else if (id === 'plList' || id === 'plInfo') { media.tab = media.rtab || 'r'; mOpen(); }
   });
   $('mWrap').addEventListener('click', function (e) {
     var el = e.target;
@@ -2350,6 +2358,8 @@ html[data-classic] #modal label { color: #fff; opacity: .6; }
       }
     });
   }
+  /* після повного завантаження (фото, шрифти) — ще раз припасувати годинник */
+  window.addEventListener('load', function () { setTimeout(fitClock, 1500); setTimeout(fitClock, 6000); });
   setTimeout(checkUpdate, 20000); /* запамʼятати поточну версію */
   setInterval(checkUpdate, 60000); /* перевірка раз на 10 хв, очікування — щохвилини */
 
