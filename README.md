@@ -4,7 +4,7 @@
 
 **Відкрити:** https://oleksandr08041991.github.io/godynnyk/
 
-![Головний екран — горизонтально](screenshots/main-landscape.png)
+![Тема «Панель», темний режим](screenshots/panel-dark.png)
 
 ## Історія
 
@@ -13,13 +13,26 @@
 Усе зроблено як одна вебсторінка: не треба нічого встановлювати, і працює вона майже на будь-якому пристрої з браузером. Тож так само можна оживити будь-який старий планшет, телефон, ноутбук чи зайвий монітор.
 
 <p>
-  <img src="screenshots/main-portrait.png" width="40%" alt="Книжкова орієнтація">
-  <img src="screenshots/minimal.png" width="58%" alt="Мінімалістичні шпалери з блакитним акцентом">
+  <img src="screenshots/panel-portrait.png" width="40%" alt="Книжкова орієнтація, темні шпалери">
+  <img src="screenshots/panel-light.png" width="58%" alt="Світлий режим">
 </p>
+
+## Теми
+
+- **Панель** (за замовчуванням):
+  - великий годинник і погода зверху;
+  - погодинний графік: лінія температури й стовпчики опадів;
+  - плитки з вологістю, якістю повітря й курсом валют;
+  - плеєр завжди внизу;
+  - праворуч темна панель зі святами, прогнозом на 5 днів і календарем.
+- **Класичний** — початковий вигляд: годинник, погода, погодинний прогноз картками, календар і прогноз на 5 днів.
+- **Темний або світлий режим.** У світлому режимі текст темний, а шпалери світлі.
+
+![Тема «Класичний»](screenshots/classic.png)
 
 ## Що вміє
 
-- **Великий годинник і дата.** Розмір сам підлаштовується під вільне місце.
+- **Великий годинник і дата.** Розмір сам підлаштовується під вільне місце. День тижня показано звичайним кольором, а дату — кольором акценту.
 - **Погода.** Дані з Open-Meteo:
   - зараз, погодинно й на 5 днів;
   - вітер, вологість, тиск, якість повітря, схід і захід сонця;
@@ -30,17 +43,18 @@
 - **Шпалери.**
   - Фото, що змінюються під погоду й пору доби.
   - Можна вибрати категорію вручну або закріпити одне фото.
-  - Також є «Мінімалізм» (векторні фони) і «Градієнти».
+  - Також є «Мінімалізм» (векторні фони), «Світлі», «Темні» (графітові) і «Градієнти».
 - **Радіо й ТВ.** Тільки відкриті офіційні потоки, без піратських ретрансляцій:
   - радіо: українські станції (Суспільне, Хіт FM, Kiss FM, ROKS, Relax, Jazz…), Європа (FIP, Radio Swiss, Jazz Radio) і США (Radio Paradise, KEXP, WWOZ, 181.fm);
   - до 320 кбіт/с;
   - ТВ: музичні канали, новини, кіно й мультфільми;
-  - міні-плеєр із паузою, перемиканням станцій і назвою пісні (де станція її передає);
+  - плеєр із паузою, перемиканням станцій і назвою пісні (де станція її передає); ▶ вмикає останню станцію;
   - раз на місяць годинник сам перевіряє потоки і замінює ті, що перестали працювати.
 - **Нічний режим.** З 23:00 до 06:30 лишається тільки приглушений годинник; фото й анімації вимикаються, щоб пристрій відпочивав.
 - **Яскравість екрана.** Регулюється прямо з годинника — зручно, якщо планшет вбудовано в корпус.
 - **Налаштування** (кнопка-шестерня):
   - місто;
+  - тема (Панель / Класичний) і режим (темний / світлий);
   - колір акценту (22 варіанти + «Класичний»);
   - шрифт (12 варіантів з кирилицею);
   - які блоки показувати;
@@ -93,4 +107,4 @@
 
 ---
 
-**English:** A single-file wall clock / info dashboard that gives an old iPad (iOS 12 Safari), an Android tablet or any spare monitor a second life. It shows the time, weather, a calendar with Ukrainian holidays, exchange rates, and Ukrainian, European and US radio plus free TV streams. It also has a night mode, a brightness control, themes and fonts, and updates itself from GitHub. Works in any modern browser.
+**English:** A single-file wall clock / info dashboard that gives an old iPad (iOS 12 Safari), an Android tablet or any spare monitor a second life. It shows the time, weather, a calendar with Ukrainian holidays, exchange rates, and Ukrainian, European and US radio plus free TV streams. It has two layouts (Panel and Classic), dark and light modes, a night mode, a brightness control, accent colors and fonts, and updates itself from GitHub. Works in any modern browser.
