@@ -585,27 +585,28 @@ html[data-lay=panel] #pChart { display: block; position: relative; overflow: hid
 /* плитки: вологість, повітря, курс */
 html[data-lay=panel] #pChips { display: -webkit-flex; display: flex; margin-top: 12px; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
 .pc {
-  -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; border-radius: 20px; padding: 11px 14px; margin-left: 12px;
+  -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; border-radius: 22px; padding: 18px 16px; margin-left: 12px;
   display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between;
 }
 .pc:first-child { margin-left: 0; }
 .pc i.f { position: absolute; left: 0; top: 0; bottom: 0; background: var(--acc); opacity: .24; }
-.pc .l { position: relative; font-size: 14px; font-weight: 700; white-space: nowrap; }
-.pc .l span { display: block; font-size: 12px; font-weight: 600; opacity: .7; margin-top: 2px; }
-.pc .v { position: relative; font-size: 25px; font-weight: 800; white-space: nowrap; margin-left: 8px; }
-.pc .v.s { font-size: 16px; }
+.pc .l { position: relative; font-size: 17px; font-weight: 700; white-space: nowrap; }
+.pc .l span { display: block; font-size: 14px; font-weight: 600; opacity: .7; margin-top: 2px; }
+.pc .v { position: relative; font-size: 32px; font-weight: 800; white-space: nowrap; margin-left: 8px; }
+.pc .v.s { font-size: 20px; line-height: 1.22; text-align: right; }
+.pc .v.s b { font-size: 13px; font-weight: 700; opacity: .6; margin-right: 6px; }
 #pcFx { -webkit-flex-grow: 1.25; flex-grow: 1.25; }
 /* плеєр — постійна смуга внизу */
 html[data-lay=panel] #pl {
-  display: -webkit-flex; display: flex; margin: 12px 0 0; padding: 8px 10px; border-radius: 22px;
+  display: -webkit-flex; display: flex; margin: 12px 0 0; padding: 12px; border-radius: 24px;
   background: rgba(9,13,20,.84); border: 0; color: #fff; -webkit-flex: 0 0 auto; flex: 0 0 auto;
 }
 html[data-lay=panel] .pb {
-  width: 52px; height: 48px; border-radius: 16px; margin-left: 8px;
+  width: 62px; height: 60px; border-radius: 18px; margin-left: 10px;
   display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center;
 }
-html[data-lay=panel] .pb svg { width: 24px; height: 24px; margin: 0; }
-html[data-lay=panel] .pb.big { width: 76px; height: 48px; border-radius: 16px; }
+html[data-lay=panel] .pb svg { width: 28px; height: 28px; margin: 0; }
+html[data-lay=panel] .pb.big { width: 92px; height: 60px; border-radius: 18px; }
 html[data-lay=panel] #plPrev { -webkit-order: 1; order: 1; margin-left: 0; }
 html[data-lay=panel] #plPlay { -webkit-order: 2; order: 2; }
 html[data-lay=panel] #plNext { -webkit-order: 3; order: 3; }
@@ -613,9 +614,9 @@ html[data-lay=panel] #plInfo { -webkit-order: 4; order: 4; margin: 0 6px 0 16px;
 html[data-lay=panel] #plStop { -webkit-order: 5; order: 5; }
 html[data-lay=panel] #plList { -webkit-order: 6; order: 6; width: auto; padding: 0 16px 0 14px; }
 html[data-lay=panel] #plList svg { width: 22px; height: 22px; margin-right: 8px; }
-html[data-lay=panel] .plTxt { display: inline; font-size: 16px; font-weight: 700; white-space: nowrap; }
-html[data-lay=panel] #plName { font-size: 17px; }
-html[data-lay=panel] #npText { font-size: 14px; line-height: 20px; }
+html[data-lay=panel] .plTxt { display: inline; font-size: 18px; font-weight: 700; white-space: nowrap; }
+html[data-lay=panel] #plName { font-size: 20px; }
+html[data-lay=panel] #npText { font-size: 16px; line-height: 22px; }
 /* права панель: свята, прогноз, календар */
 html[data-lay=panel] #pSideA { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-flex: 1 1 auto; flex: 1 1 auto; min-height: 0; }
 #pHol .ph { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
@@ -1152,7 +1153,7 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
     if (!rates) return;
     $('fxr').innerHTML = '<b>USD</b>' + fmtRate(rates.usd) + '&nbsp;&nbsp; <b>EUR</b>' + fmtRate(rates.eur);
     $('pcFx').style.display = '';
-    $('pcFx').innerHTML = '<div class="l">USD · EUR<span>курс НБУ</span></div><div class="v s">' + fmtRate(rates.usd) + ' · ' + fmtRate(rates.eur) + '</div>';
+    $('pcFx').innerHTML = '<div class="l">Курс<span>НБУ</span></div><div class="v s"><b>USD</b>' + fmtRate(rates.usd) + '<br><b>EUR</b>' + fmtRate(rates.eur) + '</div>';
   }
   function fetchRates() {
     getJSON('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json', function (list) {
