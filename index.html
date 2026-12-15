@@ -96,7 +96,7 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
 }
 .flake i {
   display: block; border-radius: 50%; background: #fff;
-  box-shadow: 0 0 4px rgba(255,255,255,.6);
+  box-shadow: 0 0 0 1px rgba(15,26,38,.55), 0 0 4px rgba(255,255,255,.6);
   -webkit-animation: sway ease-in-out infinite alternate; animation: sway ease-in-out infinite alternate;
 }
 @-webkit-keyframes snowfall { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(0,110vh,0); } }
@@ -1278,6 +1278,7 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
     $('nowTemp').textContent = deg(c.temperature_2m);
     $('nowDesc').textContent = WMO[c.weather_code] || '—';
     $('nowFeels').textContent = 'Відчувається як ' + deg(c.apparent_temperature); /* макс/мін — у рядку «Сьогодні» праворуч */
+    renderFx();
 
     var sr = D.sunrise[di] ? D.sunrise[di].substr(11, 5) : '—';
     var ss = D.sunset[di] ? D.sunset[di].substr(11, 5) : '—';
@@ -1337,7 +1338,6 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
     $('daily').innerHTML = rows;
     renderChips(); renderChart();
     setStatus(false);
-    renderFx();
   }
 
   var chartSz = '';
@@ -1358,8 +1358,9 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
     var H = weather.hourly, curHour = weather.current.time.substr(0, 13), hi = 0, i;
     for (i = 0; i < H.time.length; i++) { if (H.time[i].substr(0, 13) === curHour) { hi = i; break; } }
     chartSz = el.clientWidth + 'x' + el.clientHeight;
+    if (!H.time.length) { el.innerHTML = ''; return; }
     var W = el.clientWidth - 20, Hh = el.clientHeight - 16;
-    var n = Math.max(4, Math.min(12, Math.floor(W / 46), H.time.length - hi));
+    var n = Math.min(H.time.length - hi, Math.max(4, Math.min(12, Math.floor(W / 46))));
     var dx = W / n, T = [], P = [], lo = 99, up = -99;
     for (i = 0; i < n; i++) {
       T.push(H.temperature_2m[hi + i]);
