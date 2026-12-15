@@ -53,6 +53,13 @@ html, body {
   position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0b1220; opacity: 0;
   -webkit-transition: opacity 2.4s ease; transition: opacity 2.4s ease;
 }
+/* згруповані налаштування, сумісні зі старим Safari */
+.settings-group { margin: 10px 0; padding: 10px 12px; border: 1px solid rgba(140,160,190,.24); border-radius: 12px; }
+.settings-group summary { cursor: pointer; font-weight: 700; padding: 7px 0; }
+.settings-group[open] summary { margin-bottom: 12px; }
+.night-schedule { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-flex-wrap: wrap; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.night-schedule input { width: 125px; padding: 8px; font-size: 16px; color: #eee; background: #202936; border: 1px solid #536070; border-radius: 8px; }
+.settings-note { font-size: 13px; opacity: .7; line-height: 1.5; }
 /* нічний режим: чорний екран, лише теплі приглушені цифри */
 #night {
   background: #000; opacity: 0; pointer-events: none; z-index: 40;
@@ -61,7 +68,7 @@ html, body {
   -webkit-flex-direction: column; flex-direction: column;
   -webkit-align-items: center; align-items: center;
   -webkit-justify-content: center; justify-content: center;
-  color: #ff9a52; text-align: center; cursor: pointer;
+  color: #b9b9b9; text-align: center; cursor: pointer;
 }
 #night.on { opacity: 1; pointer-events: auto; }
 #nTime {
@@ -769,26 +776,30 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
 <div id="modalWrap">
   <div id="modal" class="glass">
     <h2>Налаштування</h2>
-    <label for="q">Місто</label>
+    <details class="settings-group" open><summary>Основні налаштування</summary><label for="q">Місто</label>
     <div class="row"><input id="q" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Наприклад, Львів"><button class="btn main" id="findBtn">Знайти</button></div>
     <div id="res"></div>
-    <div class="opt" id="optNight"><div class="box"></div>Нічний режим (23:00–06:30)</div>
+    </details><details class="settings-group"><summary>Нічний екран і розклад</summary>
+    <div class="opt" id="optNight"><div class="box"></div>Увімкнути нічний екран</div>
+    <div class="night-schedule"><label for="nightFrom">Початок</label><input type="time" id="nightFrom" value="23:00"><label for="nightTo">Завершення</label><input type="time" id="nightTo" value="06:30"></div>
+    <div class="settings-note">У заданий час: чорний фон, лише годинник і день тижня. Дотик тимчасово відкриває звичайний екран.</div>
+    </details><details class="settings-group"><summary>Вигляд і оформлення</summary>
     <div class="opt" id="optSec"><div class="box"></div>Показувати секунди</div>
     <div class="opt" id="optFx"><div class="box"></div>Анімація погоди (дощ, сніг, туман…)</div>
     <div class="opt" id="optBg"><div class="box">↻</div><span id="optBgText"></span></div>
     <div class="opt" id="optLock"><div class="box"></div>Закріпити поточні шпалери (не змінювати)</div>
     <label style="margin-top:16px">Вигляд і режим</label>
     <div id="layOpts"></div>
-    <label style="margin-top:16px">Показувати на екрані</label>
+    </details><details class="settings-group"><summary>Вміст екрана</summary><label style="margin-top:16px">Показувати на екрані</label>
     <div id="showOpts" class="chips"></div>
-    <label style="margin-top:16px">Колір акценту</label>
+    </details><details class="settings-group"><summary>Кольори, шрифт і шпалери</summary><label style="margin-top:16px">Колір акценту</label>
     <div id="accOpts"></div>
     <label style="margin-top:16px">Шрифт</label>
     <div id="fontOpts"></div>
     <label style="margin-top:16px">Шпалери</label>
     <div id="bgCats"></div>
     <div class="dimRow" style="margin-top:14px"><span class="lbl">☀ Яскравість екрана</span><span class="dbtn" data-dim="-1">−</span><span class="dval"></span><span class="dbtn" data-dim="1">+</span></div>
-    <div id="credits">Погода і повітря — Open-Meteo.com · Курс — НБУ · Фото — Unsplash.<br>«Авто» підбирає фото за погодою; «Мінімалізм» — прості векторні фони різних тонів; «Градієнти» — кольорові фото-градієнти з Unsplash. «Закріпити» зупиняє зміну шпалер.<br>Торкніться порожнього місця на екрані, щоб змінити фото.</div>
+    </details><div id="credits">Погода і повітря — Open-Meteo.com · Курс — НБУ · Фото — Unsplash.<br>«Авто» підбирає фото за погодою; «Мінімалізм» — прості векторні фони різних тонів; «Градієнти» — кольорові фото-градієнти з Unsplash. «Закріпити» зупиняє зміну шпалер.<br>Торкніться порожнього місця на екрані, щоб змінити фото.</div>
     <div id="modalFoot"><button class="btn" id="closeBtn">Готово</button></div>
   </div>
 </div>
@@ -933,6 +944,8 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
   /* ================= налаштування ================= */
   var settings = load('hc_settings') || {};
   if (settings.night === undefined) settings.night = true;
+  if (!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(settings.nightFrom || "")) settings.nightFrom = "23:00";
+  if (!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(settings.nightTo || "")) settings.nightTo = "06:30";
   if (settings.sec === undefined) settings.sec = true;
   if (settings.fx === undefined) settings.fx = true;
   if (settings.bgMin === undefined) settings.bgMin = 10; /* хвилин між фото: 0 = не змінювати */
@@ -1120,7 +1133,10 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
   var nightPeekUntil = 0, nightHideTimer = null;
   function checkNight(now) {
     var mins = now.getHours() * 60 + now.getMinutes();
-    var on = (qparam('night') === '1' || (settings.night && (mins >= 23 * 60 || mins < 6 * 60 + 30))) && Date.now() > nightPeekUntil; /* ?night=1 — перегляд */
+    var from = parseInt(settings.nightFrom.slice(0,2),10)*60 + parseInt(settings.nightFrom.slice(3),10);
+    var to = parseInt(settings.nightTo.slice(0,2),10)*60 + parseInt(settings.nightTo.slice(3),10);
+    var scheduled = from === to ? true : (from < to ? (mins >= from && mins < to) : (mins >= from || mins < to));
+    var on = (qparam('night') === '1' || (settings.night && scheduled)) && Date.now() > nightPeekUntil; /* ?night=1 — перегляд */
     var cls = on ? 'on' : '';
     if ($('night').className === cls) return;
     $('night').className = cls;
@@ -1139,7 +1155,6 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
   }
   function renderNightInfo(now) {
     var t = cap(DAYS[now.getDay()]) + ', ' + now.getDate() + ' ' + MONTHS_GEN[now.getMonth()];
-    if (weather) t += ' · ' + deg(weather.current.temperature_2m) + ' ' + (WMO[weather.current.weather_code] || '').toLowerCase();
     $('nInfo').textContent = t;
   }
 
@@ -1946,6 +1961,8 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
 
   function syncOpts() {
     renderBgCats(); renderShow(); renderFonts(); renderAccents(); renderLay();
+    $('nightFrom').value = settings.nightFrom;
+    $('nightTo').value = settings.nightTo;
     $('optNight').className = 'opt' + (settings.night ? ' on' : '');
     $('optSec').className = 'opt' + (settings.sec ? ' on' : '');
     $('optNight').firstChild.textContent = settings.night ? '✓' : '';
@@ -2008,6 +2025,13 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
   $('q').addEventListener('keydown', function (e) { if (e.keyCode === 13) { e.preventDefault(); search(); } });
   $('closeBtn').addEventListener('click', closeModal);
   $('optNight').addEventListener('click', function () { settings.night = !settings.night; store('hc_settings', settings); syncOpts(); checkNight(new Date()); });
+  function changeNightSchedule() {
+    settings.nightFrom = $('nightFrom').value || '23:00';
+    settings.nightTo = $('nightTo').value || '06:30';
+    store('hc_settings', settings); checkNight(new Date());
+  }
+  $('nightFrom').addEventListener('change', changeNightSchedule);
+  $('nightTo').addEventListener('change', changeNightSchedule);
   $('optSec').addEventListener('click', function () { settings.sec = !settings.sec; store('hc_settings', settings); syncOpts(); setTimeout(fitClock, 1100); });
   $('optBg').addEventListener('click', function () {
     var opts = [5, 10, 30, 60, 0], i = opts.indexOf(settings.bgMin);
