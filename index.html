@@ -72,14 +72,15 @@ html, body {
 }
 #night.on { opacity: 1; pointer-events: auto; }
 #nTime {
-  font-size: 24vw; font-weight: 400; line-height: 1; letter-spacing: -.03em; opacity: .62;
+  font-size: 27vw; font-weight: 500; line-height: 1; letter-spacing: -.045em; opacity: .9; white-space: nowrap;
   font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum";
 }
 #nInfo { font-size: 32px; font-weight: 400; opacity: .42; margin-top: 2vh; }
 #nHint { font-size: 14px; opacity: .22; margin-top: 4vh; }
 body.isnight #fx, body.isnight #app, body.isnight .bg { visibility: hidden; }
 body.isnight #npText.run { -webkit-animation: none; animation: none; }
-@media (orientation: portrait) { #nTime { font-size: 30vw; } }
+@media (orientation: portrait) { #nTime { font-size: 29vw; } }
+@media (max-width: 500px) { #nInfo { font-size: 22px; } }
 
 /* ---------- анімація погоди (лише transform/opacity — легко для старого iPad) ---------- */
 #fx, #flash {
