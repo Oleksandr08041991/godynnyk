@@ -789,7 +789,19 @@ html[data-screen=fire] #app { visibility:hidden; }
 html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
 #fireplace { display:none; position:fixed; top:0; left:0; right:0; bottom:0; z-index:30; background:#160b06; overflow:hidden; color:#fff; }
 #fireplace.on { display:block; }
-#fireVideo { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:center center; pointer-events:none; }
+/* Keep the entire hearth in view at every aspect ratio, including iPad mini 2. */
+#fireVideo { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:contain; object-position:center center; pointer-events:none; background:#090503; }
+@media (max-width:600px) {
+  #fireNav { top:10px; left:10px; right:10px; }
+  #fireNav button { min-height:44px; padding:8px 10px; font-size:13px; }
+  #fireRadioLabel { max-width:28vw; padding:9px 7px; font-size:12px; }
+  #fireNotice { box-sizing:border-box; max-width:calc(100% - 24px); }
+}
+@media (max-height:440px) {
+  #fireNav { top:6px; left:8px; right:8px; }
+  #fireNav button { min-height:38px; padding:5px 9px; font-size:12px; }
+}
+
 #fireNav { position:absolute; top:16px; left:16px; right:16px; display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; opacity:1; -webkit-transition:opacity .35s; transition:opacity .35s; }
 #fireNav.quiet { opacity:0; pointer-events:none; visibility:hidden; }
 #fireNav button, #fireRetry { -webkit-appearance:none; appearance:none; min-height:46px; border:1px solid #a17c5b; border-radius:12px; padding:10px 15px; background:#241a15; color:#fff4e5; font:inherit; font-size:16px; font-weight:700; cursor:pointer; }
@@ -2662,6 +2674,18 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
   });
   fireVid.addEventListener('playing', function () { if (fireActive() && !firePriority) { $('fireNotice').className = ''; fireReveal(); } });
   fireVid.addEventListener('error', function () { if (fireActive()) { fireLoaded = false; fireNotice('Відео каміна не завантажилося.'); } });
+  /* iOS 12 can occasionally stall a muted looping video; recover without touching radio. */
+  fireVid.addEventListener('ended', function () {
+    if (!fireActive() || firePriority || document.hidden) return;
+    try { fireVid.currentTime = 0; } catch (e) {}
+    fireStartVideo();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (!fireActive()) return;
+    if (document.hidden) firePauseVideo();
+    else if (!firePriority) fireStartVideo();
+  });
+
   $('fireOpen').addEventListener('click', function(e) { e.stopPropagation(); fireOpen(); });
   $('fireBack').addEventListener('click', function(e) { e.stopPropagation(); fireClose(); });
   $('fireRadio').addEventListener('click', function(e) { e.stopPropagation(); mOpen(); });
