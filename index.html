@@ -873,6 +873,13 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
 #playerMoveMenu.on{display:-webkit-flex;display:flex;gap:6px}
 #playerMoveMenu button{padding:9px;border:0;border-radius:8px;background:#235575;color:#fff;font:600 12px Arial,sans-serif;min-height:38px}
 html[data-lay=panel] #pTimeBox #pl{width:100%;box-sizing:border-box;margin:0 0 12px;max-width:100%}
+
+#sceneDock #fireOpen,#sceneDock #aquariumOpen{font-size:16px!important;font-weight:800!important;min-height:42px}
+#right #sceneDock #fireOpen,#right #sceneDock #aquariumOpen{font-size:14px!important;font-weight:800!important;padding:7px 8px}
+html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{margin-right:0}
+#sidebarMoveMenu{display:none;position:fixed;z-index:120;padding:6px;border:1px solid #8bc7eb;border-radius:12px;background:#102b42}
+#sidebarMoveMenu.on{display:-webkit-flex;display:flex;gap:6px}
+#sidebarMoveMenu button{min-height:42px;padding:8px;border:0;border-radius:8px;background:#285978;color:#fff;font:700 13px Arial,sans-serif}
 </style>
 </head>
 <body>
@@ -883,7 +890,7 @@ html[data-lay=panel] #pTimeBox #pl{width:100%;box-sizing:border-box;margin:0 0 1
 <div id="shade"></div>
 <div id="dim"></div>
 
-<nav id="sceneDock" aria-label="Екрани та налаштування"><button id="homeOpen" type="button">Годинник</button><button id="fireOpen" type="button" title="Камін — свайп ліворуч"><span class="fireIcon" aria-hidden="true">♨</span>Камін</button><button id="aquariumOpen" type="button">Акваріум</button><span id="setBtn" title="Налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></span></nav>
+<nav id="sceneDock" aria-label="Екрани та налаштування"><button id="fireOpen" type="button" title="Камін — свайп ліворуч"><span class="fireIcon" aria-hidden="true">♨</span>Камін</button><button id="aquariumOpen" type="button">Акваріум</button><span id="setBtn" title="Налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></span></nav>
 <div id="app">
   <div id="left">
     <div id="pTop"><div id="pTimeBox"></div><div id="pWx"><div id="pMeta"></div></div></div>
@@ -1810,6 +1817,7 @@ html[data-lay=panel] #pTimeBox #pl{width:100%;box-sizing:border-box;margin:0 0 1
     }
     setTimeout(fitClock, 50);
   }
+  function applySidebarOrder(){var app=$('app'),l=$('left'),r=$('right');document.documentElement.classList.toggle('sidebar-left',!!settings.sidebarLeft);if(settings.sidebarLeft)app.insertBefore(r,l);else app.appendChild(r);setTimeout(fitClock,70);}
   function applyLayout() {
     var panel = settings.lay !== 'classic', L = $('left'), R = $('right'), sp = L.querySelector('.spacer');
     document.documentElement.setAttribute('data-lay', panel ? 'panel' : 'classic');
@@ -1830,6 +1838,7 @@ html[data-lay=panel] #pTimeBox #pl{width:100%;box-sizing:border-box;margin:0 0 1
       put(R, ['cal', 'daily', 'pSideA']);
     }
     R.insertBefore($('sceneDock'), R.firstChild);
+    applySidebarOrder();
     applyPlayerOrder();
     npShow();
     fitClock();
@@ -2259,6 +2268,20 @@ html[data-lay=panel] #pTimeBox #pl{width:100%;box-sizing:border-box;margin:0 0 1
     window.addEventListener('resize',function(){if(active)draw();});
     document.addEventListener('keydown',function(e){if(e.keyCode===27)hide();});
     document.addEventListener('click',function(e){if(active&&!frame.contains(e.target)&&e.target!==$(active)&&!$(active).contains(e.target))hide();});
+  })();
+  (function(){
+    var menu=document.createElement('div');menu.id='sidebarMoveMenu';menu.innerHTML='<button id="sidebarSwap" type="button">⇄ Перемістити колонку</button><button id="sidebarDone" type="button">Готово</button>';document.body.appendChild(menu);
+    var timer=null,x=0,y=0;
+    function cancel(){clearTimeout(timer);timer=null;}
+    function show(){var r=$('right').getBoundingClientRect();menu.style.left=Math.max(8,Math.min(innerWidth-270,r.left))+'px';menu.style.top=Math.max(8,Math.min(innerHeight-65,r.top+50))+'px';menu.className='on';}
+    function interactive(t){return t.closest&&t.closest('button,a,input,select,#sceneDock,#calNav,.cnav');}
+    $('right').addEventListener('touchstart',function(e){if(e.touches.length!==1||interactive(e.target))return;var p=e.touches[0];x=p.clientX;y=p.clientY;cancel();timer=setTimeout(show,650);},{passive:true});
+    $('right').addEventListener('touchmove',function(e){var p=e.touches[0];if(p&&(Math.abs(p.clientX-x)>12||Math.abs(p.clientY-y)>12))cancel();},{passive:true});
+    $('right').addEventListener('touchend',cancel);$('right').addEventListener('touchcancel',cancel);
+    $('right').addEventListener('contextmenu',function(e){if(!interactive(e.target)){e.preventDefault();show();}});
+    $('right').addEventListener('dblclick',function(e){if(!interactive(e.target))show();});
+    $('sidebarSwap').addEventListener('click',function(){settings.sidebarLeft=!settings.sidebarLeft;store('hc_settings',settings);applySidebarOrder();menu.className='';});
+    $('sidebarDone').addEventListener('click',function(){menu.className='';});
   })();
   function previewFonts() {
     if (document.getElementById('gfontAll')) return;
@@ -2890,7 +2913,7 @@ html[data-lay=panel] #pTimeBox #pl{width:100%;box-sizing:border-box;margin:0 0 1
   $('aquariumFire').addEventListener('click',function(e){e.stopPropagation();aquariumClose();fireOpen();});
   $('aquariumRadio').addEventListener('click',function(e){e.stopPropagation();mOpen();});
   $('aquariumOpen').addEventListener('click',function(e){e.stopPropagation();aquariumOpen();});
-  $('homeOpen').addEventListener('click',function(e){e.stopPropagation();aquariumClose();fireClose();});
+
   document.addEventListener('visibilitychange',function(){if(aquariumActive()){if(document.hidden)aquariumVid.pause();else aquariumStart();}});
   document.addEventListener('keydown',function(e){if(e.keyCode===27 && aquariumActive())aquariumClose();});
   $('aquarium').addEventListener('click',function(){ /* single continuous movie; no clip switching */ });
