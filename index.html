@@ -967,6 +967,12 @@ html[data-theme=sunset] #right #sceneDock button{border-color:rgba(255,185,164,.
 #modal #q{min-height:52px;font-size:16px}
 #modal #settingsCloseTop{min-width:48px;min-height:48px}
 @media(max-width:600px){#modal{padding-left:12px!important;padding-right:12px!important}#modal .bgc{min-height:50px;padding:11px 12px;margin:3px;font-size:14px}#settingsJump button{font-size:13px;min-height:50px}#modal .theme-choice{width:calc(50% - 5px);min-width:0}#modal .settings-group summary{font-size:15px!important}}
+
+/* Theme selection is always visible at the top of settings. */
+#settingsThemeQuick{margin:0 0 15px;padding:13px;border:1px solid rgba(175,205,230,.25);border-radius:15px;background:rgba(255,255,255,.035)}
+.settings-theme-title{font-size:17px;font-weight:800;color:#f5f7fa;margin:0 0 10px}
+#settingsThemeQuick .theme-choices{margin:0;gap:9px}
+#settingsThemeQuick .theme-choice{min-height:102px}
 </style>
 </head>
 <body>
@@ -1050,7 +1056,7 @@ html[data-theme=sunset] #right #sceneDock button{border-color:rgba(255,185,164,.
 <div id="dimmer"></div>
 <div id="modalWrap">
   <div id="modal" class="glass">
-    <div class="settings-header"><div><h2>Налаштування</h2><p>Налаштуйте вигляд і вміст екрана</p></div><button id="settingsCloseTop" type="button" aria-label="Закрити налаштування">✕</button></div><nav id="settingsJump" aria-label="Швидкий перехід до розділів"><button type="button" data-jump="0">Основне</button><button type="button" data-jump="3">Блоки</button><button type="button" data-jump="4">Стилі</button></nav>
+    <div class="settings-header"><div><h2>Налаштування</h2><p>Налаштуйте вигляд і вміст екрана</p></div><button id="settingsCloseTop" type="button" aria-label="Закрити налаштування">✕</button></div><section id="settingsThemeQuick" aria-label="Теми оформлення"><div class="settings-theme-title">Теми оформлення</div><div id="themeOpts" class="theme-choices"></div></section><nav id="settingsJump" aria-label="Швидкий перехід до розділів"><button type="button" data-jump="0">Основне</button><button type="button" data-jump="3">Блоки</button><button type="button" data-jump="4">Стилі</button></nav>
     <details class="settings-group" open><summary>Основні налаштування</summary><label for="q">Місто</label>
     <div class="row"><input id="q" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Наприклад, Львів"><button class="btn main" id="findBtn">Знайти</button></div>
     <div id="res"></div>
@@ -1063,8 +1069,8 @@ html[data-theme=sunset] #right #sceneDock button{border-color:rgba(255,185,164,.
     <div class="opt" id="optFx"><div class="box"></div>Анімація погоди (дощ, сніг, туман…)</div>
     <div class="opt" id="optBg"><div class="box">↻</div><span id="optBgText"></span></div>
     <div class="opt" id="optLock"><div class="box"></div>Закріпити поточні шпалери (не змінювати)</div>
-    <label style="margin-top:16px">Розташування блоків</label>
-    <div id="layOpts"></div><label style="margin-top:16px">Стиль оформлення</label><div id="themeOpts" class="theme-choices"></div>
+    <label style="margin-top:16px">Розташування блоків та колірний режим</label>
+    <div id="layOpts"></div>
     </details><details class="settings-group"><summary>Вміст екрана</summary><label style="margin-top:16px">Показувати на екрані</label>
     <div id="showOpts" class="chips"></div>
     </details><details class="settings-group"><summary>Кольори, шрифт і шпалери</summary><label style="margin-top:16px">Колір акценту</label>
