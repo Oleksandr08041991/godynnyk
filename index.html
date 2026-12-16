@@ -836,6 +836,13 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
 #hm { font-size: 18.5vw; }
 @media (orientation:portrait) { #hm { font-size: 26vw; } }
 @media (max-width: 700px) and (orientation:landscape) { #hm { font-size: 16.2vw; } }
+
+/* Navigation belongs to the sidebar layout, never floats over holiday/weather content. */
+#right #sceneDock { position:relative; top:auto; right:auto; left:auto; width:100%; max-width:100%; z-index:5; flex:0 0 auto; -webkit-flex:0 0 auto; margin:0 0 10px; padding:4px; gap:2px; justify-content:space-between; -webkit-justify-content:space-between; border-radius:12px; }
+#right #sceneDock button { font-size:11px; padding:6px 5px; min-height:36px; }
+#right #sceneDock #fireOpen { font-size:11px; padding:6px 5px; min-height:36px; }
+#right #sceneDock #setBtn { width:36px; height:36px; min-width:36px; }
+@media(max-width:600px){#right #sceneDock {margin-bottom:8px;flex-wrap:wrap;-webkit-flex-wrap:wrap;} #right #sceneDock button{font-size:11px;}}
 </style>
 </head>
 <body>
@@ -1768,17 +1775,18 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
     if (panel) {
       put($('pTimeBox'), ['clock', 'date']);
       $('pWx').insertBefore($('now'), $('pMeta'));
-      put($('pMeta'), ['place', 'upd', 'fireOpen', 'setBtn']);
+      put($('pMeta'), ['place', 'upd']);
       put(L, ['pTop', 'pChart', 'pChips', 'pl', 'top', 'sub', 'details', 'hourly']); L.appendChild(sp);
       put($('pSideA'), ['pHol', 'daily']);
       put(R, ['pSideA', 'cal']);
     } else {
       $('top').insertBefore($('place'), $('topR'));
-      put($('topR'), ['mBtn', 'fxr', 'upd', 'fireOpen', 'setBtn']);
+      put($('topR'), ['mBtn', 'fxr', 'upd']);
       put(L, ['top', 'clock', 'date', 'sub']); L.appendChild(sp);
       put(L, ['pl', 'now', 'details', 'hourly', 'pTop', 'pChart', 'pChips']);
       put(R, ['cal', 'daily', 'pSideA']);
     }
+    R.insertBefore($('sceneDock'), R.firstChild);
     npShow();
     fitClock();
     if (weather) renderWeather();
