@@ -912,6 +912,15 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
 #modalFoot{position:-webkit-sticky;position:sticky;bottom:-16px;background:#090d14;padding:12px 0 16px;border-top:1px solid rgba(255,255,255,.12);z-index:3}
 #modalFoot #closeBtn{min-height:45px;width:100%;background:#25475f;color:#fff;border:1px solid rgba(170,206,231,.35);border-radius:12px;font-weight:700}
 @media(max-width:600px){#modal{top:4px!important;bottom:4px!important;width:calc(100vw - 8px)!important;max-width:calc(100vw - 8px)!important;padding:0 12px 12px!important;border-radius:15px!important}.settings-header{padding:13px 2px 10px}#modal .settings-group{padding:0 10px!important}#modal .settings-group summary{font-size:14px!important}}
+
+/* Shared editing grid, visible only while editing (old Safari compatible). */
+#editGrid{display:none;position:fixed;inset:0;z-index:99;pointer-events:none;background-image:linear-gradient(to right,rgba(132,210,255,.15) 1px,transparent 1px),linear-gradient(to bottom,rgba(132,210,255,.15) 1px,transparent 1px);background-size:8px 8px}
+#editGrid.on{display:block}
+#resizeFrame{z-index:111!important}
+#playerMoveMenu{z-index:121!important;max-width:min(350px,calc(100vw - 16px))!important;flex-wrap:wrap!important;align-items:center}
+#playerHeightLabel{font:700 12px Arial,sans-serif;color:#fff;padding:0 3px}
+#playerHeightGrip{width:100%;min-height:42px;line-height:42px;text-align:center;border:1px dashed rgba(170,224,255,.7);border-radius:9px;color:#fff;background:rgba(40,110,150,.5);touch-action:none;-webkit-user-select:none;user-select:none;font:700 13px/42px Arial,sans-serif;cursor:ns-resize}
+#pl{max-width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1838,6 +1847,10 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     ['hourly', 'Погодинно'], ['cal', 'Календар'], ['daily', 'Прогноз на 5 днів'],
     ['fxr', 'Курс валют'], ['upd', 'Час оновлення'], ['mbtn', 'Кнопка Радіо']
   ];
+  /* Shared 8px visual editing grid; radio height snaps to the same rhythm. */
+  var EDIT_GRID=8;
+  function snapGrid(n){return Math.round(n/EDIT_GRID)*EDIT_GRID;}
+  function applyPlayerHeight(){var p=$('pl'),h=Math.max(72,Math.min(240,snapGrid(parseInt(settings.playerHeight,10)||88)));settings.playerHeight=h;p.style.minHeight=h+'px';p.style.boxSizing='border-box';}
   function applyPlayerOrder() {
     var above = settings.playerAboveClock === true, pl = $('pl'), clock = $('clock');
     if (settings.lay === 'classic') {
@@ -1847,6 +1860,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
       if (above) $('left').insertBefore(pl, $('pTop'));
       else $('left').insertBefore(pl, $('top'));
     }
+    applyPlayerHeight();
     setTimeout(fitClock, 50);
   }
   function applySidebarOrder(){var app=$('app'),l=$('left'),r=$('right');document.documentElement.classList.toggle('sidebar-left',!!settings.sidebarLeft);if(settings.sidebarLeft)app.insertBefore(r,l);else app.appendChild(r);setTimeout(fitClock,70);}
@@ -2244,6 +2258,8 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
   (function(){
     var active=null, pressTimer=null, pressX=0, pressY=0, drag=null;
     var frame=document.createElement('div'); frame.id='resizeFrame';
+    var grid=document.createElement('div');grid.id='editGrid';document.body.appendChild(grid);
+    function gridOn(){grid.className='on';}function gridOff(){grid.className='';}
     frame.innerHTML='<div id="resizeToolbar"><button id="resizeOrder" type="button" title="Поміняти місцями з плеєром">⇅</button><button id="resizeMinus" type="button" aria-label="Зменшити">−</button><span id="resizeLabel">Розмір</span><button id="resizePlus" type="button" aria-label="Збільшити">+</button><button id="resizeDone" type="button">Готово</button></div><div id="resizeGrip" role="button" aria-label="Потягніть, щоб змінити розмір">↘</div>';
     document.body.appendChild(frame);
     function key(){return active==='clock'?'clockScale':'dateScale';}
@@ -2257,9 +2273,9 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     }
     function show(id){
       if(($('modalWrap')&&$('modalWrap').className==='open')||($('mWrap')&&$('mWrap').className==='open'))return;
-      active=id;frame.className='on';draw();
+      active=id;frame.className='on';gridOn();draw();
     }
-    function hide(){active=null;drag=null;frame.className='';}
+    function hide(){active=null;drag=null;frame.className='';gridOff();}
     function set(n){if(!active)return;var v=Math.round(n/5)*5;if(v===value())return;updateSize(key(),v);draw();}
     function point(e){var t=(e.touches&&e.touches[0])||(e.changedTouches&&e.changedTouches[0])||e;return {x:t.clientX,y:t.clientY};}
     function cancelPress(){if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}}
@@ -2275,10 +2291,10 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     /* Long-press player: expose the same ordering control without disrupting normal radio taps. */
     var playerTimer=null, playerStartX=0,playerStartY=0;
     var playerMenu=document.createElement('div');playerMenu.id='playerMoveMenu';
-    playerMenu.innerHTML='<button id="playerMoveSwap" type="button">⇅ Поміняти місцями з годинником</button><button id="playerMoveDone" type="button">Готово</button>';
+    playerMenu.innerHTML='<button id="playerMoveSwap" type="button">⇅ Поміняти місцями</button><button id="playerHeightDown" type="button" aria-label="Зменшити висоту">−</button><span id="playerHeightLabel">88 px</span><button id="playerHeightUp" type="button" aria-label="Збільшити висоту">+</button><button id="playerMoveDone" type="button">Готово</button><div id="playerHeightGrip" aria-label="Потягніть для зміни висоти">↕ Потягніть за висоту</div>';
     document.body.appendChild(playerMenu);
-    function closePlayerMenu(){playerMenu.className='';}
-    function showPlayerMenu(){var r=$('pl').getBoundingClientRect();playerMenu.style.left=Math.max(8,Math.min(window.innerWidth-265,r.left))+'px';playerMenu.style.top=Math.max(8,r.top-52)+'px';playerMenu.className='on';}
+    function closePlayerMenu(){playerMenu.className='';gridOff();}
+    function showPlayerMenu(){var r=$('pl').getBoundingClientRect();playerMenu.style.left=Math.max(8,Math.min(window.innerWidth-310,r.left))+'px';playerMenu.style.top=Math.max(8,r.top-104)+'px';playerMenu.className='on';gridOn();$('playerHeightLabel').textContent=(settings.playerHeight||88)+' px';}
     function cancelPlayerTimer(){if(playerTimer){clearTimeout(playerTimer);playerTimer=null;}}
     $('pl').addEventListener('touchstart',function(e){if(e.touches.length!==1)return;var p=point(e);playerStartX=p.x;playerStartY=p.y;cancelPlayerTimer();playerTimer=setTimeout(function(){playerTimer=null;showPlayerMenu();},600);},{passive:true});
     $('pl').addEventListener('touchmove',function(e){var p=point(e);if(Math.abs(p.x-playerStartX)>10||Math.abs(p.y-playerStartY)>10)cancelPlayerTimer();},{passive:true});
@@ -2287,6 +2303,16 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     $('pl').addEventListener('dblclick',function(e){e.preventDefault();showPlayerMenu();});
     $('playerMoveSwap').addEventListener('click',function(){settings.playerAboveClock=!settings.playerAboveClock;store('hc_settings',settings);applyPlayerOrder();closePlayerMenu();});
     $('playerMoveDone').addEventListener('click',closePlayerMenu);
+    function setPlayerHeight(n){settings.playerHeight=Math.max(72,Math.min(240,snapGrid(n)));applyPlayerHeight();store('hc_settings',settings);$('playerHeightLabel').textContent=settings.playerHeight+' px';fitClock();}
+    $('playerHeightDown').addEventListener('click',function(){setPlayerHeight((settings.playerHeight||88)-EDIT_GRID);});
+    $('playerHeightUp').addEventListener('click',function(){setPlayerHeight((settings.playerHeight||88)+EDIT_GRID);});
+    var pg=$('playerHeightGrip'),phDrag=null;
+    function phStart(e){var p=point(e);phDrag={y:p.y,h:settings.playerHeight||88};if(e.cancelable)e.preventDefault();e.stopPropagation();}
+    function phMove(e){if(!phDrag)return;var p=point(e);setPlayerHeight(phDrag.h+(p.y-phDrag.y));if(e.cancelable)e.preventDefault();}
+    function phEnd(){phDrag=null;}
+    pg.addEventListener('touchstart',phStart,{passive:false});pg.addEventListener('mousedown',phStart);
+    document.addEventListener('touchmove',phMove,{passive:false});document.addEventListener('mousemove',phMove);
+    document.addEventListener('touchend',phEnd);document.addEventListener('touchcancel',phEnd);document.addEventListener('mouseup',phEnd);
     $('resizeMinus').addEventListener('click',function(){set(value()-5);});
     $('resizePlus').addEventListener('click',function(){set(value()+5);});
     $('resizeDone').addEventListener('click',hide);
