@@ -921,6 +921,31 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
 #playerHeightLabel{font:700 12px Arial,sans-serif;color:#fff;padding:0 3px}
 #playerHeightGrip{width:100%;min-height:42px;line-height:42px;text-align:center;border:1px dashed rgba(170,224,255,.7);border-radius:9px;color:#fff;background:rgba(40,110,150,.5);touch-action:none;-webkit-user-select:none;user-select:none;font:700 13px/42px Arial,sans-serif;cursor:ns-resize}
 #pl{max-width:100%;box-sizing:border-box}
+
+/* Three independent appearance themes; layout choice remains Panel/Classic. */
+.theme-choices{display:-webkit-flex;display:flex;flex-wrap:wrap;gap:9px;margin:10px 0 14px}
+.theme-choice{width:calc(50% - 5px);min-width:125px;text-align:left;padding:8px;border:1px solid rgba(180,200,220,.25);border-radius:13px;background:rgba(255,255,255,.055);color:#f2f6fc;font:inherit;cursor:pointer}
+.theme-choice.selected{border:2px solid #8fd8f6;padding:7px}
+.theme-choice strong,.theme-choice small{display:block;margin:5px 2px 0}.theme-choice strong{font-size:14px}.theme-choice small{font-size:11px;color:#afbbca}
+.theme-preview{display:block;height:46px;border-radius:8px;background:linear-gradient(125deg,#1b2a4a,#485875)}
+.theme-aurora .theme-preview{background:linear-gradient(130deg,#071d35,#146b77 55%,#63c6b4)}
+.theme-graphite .theme-preview{background:linear-gradient(130deg,#11151b,#303943 55%,#77828b)}
+.theme-sunset .theme-preview{background:linear-gradient(130deg,#271c38,#7b3c58 55%,#e9a169)}
+html[data-theme=aurora] #bgBase{background:#092235;background-image:linear-gradient(135deg,#071827,#0d4655 58%,#287e78)}
+html[data-theme=aurora] #shade{background-image:linear-gradient(180deg,rgba(0,24,35,.48),rgba(0,60,67,.28),rgba(0,20,34,.65))}
+html[data-theme=aurora] #right{background:rgba(6,34,46,.89)!important;border:1px solid rgba(112,220,210,.22)}
+html[data-theme=aurora] .glass{background:rgba(8,51,65,.66);border-color:rgba(133,231,217,.24)}
+html[data-theme=aurora] #right #sceneDock button{border-color:rgba(120,225,212,.3)!important}
+html[data-theme=graphite] #bgBase{background:#181e26;background-image:linear-gradient(135deg,#11161e,#353e48)}
+html[data-theme=graphite] #shade{background-image:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.28),rgba(0,0,0,.72))}
+html[data-theme=graphite] #right{background:rgba(20,25,31,.94)!important;border:1px solid rgba(208,217,226,.16);border-radius:18px!important}
+html[data-theme=graphite] .glass{background:rgba(32,39,47,.74);border-color:rgba(211,222,230,.18);border-radius:15px}
+html[data-theme=sunset] #bgBase{background:#3b233a;background-image:linear-gradient(135deg,#241a37,#673b59 56%,#a66665)}
+html[data-theme=sunset] #shade{background-image:linear-gradient(180deg,rgba(28,12,32,.52),rgba(76,31,48,.22),rgba(32,12,28,.72))}
+html[data-theme=sunset] #right{background:rgba(45,24,43,.91)!important;border:1px solid rgba(255,184,155,.21)}
+html[data-theme=sunset] .glass{background:rgba(70,36,59,.68);border-color:rgba(255,187,165,.22)}
+html[data-theme=sunset] #right #sceneDock button{border-color:rgba(255,185,164,.28)!important}
+/* Theme colors are independent from chosen wallpaper, but backdrop tint persists. */
 </style>
 </head>
 <body>
@@ -1017,8 +1042,8 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     <div class="opt" id="optFx"><div class="box"></div>Анімація погоди (дощ, сніг, туман…)</div>
     <div class="opt" id="optBg"><div class="box">↻</div><span id="optBgText"></span></div>
     <div class="opt" id="optLock"><div class="box"></div>Закріпити поточні шпалери (не змінювати)</div>
-    <label style="margin-top:16px">Вигляд і режим</label>
-    <div id="layOpts"></div>
+    <label style="margin-top:16px">Розташування блоків</label>
+    <div id="layOpts"></div><label style="margin-top:16px">Стиль оформлення</label><div id="themeOpts" class="theme-choices"></div>
     </details><details class="settings-group"><summary>Вміст екрана</summary><label style="margin-top:16px">Показувати на екрані</label>
     <div id="showOpts" class="chips"></div>
     </details><details class="settings-group"><summary>Кольори, шрифт і шпалери</summary><label style="margin-top:16px">Колір акценту</label>
@@ -1183,6 +1208,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
   /* вигляд: «panel» (новий, за замовчуванням) або «classic»; режим: темний або світлий */
   document.documentElement.setAttribute('data-lay', settings.lay === 'classic' ? 'classic' : 'panel');
   document.documentElement.setAttribute('data-mode', settings.mode === 'light' ? 'light' : 'dark');
+  document.documentElement.setAttribute('data-theme', /^(aurora|graphite|sunset)$/.test(settings.theme) ? settings.theme : 'default');
   var place = load('hc_place') || { name: 'Київ', lat: 50.4501, lon: 30.5234 };
   if (qparam('lat') && qparam('lon')) {
     place = { name: qparam('city') || 'Моє місто', lat: parseFloat(qparam('lat')), lon: parseFloat(qparam('lon')) };
@@ -1868,6 +1894,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     var panel = settings.lay !== 'classic', L = $('left'), R = $('right'), sp = L.querySelector('.spacer');
     document.documentElement.setAttribute('data-lay', panel ? 'panel' : 'classic');
     document.documentElement.setAttribute('data-mode', settings.mode === 'light' ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-theme', /^(aurora|graphite|sunset)$/.test(settings.theme) ? settings.theme : 'default');
     function put(parent, ids) { for (var j = 0; j < ids.length; j++) parent.appendChild($(ids[j])); }
     if (panel) {
       put($('pTimeBox'), ['clock', 'date']);
@@ -1892,6 +1919,9 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
   }
   function renderLay() {
     var L = settings.lay === 'classic' ? 'classic' : 'panel', M = settings.mode === 'light' ? 'light' : 'dark';
+    var themes=[['default','Оригінальна','Звичний вигляд'],['aurora','Aurora','Сяйво та бірюза'],['graphite','Graphite','Стриманий мінімалізм'],['sunset','Sunset','Теплий градієнт']];
+    var themeHTML='',ti;for(ti=0;ti<themes.length;ti++){var th=themes[ti];themeHTML+='<button type="button" class="theme-choice theme-'+th[0]+((settings.theme||'default')===th[0]?' selected':'')+'" data-theme-choice="'+th[0]+'"><span class="theme-preview"></span><strong>'+th[1]+'</strong><small>'+th[2]+'</small></button>';}
+    $('themeOpts').innerHTML=themeHTML;
     $('layOpts').innerHTML =
       '<span class="bgc' + (L === 'panel' ? ' on' : '') + '" data-l="panel">Панель (новий)</span>' +
       '<span class="bgc' + (L === 'classic' ? ' on' : '') + '" data-l="classic">Класичний</span>' +
@@ -2451,6 +2481,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     applyAccent(); applyLayout(); syncOpts();
     if (m && !settings.bgLock) { bg.cat = null; updateBackground(false); }
   });
+  $('themeOpts').addEventListener('click',function(e){var t=e.target;while(t&&t!==this&&!t.getAttribute('data-theme-choice'))t=t.parentNode;if(!t||t===this)return;var v=t.getAttribute('data-theme-choice');if(!/^(default|aurora|graphite|sunset)$/.test(v))return;settings.theme=v;store('hc_settings',settings);document.documentElement.setAttribute('data-theme',v);renderLay();});
   $('optFx').addEventListener('click', function () { settings.fx = !settings.fx; store('hc_settings', settings); syncOpts(); renderFx(); });
   $('modalWrap').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
 
