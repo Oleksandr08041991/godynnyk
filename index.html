@@ -868,6 +868,11 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
 #resizeToolbar #resizeDone{font-size:12px;padding:0 9px}
 #resizeGrip{position:absolute;right:-15px;bottom:-15px;width:43px;height:43px;line-height:41px;text-align:center;border-radius:12px;background:#1676a7;border:2px solid #fff;color:#fff;font:700 27px Arial,sans-serif;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;cursor:nwse-resize;box-shadow:0 3px 14px rgba(0,0,0,.4)}
 @media(max-width:600px){#resizeToolbar{top:-46px;gap:3px;padding:3px;font-size:11px}#resizeToolbar button{min-width:34px;min-height:36px}}
+
+#playerMoveMenu{display:none;position:fixed;z-index:120;max-width:calc(100vw - 16px);padding:6px;border:1px solid rgba(170,220,255,.65);border-radius:12px;background:rgba(10,30,48,.97);box-shadow:0 5px 20px rgba(0,0,0,.45)}
+#playerMoveMenu.on{display:-webkit-flex;display:flex;gap:6px}
+#playerMoveMenu button{padding:9px;border:0;border-radius:8px;background:#235575;color:#fff;font:600 12px Arial,sans-serif;min-height:38px}
+html[data-lay=panel] #pTimeBox #pl{width:100%;box-sizing:border-box;margin:0 0 12px;max-width:100%}
 </style>
 </head>
 <body>
@@ -1794,6 +1799,17 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
     ['hourly', 'Погодинно'], ['cal', 'Календар'], ['daily', 'Прогноз на 5 днів'],
     ['fxr', 'Курс валют'], ['upd', 'Час оновлення'], ['mbtn', 'Кнопка Радіо']
   ];
+  function applyPlayerOrder() {
+    var above = settings.playerAboveClock === true, pl = $('pl'), clock = $('clock');
+    if (settings.lay === 'classic') {
+      if (above) clock.parentNode.insertBefore(pl, clock);
+      else $('left').insertBefore(pl, $('now'));
+    } else {
+      if (above) $('left').insertBefore(pl, $('pTop'));
+      else $('left').insertBefore(pl, $('top'));
+    }
+    setTimeout(fitClock, 50);
+  }
   function applyLayout() {
     var panel = settings.lay !== 'classic', L = $('left'), R = $('right'), sp = L.querySelector('.spacer');
     document.documentElement.setAttribute('data-lay', panel ? 'panel' : 'classic');
@@ -1814,6 +1830,7 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
       put(R, ['cal', 'daily', 'pSideA']);
     }
     R.insertBefore($('sceneDock'), R.firstChild);
+    applyPlayerOrder();
     npShow();
     fitClock();
     if (weather) renderWeather();
@@ -2186,7 +2203,7 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
   (function(){
     var active=null, pressTimer=null, pressX=0, pressY=0, drag=null;
     var frame=document.createElement('div'); frame.id='resizeFrame';
-    frame.innerHTML='<div id="resizeToolbar"><button id="resizeMinus" type="button" aria-label="Зменшити">−</button><span id="resizeLabel">Розмір</span><button id="resizePlus" type="button" aria-label="Збільшити">+</button><button id="resizeDone" type="button">Готово</button></div><div id="resizeGrip" role="button" aria-label="Потягніть, щоб змінити розмір">↘</div>';
+    frame.innerHTML='<div id="resizeToolbar"><button id="resizeOrder" type="button" title="Поміняти місцями з плеєром">⇅</button><button id="resizeMinus" type="button" aria-label="Зменшити">−</button><span id="resizeLabel">Розмір</span><button id="resizePlus" type="button" aria-label="Збільшити">+</button><button id="resizeDone" type="button">Готово</button></div><div id="resizeGrip" role="button" aria-label="Потягніть, щоб змінити розмір">↘</div>';
     document.body.appendChild(frame);
     function key(){return active==='clock'?'clockScale':'dateScale';}
     function value(){return settings[key()];}
@@ -2213,6 +2230,22 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
       el.addEventListener('dblclick',function(e){e.preventDefault();show(id);});
       el.addEventListener('contextmenu',function(e){e.preventDefault();show(id);});
     });
+    $('resizeOrder').addEventListener('click',function(){ settings.playerAboveClock=!settings.playerAboveClock;store('hc_settings',settings);applyPlayerOrder();draw(); });
+    /* Long-press player: expose the same ordering control without disrupting normal radio taps. */
+    var playerTimer=null, playerStartX=0,playerStartY=0;
+    var playerMenu=document.createElement('div');playerMenu.id='playerMoveMenu';
+    playerMenu.innerHTML='<button id="playerMoveSwap" type="button">⇅ Поміняти місцями з годинником</button><button id="playerMoveDone" type="button">Готово</button>';
+    document.body.appendChild(playerMenu);
+    function closePlayerMenu(){playerMenu.className='';}
+    function showPlayerMenu(){var r=$('pl').getBoundingClientRect();playerMenu.style.left=Math.max(8,Math.min(window.innerWidth-265,r.left))+'px';playerMenu.style.top=Math.max(8,r.top-52)+'px';playerMenu.className='on';}
+    function cancelPlayerTimer(){if(playerTimer){clearTimeout(playerTimer);playerTimer=null;}}
+    $('pl').addEventListener('touchstart',function(e){if(e.touches.length!==1)return;var p=point(e);playerStartX=p.x;playerStartY=p.y;cancelPlayerTimer();playerTimer=setTimeout(function(){playerTimer=null;showPlayerMenu();},600);},{passive:true});
+    $('pl').addEventListener('touchmove',function(e){var p=point(e);if(Math.abs(p.x-playerStartX)>10||Math.abs(p.y-playerStartY)>10)cancelPlayerTimer();},{passive:true});
+    $('pl').addEventListener('touchend',cancelPlayerTimer);$('pl').addEventListener('touchcancel',cancelPlayerTimer);
+    $('pl').addEventListener('contextmenu',function(e){e.preventDefault();showPlayerMenu();});
+    $('pl').addEventListener('dblclick',function(e){e.preventDefault();showPlayerMenu();});
+    $('playerMoveSwap').addEventListener('click',function(){settings.playerAboveClock=!settings.playerAboveClock;store('hc_settings',settings);applyPlayerOrder();closePlayerMenu();});
+    $('playerMoveDone').addEventListener('click',closePlayerMenu);
     $('resizeMinus').addEventListener('click',function(){set(value()-5);});
     $('resizePlus').addEventListener('click',function(){set(value()+5);});
     $('resizeDone').addEventListener('click',hide);
