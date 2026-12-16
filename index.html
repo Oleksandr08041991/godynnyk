@@ -817,6 +817,20 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
  #fireNav button { font-size:14px; padding:10px; }
  #fireRadioLabel { max-width:35vw; font-size:12px; padding:8px; }
 }
+
+/* Unified scene navigation, separate from the weather location. */
+#sceneDock {position:fixed;z-index:45;top:10px;right:12px;display:flex;display:-webkit-flex;align-items:center;-webkit-align-items:center;gap:5px;padding:6px;border:1px solid rgba(255,255,255,.25);border-radius:15px;background:rgba(16,28,43,.87);box-shadow:0 8px 28px rgba(0,0,0,.28);max-width:calc(100vw - 24px);box-sizing:border-box;}
+#sceneDock button {min-height:38px;border:0;border-radius:10px;padding:7px 10px;background:transparent;color:#fff;font:600 13px inherit;cursor:pointer;white-space:nowrap;}
+#sceneDock #fireOpen {margin:0;height:auto;min-height:38px;background:transparent;border:0;border-radius:10px;font-size:13px;padding:7px 10px;}
+#sceneDock #setBtn {margin:0;width:38px;height:38px;border-radius:10px;display:block;}
+#sceneDock button:active,#sceneDock button[aria-current=page] {background:rgba(255,255,255,.18);}
+#aquarium {display:none;position:fixed;inset:0;z-index:30;background:#020b13;}
+#aquarium.on {display:block;}
+#aquariumVideo {width:100%;height:100%;object-fit:contain;object-position:center;}
+#aquariumNotice {display:none;position:absolute;bottom:12%;left:5%;right:5%;text-align:center;color:#fff;background:rgba(0,0,0,.75);padding:14px;border-radius:12px;}
+html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
+@media(max-width:600px){#sceneDock{top:5px;right:5px;padding:4px;gap:2px;max-width:calc(100vw - 10px)}#sceneDock button,#sceneDock #fireOpen{font-size:11px;padding:6px 7px;min-height:40px}#sceneDock #setBtn{width:40px;height:40px}}
+@media(max-height:440px){#sceneDock{top:4px;right:5px}}
 </style>
 </head>
 <body>
@@ -827,6 +841,7 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
 <div id="shade"></div>
 <div id="dim"></div>
 
+<nav id="sceneDock" aria-label="Екрани та налаштування"><button id="homeOpen" type="button">Годинник</button><button id="fireOpen" type="button" title="Камін — свайп ліворуч"><span class="fireIcon" aria-hidden="true">♨</span>Камін</button><button id="aquariumOpen" type="button">Акваріум</button><span id="setBtn" title="Налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></span></nav>
 <div id="app">
   <div id="left">
     <div id="pTop"><div id="pTimeBox"></div><div id="pWx"><div id="pMeta"></div></div></div>
@@ -834,7 +849,7 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
     <div id="pChips"><div class="pc glass" id="pcHum"></div><div class="pc glass" id="pcAir"></div><div class="pc glass" id="pcFx" style="display:none"></div></div>
     <div id="top">
       <div id="place"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="placeName">Київ</span></div>
-      <div id="topR"><span id="mBtn"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg>Радіо</span><span id="fxr"></span><span id="upd"></span><button id="fireOpen" type="button" title="Камін — свайп ліворуч"><span class="fireIcon" aria-hidden="true">♨</span>Камін</button><span id="setBtn" title="Налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></span></div>
+      <div id="topR"><span id="mBtn"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg>Радіо</span><span id="fxr"></span><span id="upd"></span></div>
     </div>
     <div id="clock"><span id="hm">--:--</span><span id="ss">--</span></div>
     <div id="date">&nbsp;</div>
@@ -874,6 +889,7 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
   <div id="fireNav"><button id="fireBack" type="button">‹ Годинник</button><span id="fireRadioLabel"></span><button id="fireRadio" type="button">Радіо</button></div>
   <div id="fireNotice" role="status"><div id="fireMessage">Відео не запустилося.</div><button id="fireRetry" type="button">Повторити</button></div>
 </section>
+<section id="aquarium" aria-label="Акваріум" aria-hidden="true"><video id="aquariumVideo" muted loop playsinline webkit-playsinline preload="none"></video><div id="aquariumNotice" role="status">Завантажте відео акваріума до assets/aquarium_loop.mp4</div></section>
 <div id="night"><div id="nTime"></div><div id="nInfo"></div><div id="nHint">торкніться, щоб показати все</div></div>
 
 <div id="mWrap"><div id="mBox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -2657,6 +2673,7 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
   }
   function fireOpen() {
     if (fireActive() || $('night').className === 'on' || $('modalWrap').className === 'open' || $('mWrap').className === 'open') return;
+    aquariumClose();
     firePriority = false;
     document.documentElement.setAttribute('data-screen', 'fire');
     $('fireplace').className = 'on';
@@ -2698,6 +2715,36 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
     else if (!firePriority) fireStartVideo();
   });
 
+  /* Single seamless aquarium movie, encoded with crossfades; radio remains untouched. */
+  var aquariumVid = $('aquariumVideo'), aquariumLoaded = false, aquariumGuardUntil = 0;
+  function aquariumActive() { return $('aquarium').className === 'on'; }
+  function aquariumClose() {
+    if (!aquariumActive()) return;
+    aquariumVid.pause(); $('aquarium').className = ''; $('aquarium').setAttribute('aria-hidden','true');
+    document.documentElement.removeAttribute('data-screen');
+  }
+  function aquariumStart() {
+    if (!aquariumActive() || document.hidden) return;
+    aquariumVid.muted = true;
+    if (!aquariumLoaded) { aquariumVid.src='assets/aquarium_loop.mp4'; aquariumLoaded=true; }
+    aquariumGuardUntil = Date.now()+2500;
+    var p=aquariumVid.play(); if (p && p.catch) p.catch(function(){ $('aquariumNotice').style.display='block'; });
+  }
+  function aquariumOpen() {
+    if ($('mWrap').className==='open' || $('modalWrap').className==='open') return;
+    fireClose();
+    document.documentElement.setAttribute('data-screen','aquarium');
+    $('aquarium').className='on'; $('aquarium').setAttribute('aria-hidden','false');
+    $('aquariumNotice').style.display='none'; aquariumStart();
+  }
+  aquariumVid.addEventListener('error',function(){if(aquariumActive()) $('aquariumNotice').style.display='block';});
+  aquariumVid.addEventListener('playing',function(){ $('aquariumNotice').style.display='none'; });
+  aud.addEventListener('pause',function(){if(aquariumActive() && Date.now()<aquariumGuardUntil && media.radio && !media.paused){aquariumVid.pause();try{aud.play();}catch(e){}}});
+  $('aquariumOpen').addEventListener('click',function(e){e.stopPropagation();aquariumOpen();});
+  $('homeOpen').addEventListener('click',function(e){e.stopPropagation();aquariumClose();fireClose();});
+  document.addEventListener('visibilitychange',function(){if(aquariumActive()){if(document.hidden)aquariumVid.pause();else aquariumStart();}});
+  document.addEventListener('keydown',function(e){if(e.keyCode===27 && aquariumActive())aquariumClose();});
+  $('aquarium').addEventListener('click',function(){ /* single continuous movie; no clip switching */ });
   $('fireOpen').addEventListener('click', function(e) { e.stopPropagation(); fireOpen(); });
   $('fireBack').addEventListener('click', function(e) { e.stopPropagation(); fireClose(); });
   $('fireRadio').addEventListener('click', function(e) { e.stopPropagation(); mOpen(); });
