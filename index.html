@@ -1020,7 +1020,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     <label style="margin-top:16px">Вигляд і режим</label>
     <div id="layOpts"></div>
     </details><details class="settings-group"><summary>Вміст екрана</summary><label style="margin-top:16px">Показувати на екрані</label>
-    <div id="showOpts" class="chips"></div><div id="sizeControls" class="size-controls"><label for="clockScale">Розмір годинника <output id="clockScaleValue">100%</output></label><input id="clockScale" type="range" min="60" max="180" step="5" value="100"><label for="dateScale">Розмір дати <output id="dateScaleValue">100%</output></label><input id="dateScale" type="range" min="60" max="200" step="5" value="100"><button id="sizeReset" type="button">Стандартний розмір</button><small>Збільшення використовує вільне місце. Якщо блок не вміщається, розмір автоматично обмежується.</small></div>
+    <div id="showOpts" class="chips"></div>
     </details><details class="settings-group"><summary>Кольори, шрифт і шпалери</summary><label style="margin-top:16px">Колір акценту</label>
     <div id="accOpts"></div>
     <label style="margin-top:16px">Шрифт</label>
@@ -2231,8 +2231,6 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
 
   function syncOpts() {
     renderBgCats(); renderShow(); renderFonts(); renderAccents(); renderLay();
-    $('clockScale').value = settings.clockScale; $('dateScale').value = settings.dateScale;
-    $('clockScaleValue').textContent = settings.clockScale + '%'; $('dateScaleValue').textContent = settings.dateScale + '%';
     $('nightFrom').value = settings.nightFrom;
     $('nightTo').value = settings.nightTo;
     $('optNight').className = 'opt' + (settings.night ? ' on' : '');
@@ -2251,9 +2249,6 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     settings[which] = Math.max(60, Math.min(which === 'clockScale' ? 180 : 200, isNaN(n) ? 100 : n));
     store('hc_settings', settings); syncOpts(); fitClockNow();
   }
-  $('clockScale').addEventListener('input', function(){ updateSize('clockScale', this.value); });
-  $('dateScale').addEventListener('input', function(){ updateSize('dateScale', this.value); });
-  $('sizeReset').addEventListener('click', function(){ settings.clockScale=100; settings.dateScale=100; store('hc_settings', settings); syncOpts(); fitClock(); });
   /* Touch-first direct resizing. Long-press time/date, then drag the corner handle. */
   (function(){
     var active=null, pressTimer=null, pressX=0, pressY=0, drag=null;
