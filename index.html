@@ -973,6 +973,35 @@ html[data-theme=sunset] #right #sceneDock button{border-color:rgba(255,185,164,.
 .settings-theme-title{font-size:17px;font-weight:800;color:#f5f7fa;margin:0 0 10px}
 #settingsThemeQuick .theme-choices{margin:0;gap:9px}
 #settingsThemeQuick .theme-choice{min-height:102px}
+
+/* Radio visualizer: compact, independent from the audio output. */
+#plVizLine{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;min-width:0}
+#plVizLine #npBox{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0}
+#plViz{display:-webkit-flex;display:flex;-webkit-flex:0 1 120px;flex:0 1 120px;min-width:68px;max-width:36%;height:36px;margin:0 0 0 10px;padding:2px 5px;box-sizing:border-box;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:stretch;align-items:stretch;justify-content:center;background:#101c24;color:#b8e5df;border:1px solid #45636b;border-radius:8px;cursor:pointer;font:600 9px/12px -apple-system,BlinkMacSystemFont,Arial,sans-serif;overflow:hidden;-webkit-appearance:none;appearance:none}
+#plViz canvas{display:block;width:100%;height:20px;pointer-events:none}
+#plVizMode{display:block;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#plViz:focus{outline:2px solid #87dfd4;outline-offset:1px}
+#plViz:active{background:#234750}
+.h-viz #plViz{display:none!important}
+@media(max-width:1100px) and (orientation:landscape), (max-width:800px) and (orientation:portrait){
+ html[data-lay=panel] #pl .pb,#pl .pb{width:44px;height:44px;margin-left:5px;padding:0;border-radius:14px}
+ html[data-lay=panel] #pl .pb.big,#pl .pb.big{width:50px;height:48px}
+ html[data-lay=panel] #pl .pb svg,#pl .pb svg{width:23px;height:23px;margin:0}
+ #pl .pb{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+ html[data-lay=panel] #pl .plTxt{display:none}
+ html[data-lay=panel] #plList{width:44px;padding:0}
+ html[data-lay=panel] #plInfo,#plInfo{margin:0 5px;min-width:0}
+ #plViz{max-width:44%;margin-left:5px}
+}
+@media(max-width:700px) and (orientation:portrait),(max-height:500px) and (max-width:900px) and (orientation:landscape){
+ #pl,html[data-lay=panel] #pl{-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:space-between;justify-content:space-between;padding:8px}
+ #plInfo,html[data-lay=panel] #plInfo{-webkit-order:0;order:0;-webkit-flex:1 0 100%;flex:1 0 100%;margin:0 0 5px;min-width:0}
+ #pl .pb,html[data-lay=panel] #pl .pb{-webkit-flex:0 0 44px;flex:0 0 44px;margin:2px 0 0}
+ #pl .pb.big,html[data-lay=panel] #pl .pb.big{-webkit-flex:0 0 50px;flex:0 0 50px}
+ #plName,html[data-lay=panel] #plName{font-size:16px}
+ #plViz{height:42px;max-width:46%;-webkit-flex:0 1 105px;flex:0 1 105px}
+ #plViz canvas{height:25px}
+}
 </style>
 </head>
 <body>
@@ -998,7 +1027,7 @@ html[data-theme=sunset] #right #sceneDock button{border-color:rgba(255,185,164,.
     <div id="sub">&nbsp;</div>
     <div class="spacer"></div>
     <div id="pl" class="glass">
-      <div id="plInfo"><div id="plName"></div><div id="npBox"><span id="npText"></span></div></div>
+      <div id="plInfo"><div id="plName"></div><div id="plVizLine"><div id="npBox"><span id="npText"></span></div><button id="plViz" type="button" title="Змінити візуалізацію" aria-label="Змінити візуалізацію"><canvas id="plVizCanvas" width="120" height="24" aria-hidden="true"></canvas><span id="plVizMode">Спектр</span></button></div></div>
       <div class="pb" id="plPrev"><svg viewBox="0 0 24 24"><path d="M6 5v14" class="ln"/><path d="M19 5L9 12l10 7z"/></svg></div>
       <div class="pb big" id="plPlay"><svg viewBox="0 0 24 24" id="plPlayIc"></svg></div>
       <div class="pb" id="plNext"><svg viewBox="0 0 24 24"><path d="M18 5v14" class="ln"/><path d="M5 5l10 7-10 7z"/></svg></div>
@@ -1898,7 +1927,7 @@ html[data-theme=sunset] #right #sceneDock button{border-color:rgba(255,185,164,.
   var SHOW = [
     ['date', 'Дата'], ['sub', 'Тиждень і місяць'], ['now', 'Погода зараз'], ['details', 'Вітер, тиск…'],
     ['hourly', 'Погодинно'], ['cal', 'Календар'], ['daily', 'Прогноз на 5 днів'],
-    ['fxr', 'Курс валют'], ['upd', 'Час оновлення'], ['mbtn', 'Кнопка Радіо']
+    ['fxr', 'Курс валют'], ['upd', 'Час оновлення'], ['mbtn', 'Кнопка Радіо'], ['viz', 'Візуалізація плеєра']
   ];
   /* Shared 8px visual editing grid; radio height snaps to the same rhythm. */
   var EDIT_GRID=8;
@@ -2604,6 +2633,46 @@ html[data-theme=sunset] #right #sceneDock button{border-color:rgba(255,185,164,.
   if (!settings.rq) settings.rq = 'sd';
   var media = { tab: 'p', radio: null, rtab: null, paused: false, retry: 0, state: '', retryTimer: null, stallTimer: null };
   var aud = $('aud');
+
+  /* The analyser uses only a captured stream, never reroutes the audible radio.
+     CORS-restricted streams and Safari without captureStream use a labeled effect. */
+  (function initRadioVisualization(){
+    var btn=$('plViz'), canvas=$('plVizCanvas'), label=$('plVizMode'), g=canvas.getContext('2d');
+    if(!g)return;
+    var names=['Спектр','Хвиля','VU-метр'], mode=Number(settings.vizMode);
+    if(!(mode>=0&&mode<names.length&&mode%1===0))mode=0;
+    var ac=null, analyser=null, input=null, stream=null, freq=null, wave=null, attempted=false, frame=0, last=0, actual=false;
+    var AC=window.AudioContext||window.webkitAudioContext, cap=aud.captureStream||aud.mozCaptureStream;
+    function enabled(){return !(settings.hide&&settings.hide.viz);}
+    function active(){return enabled()&&!!media.radio&&!media.paused&&!aud.paused&&aud.readyState>=2&&!document.hidden&&document.documentElement.getAttribute('data-screen')!=='fire'&&btn.offsetWidth>0;}
+    function release(){if(input){try{input.disconnect();}catch(e){}} if(analyser){try{analyser.disconnect();}catch(e){}} if(stream){try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){}} input=analyser=stream=freq=wave=null;attempted=false;actual=false;}
+    function unlock(){if(!enabled()||!AC||!cap)return;try{if(!ac)ac=new AC();if(ac.state==='suspended'){var p=ac.resume();if(p&&p.catch)p.catch(function(){});}}catch(e){}}
+    function attach(){if(attempted||!ac||!cap||!active())return;attempted=true;try{
+      stream=cap.call(aud);if(!stream.getAudioTracks().length)return;
+      input=ac.createMediaStreamSource(stream);analyser=ac.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.78;
+      input.connect(analyser);freq=new Uint8Array(analyser.frequencyBinCount);wave=new Uint8Array(analyser.fftSize);
+    }catch(e){release();attempted=true;}}
+    function caption(real,playing){var value=names[mode]+(playing?(real?' · звук':' · ефект'):'');if(label.textContent!==value)label.textContent=value;btn.title=names[mode]+' — натисніть для зміни. '+(real?'Аналіз аудіопотоку.':'Ефект без аналізу звуку, якщо браузер або потік обмежує доступ.');btn.setAttribute('aria-label',btn.title);}
+    function draw(t,playing){var w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;var d=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+      var n=24,v=[],i,real=false,amp=0,phase=t/1000;
+      if(playing&&analyser&&ac&&ac.state==='running'){analyser.getByteFrequencyData(freq);analyser.getByteTimeDomainData(wave);for(i=0;i<freq.length;i++){amp=Math.max(amp,freq[i]);}real=amp>3;}
+      for(i=0;i<n;i++){var x=playing?(real?freq[Math.min(freq.length-1,Math.floor(i*freq.length/n*.68))]/255:Math.max(.08,.38+.24*Math.sin(phase*4.3+i*.93)+.17*Math.sin(phase*6.9-i*.57)+.12*Math.cos(phase*2+i*.23))):.06;v.push(Math.min(1,x));}
+      if(mode===0){var bw=w/n;for(i=0;i<n;i++){var bh=Math.max(1,v[i]*(h-2));g.fillStyle=i<n*.65?'#62d9cc':i<n*.87?'#f2cc72':'#ee925d';g.globalAlpha=.75+v[i]*.25;g.fillRect(i*bw+1,h-bh,bw>2?bw-1.5:bw,bh);}g.globalAlpha=1;}
+      else if(mode===1){g.strokeStyle='#45636b';g.lineWidth=1;g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.strokeStyle='#76e7db';g.lineWidth=1.6;g.beginPath();for(i=0;i<=64;i++){var a=playing?(real?((wave[Math.min(wave.length-1,Math.floor(i*wave.length/65))]-128)/128):(.44*Math.sin(i*.43-phase*6)*Math.sin(i*.11+phase*1.4)+.15*Math.sin(i*.94+phase*4))):0;var y=h*.5+a*h*.48;if(!i)g.moveTo(0,y);else g.lineTo(w*i/64,y);}g.stroke();}
+      else {var level=0;for(i=0;i<n;i++)level+=v[i];level=Math.min(1,level/n*1.8);var cx=w*.5,cy=h*1.05,r=Math.min(w*.43,h*.87);g.lineWidth=2.4;for(i=0;i<12;i++){var aa=Math.PI*1.08+i*Math.PI*.84/12;g.strokeStyle=i<8?'#65cbbb':i<10?'#e6c674':'#e78959';g.beginPath();g.moveTo(cx+Math.cos(aa)*r*.86,cy+Math.sin(aa)*r*.86);g.lineTo(cx+Math.cos(aa)*r,cy+Math.sin(aa)*r);g.stroke();}var ang=Math.PI*1.08+level*Math.PI*.84;g.strokeStyle='#f4e8ce';g.lineWidth=1.5;g.beginPath();g.moveTo(cx,cy-1);g.lineTo(cx+Math.cos(ang)*r*.8,cy+Math.sin(ang)*r*.8);g.stroke();}
+      caption(real,playing);actual=real;
+    }
+    function loop(t){frame=0;if(!active()){draw(t,false);release();return;}attach();if(t-last>=50){draw(t,true);last=t;}frame=requestAnimationFrame(loop);}
+    function refresh(){if(active()){if(!frame)frame=requestAnimationFrame(loop);}else{if(frame)cancelAnimationFrame(frame);frame=0;release();draw(Date.now(),false);}}
+    btn.addEventListener('click',function(e){e.stopPropagation();mode=(mode+1)%names.length;settings.vizMode=mode;store('hc_settings',settings);unlock();refresh();draw(performance.now ? performance.now():Date.now(),active());});
+    btn.addEventListener('touchstart',function(e){e.stopPropagation();},{passive:true});btn.addEventListener('dblclick',function(e){e.stopPropagation();});
+    document.addEventListener('click',function(){unlock();refresh();},true);
+    ['playing','pause','waiting','ended','emptied','loadedmetadata','error'].forEach(function(ev){aud.addEventListener(ev,function(){if(ev==='emptied')release();refresh();});});
+    document.addEventListener('visibilitychange',refresh);window.addEventListener('resize',refresh);
+    if(window.MutationObserver){var obs=new MutationObserver(refresh);obs.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-screen','data-lay']});obs.observe($('pl'),{attributes:true,attributeFilter:['class']});}
+    refresh();
+  })();
+
   function radioUrl(x) { var q = settings.rq === 'hd' && x.hd ? 'hd' : 'sd'; return chk.alt[x.name + '|' + q] || x[q]; }
 
   var rpFav = load('hc_radio_favorites') || {};
