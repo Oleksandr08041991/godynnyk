@@ -843,6 +843,15 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
 #right #sceneDock #fireOpen { font-size:11px; padding:6px 5px; min-height:36px; }
 #right #sceneDock #setBtn { width:36px; height:36px; min-width:36px; }
 @media(max-width:600px){#right #sceneDock {margin-bottom:8px;flex-wrap:wrap;-webkit-flex-wrap:wrap;} #right #sceneDock button{font-size:11px;}}
+
+/* Aquarium: explicit fixed geometry for old Safari; always-visible exit/navigation. */
+#aquarium {position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;height:100vh;overflow:hidden;box-sizing:border-box;z-index:50;}
+#aquariumVideo {position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center center;background:#020b13;pointer-events:none;}
+#aquariumNav {position:absolute;top:12px;left:12px;right:12px;z-index:3;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;gap:8px;pointer-events:auto;}
+#aquariumNav button {min-height:44px;padding:9px 13px;border-radius:12px;border:1px solid rgba(200,229,242,.55);background:rgba(7,29,43,.90);color:#fff;font:700 14px Arial,sans-serif;cursor:pointer;-webkit-appearance:none;appearance:none;}
+#aquariumNav button:active {background:#275a70;}
+#aquariumNotice {z-index:4;}
+@media(max-width:600px),(max-height:440px){#aquariumNav{top:6px;left:6px;right:6px;gap:4px;}#aquariumNav button{padding:8px 9px;font-size:12px;min-height:42px;}}
 </style>
 </head>
 <body>
@@ -901,7 +910,7 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
   <div id="fireNav"><button id="fireBack" type="button">‹ Годинник</button><span id="fireRadioLabel"></span><button id="fireRadio" type="button">Радіо</button></div>
   <div id="fireNotice" role="status"><div id="fireMessage">Відео не запустилося.</div><button id="fireRetry" type="button">Повторити</button></div>
 </section>
-<section id="aquarium" aria-label="Акваріум" aria-hidden="true"><video id="aquariumVideo" muted loop playsinline webkit-playsinline preload="none"></video><div id="aquariumNotice" role="status">Завантажте відео акваріума до assets/aquarium_loop.mp4</div></section>
+<section id="aquarium" aria-label="Акваріум" aria-hidden="true"><video id="aquariumVideo" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture></video><div id="aquariumNav"><button id="aquariumBack" type="button">← Годинник</button><button id="aquariumFire" type="button">Камін</button><button id="aquariumRadio" type="button">♫ Радіо</button></div><div id="aquariumNotice" role="status">Не вдалося відтворити відео акваріума. Перевірте підключення.</div></section>
 <div id="night"><div id="nTime"></div><div id="nInfo"></div><div id="nHint">торкніться, щоб показати все</div></div>
 
 <div id="mWrap"><div id="mBox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -2758,6 +2767,9 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
   aquariumVid.addEventListener('error',function(){if(aquariumActive()) $('aquariumNotice').style.display='block';});
   aquariumVid.addEventListener('playing',function(){ $('aquariumNotice').style.display='none'; });
   aud.addEventListener('pause',function(){if(aquariumActive() && Date.now()<aquariumGuardUntil && media.radio && !media.paused){aquariumVid.pause();try{aud.play();}catch(e){}}});
+  $('aquariumBack').addEventListener('click',function(e){e.stopPropagation();aquariumClose();});
+  $('aquariumFire').addEventListener('click',function(e){e.stopPropagation();aquariumClose();fireOpen();});
+  $('aquariumRadio').addEventListener('click',function(e){e.stopPropagation();mOpen();});
   $('aquariumOpen').addEventListener('click',function(e){e.stopPropagation();aquariumOpen();});
   $('homeOpen').addEventListener('click',function(e){e.stopPropagation();aquariumClose();fireClose();});
   document.addEventListener('visibilitychange',function(){if(aquariumActive()){if(document.hidden)aquariumVid.pause();else aquariumStart();}});
