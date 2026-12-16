@@ -1805,7 +1805,7 @@ html[data-lay=panel] #pTimeBox #pl{width:100%;box-sizing:border-box;margin:0 0 1
       if (above) clock.parentNode.insertBefore(pl, clock);
       else $('left').insertBefore(pl, $('now'));
     } else {
-      if (above) $('pTimeBox').insertBefore(pl, clock);
+      if (above) $('left').insertBefore(pl, $('pTop'));
       else $('left').insertBefore(pl, $('top'));
     }
     setTimeout(fitClock, 50);
