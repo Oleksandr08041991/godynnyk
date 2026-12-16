@@ -831,6 +831,11 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
 html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
 @media(max-width:600px){#sceneDock{top:5px;right:5px;padding:4px;gap:2px;max-width:calc(100vw - 10px)}#sceneDock button,#sceneDock #fireOpen{font-size:11px;padding:6px 7px;min-height:40px}#sceneDock #setBtn{width:40px;height:40px}}
 @media(max-height:440px){#sceneDock{top:4px;right:5px}}
+
+/* Slightly larger clock across layouts; existing fitClock/fitPanel keep digits within the viewport. */
+#hm { font-size: 18.5vw; }
+@media (orientation:portrait) { #hm { font-size: 26vw; } }
+@media (max-width: 700px) and (orientation:landscape) { #hm { font-size: 16.2vw; } }
 </style>
 </head>
 <body>
@@ -1882,11 +1887,16 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
     ['Comfortaa', 'Comfortaa', 'Comfortaa:wght@300;500;600;700'], ['Oswald', 'Oswald', 'Oswald:wght@300;500;600;700'],
     ['Exo 2', 'Exo 2', 'Exo+2:wght@300;500;600;700'], ['Unbounded', 'Unbounded', 'Unbounded:wght@300;500;600;700'],
     ['JetBrains Mono', 'JetBrains Mono', 'JetBrains+Mono:wght@300;500;600;700'], ['Playfair Display', 'Playfair', 'Playfair+Display:wght@500;600;700'],
-    ['Lora', 'Lora', 'Lora:wght@500;600;700'], ['Caveat', 'Caveat', 'Caveat:wght@500;600;700']
+    ['Lora', 'Lora', 'Lora:wght@500;600;700'], ['Caveat', 'Caveat', 'Caveat:wght@500;600;700'],
+    ['Roboto', 'Roboto', 'Roboto:wght@300;500;600;700'], ['Roboto Condensed', 'Roboto Condensed', 'Roboto+Condensed:wght@300;500;600;700'],
+    ['Ubuntu', 'Ubuntu', 'Ubuntu:wght@300;500;700'], ['Nunito', 'Nunito', 'Nunito:wght@300;500;600;700'],
+    ['PT Sans', 'PT Sans', 'PT+Sans:wght@400;700'], ['IBM Plex Sans', 'IBM Plex Sans', 'IBM+Plex+Sans:wght@300;500;600;700'],
+    ['IBM Plex Mono', 'IBM Plex Mono', 'IBM+Plex+Mono:wght@400;500;600;700'], ['Fira Sans', 'Fira Sans', 'Fira+Sans:wght@300;500;600;700'],
+    ['Fira Mono', 'Fira Mono', 'Fira+Mono:wght@400;500;700'], ['Noto Sans', 'Noto Sans', 'Noto+Sans:wght@300;500;600;700']
   ];
   var SYS_FONT = '-apple-system, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif';
   /* коефіцієнт тексту під шрифт: широкі менші, дрібний рукописний більший (годинник рахується окремо) */
-  var FONT_K = { 'Montserrat': 0.95, 'Comfortaa': 0.94, 'Unbounded': 0.76, 'JetBrains Mono': 0.86, 'Caveat': 1.12 };
+  var FONT_K = { 'Montserrat': 0.95, 'Comfortaa': 0.94, 'Unbounded': 0.76, 'JetBrains Mono': 0.86, 'IBM Plex Mono': 0.87, 'Fira Mono': 0.87, 'Roboto Condensed': 1.03, 'Caveat': 1.12 };
   function scaleFonts(k) {
     var old = document.getElementById('fscale');
     if (old) old.parentNode.removeChild(old);
