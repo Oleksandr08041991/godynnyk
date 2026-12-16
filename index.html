@@ -892,6 +892,26 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
 #resizeFrame.on{max-width:calc(100vw - 8px)}
 #resizeToolbar{max-width:calc(100vw - 12px);box-sizing:border-box}
 #resizeGrip{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* Consistent, touch-friendly settings surface matching the calendar sidebar. */
+#sceneDock #setBtn,#right #sceneDock #setBtn{display:-webkit-flex!important;display:flex!important;-webkit-align-items:center!important;align-items:center!important;-webkit-justify-content:center!important;justify-content:center!important;padding:0!important;margin:0!important;min-width:43px!important;width:43px!important;height:43px!important;min-height:43px!important;line-height:1!important;vertical-align:middle!important;cursor:pointer!important;-webkit-appearance:none;appearance:none}
+#sceneDock #setBtn svg,#right #sceneDock #setBtn svg{display:block!important;position:static!important;width:23px!important;height:23px!important;margin:0!important;padding:0!important;flex:0 0 23px!important;-webkit-flex:0 0 23px!important;box-sizing:border-box}
+#sceneDock #fireOpen .fireIcon{display:none!important}
+#modalWrap{background:rgba(3,9,16,.72)!important;z-index:100!important}
+#modal{background:rgba(9,13,20,.97)!important;color:#eef2f8!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:22px!important;box-shadow:0 22px 70px rgba(0,0,0,.48)!important;width: min(580px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;left:50%!important;top:12px!important;bottom:12px!important;max-height:none!important;margin-left:0!important;transform:translateX(-50%)!important;box-sizing:border-box!important;padding:0 18px 16px!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}
+.settings-header{position:-webkit-sticky;position:sticky;top:0;z-index:5;display:-webkit-flex;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 2px 13px;margin:0 0 12px;background:#090d14;border-bottom:1px solid rgba(255,255,255,.13)}
+#modal .settings-header h2{font-size:23px!important;line-height:1.2;margin:0 0 3px!important;color:#f6f8fc}
+.settings-header p{margin:0;font-size:13px;line-height:1.4;color:#aebaca}
+#settingsCloseTop{flex:0 0 43px;min-width:43px;min-height:43px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font:700 19px Arial,sans-serif;cursor:pointer}
+#modal .settings-group{background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:14px!important;margin:9px 0!important;padding:0 13px!important;overflow:visible}
+#modal .settings-group summary{display:list-item;list-style-position:inside;padding:16px 2px!important;font-size:15px!important;font-weight:750!important;color:#edf2fa!important;line-height:1.35;min-height:22px;cursor:pointer}
+#modal .settings-group[open]{padding-bottom:15px!important;background:rgba(255,255,255,.055)!important;border-color:rgba(185,205,228,.28)!important}
+#modal .settings-group[open] summary{margin-bottom:13px!important;border-bottom:1px solid rgba(255,255,255,.12)}
+#modal .opt{min-height:42px;box-sizing:border-box;border-radius:10px}
+#modal .row{gap:8px}#modal #q{min-height:44px;box-sizing:border-box}
+#modalFoot{position:-webkit-sticky;position:sticky;bottom:-16px;background:#090d14;padding:12px 0 16px;border-top:1px solid rgba(255,255,255,.12);z-index:3}
+#modalFoot #closeBtn{min-height:45px;width:100%;background:#25475f;color:#fff;border:1px solid rgba(170,206,231,.35);border-radius:12px;font-weight:700}
+@media(max-width:600px){#modal{top:4px!important;bottom:4px!important;width:calc(100vw - 8px)!important;max-width:calc(100vw - 8px)!important;padding:0 12px 12px!important;border-radius:15px!important}.settings-header{padding:13px 2px 10px}#modal .settings-group{padding:0 10px!important}#modal .settings-group summary{font-size:14px!important}}
 </style>
 </head>
 <body>
@@ -902,7 +922,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
 <div id="shade"></div>
 <div id="dim"></div>
 
-<nav id="sceneDock" aria-label="Екрани та налаштування"><button id="fireOpen" type="button" title="Камін — свайп ліворуч"><span class="fireIcon" aria-hidden="true">♨</span>Камін</button><button id="aquariumOpen" type="button">Акваріум</button><span id="setBtn" title="Налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></span></nav>
+<nav id="sceneDock" aria-label="Екрани та налаштування"><button id="fireOpen" type="button" title="Камін — свайп ліворуч">Камін</button><button id="aquariumOpen" type="button">Акваріум</button><button id="setBtn" type="button" title="Налаштування" aria-label="Відкрити налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></button></nav>
 <div id="app">
   <div id="left">
     <div id="pTop"><div id="pTimeBox"></div><div id="pWx"><div id="pMeta"></div></div></div>
@@ -975,7 +995,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
 <div id="dimmer"></div>
 <div id="modalWrap">
   <div id="modal" class="glass">
-    <h2>Налаштування</h2>
+    <div class="settings-header"><div><h2>Налаштування</h2><p>Налаштуйте вигляд і вміст екрана</p></div><button id="settingsCloseTop" type="button" aria-label="Закрити налаштування">✕</button></div>
     <details class="settings-group" open><summary>Основні налаштування</summary><label for="q">Місто</label>
     <div class="row"><input id="q" type="text" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Наприклад, Львів"><button class="btn main" id="findBtn">Знайти</button></div>
     <div id="res"></div>
@@ -2312,6 +2332,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     $('modalWrap').className = 'open';
   }
   function closeModal() { $('modalWrap').className = ''; try { $('q').blur(); } catch (e) {} }
+  $('settingsCloseTop').addEventListener('click',closeModal);
   var found = [];
   function search() {
     var q = $('q').value.replace(/^\s+|\s+$/g, '');
