@@ -887,6 +887,11 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
 #right #sceneDock #setBtn{background:rgba(255,255,255,.075)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:10px!important;min-width:43px!important;width:43px!important;height:43px!important;box-sizing:border-box}
 #right #sceneDock button:active{background:rgba(255,255,255,.18)!important}
 @media(max-width:600px){#right #sceneDock{gap:4px!important}#right #sceneDock #fireOpen,#right #sceneDock #aquariumOpen{font-size:13px!important;padding:7px 8px!important}}
+
+/* Keep resize overlay controls within viewport, prevent selection during dragging. */
+#resizeFrame.on{max-width:calc(100vw - 8px)}
+#resizeToolbar{max-width:calc(100vw - 12px);box-sizing:border-box}
+#resizeGrip{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -1869,7 +1874,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     var d = parseFloat(getComputedStyle(date).fontSize) * settings.dateScale / 100;
     date.style.fontSize = Math.round(d) + 'px';
     var width = date.parentNode.clientWidth - 8;
-    if (date.scrollWidth > width && width > 0) date.style.fontSize = Math.max(12, Math.floor(d * width / date.scrollWidth)) + 'px';
+    if (date.scrollWidth > width && width > 0) date.style.fontSize = Math.max(10, Math.floor(d * width / date.scrollWidth)) + 'px';
   }
   function fitPanel() {
     var hm = $('hm'), ss = $('ss'), clock = $('clock'), box = $('pTimeBox'), ZB = ['date', 'now', 'details', 'hourly'], i;
@@ -1899,7 +1904,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     hm.style.fontSize = ''; ss.style.fontSize = ''; ss.style.marginTop = '';
     scaleClockDate();
     var spacer = left.querySelector('.spacer');
-    setTimeout(fitBlocks, 0);
+    if (settings.clockScale === 100 && settings.dateScale === 100) setTimeout(fitBlocks, 0);
     var base = parseFloat(getComputedStyle(hm).fontSize), sBase = parseFloat(getComputedStyle(ss).fontSize);
     var ch = clock.offsetHeight, cw = clock.scrollWidth;
     /* широкий шрифт не вміщається — зменшити годинник до ширини колонки */
@@ -1911,7 +1916,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     var free = spacer.offsetHeight - 10;
     /* місця бракує (наприклад, увімкнено плеєр) — годинник трохи менший */
     var lack = app.scrollHeight - app.clientHeight;
-    if (lack > 0) { hm.style.fontSize = Math.floor(base - (lack + 4) * 1.15) + 'px'; return; }
+    if (lack > 0) { var safe=Math.max(12,Math.floor(base-(lack+4)*1.15)); hm.style.fontSize=safe+'px'; ss.style.fontSize=Math.max(8,Math.floor(sBase*safe/Math.max(base,1)))+'px'; return; }
     if (cw >= left.clientWidth - 8 || settings.clockScale !== 100) return; /* manual scale takes priority; width is capped above */
     if (!ch || !cw || free < 20) return;
     var k = Math.min((ch + free) / ch, (left.clientWidth - 6) / cw, 1.9);
@@ -2210,7 +2215,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
   function updateSize(which, value) {
     var n = parseInt(value, 10);
     settings[which] = Math.max(60, Math.min(which === 'clockScale' ? 180 : 200, isNaN(n) ? 100 : n));
-    store('hc_settings', settings); syncOpts(); fitClock();
+    store('hc_settings', settings); syncOpts(); fitClockNow();
   }
   $('clockScale').addEventListener('input', function(){ updateSize('clockScale', this.value); });
   $('dateScale').addEventListener('input', function(){ updateSize('dateScale', this.value); });
@@ -2231,11 +2236,11 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
       $('resizeLabel').textContent=(active==='clock'?'Годинник':'Дата')+' · '+value()+'%';
     }
     function show(id){
-      if($('modalWrap').className==='open'||$('mWrap').className==='open')return;
+      if(($('modalWrap')&&$('modalWrap').className==='open')||($('mWrap')&&$('mWrap').className==='open'))return;
       active=id;frame.className='on';draw();
     }
     function hide(){active=null;drag=null;frame.className='';}
-    function set(n){if(!active)return;updateSize(key(),Math.round(n/5)*5);draw();}
+    function set(n){if(!active)return;var v=Math.round(n/5)*5;if(v===value())return;updateSize(key(),v);draw();}
     function point(e){var t=(e.touches&&e.touches[0])||(e.changedTouches&&e.changedTouches[0])||e;return {x:t.clientX,y:t.clientY};}
     function cancelPress(){if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}}
     ['clock','date'].forEach(function(id){
@@ -2268,11 +2273,11 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
     var grip=$('resizeGrip');
     function start(e){if(!active)return;var p=point(e);drag={y:p.y,x:p.x,base:value()};e.preventDefault();e.stopPropagation();}
     function move(e){if(!drag||!active)return;var p=point(e);var delta=(p.x-drag.x)+(p.y-drag.y);set(drag.base+delta*.55);if(e.cancelable)e.preventDefault();}
-    function stop(){drag=null;}
+    function stop(){if(drag){drag=null;draw();}}
     grip.addEventListener('touchstart',start,{passive:false});grip.addEventListener('mousedown',start);
     document.addEventListener('touchmove',move,{passive:false});document.addEventListener('mousemove',move);
     document.addEventListener('touchend',stop);document.addEventListener('touchcancel',stop);document.addEventListener('mouseup',stop);
-    window.addEventListener('resize',function(){if(active)draw();});
+    window.addEventListener('resize',function(){if(active){fitClockNow();draw();}});
     document.addEventListener('keydown',function(e){if(e.keyCode===27)hide();});
     document.addEventListener('click',function(e){if(active&&!frame.contains(e.target)&&e.target!==$(active)&&!$(active).contains(e.target))hide();});
   })();
