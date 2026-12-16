@@ -859,6 +859,15 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
 .size-controls input[type=range] {display:block;width:100%;height:32px;accent-color:#ff9259}
 .size-controls button {margin:10px 0;padding:10px 14px;border:1px solid rgba(255,255,255,.3);border-radius:9px;background:rgba(255,255,255,.12);color:inherit;font:inherit;cursor:pointer}
 .size-controls small {display:block;line-height:1.45;opacity:.75}
+
+/* Direct touch resizing of time/date; hidden until long press. */
+#resizeFrame{display:none;position:fixed;z-index:110;box-sizing:border-box;border:2px dashed #8ed9ff;border-radius:12px;pointer-events:none;background:rgba(29,116,167,.07)}
+#resizeFrame.on{display:block}
+#resizeToolbar{position:absolute;left:0;top:-51px;display:-webkit-flex;display:flex;align-items:center;gap:5px;pointer-events:auto;background:rgba(7,24,39,.96);border:1px solid rgba(157,221,255,.55);border-radius:12px;padding:5px;color:#fff;white-space:nowrap;font:600 12px Arial,sans-serif}
+#resizeToolbar button{min-width:35px;min-height:34px;border:0;border-radius:8px;background:#234d69;color:#fff;font:700 15px Arial,sans-serif}
+#resizeToolbar #resizeDone{font-size:12px;padding:0 9px}
+#resizeGrip{position:absolute;right:-15px;bottom:-15px;width:43px;height:43px;line-height:41px;text-align:center;border-radius:12px;background:#1676a7;border:2px solid #fff;color:#fff;font:700 27px Arial,sans-serif;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;cursor:nwse-resize;box-shadow:0 3px 14px rgba(0,0,0,.4)}
+@media(max-width:600px){#resizeToolbar{top:-46px;gap:3px;padding:3px;font-size:11px}#resizeToolbar button{min-width:34px;min-height:36px}}
 </style>
 </head>
 <body>
@@ -2173,6 +2182,51 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
   $('clockScale').addEventListener('input', function(){ updateSize('clockScale', this.value); });
   $('dateScale').addEventListener('input', function(){ updateSize('dateScale', this.value); });
   $('sizeReset').addEventListener('click', function(){ settings.clockScale=100; settings.dateScale=100; store('hc_settings', settings); syncOpts(); fitClock(); });
+  /* Touch-first direct resizing. Long-press time/date, then drag the corner handle. */
+  (function(){
+    var active=null, pressTimer=null, pressX=0, pressY=0, drag=null;
+    var frame=document.createElement('div'); frame.id='resizeFrame';
+    frame.innerHTML='<div id="resizeToolbar"><button id="resizeMinus" type="button" aria-label="Зменшити">−</button><span id="resizeLabel">Розмір</span><button id="resizePlus" type="button" aria-label="Збільшити">+</button><button id="resizeDone" type="button">Готово</button></div><div id="resizeGrip" role="button" aria-label="Потягніть, щоб змінити розмір">↘</div>';
+    document.body.appendChild(frame);
+    function key(){return active==='clock'?'clockScale':'dateScale';}
+    function value(){return settings[key()];}
+    function draw(){
+      if(!active)return;
+      var el=$(active), r=el.getBoundingClientRect();
+      frame.style.left=Math.max(2,r.left-5)+'px';frame.style.top=Math.max(2,r.top-5)+'px';
+      frame.style.width=Math.max(40,r.width+10)+'px';frame.style.height=Math.max(35,r.height+10)+'px';
+      $('resizeLabel').textContent=(active==='clock'?'Годинник':'Дата')+' · '+value()+'%';
+    }
+    function show(id){
+      if($('modalWrap').className==='open'||$('mWrap').className==='open')return;
+      active=id;frame.className='on';draw();
+    }
+    function hide(){active=null;drag=null;frame.className='';}
+    function set(n){if(!active)return;updateSize(key(),Math.round(n/5)*5);draw();}
+    function point(e){var t=(e.touches&&e.touches[0])||(e.changedTouches&&e.changedTouches[0])||e;return {x:t.clientX,y:t.clientY};}
+    function cancelPress(){if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}}
+    ['clock','date'].forEach(function(id){
+      var el=$(id);
+      el.addEventListener('touchstart',function(e){if(e.touches.length!==1)return;cancelPress();var p=point(e);pressX=p.x;pressY=p.y;pressTimer=setTimeout(function(){pressTimer=null;show(id);},550);},{passive:true});
+      el.addEventListener('touchmove',function(e){var p=point(e);if(Math.abs(p.x-pressX)>12||Math.abs(p.y-pressY)>12)cancelPress();},{passive:true});
+      el.addEventListener('touchend',cancelPress);el.addEventListener('touchcancel',cancelPress);
+      el.addEventListener('dblclick',function(e){e.preventDefault();show(id);});
+      el.addEventListener('contextmenu',function(e){e.preventDefault();show(id);});
+    });
+    $('resizeMinus').addEventListener('click',function(){set(value()-5);});
+    $('resizePlus').addEventListener('click',function(){set(value()+5);});
+    $('resizeDone').addEventListener('click',hide);
+    var grip=$('resizeGrip');
+    function start(e){if(!active)return;var p=point(e);drag={y:p.y,x:p.x,base:value()};e.preventDefault();e.stopPropagation();}
+    function move(e){if(!drag||!active)return;var p=point(e);var delta=(p.x-drag.x)+(p.y-drag.y);set(drag.base+delta*.55);if(e.cancelable)e.preventDefault();}
+    function stop(){drag=null;}
+    grip.addEventListener('touchstart',start,{passive:false});grip.addEventListener('mousedown',start);
+    document.addEventListener('touchmove',move,{passive:false});document.addEventListener('mousemove',move);
+    document.addEventListener('touchend',stop);document.addEventListener('touchcancel',stop);document.addEventListener('mouseup',stop);
+    window.addEventListener('resize',function(){if(active)draw();});
+    document.addEventListener('keydown',function(e){if(e.keyCode===27)hide();});
+    document.addEventListener('click',function(e){if(active&&!frame.contains(e.target)&&e.target!==$(active)&&!$(active).contains(e.target))hide();});
+  })();
   function previewFonts() {
     if (document.getElementById('gfontAll')) return;
     var fam = [], i;
