@@ -982,8 +982,6 @@ html[data-lay=panel] #plVisualGroup{-webkit-order:4;order:4;margin:0 6px 0 16px}
 #plViz canvas{position:absolute;top:0;left:0;display:block;width:100%;height:100%;pointer-events:none}
 #plVizMode{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;pointer-events:none}
 #plViz[data-signal=auto] #plVizMode{width:auto;height:auto;clip:auto;left:4px;bottom:5px;max-width:calc(100% - 8px);font-size:9px;opacity:.85;white-space:normal;text-align:left;background:rgba(10,15,24,.72);border-radius:4px;padding:2px 4px;bottom:3px}
-#plAudioLink{display:none;-webkit-flex:0 0 auto;flex:0 0 auto;max-width:94px;min-width:0;min-height:36px;margin:0 0 0 5px;padding:5px 7px;border:1px solid rgba(255,255,255,.32);border-radius:9px;background:rgba(255,255,255,.06);color:inherit;font:600 11px/1.2 Arial,sans-serif;white-space:normal;cursor:pointer}
-#plAudioLink.on{display:block}.h-viz #plAudioLink{display:none!important}
 #plViz[data-signal=off] #plVizMode{width:auto;height:auto;clip:auto;left:0;right:0;top:50%;transform:translateY(-50%);-webkit-transform:translateY(-50%);font-size:12px;font-weight:600;opacity:.60;white-space:normal;text-align:center;padding:0 4px}
 #plViz:focus-visible{outline:2px solid #87dfd4;outline-offset:-2px}
 .h-viz #plViz{display:none!important}
@@ -1033,7 +1031,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     <div id="sub">&nbsp;</div>
     <div class="spacer"></div>
     <div id="pl" class="glass">
-      <div id="plVisualGroup"><div id="plInfo"><div id="plName"></div><div id="npBox"><span id="npText"></span></div></div><button id="plViz" type="button" title="Змінити візуалізацію" aria-label="Змінити візуалізацію"><canvas id="plVizCanvas" width="120" height="48" aria-hidden="true"></canvas><span id="plVizMode">Кольоровий спектр</span></button><button id="plAudioLink" type="button" title="Підключити звук цієї вкладки браузера">Синхронізувати зі звуком</button></div>
+      <div id="plVisualGroup"><div id="plInfo"><div id="plName"></div><div id="npBox"><span id="npText"></span></div></div><button id="plViz" type="button" title="Змінити візуалізацію" aria-label="Змінити візуалізацію"><canvas id="plVizCanvas" width="120" height="48" aria-hidden="true"></canvas><span id="plVizMode">Кольоровий спектр</span></button></div>
       <div class="pb" id="plPrev"><svg viewBox="0 0 24 24"><path d="M6 5v14" class="ln"/><path d="M19 5L9 12l10 7z"/></svg></div>
       <div class="pb big" id="plPlay"><svg viewBox="0 0 24 24" id="plPlayIc"></svg></div>
       <div class="pb" id="plNext"><svg viewBox="0 0 24 24"><path d="M18 5v14" class="ln"/><path d="M5 5l10 7-10 7z"/></svg></div>
@@ -2646,44 +2644,33 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 
   /* The graph receives the very same decoded stream as the speakers. If CORS or Web Audio fails, use native audio and never fabricate the spectrum. */
   (function initRadioVisualization(){
-    var btn=$('plViz'), canvas=$('plVizCanvas'), label=$('plVizMode'), link=$('plAudioLink'), g=canvas.getContext('2d');
+    var btn=$('plViz'), canvas=$('plVizCanvas'), label=$('plVizMode'), g=canvas.getContext('2d');
     if(!g)return;
     var names=['Кольоровий спектр','Білий спектр','Хвиля','VU-метр','Вимкнено','Дзеркальний спектр','Неонова хвиля','Басовий імпульс','Піковий спектр'], order=[0,1,2,3,5,6,7,8,4], mode=Number(settings.vizMode);
     if(settings.vizModeVersion!==2){if(mode===1||mode===2)mode++;settings.vizMode=mode>=0&&mode<4?mode:0;settings.vizModeVersion=2;store('hc_settings',settings);}
     if(!(mode>=0&&mode<names.length&&mode%1===0))mode=0;
     var ac=null, analyser=null, input=null, stream=null, freq=null, wave=null, attempted=false, frame=0, last=0, actual=false;
-    var AC=window.AudioContext||window.webkitAudioContext, graphAnalyser=null, graphSource=null, tabStream=null, tabInput=null, tabAnalyser=null, tabPending=false, zeroSince=0, peaks=[], lowSmooth=0;
+    var AC=window.AudioContext||window.webkitAudioContext, graphAnalyser=null, graphSource=null, zeroSince=0, peaks=[], lowSmooth=0;
     function enabled(){return !(settings.hide&&settings.hide.viz);}
     function active(){return mode!==4&&enabled()&&!!media.radio&&!media.paused&&!aud.paused&&!document.hidden&&['fire','aquarium'].indexOf(document.documentElement.getAttribute('data-screen'))<0&&btn.offsetWidth>0;}
     function release(){if(input){try{input.disconnect();}catch(e){}} if(analyser){try{analyser.disconnect();}catch(e){}} if(stream){try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){}} input=analyser=stream=freq=wave=null;attempted=false;actual=false;}
     function unlock(){if(!enabled()||!AC)return;try{if(!ac)ac=new AC();if(ac.state==='suspended'||ac.state==='interrupted'){var p=ac.resume();if(p&&p.catch)p.catch(function(){});}}catch(e){}}
     radioGraphReady=function(){return ac&&ac.state==='running';};
     function configure(a){a.fftSize=1024;a.smoothingTimeConstant=.70;a.minDecibels=-90;a.maxDecibels=-20;return a;}
-    radioGraph=function(){if(!enabled()||!AC)return false;unlock();if(!ac||ac.state==='closed')return false;
+    radioGraph=function(){if(mode===4||!enabled()||!AC)return false;unlock();if(!ac||ac.state==='closed')return false;
       if(!graphAnalyser){try{graphSource=ac.createMediaElementSource(graphAud);graphAnalyser=configure(ac.createAnalyser());graphSource.connect(graphAnalyser);graphAnalyser.connect(ac.destination);}catch(e){graphAnalyser=null;return false;}}
       return true;
     };
-    function canShare(){return !!(AC&&navigator.mediaDevices&&navigator.mediaDevices.getDisplayMedia);}
-    function stopTab(){if(tabInput){try{tabInput.disconnect();}catch(e){}}if(tabAnalyser){try{tabAnalyser.disconnect();}catch(e){}}var old=tabStream;tabStream=tabInput=tabAnalyser=null;if(old){old.getTracks().forEach(function(t){t.stop();});}zeroSince=0;}
-    function shareAudio(e){e.stopPropagation();if(tabStream){stopTab();refresh();return;}if(tabPending||!canShare())return;unlock();if(!ac)return;tabPending=true;link.textContent='Оберіть вкладку…';link.title='Оберіть саме цю вкладку та дозвольте передавання її звуку.';
-      var request;try{request=navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser'},audio:{suppressLocalAudioPlayback:false},preferCurrentTab:true,selfBrowserSurface:'include',systemAudio:'exclude',surfaceSwitching:'exclude'});}catch(err){tabPending=false;link.textContent='Синхронізувати зі звуком';return;}
-      request.then(function(s){tabPending=false;link.textContent='Синхронізувати зі звуком';var audioTracks=s.getAudioTracks(),videoTracks=s.getVideoTracks(),surface=videoTracks[0]&&videoTracks[0].getSettings?videoTracks[0].getSettings().displaySurface:null;
-        if(!audioTracks.length||(surface&&surface!=='browser')||mode===4||!enabled()||!media.radio){s.getTracks().forEach(function(t){t.stop();});link.title='Оберіть вкладку Годинник і увімкніть передавання її звуку.';return;}
-        try{tabStream=s;tabInput=ac.createMediaStreamSource(s);tabAnalyser=configure(ac.createAnalyser());tabInput.connect(tabAnalyser);s.getTracks().forEach(function(t){t.addEventListener('ended',function(){if(tabStream===s){stopTab();refresh();}});});zeroSince=0;refresh();}catch(err){stopTab();}
-      },function(){tabPending=false;link.textContent='Синхронізувати зі звуком';link.title='Для спектра виберіть поточну вкладку з її звуком.';});
-    }
-    link.addEventListener('click',shareAudio);link.addEventListener('touchstart',function(e){e.stopPropagation();},{passive:true});
-    window.addEventListener('pagehide',stopTab);
     function attach(){var cap=aud.captureStream||aud.mozCaptureStream;if(aud===graphAud||attempted||!ac||!cap||!active()||aud.readyState<2)return;attempted=true;try{
       stream=cap.call(aud);if(!stream.getAudioTracks().length){release();attempted=true;return;}
       input=ac.createMediaStreamSource(stream);analyser=configure(ac.createAnalyser());
       input.connect(analyser);freq=new Uint8Array(analyser.frequencyBinCount);wave=new Uint8Array(analyser.fftSize);
     }catch(e){release();attempted=true;}}
-    function caption(real,playing){var visible=mode!==4&&playing&&canShare()&&(!real||tabStream||tabPending),cl=visible?'on':'',linkText=tabStream?'Відключити синхронізацію':'Синхронізувати зі звуком';if(link.className!==cl)link.className=cl;if(!tabPending&&link.textContent!==linkText)link.textContent=linkText;if(mode===4){label.textContent='Увімкнути спектр';btn.title='Візуалізацію вимкнено — натисніть, щоб увімкнути';btn.setAttribute('aria-label',btn.title);btn.setAttribute('data-signal','off');return;}var value=names[mode]+(playing?(real?' · наживо':' · автоанімація'):'');if(label.textContent!==value)label.textContent=value;btn.title=names[mode]+' — натисніть для зміни. '+(playing?(real?'Аналіз реального звуку.':'Автоанімація: для реального ритму натисніть «Синхронізувати зі звуком», виберіть вкладку Годинник та ввімкніть передавання звуку вкладки.'):'Радіо не грає.');btn.setAttribute('aria-label',btn.title);btn.setAttribute('data-signal',playing?(real?'live':'auto'):'idle');}
+    function caption(real,playing){if(mode===4){label.textContent='Увімкнути спектр';btn.title='Візуалізацію вимкнено — натисніть, щоб увімкнути';btn.setAttribute('aria-label',btn.title);btn.setAttribute('data-signal','off');return;}var value=names[mode]+(playing?(real?' · наживо':' · автоанімація'):'');if(label.textContent!==value)label.textContent=value;btn.title=names[mode]+' — натисніть для зміни. '+(playing?(real?'Аналіз реального звуку.':'Автоанімація: потік не надає доступу до аудіоаналізу. Додаткові дозволи не потрібні.'):'Радіо не грає.');btn.setAttribute('aria-label',btn.title);btn.setAttribute('data-signal',playing?(real?'live':'auto'):'idle');}
     function draw(t,playing){var w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;var d=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
       if(mode===4){caption(false,false);return;}
-      var n=Math.max(12,Math.min(112,Math.floor(w/6))),v=[],i,phase=t/1000,a=tabAnalyser||(aud===graphAud?graphAnalyser:analyser),real=!!(playing&&a&&ac&&ac.state==='running');
-      if(real){if(!freq||freq.length!==a.frequencyBinCount){freq=new Uint8Array(a.frequencyBinCount);wave=new Uint8Array(a.fftSize);}a.getByteFrequencyData(freq);a.getByteTimeDomainData(wave);var max=0;for(i=0;i<freq.length;i++)max=Math.max(max,freq[i]);if(max>3){zeroSince=0;}else{if(!zeroSince)zeroSince=Date.now();if(Date.now()-zeroSince>2200)real=false;}}else zeroSince=0;
+      var n=Math.max(12,Math.min(112,Math.floor(w/6))),v=[],i,phase=t/1000,a=(aud===graphAud?graphAnalyser:analyser),real=!!(playing&&aud.readyState>=2&&a&&ac&&ac.state==='running');
+      if(real){if(!freq||freq.length!==a.frequencyBinCount){freq=new Uint8Array(a.frequencyBinCount);wave=new Uint8Array(a.fftSize);}a.getByteFrequencyData(freq);a.getByteTimeDomainData(wave);var max=0;for(i=0;i<freq.length;i++)max=Math.max(max,freq[i]);if(max>3){zeroSince=0;}else{real=false;}}else zeroSince=0;
       for(i=0;i<n;i++){var val=0;if(real){var hz1=45*Math.pow(16000/45,i/n),hz2=45*Math.pow(16000/45,(i+1)/n),lo=Math.max(1,Math.min(freq.length-1,Math.floor(hz1*a.fftSize/ac.sampleRate))),hi=Math.max(lo+1,Math.min(freq.length,Math.ceil(hz2*a.fftSize/ac.sampleRate)));for(var j=lo;j<hi;j++)val=Math.max(val,freq[j]/255);}else if(playing){var pulse=.5+.5*Math.sin(phase*6.6+i*.37);val=Math.max(.035,Math.min(1,.30+.25*Math.sin(phase*5.3+i*.83)+.19*Math.sin(phase*9.2-i*.57)+.21*pulse));}v.push(val);}
       if(mode===0||mode===1){var bw=w/n,gap=Math.min(2.5,bw*.34);for(i=0;i<n;i++){var bh=Math.max(1,v[i]*(h-1));g.fillStyle=mode===1?'#ffffff':'hsl('+Math.round(190-165*i/Math.max(1,n-1))+',86%,64%)';g.globalAlpha=playing ? .88+.12*v[i] : .22;g.fillRect(i*bw+gap/2,h-bh,Math.max(1,bw-gap),bh);}g.globalAlpha=1;}
       else if(mode===2){g.strokeStyle='#45636b';g.lineWidth=1;g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.strokeStyle='#76e7db';g.lineWidth=1.6;g.beginPath();for(i=0;i<=64;i++){var a=real?(wave[Math.min(wave.length-1,Math.floor(i*wave.length/65))]-128)/128:(playing?.43*Math.sin(i*.43-phase*6)*Math.sin(i*.11+phase*1.4)+.16*Math.sin(i*.94+phase*4):0);var y=h*.5+a*h*.48;if(!i)g.moveTo(0,y);else g.lineTo(w*i/64,y);}g.stroke();}
@@ -2695,7 +2682,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       caption(real,playing);actual=real;
     }
     function loop(t){frame=0;if(!active()){draw(t,false);release();return;}attach();if(t-last>=40){draw(t,true);last=t;}frame=requestAnimationFrame(loop);}
-    function refresh(){if((mode===4||!enabled()||!media.radio)&&tabStream)stopTab();if(active()){if(!frame)frame=requestAnimationFrame(loop);}else{if(frame)cancelAnimationFrame(frame);frame=0;release();draw(Date.now(),false);}}
+    function refresh(){if(active()){if(!frame)frame=requestAnimationFrame(loop);}else{if(frame)cancelAnimationFrame(frame);frame=0;release();draw(Date.now(),false);}}
     btn.addEventListener('click',function(e){e.stopPropagation();mode=order[(order.indexOf(mode)+1)%order.length];zeroSince=0;peaks=[];lowSmooth=0;settings.vizMode=mode;store('hc_settings',settings);unlock();refresh();draw(performance.now ? performance.now():Date.now(),active());});
     btn.addEventListener('touchstart',function(e){e.stopPropagation();},{passive:true});btn.addEventListener('dblclick',function(e){e.stopPropagation();});
     document.addEventListener('click',function(){unlock();refresh();},true);
