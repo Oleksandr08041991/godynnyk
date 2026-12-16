@@ -778,6 +778,33 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
   #mWrap #mClose { min-width: 86px; padding: 0 8px; }
   #mWrap .mItem { width: 98%; }
 }
+
+/* Separate silent fireplace screen. H.264 MP4 is loaded only when opened. */
+#fireOpen { -webkit-appearance:none; appearance:none; font:inherit; font-size:15px; font-weight:700; color:#fff; background:#543421; border:1px solid #a36a44; padding:0 12px; height:40px; border-radius:12px; margin-left:8px; white-space:nowrap; cursor:pointer; -webkit-flex:0 0 auto; flex:0 0 auto; }
+#fireOpen:active { background:#875132; }
+#fireOpen .fireIcon { color:#ffd3a1; margin-right:4px; }
+#pMeta { -webkit-flex-wrap:wrap; flex-wrap:wrap; }
+html[data-lay=panel] #fireOpen { height:36px; font-size:14px; padding:0 9px; }
+html[data-screen=fire] #app { visibility:hidden; }
+html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
+#fireplace { display:none; position:fixed; top:0; left:0; right:0; bottom:0; z-index:30; background:#160b06; overflow:hidden; color:#fff; }
+#fireplace.on { display:block; }
+#fireVideo { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:center center; pointer-events:none; }
+#fireNav { position:absolute; top:16px; left:16px; right:16px; display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; opacity:1; -webkit-transition:opacity .35s; transition:opacity .35s; }
+#fireNav.quiet { opacity:0; pointer-events:none; visibility:hidden; }
+#fireNav button, #fireRetry { -webkit-appearance:none; appearance:none; min-height:46px; border:1px solid #a17c5b; border-radius:12px; padding:10px 15px; background:#241a15; color:#fff4e5; font:inherit; font-size:16px; font-weight:700; cursor:pointer; }
+#fireNav button:active, #fireRetry:active { background:#71472d; }
+#fireRadioLabel { max-width:46vw; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; border-radius:12px; padding:10px 14px; color:#fff4e5; background:#241a15; font-size:15px; font-weight:600; }
+#fireRadioLabel:empty { display:none; }
+#fireNotice { display:none; position:absolute; left:50%; top:50%; width:90%; max-width:380px; -webkit-transform:translate(-50%,-50%); transform:translate(-50%,-50%); padding:20px; border-radius:14px; background:#241a15; text-align:center; line-height:1.5; border:1px solid #a17c5b; }
+#fireNotice.on { display:block; }
+#fireRetry { margin-top:12px; }
+@media(max-width:540px) {
+ #fireOpen { padding:0 9px; height:40px; }
+ #fireNav { top:10px; left:10px; right:10px; }
+ #fireNav button { font-size:14px; padding:10px; }
+ #fireRadioLabel { max-width:35vw; font-size:12px; padding:8px; }
+}
 </style>
 </head>
 <body>
@@ -795,7 +822,7 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
     <div id="pChips"><div class="pc glass" id="pcHum"></div><div class="pc glass" id="pcAir"></div><div class="pc glass" id="pcFx" style="display:none"></div></div>
     <div id="top">
       <div id="place"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="placeName">Київ</span></div>
-      <div id="topR"><span id="mBtn"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg>Радіо</span><span id="fxr"></span><span id="upd"></span><span id="setBtn" title="Налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></span></div>
+      <div id="topR"><span id="mBtn"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg>Радіо</span><span id="fxr"></span><span id="upd"></span><button id="fireOpen" type="button" title="Камін — свайп ліворуч"><span class="fireIcon" aria-hidden="true">♨</span>Камін</button><span id="setBtn" title="Налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></span></div>
     </div>
     <div id="clock"><span id="hm">--:--</span><span id="ss">--</span></div>
     <div id="date">&nbsp;</div>
@@ -830,6 +857,11 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
 
 <div id="fx"></div>
 <div id="flash"></div>
+<section id="fireplace" aria-label="Камін" aria-hidden="true">
+  <video id="fireVideo" preload="none" muted loop playsinline webkit-playsinline aria-label="Вогонь у каміні"></video>
+  <div id="fireNav"><button id="fireBack" type="button">‹ Годинник</button><span id="fireRadioLabel"></span><button id="fireRadio" type="button">Радіо</button></div>
+  <div id="fireNotice" role="status"><div id="fireMessage">Відео не запустилося.</div><button id="fireRetry" type="button">Повторити</button></div>
+</section>
 <div id="night"><div id="nTime"></div><div id="nInfo"></div><div id="nHint">торкніться, щоб показати все</div></div>
 
 <div id="mWrap"><div id="mBox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -878,7 +910,7 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
     <label style="margin-top:16px">Шпалери</label>
     <div id="bgCats"></div>
     <div class="dimRow" style="margin-top:14px"><span class="lbl">☀ Яскравість екрана</span><span class="dbtn" data-dim="-1">−</span><span class="dval"></span><span class="dbtn" data-dim="1">+</span></div>
-    </details><div id="credits">Погода і повітря — Open-Meteo.com · Курс — НБУ · Фото — Unsplash.<br>«Авто» підбирає фото за погодою; «Мінімалізм» — прості векторні фони різних тонів; «Градієнти» — кольорові фото-градієнти з Unsplash. «Закріпити» зупиняє зміну шпалер.<br>Торкніться порожнього місця на екрані, щоб змінити фото.</div>
+    </details><div id="credits">Погода і повітря — Open-Meteo.com · Курс — НБУ · Фото — Unsplash.<br>Відео каміна — <a href="https://mixkit.co/free-stock-video/wood-burning-in-a-fireplace-1242/" target="_blank" rel="noopener noreferrer" style="color:inherit">Mixkit, kovalrk</a> (Free License).<br>«Авто» підбирає фото за погодою; «Мінімалізм» — прості векторні фони різних тонів; «Градієнти» — кольорові фото-градієнти з Unsplash. «Закріпити» зупиняє зміну шпалер.<br>Торкніться порожнього місця на екрані, щоб змінити фото.</div>
     <div id="modalFoot"><button class="btn" id="closeBtn">Готово</button></div>
   </div>
 </div>
@@ -1221,6 +1253,7 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
     $('night').className = cls;
     clearTimeout(nightHideTimer);
     if (on) {
+      fireClose();
       renderNightInfo(now);
       /* після затемнення ховаємо фото й анімацію — iPad відпочиває */
       nightHideTimer = setTimeout(function () {
@@ -1702,13 +1735,13 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
     if (panel) {
       put($('pTimeBox'), ['clock', 'date']);
       $('pWx').insertBefore($('now'), $('pMeta'));
-      put($('pMeta'), ['place', 'upd', 'setBtn']);
+      put($('pMeta'), ['place', 'upd', 'fireOpen', 'setBtn']);
       put(L, ['pTop', 'pChart', 'pChips', 'pl', 'top', 'sub', 'details', 'hourly']); L.appendChild(sp);
       put($('pSideA'), ['pHol', 'daily']);
       put(R, ['pSideA', 'cal']);
     } else {
       $('top').insertBefore($('place'), $('topR'));
-      put($('topR'), ['mBtn', 'fxr', 'upd', 'setBtn']);
+      put($('topR'), ['mBtn', 'fxr', 'upd', 'fireOpen', 'setBtn']);
       put(L, ['top', 'clock', 'date', 'sub']); L.appendChild(sp);
       put(L, ['pl', 'now', 'details', 'hourly', 'pTop', 'pChart', 'pChips']);
       put(R, ['cal', 'daily', 'pSideA']);
@@ -2273,6 +2306,7 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
     $('rpName').textContent = media.radio ? media.radio.name : 'Радіо не грає';
     $('rpStatus').textContent = media.radio ? (media.state || (media.paused ? 'Пауза' : 'Підключення…')) : 'Оберіть станцію';
     $('rpPlay').textContent = media.radio && !media.paused ? 'Ⅱ' : '▸';
+    $('fireRadioLabel').textContent = media.radio ? (media.paused ? 'Ⅱ ' : '♪ ') + media.radio.name : '';
   }
   function mRender() {
     var list = CH[media.tab] || CH.p, h = '', i, x, count = 0, catalog = media.tab === 'p';
@@ -2306,8 +2340,8 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
     $('mNote').innerHTML = esc(NOTES[media.tab]) + (catalog ? ' <a href="https://radioplayer.ua/play/" target="_blank" rel="noopener noreferrer">RadioPlayer ↗</a>' : '') + '<br>' + (chk.running ? 'Перевіряю потоки… ' + chk.running : 'Перевірка: ' + (chk.at ? new Date(chk.at).toLocaleDateString('uk-UA') : 'ще ні') + '<span id="mCheck">перевірити зараз</span>');
     rpRenderStatus();
   }
-  function mOpen() { $('mWrap').className = 'open'; mRender(); }
-  function mClose() { $('mWrap').className = ''; }
+  function mOpen() { $('mWrap').className = 'open'; if (fireActive()) firePauseVideo(); mRender(); }
+  function mClose() { $('mWrap').className = ''; if (fireActive()) { fireReveal(); fireStartVideo(); } }
   function mBtn() {
     $('mBtn').className = media.radio ? 'play' : '';
     $('mBtn').innerHTML = '<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg>' + (media.radio ? 'Грає · меню' : 'Радіо');
@@ -2560,6 +2594,113 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
   $('rpSearch').addEventListener('input', function () { mRender(); $('mList').scrollTop = 0; });
   $('rpSearch').addEventListener('search', function () { mRender(); $('mList').scrollTop = 0; });
   /* дотик уночі — показати все на 1 хвилину */
+
+  /* Screen navigation never stops, replaces or reloads the radio audio element. */
+  var fireVid = $('fireVideo'), fireNavTimer = null, fireTouch = null, fireGuardUntil = 0;
+  var fireLoaded = false, firePriority = false;
+  function fireActive() { return $('fireplace').className === 'on'; }
+  function fireReveal() {
+    clearTimeout(fireNavTimer);
+    $('fireNav').className = '';
+    fireNavTimer = setTimeout(function () { if (fireActive() && $('fireNotice').className !== 'on') $('fireNav').className = 'quiet'; }, 4500);
+  }
+  function fireNotice(text) {
+    $('fireMessage').textContent = text;
+    $('fireNotice').className = 'on';
+    fireReveal();
+  }
+  function firePauseVideo() {
+    fireGuardUntil = 0;
+    try { fireVid.pause(); } catch (e) {}
+  }
+  function fireStartVideo() {
+    if (!fireActive() || document.hidden || $('mWrap').className === 'open' || firePriority) return;
+    fireVid.muted = true;
+    fireVid.defaultMuted = true;
+    fireGuardUntil = media.radio && !media.paused && !aud.paused ? Date.now() + 2500 : 0;
+    if (!fireLoaded) {
+      fireVid.poster = 'assets/fireplace.jpg';
+      fireVid.src = 'assets/fireplace.mp4';
+      fireLoaded = true;
+    }
+    $('fireNotice').className = '';
+    try {
+      var promise = fireVid.play();
+      if (promise && promise.catch) promise.catch(function (err) {
+        if (fireActive() && $('mWrap').className !== 'open' && !document.hidden && (!err || err.name !== 'AbortError')) fireNotice('Торкніться, щоб запустити камін.');
+      });
+    } catch (e) { fireNotice('Торкніться, щоб запустити камін.'); }
+  }
+  function fireOpen() {
+    if (fireActive() || $('night').className === 'on' || $('modalWrap').className === 'open' || $('mWrap').className === 'open') return;
+    firePriority = false;
+    document.documentElement.setAttribute('data-screen', 'fire');
+    $('fireplace').className = 'on';
+    $('fireplace').setAttribute('aria-hidden', 'false');
+    rpRenderStatus();
+    fireReveal();
+    fireStartVideo();
+  }
+  function fireClose() {
+    if (!fireActive()) return;
+    firePauseVideo();
+    clearTimeout(fireNavTimer);
+    $('fireplace').className = '';
+    $('fireplace').setAttribute('aria-hidden', 'true');
+    document.documentElement.removeAttribute('data-screen');
+    $('fireNotice').className = '';
+    firePriority = false;
+  }
+  /* Some older iOS versions can interrupt media when a second player starts.
+     Prefer the existing radio: stop the silent video and restore audio if needed. */
+  aud.addEventListener('pause', function () {
+    if (!fireActive() || Date.now() > fireGuardUntil || !media.radio || media.paused) return;
+    firePriority = true;
+    firePauseVideo();
+    fireNotice('Для цієї версії браузера збережено пріоритет радіо.');
+    try { var p = aud.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  });
+  fireVid.addEventListener('playing', function () { if (fireActive() && !firePriority) { $('fireNotice').className = ''; fireReveal(); } });
+  fireVid.addEventListener('error', function () { if (fireActive()) { fireLoaded = false; fireNotice('Відео каміна не завантажилося.'); } });
+  $('fireOpen').addEventListener('click', function(e) { e.stopPropagation(); fireOpen(); });
+  $('fireBack').addEventListener('click', function(e) { e.stopPropagation(); fireClose(); });
+  $('fireRadio').addEventListener('click', function(e) { e.stopPropagation(); mOpen(); });
+  $('fireRetry').addEventListener('click', function(e) { e.stopPropagation(); firePriority = false; fireStartVideo(); });
+  $('fireplace').addEventListener('click', fireReveal);
+  function fireGestureBlocked(el) {
+    while (el && el !== document) {
+      if (/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(el.tagName || '') || /^(mWrap|modalWrap|pl|cal|topR|pMeta)$/.test(el.id || '')) return true;
+      el = el.parentNode;
+    }
+    return false;
+  }
+  document.addEventListener('touchstart', function(e) {
+    fireTouch = null;
+    if (e.touches.length !== 1 || fireGestureBlocked(e.target) || $('night').className === 'on' || $('mWrap').className === 'open' || $('modalWrap').className === 'open') return;
+    var t = e.touches[0];
+    fireTouch = {x:t.clientX,y:t.clientY,time:Date.now()};
+  }, {passive:true});
+  document.addEventListener('touchend', function(e) {
+    if (!fireTouch || !e.changedTouches.length) return;
+    var t=e.changedTouches[0], dx=t.clientX-fireTouch.x, dy=t.clientY-fireTouch.y, elapsed=Date.now()-fireTouch.time;
+    fireTouch=null;
+    if (elapsed>1000 || Math.abs(dx)<65 || Math.abs(dx)<Math.abs(dy)*1.5) return;
+    if ((!fireActive() && dx<0) || (fireActive() && dx>0)) {
+      if (e.cancelable) e.preventDefault();
+      if (fireActive()) fireClose(); else fireOpen();
+    }
+  }, {passive:false});
+  document.addEventListener('touchcancel', function() { fireTouch=null; });
+  document.addEventListener('keydown', function(e) {
+    if (fireGestureBlocked(e.target) || $('mWrap').className === 'open' || $('modalWrap').className === 'open') return;
+    if (e.keyCode===27 && fireActive()) fireClose();
+    else if (e.keyCode===39 && !fireActive()) fireOpen();
+    else if (e.keyCode===37 && fireActive()) fireClose();
+  });
+  document.addEventListener('visibilitychange', function() {
+    if (fireActive()) { if (document.hidden) firePauseVideo(); else fireStartVideo(); }
+  });
+
   $('night').addEventListener('click', function () { nightPeekUntil = Date.now() + 60000; checkNight(new Date()); });
 
   $('app').addEventListener('click', function (e) {
@@ -2601,7 +2742,7 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
     };
     x.send();
   }
-  function busy() { return media.radio || $('modalWrap').className === 'open' || $('mWrap').className === 'open'; }
+  function busy() { return fireActive() || media.radio || $('modalWrap').className === 'open' || $('mWrap').className === 'open'; }
   function checkUpdate() {
     if (updWaiting) { if (!busy()) location.reload(); return; }
     if (Date.now() - updLastCheck < 10 * 60000) return;
