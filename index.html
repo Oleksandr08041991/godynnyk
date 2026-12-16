@@ -981,6 +981,7 @@ html[data-lay=panel] #plVisualGroup{-webkit-order:4;order:4;margin:0 6px 0 16px}
 #plViz{position:relative;display:block;-webkit-flex:1 1 0;flex:1 1 0;-webkit-align-self:stretch;align-self:stretch;min-width:50px;min-height:44px;margin:0 0 0 12px;padding:0;box-sizing:border-box;background:transparent;color:inherit;border:0;border-radius:0;cursor:pointer;overflow:hidden;-webkit-appearance:none;appearance:none}
 #plViz canvas{position:absolute;top:0;left:0;display:block;width:100%;height:100%;pointer-events:none}
 #plVizMode{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;pointer-events:none}
+#plViz[data-signal=unavailable] #plVizMode{width:auto;height:auto;clip:auto;left:4px;bottom:5px;max-width:calc(100% - 8px);font-size:10px;opacity:.7;white-space:normal;text-align:left}
 #plViz:focus-visible{outline:2px solid #87dfd4;outline-offset:-2px}
 .h-viz #plViz{display:none!important}
 html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plInfo{-webkit-flex:1 1 auto;flex:1 1 auto;max-width:none;min-width:0}
@@ -1084,6 +1085,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   </div>
 </div></div>
 <audio id="aud" preload="none"></audio>
+<audio id="audGraph" preload="none" crossorigin="anonymous"></audio>
 <div id="dimmer"></div>
 <div id="modalWrap">
   <div id="modal" class="glass">
@@ -2634,10 +2636,12 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   var NOTES = { r: 'Основний список українських радіостанцій.', p: 'Незалежний каталог українських станцій — прямі потоки мовників.' };
   if (!settings.rq) settings.rq = 'sd';
   var media = { tab: 'p', radio: null, rtab: null, paused: false, retry: 0, state: '', retryTimer: null, stallTimer: null };
-  var aud = $('aud');
+  var nativeAud=$('aud'), graphAud=$('audGraph'), aud=nativeAud;
+  var radioGraph=null, radioGraphReady=null, graphBlocked=Object.create(null), radioAttempt=0, radioCurrentUrl="", graphTimer=null;
+  function onRadioAudio(ev, fn){[nativeAud,graphAud].forEach(function(el){el.addEventListener(ev,function(e){if(el===aud)fn(e);});});}
+  function selectRadioAudio(el){if(el===aud)return;var old=aud;aud=el;old.pause();old.removeAttribute("src");try{old.load();}catch(e){}}
 
-  /* The analyser uses only a captured stream, never reroutes the audible radio.
-     CORS-restricted streams and Safari without captureStream use a labeled effect. */
+  /* The graph receives the very same decoded stream as the speakers. If CORS or Web Audio fails, use native audio and never fabricate the spectrum. */
   (function initRadioVisualization(){
     var btn=$('plViz'), canvas=$('plVizCanvas'), label=$('plVizMode'), g=canvas.getContext('2d');
     if(!g)return;
@@ -2645,32 +2649,38 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     if(settings.vizModeVersion!==2){if(mode===1||mode===2)mode++;settings.vizMode=mode>=0&&mode<4?mode:0;settings.vizModeVersion=2;store('hc_settings',settings);}
     if(!(mode>=0&&mode<names.length&&mode%1===0))mode=0;
     var ac=null, analyser=null, input=null, stream=null, freq=null, wave=null, attempted=false, frame=0, last=0, actual=false;
-    var AC=window.AudioContext||window.webkitAudioContext, cap=aud.captureStream||aud.mozCaptureStream;
+    var AC=window.AudioContext||window.webkitAudioContext, graphAnalyser=null, graphSource=null;
     function enabled(){return !(settings.hide&&settings.hide.viz);}
-    function active(){return enabled()&&!!media.radio&&!media.paused&&!aud.paused&&aud.readyState>=2&&!document.hidden&&document.documentElement.getAttribute('data-screen')!=='fire'&&btn.offsetWidth>0;}
+    function active(){return enabled()&&!!media.radio&&!media.paused&&!aud.paused&&aud.readyState>=2&&!document.hidden&&!document.documentElement.getAttribute('data-screen')&&btn.offsetWidth>0;}
     function release(){if(input){try{input.disconnect();}catch(e){}} if(analyser){try{analyser.disconnect();}catch(e){}} if(stream){try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){}} input=analyser=stream=freq=wave=null;attempted=false;actual=false;}
-    function unlock(){if(!enabled()||!AC||!cap)return;try{if(!ac)ac=new AC();if(ac.state==='suspended'){var p=ac.resume();if(p&&p.catch)p.catch(function(){});}}catch(e){}}
-    function attach(){if(attempted||!ac||!cap||!active())return;attempted=true;try{
-      stream=cap.call(aud);if(!stream.getAudioTracks().length)return;
-      input=ac.createMediaStreamSource(stream);analyser=ac.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.78;
+    function unlock(){if(!enabled()||!AC)return;try{if(!ac)ac=new AC();if(ac.state==='suspended'||ac.state==='interrupted'){var p=ac.resume();if(p&&p.catch)p.catch(function(){});}}catch(e){}}
+    radioGraphReady=function(){return ac&&ac.state==='running';};
+    function configure(a){a.fftSize=1024;a.smoothingTimeConstant=.70;a.minDecibels=-90;a.maxDecibels=-20;return a;}
+    radioGraph=function(){if(!enabled()||!AC)return false;unlock();if(!ac||ac.state==='closed')return false;
+      if(!graphAnalyser){try{graphSource=ac.createMediaElementSource(graphAud);graphAnalyser=configure(ac.createAnalyser());graphSource.connect(graphAnalyser);graphAnalyser.connect(ac.destination);}catch(e){graphAnalyser=null;return false;}}
+      return true;
+    };
+    function attach(){var cap=aud.captureStream||aud.mozCaptureStream;if(aud===graphAud||attempted||!ac||!cap||!active())return;attempted=true;try{
+      stream=cap.call(aud);if(!stream.getAudioTracks().length){release();attempted=true;return;}
+      input=ac.createMediaStreamSource(stream);analyser=configure(ac.createAnalyser());
       input.connect(analyser);freq=new Uint8Array(analyser.frequencyBinCount);wave=new Uint8Array(analyser.fftSize);
     }catch(e){release();attempted=true;}}
-    function caption(real,playing){var value=names[mode]+(playing?(real?' · звук':' · ефект'):'');if(label.textContent!==value)label.textContent=value;btn.title=names[mode]+' — натисніть для зміни. '+(real?'Аналіз аудіопотоку.':'Ефект без аналізу звуку, якщо браузер або потік обмежує доступ.');btn.setAttribute('aria-label',btn.title);}
+    function caption(real,playing){var value=names[mode]+(playing?(real?' · наживо':' · без сигналу'):'');if(label.textContent!==value)label.textContent=value;btn.title=names[mode]+' — натисніть для зміни. '+(playing?(real?'Аналіз реального звуку.':'Аудіоаналіз недоступний для потоку або браузера.'):'Радіо не грає.');btn.setAttribute('aria-label',btn.title);btn.setAttribute('data-signal',playing?(real?'live':'unavailable'):'idle');}
     function draw(t,playing){var w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;var d=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
-      var n=Math.max(12,Math.min(104,Math.floor(w/7))),v=[],i,real=false,amp=0,phase=t/1000;
-      if(playing&&analyser&&ac&&ac.state==='running'){analyser.getByteFrequencyData(freq);analyser.getByteTimeDomainData(wave);for(i=0;i<freq.length;i++){amp=Math.max(amp,freq[i]);}real=amp>3;}
-      for(i=0;i<n;i++){var x=playing?(real?freq[Math.min(freq.length-1,Math.floor(i*freq.length/n*.68))]/255:Math.max(.045,.42+.26*Math.sin(phase*5.7+i*.93)+.22*Math.sin(phase*9.2-i*.57)+.15*Math.cos(phase*3.3+i*.23))):.06;v.push(Math.min(1,x));}
-      if(mode===0||mode===1){var bw=w/n,gap=Math.min(2.5,bw*.34);for(i=0;i<n;i++){var bh=Math.max(1,v[i]*(h-1));g.fillStyle=mode===1?'#ffffff':'hsl('+Math.round(190-165*i/Math.max(1,n-1))+',86%,64%)';g.globalAlpha=playing?.88+.12*v[i]:.32;g.fillRect(i*bw+gap/2,h-bh,Math.max(1,bw-gap),bh);}g.globalAlpha=1;}
-      else if(mode===2){g.strokeStyle='#45636b';g.lineWidth=1;g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.strokeStyle='#76e7db';g.lineWidth=1.6;g.beginPath();for(i=0;i<=64;i++){var a=playing?(real?((wave[Math.min(wave.length-1,Math.floor(i*wave.length/65))]-128)/128):(.44*Math.sin(i*.43-phase*6)*Math.sin(i*.11+phase*1.4)+.15*Math.sin(i*.94+phase*4))):0;var y=h*.5+a*h*.48;if(!i)g.moveTo(0,y);else g.lineTo(w*i/64,y);}g.stroke();}
-      else {var level=0;for(i=0;i<n;i++)level+=v[i];level=Math.min(1,level/n*1.8);var cx=w*.5,cy=h*1.05,r=Math.min(w*.43,h*.87);g.lineWidth=2.4;for(i=0;i<12;i++){var aa=Math.PI*1.08+i*Math.PI*.84/12;g.strokeStyle=i<8?'#65cbbb':i<10?'#e6c674':'#e78959';g.beginPath();g.moveTo(cx+Math.cos(aa)*r*.86,cy+Math.sin(aa)*r*.86);g.lineTo(cx+Math.cos(aa)*r,cy+Math.sin(aa)*r);g.stroke();}var ang=Math.PI*1.08+level*Math.PI*.84;g.strokeStyle='#f4e8ce';g.lineWidth=1.5;g.beginPath();g.moveTo(cx,cy-1);g.lineTo(cx+Math.cos(ang)*r*.8,cy+Math.sin(ang)*r*.8);g.stroke();}
+      var n=Math.max(12,Math.min(112,Math.floor(w/6))),v=[],i,a=aud===graphAud?graphAnalyser:analyser,real=!!(playing&&a&&ac&&ac.state==='running');
+      if(real){if(!freq||freq.length!==a.frequencyBinCount){freq=new Uint8Array(a.frequencyBinCount);wave=new Uint8Array(a.fftSize);}a.getByteFrequencyData(freq);a.getByteTimeDomainData(wave);}
+      for(i=0;i<n;i++){var val=0;if(real){var hz1=45*Math.pow(16000/45,i/n),hz2=45*Math.pow(16000/45,(i+1)/n),lo=Math.max(1,Math.min(freq.length-1,Math.floor(hz1*a.fftSize/ac.sampleRate))),hi=Math.max(lo+1,Math.min(freq.length,Math.ceil(hz2*a.fftSize/ac.sampleRate)));for(var j=lo;j<hi;j++)val=Math.max(val,freq[j]/255);}v.push(val);}
+      if(mode===0||mode===1){var bw=w/n,gap=Math.min(2.5,bw*.34);for(i=0;i<n;i++){var bh=Math.max(1,v[i]*(h-1));g.fillStyle=mode===1?'#ffffff':'hsl('+Math.round(190-165*i/Math.max(1,n-1))+',86%,64%)';g.globalAlpha=real?.88+.12*v[i]:.22;g.fillRect(i*bw+gap/2,h-bh,Math.max(1,bw-gap),bh);}g.globalAlpha=1;}
+      else if(mode===2){g.strokeStyle='#45636b';g.lineWidth=1;g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.strokeStyle='#76e7db';g.lineWidth=1.6;g.beginPath();for(i=0;i<=64;i++){var a=real?(wave[Math.min(wave.length-1,Math.floor(i*wave.length/65))]-128)/128:0;var y=h*.5+a*h*.48;if(!i)g.moveTo(0,y);else g.lineTo(w*i/64,y);}g.stroke();}
+      else {var rms=0;if(real){for(i=0;i<wave.length;i++){var sample=(wave[i]-128)/128;rms+=sample*sample;}rms=Math.sqrt(rms/wave.length);}var level=Math.max(0,Math.min(1,(20*Math.log(Math.max(.001,rms))/Math.LN10+48)/48));var cx=w*.5,cy=h*1.05,r=Math.min(w*.43,h*.87);g.lineWidth=2.4;for(i=0;i<12;i++){var aa=Math.PI*1.08+i*Math.PI*.84/12;g.strokeStyle=i<8?'#65cbbb':i<10?'#e6c674':'#e78959';g.beginPath();g.moveTo(cx+Math.cos(aa)*r*.86,cy+Math.sin(aa)*r*.86);g.lineTo(cx+Math.cos(aa)*r,cy+Math.sin(aa)*r);g.stroke();}var ang=Math.PI*1.08+level*Math.PI*.84;g.strokeStyle='#f4e8ce';g.lineWidth=1.5;g.beginPath();g.moveTo(cx,cy-1);g.lineTo(cx+Math.cos(ang)*r*.8,cy+Math.sin(ang)*r*.8);g.stroke();}
       caption(real,playing);actual=real;
     }
-    function loop(t){frame=0;if(!active()){draw(t,false);release();return;}attach();if(t-last>=50){draw(t,true);last=t;}frame=requestAnimationFrame(loop);}
+    function loop(t){frame=0;if(!active()){draw(t,false);release();return;}attach();if(t-last>=40){draw(t,true);last=t;}frame=requestAnimationFrame(loop);}
     function refresh(){if(active()){if(!frame)frame=requestAnimationFrame(loop);}else{if(frame)cancelAnimationFrame(frame);frame=0;release();draw(Date.now(),false);}}
     btn.addEventListener('click',function(e){e.stopPropagation();mode=(mode+1)%names.length;settings.vizMode=mode;store('hc_settings',settings);unlock();refresh();draw(performance.now ? performance.now():Date.now(),active());});
     btn.addEventListener('touchstart',function(e){e.stopPropagation();},{passive:true});btn.addEventListener('dblclick',function(e){e.stopPropagation();});
     document.addEventListener('click',function(){unlock();refresh();},true);
-    ['playing','pause','waiting','ended','emptied','loadedmetadata','error'].forEach(function(ev){aud.addEventListener(ev,function(){if(ev==='emptied')release();refresh();});});
+    ['playing','pause','waiting','ended','emptied','loadedmetadata','error'].forEach(function(ev){onRadioAudio(ev,function(){if(ev==='emptied'||ev==='loadedmetadata')release();refresh();});});
     document.addEventListener('visibilitychange',refresh);window.addEventListener('resize',refresh);
     if(window.MutationObserver){var obs=new MutationObserver(refresh);obs.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-screen','data-lay']});obs.observe($('pl'),{attributes:true,attributeFilter:['class','style']});}
     refresh();
@@ -2758,11 +2768,12 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     }
   }
   function clearRadioTimers() {
-    clearTimeout(media.retryTimer); clearTimeout(media.stallTimer);
+    clearTimeout(media.retryTimer); clearTimeout(media.stallTimer); clearTimeout(graphTimer);
   }
   function radioState(s) { media.state = s; rpRenderStatus(); }
   function radioFail() {
     if (!media.radio || media.paused || media.retryTimer) return;
+    if(aud===graphAud){graphBlocked[radioCurrentUrl]=true;radioStart(true);return;}
     clearTimeout(media.stallTimer);
     if (media.retry >= 2) {
       media.paused = true; aud.pause(); radioState('Потік недоступний — натисніть ▶ для повтору'); npShow(); mRender(); return;
@@ -2771,23 +2782,29 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     media.retry++; radioState('Перепідключення (' + media.retry + '/2)…');
     media.retryTimer = setTimeout(function () { media.retryTimer = null; if (media.radio === x && !media.paused) radioStart(); }, 4000);
   }
-  function radioStart() {
+  function radioStart(forceNative) {
     if (!media.radio) return;
     clearRadioTimers(); media.retryTimer = null; media.stallTimer = null;
     radioState('Підключення…');
     var x = media.radio, url = radioUrl(x);
     /* Якщо високий потік не запускається, спробувати економний. */
     if (media.retry > 0 && x.hd && x.sd) url = chk.alt[x.name + '|sd'] || x.sd;
+    var attempt=++radioAttempt;
+    radioCurrentUrl=url;
+    selectRadioAudio(!forceNative&&!graphBlocked[url]&&radioGraph&&radioGraph()?graphAud:nativeAud);
+    var el=aud;
+    if(el===graphAud)graphTimer=setTimeout(function(){if(attempt===radioAttempt&&!media.paused&&el.readyState<2)radioFail();},8000);
     aud.src = url;
     var p;
-    try { p = aud.play(); } catch (e) { radioFail(); }
+    try { p = aud.play(); } catch (e) { radioFail(); return; }
     if (p && p['catch']) p['catch'](function (e) {
-      if (media.radio !== x || media.paused || (e && e.name === 'AbortError')) return;
+      if (attempt!==radioAttempt || media.radio !== x || media.paused || (e && e.name === 'AbortError')) return;
+      if(el===graphAud){radioFail();return;}
       if (e && e.name === 'NotAllowedError') {
         media.paused = true; radioState('Натисніть ▶ для запуску'); npShow(); mRender();
       } else radioFail();
     });
-    media.stallTimer = setTimeout(function () { if (media.radio === x && !media.paused && aud.readyState < 2) radioFail(); }, 18000);
+    media.stallTimer = setTimeout(function () { if (attempt===radioAttempt && media.radio === x && !media.paused && aud.readyState < 2) radioFail(); }, 18000);
   }
   function radioPlay(x, tab) {
     if (!x || typeof x === 'string') return;
@@ -2808,15 +2825,15 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     aud.pause(); aud.removeAttribute('src'); try { aud.load(); } catch (e) {}
     mBtn(); mRender();
   }
-  aud.addEventListener('playing', function () { if (!media.radio || media.paused) return; clearRadioTimers(); media.retryTimer = null; media.retry = 0; radioState('В ефірі'); });
-  aud.addEventListener('waiting', function () {
+  onRadioAudio('playing', function () { if (!media.radio || media.paused) return; clearRadioTimers(); media.retryTimer = null; media.retry = 0; radioState('В ефірі'); if(aud===graphAud){var attempt=radioAttempt;graphTimer=setTimeout(function(){if(attempt===radioAttempt&&aud===graphAud&&!media.paused&&radioGraphReady&&!radioGraphReady())radioFail();},1300);} });
+  onRadioAudio('waiting', function () {
     if (!media.radio || media.paused) return;
     radioState('Буферизація…');
     clearTimeout(media.stallTimer);
     var x = media.radio;
     media.stallTimer = setTimeout(function () { if (media.radio === x && !media.paused && aud.readyState < 3) radioFail(); }, 18000);
   });
-  aud.addEventListener('error', radioFail);
+  onRadioAudio('error', radioFail);
   /* Щомісячна перевірка відкритих українських аудіопотоків. */
   var chk = load('hc_streams') || {};
   chk.alt = chk.alt || {}; chk.bad = chk.bad || {}; chk.at = chk.at || 0; chk.running = '';
@@ -3048,7 +3065,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   }
   /* Some older iOS versions can interrupt media when a second player starts.
      Prefer the existing radio: stop the silent video and restore audio if needed. */
-  aud.addEventListener('pause', function () {
+  onRadioAudio('pause', function () {
     if (!fireActive() || Date.now() > fireGuardUntil || !media.radio || media.paused) return;
     firePriority = true;
     firePauseVideo();
@@ -3093,7 +3110,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   }
   aquariumVid.addEventListener('error',function(){if(aquariumActive()) $('aquariumNotice').style.display='block';});
   aquariumVid.addEventListener('playing',function(){ $('aquariumNotice').style.display='none'; });
-  aud.addEventListener('pause',function(){if(aquariumActive() && Date.now()<aquariumGuardUntil && media.radio && !media.paused){aquariumVid.pause();try{aud.play();}catch(e){}}});
+  onRadioAudio('pause',function(){if(aquariumActive() && Date.now()<aquariumGuardUntil && media.radio && !media.paused){aquariumVid.pause();try{aud.play();}catch(e){}}});
   $('aquariumBack').addEventListener('click',function(e){e.stopPropagation();aquariumClose();});
   $('aquariumFire').addEventListener('click',function(e){e.stopPropagation();aquariumClose();fireOpen();});
   $('aquariumRadio').addEventListener('click',function(e){e.stopPropagation();mOpen();});
