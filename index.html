@@ -700,6 +700,84 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
 #mNote { opacity: .86; }
 @media (max-width: 800px) { #mSide { width: 150px; } .mTab { font-size: 15px; } .rpCard { width: 98%; } }
 @media (max-width: 540px) { #mBox { left: 2%; right: 2%; top: 2%; bottom: 2%; -webkit-flex-direction: column; flex-direction: column; } #mSide { width: auto; padding: 5px 6px; -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: center; align-items: center; overflow: visible; } #mSideEnd { display: none; } .mTab { margin: 0 4px; padding: 8px; } .mTab .ic { display: none; } #mMain { padding: 8px 10px; min-height: 0; } #mTitle { font-size: 20px; } #rpCount { display: none; } #mNote { font-size: 11px; } }
+
+/* Radio workspace: opaque, independent of the clock wallpaper and theme.
+   Explicit solid colours and flexbox keep it compatible with iOS 12 Safari. */
+#mWrap { background: #0b111b; color: #f4f6fa; z-index: 65; }
+#mBox {
+  left: 2%; right: 2%; top: 2%; bottom: 2%;
+  background: #172130; border: 1px solid #3c4b60; border-radius: 18px;
+  color: #f4f6fa; text-shadow: none;
+}
+#mSide {
+  background: #101a28; border-right: 1px solid #364559;
+  padding: 16px 12px;
+}
+#mSideEnd { border-top: 1px solid #364559; }
+#mSide .dimRow .lbl { color: #c6d1df; opacity: 1; }
+#mWrap .dbtn { background: #303e51; color: #f4f6fa; }
+#mWrap .dbtn:active { background: #4d617a; }
+#mWrap .mTab {
+  min-height: 48px; padding: 12px 10px;
+  background: #202d3e; color: #dae3ef; opacity: 1;
+  border: 1px solid #37485b; border-radius: 10px;
+}
+#mWrap .mTab.on {
+  background: #ff9b64; color: #172130; border-color: #ff9b64;
+}
+#mWrap .mTab.on .ic { stroke: #172130; }
+#mWrap .mTab:active:not(.on) { background: #3b4d64; }
+#mWrap #mQ { background: #253448; color: #f4f6fa; box-shadow: none; border: 1px solid #4e6077; border-radius: 10px; }
+#mMain { min-height: 0; background: #172130; padding: 16px; }
+#mTop { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid #364559; }
+#mTitle { min-width: 0; line-height: 1.2; }
+#mWrap #mClose {
+  -webkit-appearance: none; appearance: none; width: auto; min-width: 100px; height: 44px;
+  padding: 0 12px; line-height: 42px; border: 1px solid #506179;
+  background: #2b394c; color: #f4f6fa; font: inherit; font-size: 15px; font-weight: 700;
+  border-radius: 10px;
+}
+#mWrap #mClose:active { background: #4a5d75; }
+#rpTools { -webkit-flex: 0 0 auto; flex: 0 0 auto; }
+#rpTools input { background: #111b29; border-color: #52647b; border-radius: 10px; -webkit-user-select: text; user-select: text; -webkit-appearance: none; }
+#rpTools input:focus { outline: 2px solid #ff9b64; outline-offset: -2px; }
+#rpFilter { background: #303f53; border: 1px solid #52647b; }
+#rpFilter.on { background: #ff9b64; border-color: #ff9b64; color: #172130; }
+#mList { background: #172130; padding-top: 3px; padding-bottom: 8px; overflow-x: hidden; }
+#mWrap .mGroup { color: #b9c7d7; opacity: 1; }
+#mWrap .mItem { background: #253448; color: #f4f6fa; border: 1px solid #43546a; border-radius: 12px; }
+#mWrap .mItem:active { background: #3a4c64; }
+#mWrap .mItem.on { background: #3c302b; border-color: #ff9b64; }
+#mWrap .mItem small { opacity: 1; color: #bdcadd; }
+#mWrap .mItem.dead { opacity: 1; border-style: dashed; color: #b7c2cf; }
+#mWrap .mItem.dead small { color: #aebdce; }
+.rpCard { background: #253448; border-color: #43546a; }
+.rpCard.on { background: #3c302b; border-color: #ff9b64; }
+.rpStation { background: #253448; height: 78px; padding-right: 52px; }
+.rpCard.on .rpStation { background: #3c302b; }
+.rpStation:active { background: #3a4c64; }
+.rpCard.on .rpStation:active { background: #514136; }
+.rpHeart { background: #2f3e51; border-left: 1px solid #43546a; height: 78px; color: #c3cedd; }
+.rpCard.on .rpHeart { background: #493a32; border-left-color: #665246; }
+.rpHeart.on { color: #ffb48e; }
+.rpHeart:active { background: #4b5c72; }
+.rpStation b { font-size: 16px; }
+#rpNow { -webkit-flex: 0 0 auto; flex: 0 0 auto; background: #101a28; border: 1px solid #43546a; min-height: 72px; margin-top: 10px; }
+#rpPlay { background: #ff9b64; color: #172130; }
+#rpNow #mStop { background: #35465c; color: #f4f6fa; }
+#mWrap #mNote { color: #b9c7d7; opacity: 1; line-height: 1.4; }
+#mWrap #mNote a, #mWrap #mCheck { color: #ffb48e; }
+@media (min-width: 721px) { .rpCard { width: 48%; } }
+@media (max-width: 800px) { #mSide { width: 168px; } #mMain { padding: 12px; } }
+@media (max-width: 540px) {
+  #mBox { left: 0; right: 0; top: 0; bottom: 0; border-radius: 0; border: 0; }
+  #mSide { width: auto; padding: 8px; border-right: 0; border-bottom: 1px solid #364559; }
+  #mWrap .mTab { -webkit-flex: 1 1 0; flex: 1 1 0; margin: 0 4px; min-height: 44px; padding: 10px 6px; text-align: center; }
+  #mMain { padding: 10px; }
+  #mTop { padding-bottom: 8px; margin-bottom: 8px; }
+  #mWrap #mClose { min-width: 86px; padding: 0 8px; }
+  #mWrap .mItem { width: 98%; }
+}
 </style>
 </head>
 <body>
@@ -754,14 +832,14 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
 <div id="flash"></div>
 <div id="night"><div id="nTime"></div><div id="nInfo"></div><div id="nHint">торкніться, щоб показати все</div></div>
 
-<div id="mWrap"><div id="mBox">
+<div id="mWrap"><div id="mBox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div id="mSide">
     <div class="mTab on" data-t="p"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg>Радіокаталог</div>
     <div class="mTab" data-t="r"><svg viewBox="0 0 24 24" class="ic"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Основний список</div>
     <div id="mSideEnd"><div class="dimRow"><span class="lbl">☀ Яскравість</span><span class="dbtn" data-dim="-1">−</span><span class="dval"></span><span class="dbtn" data-dim="1">+</span></div><div id="mQ"></div></div>
   </div>
   <div id="mMain">
-    <div id="mTop"><div id="mTitle"></div><div id="mClose">✕</div></div>
+    <div id="mTop"><div id="mTitle"></div><button id="mClose" type="button" aria-label="Закрити радіо">✕ Закрити</button></div>
     <div id="rpTools">
       <input id="rpSearch" type="search" placeholder="Знайти станцію..." aria-label="Пошук станції" autocomplete="off" autocorrect="off" spellcheck="false">
       <button id="rpFilter" type="button" aria-pressed="false">♡ Обране</button>
