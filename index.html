@@ -1946,7 +1946,7 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
   function applyHide() {
     var h = settings.hide || {}, c = [], i;
     for (i = 0; i < SHOW.length; i++) if (h[SHOW[i][0]]) c.push('h-' + SHOW[i][0]);
-    document.documentElement.className = c.join(' ');
+    document.documentElement.className = c.join(' ') + (settings.sidebarLeft ? ' sidebar-left' : '');
     setTimeout(fitClock, 30);
   }
   function renderShow() {
