@@ -869,7 +869,7 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
 
 <div id="fx"></div>
 <div id="flash"></div>
-<section id="fireplace" aria-label="Камін" aria-hidden="true">
+<section id="fireplace" aria-label="Камін — торкніться зображення для зміни відео" aria-hidden="true">
   <video id="fireVideo" preload="none" muted loop playsinline webkit-playsinline aria-label="Вогонь у каміні"></video>
   <div id="fireNav"><button id="fireBack" type="button">‹ Годинник</button><span id="fireRadioLabel"></span><button id="fireRadio" type="button">Радіо</button></div>
   <div id="fireNotice" role="status"><div id="fireMessage">Відео не запустилося.</div><button id="fireRetry" type="button">Повторити</button></div>
@@ -2610,6 +2610,18 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
   /* Screen navigation never stops, replaces or reloads the radio audio element. */
   var fireVid = $('fireVideo'), fireNavTimer = null, fireTouch = null, fireGuardUntil = 0;
   var fireLoaded = false, firePriority = false;
+  /* Tap the fireplace background to cycle through user-supplied silent clips. */
+  var fireClips = ['assets/fireplace.mp4', 'assets/fireplaces/6775928.mp4', 'assets/fireplaces/11353677.mp4', 'assets/fireplaces/12602475.mp4', 'assets/fireplaces/13521145.mp4', 'assets/fireplaces/16435495.mp4', 'assets/fireplaces/18573685.mp4', 'assets/fireplaces/19823739.mp4', 'assets/fireplaces/19906856.mp4', 'assets/fireplaces/2339304.mp4', 'assets/fireplaces/6093300.mp4', 'assets/fireplaces/6900893.mp4'];
+  var fireClipIndex = 0, fireTapGuard = 0;
+  function fireSelectClip(index) {
+    fireClipIndex = (index + fireClips.length) % fireClips.length;
+    fireLoaded = true;
+    firePauseVideo();
+    fireVid.src = fireClips[fireClipIndex];
+    fireVid.load();
+    if (fireActive()) fireStartVideo();
+    fireReveal();
+  }
   function fireActive() { return $('fireplace').className === 'on'; }
   function fireReveal() {
     clearTimeout(fireNavTimer);
@@ -2632,7 +2644,7 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
     fireGuardUntil = media.radio && !media.paused && !aud.paused ? Date.now() + 2500 : 0;
     if (!fireLoaded) {
       fireVid.poster = 'assets/fireplace.jpg';
-      fireVid.src = 'assets/fireplace.mp4';
+      fireVid.src = fireClips[fireClipIndex];
       fireLoaded = true;
     }
     $('fireNotice').className = '';
@@ -2673,7 +2685,7 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
     try { var p = aud.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
   });
   fireVid.addEventListener('playing', function () { if (fireActive() && !firePriority) { $('fireNotice').className = ''; fireReveal(); } });
-  fireVid.addEventListener('error', function () { if (fireActive()) { fireLoaded = false; fireNotice('Відео каміна не завантажилося.'); } });
+  fireVid.addEventListener('error', function () { if (!fireActive()) return; if (fireClipIndex !== 0) { fireSelectClip(0); fireNotice('Цей запис ще не завантажено на сайт. Показано стандартний камін.'); } else { fireLoaded = false; fireNotice('Відео каміна не завантажилося.'); } });
   /* iOS 12 can occasionally stall a muted looping video; recover without touching radio. */
   fireVid.addEventListener('ended', function () {
     if (!fireActive() || firePriority || document.hidden) return;
@@ -2690,7 +2702,10 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
   $('fireBack').addEventListener('click', function(e) { e.stopPropagation(); fireClose(); });
   $('fireRadio').addEventListener('click', function(e) { e.stopPropagation(); mOpen(); });
   $('fireRetry').addEventListener('click', function(e) { e.stopPropagation(); firePriority = false; fireStartVideo(); });
-  $('fireplace').addEventListener('click', fireReveal);
+  $('fireplace').addEventListener('click', function (e) {
+    if (fireGestureBlocked(e.target) || Date.now() < fireTapGuard) return;
+    fireSelectClip(fireClipIndex + 1);
+  });
   function fireGestureBlocked(el) {
     while (el && el !== document) {
       if (/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(el.tagName || '') || /^(mWrap|modalWrap|pl|cal|topR|pMeta)$/.test(el.id || '')) return true;
@@ -2709,6 +2724,7 @@ html[data-screen=fire] #fx, html[data-screen=fire] #flash { display:none; }
     var t=e.changedTouches[0], dx=t.clientX-fireTouch.x, dy=t.clientY-fireTouch.y, elapsed=Date.now()-fireTouch.time;
     fireTouch=null;
     if (elapsed>1000 || Math.abs(dx)<65 || Math.abs(dx)<Math.abs(dy)*1.5) return;
+    fireTapGuard = Date.now() + 500;
     if ((!fireActive() && dx<0) || (fireActive() && dx>0)) {
       if (e.cancelable) e.preventDefault();
       if (fireActive()) fireClose(); else fireOpen();
