@@ -45,6 +45,8 @@ html, body {
   -webkit-transition: opacity 2.4s ease; transition: opacity 2.4s ease;
 }
 .bg.on { opacity: 1; }
+/* Preserve the complete retro dial at tablet and phone aspect ratios. */
+.bg[data-retro='1'] { background-size: contain; background-position: center bottom; background-color:#100d0a; }
 #shade {
   background-image: linear-gradient(180deg, rgba(0,0,0,.48) 0%, rgba(0,0,0,.18) 32%, rgba(0,0,0,.24) 62%, rgba(0,0,0,.62) 100%);
 }
@@ -1114,7 +1116,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     <label style="margin-top:16px">Шпалери</label>
     <div id="bgCats"></div>
     <div class="dimRow" style="margin-top:14px"><span class="lbl">☀ Яскравість екрана</span><span class="dbtn" data-dim="-1">−</span><span class="dval"></span><span class="dbtn" data-dim="1">+</span></div>
-    </details><div id="credits">Погода і повітря — Open-Meteo.com · Курс — НБУ · Фото — Unsplash.<br>Відео каміна — <a href="https://mixkit.co/free-stock-video/wood-burning-in-a-fireplace-1242/" target="_blank" rel="noopener noreferrer" style="color:inherit">Mixkit, kovalrk</a> (Free License).<br>«Авто» підбирає фото за погодою; «Мінімалізм» — прості векторні фони різних тонів; «Градієнти» — кольорові фото-градієнти з Unsplash. «Закріпити» зупиняє зміну шпалер.<br>Торкніться порожнього місця на екрані, щоб змінити фото.</div>
+    </details><div id="credits">Погода і повітря — Open-Meteo.com · Курс — НБУ · Фото — Unsplash · Ретро-радіола — оригінальні згенеровані шпалери.<br>Відео каміна — <a href="https://mixkit.co/free-stock-video/wood-burning-in-a-fireplace-1242/" target="_blank" rel="noopener noreferrer" style="color:inherit">Mixkit, kovalrk</a> (Free License).<br>«Авто» підбирає фото за погодою; «Мінімалізм» — прості векторні фони різних тонів; «Градієнти» — кольорові фото-градієнти з Unsplash. «Закріпити» зупиняє зміну шпалер.<br>Торкніться порожнього місця на екрані, щоб змінити фото.</div>
     <div id="modalFoot"><button class="btn" id="closeBtn">Готово</button></div>
   </div>
 </div>
@@ -1143,6 +1145,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 
   /* Фото Unsplash, підібрані під погоду (ідентифікатори images.unsplash.com) */
   var PHOTOS = {
+    retro: ["assets/wallpapers/retro/amber-original.jpg","assets/wallpapers/retro/green-dial.jpg","assets/wallpapers/retro/blue-dial.jpg","assets/wallpapers/retro/amber-dial.jpg","assets/wallpapers/retro/amber-glass.jpg","assets/wallpapers/retro/green-glass.jpg","assets/wallpapers/retro/bakelite.jpg"],
     clear_day: ['1605158080227-fd61e78bdc8b', '1653306307919-ac6cde30ff12', '1743220879718-cf018157e48b', '1518717202715-9fa9d099f58a', '1493364391862-bb90969a4cc1', '1599561251802-6e232cacc745', '1712183102284-13dea33453ed', '1673984013262-52ebaa46e47f', '1632714394543-f7f797db5ee5', '1753900886106-7bf12942c121', '1586254525138-905ae908ba08', '1640597480733-0abae3fae21f', '1593924044702-0e345f97242c'],
     clear_winter: ['1486496146582-9ffcd0b2b2b7', '1452302372225-a5ba1edd65ca', '1674401969289-d87ee295f77a', '1612133344950-ecbbb8afe651', '1678942931423-a3a5c28041de', '1707220561924-83d5fee566a2', '1704815737135-b0982904509f', '1696173559607-834ac45b0eaf', '1593435713463-e8bf5bea9786', '1487322971970-d7ab08ec80e9', '1603274745490-0bcc2a66d846', '1764471443868-13826d90189b', '1767789067007-d1188a0aaab6', '1519552928909-67ca7aef9265'],
     clear_night: ['1595520519880-a86c48ea536c', '1606247357835-d27fe83fc6a3', '1488866022504-f2584929ca5f', '1709804889528-66d4e8f269f4', '1774444487684-a796af0c2841', '1519681894595-7fc78e06f2d7', '1774462578811-358d5a76b566', '1662099003540-77e506ffea27', '1733169128556-6faa85ba76e1', '1720675009618-a38716724700'],
@@ -1160,6 +1163,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   };
   /* Градієнти — поки фото вантажиться або коли немає інтернету */
   var GRADS = {
+    retro: ['#21170f','#0a1010'],
     clear_day: ['#2b6cb0', '#7cc0ee'], clear_winter: ['#3f6c9c', '#b9d3ea'], clear_night: ['#0a0f24', '#1f2d5c'],
     cloudy_day: ['#4b6a8c', '#a9bfd3'], cloudy_night: ['#121a2b', '#34405a'], overcast: ['#4a5563', '#97a3af'],
     winter_grey: ['#5b6877', '#c2ccd6'], rain: ['#28394b', '#4f667c'], rain_night: ['#0e151e', '#2a3644'],
@@ -1824,7 +1828,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 
   /* ================= фон ================= */
   var BG_CATS = [
-    ['auto', 'Авто: за погодою'], ['vector', 'Мінімалізм'], ['light', 'Світлі'], ['dark', 'Темні'], ['gradient', 'Градієнти'],
+    ['auto', 'Авто: за погодою'], ['vector', 'Мінімалізм'], ['light', 'Світлі'], ['dark', 'Темні'], ['gradient', 'Градієнти'], ['retro', 'Ретро-радіола'],
     ['clear_day', 'Сонячно'], ['clear_winter', 'Ясна зима'], ['clear_night', 'Зоряна ніч'],
     ['cloudy_day', 'Хмари'], ['cloudy_night', 'Хмарна ніч'], ['overcast', 'Похмуро'],
     ['winter_grey', 'Сіра зима'], ['rain', 'Дощ'], ['rain_night', 'Дощова ніч'],
@@ -2251,6 +2255,8 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   function setLayer(url) {
     var nextL = bg.layer === 0 ? $('bgB') : $('bgA');
     var prevL = bg.layer === 0 ? $('bgA') : $('bgB');
+    if (/^assets\/wallpapers\/retro\//.test(url)) nextL.setAttribute('data-retro','1');
+    else nextL.removeAttribute('data-retro');
     nextL.style.backgroundImage = 'url("' + url + '")';
     /* дати браузеру намалювати шар до початку переходу */
     setTimeout(function () {
@@ -2282,7 +2288,8 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 
   function showPhoto(list, idx, tries) {
     if (tries >= list.length) return; /* лишається градієнт */
-    var url = 'https://images.unsplash.com/photo-' + list[idx] + '?w=' + photoW + '&q=82&fm=jpg&fit=max';
+    var local = /^assets\/wallpapers\/retro\//.test(list[idx]);
+    var url = local ? list[idx] : 'https://images.unsplash.com/photo-' + list[idx] + '?w=' + photoW + '&q=82&fm=jpg&fit=max';
     var img = new Image();
     var token = ++bg.token;
     bg.loading = true;
@@ -2291,7 +2298,8 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       bg.loading = false;
       bg.at = Date.now();
       setLayer(url);
-      measureBrightness(list[idx]);
+      if (local) $('dim').style.opacity = 0;
+      else measureBrightness(list[idx]);
     };
     img.onerror = function () {
       if (token !== bg.token) return;
