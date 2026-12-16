@@ -2637,7 +2637,7 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
   var fireVid = $('fireVideo'), fireNavTimer = null, fireTouch = null, fireGuardUntil = 0;
   var fireLoaded = false, firePriority = false;
   /* Tap the fireplace background to cycle through user-supplied silent clips. */
-  var fireClips = ['assets/fireplace.mp4', 'assets/fireplaces/6775928.mp4', 'assets/fireplaces/11353677.mp4', 'assets/fireplaces/12602475.mp4', 'assets/fireplaces/13521145.mp4', 'assets/fireplaces/16435495.mp4', 'assets/fireplaces/18573685.mp4', 'assets/fireplaces/19823739.mp4', 'assets/fireplaces/19906856.mp4', 'assets/fireplaces/2339304.mp4', 'assets/fireplaces/6093300.mp4', 'assets/fireplaces/6900893.mp4'];
+  var fireClips = ['assets/fireplace.mp4', '6775928.mp4', '11353677.mp4', '12602475.mp4', '13521145.mp4', '16435495.mp4', '18573685.mp4', '19823739.mp4', '19906856.mp4', '2339304.mp4', '6093300.mp4', '6900893.mp4'];
   var fireClipIndex = 0, fireTapGuard = 0;
   function fireSelectClip(index) {
     fireClipIndex = (index + fireClips.length) % fireClips.length;
@@ -2736,7 +2736,7 @@ html[data-screen=aquarium] #app,html[data-screen=fire] #app {visibility:hidden;}
   function aquariumStart() {
     if (!aquariumActive() || document.hidden) return;
     aquariumVid.muted = true;
-    if (!aquariumLoaded) { aquariumVid.src='assets/aquarium_loop.mp4'; aquariumLoaded=true; }
+    if (!aquariumLoaded) { aquariumVid.src='aquarium_loop.mp4'; aquariumLoaded=true; }
     aquariumGuardUntil = Date.now()+2500;
     var p=aquariumVid.play(); if (p && p.catch) p.catch(function(){ $('aquariumNotice').style.display='block'; });
   }
