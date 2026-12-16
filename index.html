@@ -982,6 +982,7 @@ html[data-lay=panel] #plVisualGroup{-webkit-order:4;order:4;margin:0 6px 0 16px}
 #plViz canvas{position:absolute;top:0;left:0;display:block;width:100%;height:100%;pointer-events:none}
 #plVizMode{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;pointer-events:none}
 #plViz[data-signal=unavailable] #plVizMode{width:auto;height:auto;clip:auto;left:4px;bottom:5px;max-width:calc(100% - 8px);font-size:10px;opacity:.7;white-space:normal;text-align:left}
+#plViz[data-signal=off] #plVizMode{width:auto;height:auto;clip:auto;left:0;right:0;top:50%;transform:translateY(-50%);-webkit-transform:translateY(-50%);font-size:12px;font-weight:600;opacity:.60;white-space:normal;text-align:center;padding:0 4px}
 #plViz:focus-visible{outline:2px solid #87dfd4;outline-offset:-2px}
 .h-viz #plViz{display:none!important}
 html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plInfo{-webkit-flex:1 1 auto;flex:1 1 auto;max-width:none;min-width:0}
@@ -2645,13 +2646,13 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   (function initRadioVisualization(){
     var btn=$('plViz'), canvas=$('plVizCanvas'), label=$('plVizMode'), g=canvas.getContext('2d');
     if(!g)return;
-    var names=['Кольоровий спектр','Білий спектр','Хвиля','VU-метр'], mode=Number(settings.vizMode);
+    var names=['Кольоровий спектр','Білий спектр','Хвиля','VU-метр','Вимкнено'], mode=Number(settings.vizMode);
     if(settings.vizModeVersion!==2){if(mode===1||mode===2)mode++;settings.vizMode=mode>=0&&mode<4?mode:0;settings.vizModeVersion=2;store('hc_settings',settings);}
     if(!(mode>=0&&mode<names.length&&mode%1===0))mode=0;
     var ac=null, analyser=null, input=null, stream=null, freq=null, wave=null, attempted=false, frame=0, last=0, actual=false;
     var AC=window.AudioContext||window.webkitAudioContext, graphAnalyser=null, graphSource=null;
     function enabled(){return !(settings.hide&&settings.hide.viz);}
-    function active(){return enabled()&&!!media.radio&&!media.paused&&!aud.paused&&aud.readyState>=2&&!document.hidden&&!document.documentElement.getAttribute('data-screen')&&btn.offsetWidth>0;}
+    function active(){return mode!==4&&enabled()&&!!media.radio&&!media.paused&&!aud.paused&&aud.readyState>=2&&!document.hidden&&!document.documentElement.getAttribute('data-screen')&&btn.offsetWidth>0;}
     function release(){if(input){try{input.disconnect();}catch(e){}} if(analyser){try{analyser.disconnect();}catch(e){}} if(stream){try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){}} input=analyser=stream=freq=wave=null;attempted=false;actual=false;}
     function unlock(){if(!enabled()||!AC)return;try{if(!ac)ac=new AC();if(ac.state==='suspended'||ac.state==='interrupted'){var p=ac.resume();if(p&&p.catch)p.catch(function(){});}}catch(e){}}
     radioGraphReady=function(){return ac&&ac.state==='running';};
@@ -2665,8 +2666,9 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       input=ac.createMediaStreamSource(stream);analyser=configure(ac.createAnalyser());
       input.connect(analyser);freq=new Uint8Array(analyser.frequencyBinCount);wave=new Uint8Array(analyser.fftSize);
     }catch(e){release();attempted=true;}}
-    function caption(real,playing){var value=names[mode]+(playing?(real?' · наживо':' · без сигналу'):'');if(label.textContent!==value)label.textContent=value;btn.title=names[mode]+' — натисніть для зміни. '+(playing?(real?'Аналіз реального звуку.':'Аудіоаналіз недоступний для потоку або браузера.'):'Радіо не грає.');btn.setAttribute('aria-label',btn.title);btn.setAttribute('data-signal',playing?(real?'live':'unavailable'):'idle');}
+    function caption(real,playing){if(mode===4){label.textContent='Увімкнути спектр';btn.title='Візуалізацію вимкнено — натисніть, щоб увімкнути';btn.setAttribute('aria-label',btn.title);btn.setAttribute('data-signal','off');return;}var value=names[mode]+(playing?(real?' · наживо':' · без сигналу'):'');if(label.textContent!==value)label.textContent=value;btn.title=names[mode]+' — натисніть для зміни. '+(playing?(real?'Аналіз реального звуку.':'Аудіоаналіз недоступний для потоку або браузера.'):'Радіо не грає.');btn.setAttribute('aria-label',btn.title);btn.setAttribute('data-signal',playing?(real?'live':'unavailable'):'idle');}
     function draw(t,playing){var w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;var d=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+      if(mode===4){caption(false,false);return;}
       var n=Math.max(12,Math.min(112,Math.floor(w/6))),v=[],i,a=aud===graphAud?graphAnalyser:analyser,real=!!(playing&&a&&ac&&ac.state==='running');
       if(real){if(!freq||freq.length!==a.frequencyBinCount){freq=new Uint8Array(a.frequencyBinCount);wave=new Uint8Array(a.fftSize);}a.getByteFrequencyData(freq);a.getByteTimeDomainData(wave);}
       for(i=0;i<n;i++){var val=0;if(real){var hz1=45*Math.pow(16000/45,i/n),hz2=45*Math.pow(16000/45,(i+1)/n),lo=Math.max(1,Math.min(freq.length-1,Math.floor(hz1*a.fftSize/ac.sampleRate))),hi=Math.max(lo+1,Math.min(freq.length,Math.ceil(hz2*a.fftSize/ac.sampleRate)));for(var j=lo;j<hi;j++)val=Math.max(val,freq[j]/255);}v.push(val);}
