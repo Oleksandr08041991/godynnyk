@@ -4,15 +4,15 @@
 
 - `layout.json` — розміщення всіх деталей у пікселях сторінки. Ті самі числа записані в `LAY` в `index.html`: змінюєш тут — зміни й там.
 - `tex.py` — текстури (дерево, тканина, метал, шкали) → `tex/`.
-- `scene.py` + `sk_box.py`, `sk_wood.py`, `sk_deck.py` — корпуси; `ui.py` — рамки, клавіші й перемикачі меню; `lib3.py` — спільне.
+- `scene.py` + `sk_box.py`, `sk_wood.py`, `sk_deck.py`, `sk_flip.py` — корпуси; `ui.py` — рамки, клавіші й перемикачі меню; `lib3.py` — спільне; `flap.py` — рахує кадри падіння картки для CSS.
 - `post.py` — перетворює `out/` на готові файли в `assets/retro/`.
 
 ```sh
 pip install bpy numpy scipy pillow imagequant opencv-python-headless
 # карти освітлення (CC0): *.exr з пакета @pmndrs/assets скопіювати в assets_dl/
 python tex.py
-python scene.py box land up 2 64 -F     # вигляд: box|wood|deck, екран: land|port|phone (для phone масштаб 2.5)
+python scene.py box land up 2 64 -F     # вигляд: box|wood|deck|flip, екран: land|port|phone (для phone масштаб 2.5)
 python scene.py box land dn 2 64 -F     # ті самі клавіші натиснутими
 python ui.py box
-python post.py -F
+python post.py -F            # усі вигляди; python post.py -F flip — лише один
 ```

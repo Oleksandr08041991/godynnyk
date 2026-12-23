@@ -13,6 +13,7 @@ def lights():
     if sk=='box': studio(s,.92,.42,(1,.995,.985),.3)
     if sk=='wood': studio(s,.45,.5,(1,.97,.92),.2)
     if sk=='deck': studio(s,.36,.5,(.94,.97,1),.25)
+    if sk=='flip': studio(s,.8,.05,(1,.995,.985),.4); area(-900,1250,1500,600,1.7e8,(1,.975,.95),target=(0,0,0)); area(1100,300,900,600,3e7,(.94,.97,1)); return
     c={'box':(1,.97,.93),'wood':(1,.95,.87),'deck':(.9,.95,1)}[sk]
     area(-600,760,560,400,{'box':3.0e6,'wood':3.6e6,'deck':2.6e6}[sk],c,target=(0,0,0)); area(700,60,420,240,4e5,(.85,.92,1))
 def mats():
@@ -21,6 +22,7 @@ def mats():
     g['brass']=mat('brass','#cfae6a',1,.17); g['brs']=mat('brs','#b8965a',1,.3); g['bak']=mat('bak','#1c0c06',0,.2,coat=.8,coat_rough=.05); g['steel']=mat('steel','#c4c8cd',1,.22)
     g['abs_']=mat('abs','#1a1b1e',0,.46,noise=('bump',.75,.75,.75,2),bump_d=.3,scale=.5); g['gl']=mat('gl','#08090a',0,.12,coat=.7); g['wall']=mat('wall','#060607',0,.35)
     g['ksil']=mat('ks','#c9cdd2',1,.3); g['kor']=mat('kor','#8e1a06',0,.26,coat=.6,coat_rough=.06); g['ivory']=mat('iv','#998a69',0,.26,coat=.6,coat_rough=.05); g['red']=mat('red','#4d0d06',0,.22,coat=.8,coat_rough=.05)
+    g['shell']=mat('shell','#8d8a83',0,.36,coat=.3,coat_rough=.12); g['graph']=mat('graph','#1b1a19',0,.4,coat=.25,coat_rough=.15); g['flap']=mat('flap','#09090a',0,.55,spec=.25); g['bed']=mat('bed','#6f6c66',0,.6,spec=.3); g['panel']=mat('panel','#858279',0,.6,spec=.3)
     g['dkey']=mat('dkey','#1b1c1f',0,.46,noise=('bump',1.2,1.2,1.2,2),bump_d=.1,scale=.4); g['keyl']=mat('keyl','#ffffff',0,.42,img=TX+'glow.png',gain=.6,memis=.55,spec=.4)
 def out(name):
     if only and name not in only: return
@@ -42,30 +44,33 @@ if want('win'):
         ring(4,4,W-8,H-8,20,[(0,-1)]+arc(0,.2,1.3,2.4,5)+arc(1.3,2.4,2.6,.2,5,-1)[1:],brass); ring(t-5.5,t-5.5,W-2*t+11,H-2*t+11,11,[(0,-2)]+arc(0,-1,2.6,2.2,7)+arc(2.6,2.2,5.2,-3,7,-1)[1:]+[(5.5,-9)],brass)
     if sk=='deck':
         ring(0,0,W,H,20,[(0,-1.5)]+arc(0,-1.4,5,0,8)+[(t-6,0)]+arc(t-6,0,t-3,-3,6,-1)[1:]+[(t-2,-9)],abs_); ring(t-5,t-5,W-2*t+10,H-2*t+10,10,[(0,-1)]+arc(0,0,2,1.8,6)+arc(2,1.8,4.4,-3,6,-1)[1:]+[(5,-9)],gl)
+    if sk=='flip':
+        ring(0,0,W,H,30,[(0,-4)]+arc(0,-4,8,1,10)+[(t-6,1)]+arc(t-6,1,t-2,-4,8,-1)[1:]+[(t,-9)],shell)
     out('win')
 # --- buttons in a recess
 def well(r):
+    if sk=='flip': ring(0,0,W,H,r,[(0,-.4),(.8,-.8),(1.4,-1.8),(1.7,-6)],mat('w','#4a4842',0,.6))
     if sk=='box': ring(0,0,W,H,r,[(0,-.2)]+arc(0,0,.9,.9,4)+arc(.9,.9,1.8,-.4,4,-1)[1:]+[(2,-6)],gun)
     if sk=='wood': ring(0,0,W,H,r,[(0,-.2)]+arc(0,0,1,1.2,4)+arc(1,1.2,2,-.4,4,-1)[1:]+[(2.1,-6)],brs)
     if sk=='deck': ring(0,0,W,H,r,[(0,-.6)]+arc(0,-.4,.8,.3,4)+arc(.8,.3,1.7,-1,4,-1)[1:]+[(1.9,-6)],gl)
     capr(1.6,1.6,W-3.2,H-3.2,r-1.4,-5,blk)
-bend={'box':lambda v:-1.6*(1-v*v)-(max(0,v-.42)*1.72)**2*3,'wood':lambda v:-1.2*(1-v*v)-(max(0,v-.4)*1.67)**2*3,'deck':lambda v:-.7*(1-v*v)-(max(0,v-.6)*2.5)**2*.9}[sk]
+bend={'flip':lambda v:0,'box':lambda v:-1.6*(1-v*v)-(max(0,v-.42)*1.72)**2*3,'wood':lambda v:-1.2*(1-v*v)-(max(0,v-.4)*1.67)**2*3,'deck':lambda v:-.7*(1-v*v)-(max(0,v-.6)*2.5)**2*.9}[sk]
 for st in ('key','keyon'):
     if want(st):
-        begin(st,80,60); mats(); on=st=='keyon'; well(10); z=1.5 if on else 4; m={'box':(ksil,kor),'wood':(ivory,red),'deck':(dkey,keyl)}[sk][on]
+        begin(st,80,60); mats(); on=st=='keyon'; well(10); z=1.5 if on else 4; m={'flip':(shell,graph),'box':(ksil,kor),'wood':(ivory,red),'deck':(dkey,keyl)}[sk][on]
         cx,cy=C(3.4,2.8,W-6.8,H-7.4,4); keycap(W-6.8,H-7.4,7.4,z,z-6,m,cx,cy,bend,2.2,uv=(W,H)); out(st)
 # --- recessed field and section panel
 if want('slot'):
-    begin('slot',80,60); mats(); ring(0,0,W,H,10,[(0,-.2)]+arc(0,0,1.2,1.2,5)+arc(1.2,1.2,2.4,-1,5,-1)[1:]+[(3,-7)],{'box':chrome,'wood':brass,'deck':gl}[sk]); capr(2,2,W-4,H-4,8.4,-6,mat('f',{'box':'#0e0b06','wood':'#1a0d07','deck':'#050b0b'}[sk],0,.3,spec=.4)); out('slot')
+    begin('slot',80,60); mats(); ring(0,0,W,H,10,[(0,-.2)]+arc(0,0,1.2,1.2,5)+arc(1.2,1.2,2.4,-1,5,-1)[1:]+[(3,-7)],{'flip':shell,'box':chrome,'wood':brass,'deck':gl}[sk]); capr(2,2,W-4,H-4,8.4,-6,mat('f',{'flip':'#64615b','box':'#0e0b06','wood':'#1a0d07','deck':'#050b0b'}[sk],0,.3,spec=.4)); out('slot')
 if want('group'):
-    begin('group',100,100); mats(); ring(0,0,W,H,14,[(0,-.1)]+arc(0,0,1,1,5)+arc(1,1,2,-.6,5,-1)[1:]+[(2.6,-3)],{'box':gun,'wood':brs,'deck':gl}[sk]); capr(2,2,W-4,H-4,12,-2.6,mat('f',{'box':'#141518','wood':'#1b0e08','deck':'#0b0d0f'}[sk],0,.5,spec=.3)); out('group')
+    begin('group',100,100); mats(); ring(0,0,W,H,14,[(0,-.1)]+arc(0,0,1,1,5)+arc(1,1,2,-.6,5,-1)[1:]+[(2.6,-3)],{'flip':panel,'box':gun,'wood':brs,'deck':gl}[sk]); capr(2,2,W-4,H-4,12,-2.6,mat('f',{'flip':'#918e87','box':'#141518','wood':'#1b0e08','deck':'#0b0d0f'}[sk],0,.5,spec=.3)); out('group')
 # --- small display
 if want('lcd'):
     begin('lcd',140,100); mats()
     if sk=='wood':
         ring(0,0,W,H,16,[(0,-3)]+arc(0,0,3,3.6,8)+arc(3,3.6,6,.4,6,-1)[1:]+[(7,.2),(8,-5)],brass); capr(6.6,6.6,W-13.2,H-13.2,10,-4,mat('l','#ffffff',0,.45,img=TX+'lit-clock.png',gain=.34,memis=.5,spec=.2),(W-10,H-10))
     else:
-        ring(0,0,W,H,16,[(0,-2)]+arc(0,0,2,2.6,6)+arc(2,2.6,4,0,5,-1)[1:]+[(4.2,-2)],chrome if sk=='box' else gl); ring(3.6,3.6,W-7.2,H-7.2,12.6,[(0,.2)]+arc(0,.4,3,1.6,6)+arc(3,1.6,6,-3,6,-1)[1:]+[(6.4,-8)],pb); capr(9,9,W-18,H-18,7,-7,mat('l','#0b0805' if sk=='box' else '#04090a',0,.25,coat=.12,coat_rough=.15,spec=.3))
+        ring(0,0,W,H,16,[(0,-2)]+arc(0,0,2,2.6,6)+arc(2,2.6,4,0,5,-1)[1:]+[(4.2,-2)],{'box':chrome,'deck':gl,'flip':shell}[sk]); ring(3.6,3.6,W-7.2,H-7.2,12.6,[(0,.2)]+arc(0,.4,3,1.6,6)+arc(3,1.6,6,-3,6,-1)[1:]+[(6.4,-8)],pb); capr(9,9,W-18,H-18,7,-7,mat('l','#04090a' if sk=='deck' else '#0b0805',0,.25,coat=.12,coat_rough=.15,spec=.3))
     out('lcd')
 # --- station cards
 for st in ('card','cardon'):
@@ -78,6 +83,10 @@ for st in ('card','cardon'):
             im.save(TX+st+'.png'); ring(0,0,W,H,10,[(0,-6)]+arc(0,-1.6,1.8,.6,6)+arc(1.8,.6,3.4,-1.4,6,-1)[1:]+[(3.8,-4)],mat('case','#3b3e43',0,.08,coat=1,spec=.7)); capr(3,3,W-6,H-6,7.4,-3,mat('p','#ffffff',0,.55,img=TX+st+'.png',gain=.6,spec=.35),(W-6,H-6))
         if sk=='wood': # dial glass, lit when playing
             ring(0,0,W,H,11,[(0,-3)]+arc(0,-.6,1.8,1.4,6)+arc(1.8,1.4,3.6,-.6,6,-1)[1:]+[(4.2,-4)],brass); capr(3.2,3.2,W-6.4,H-6.4,8,-3,mat('l','#ffffff',0,.3,img=TX+('lit-clock.png' if on else 'lit-off.png'),gain=.34 if on else .5,memis=.5 if on else .12,spec=.4,coat=.3),(W-6,H-6))
+        if sk=='flip': # картка з петлею посередині
+            ring(0,0,W,H,10,[(0,-3)]+arc(0,-.6,1.4,.8,6)+arc(1.4,.8,2.8,-1.2,6,-1)[1:]+[(3,-6)],gl); m_=mat('fl','#a9a59c',0,.5) if on else flap
+            for y0,h0 in ((3,H/2-3.5),(H/2+.5,H/2-3.5)): ring(3,y0,W-6,h0,5,[(0,-5),(0,-2.2)]+arc(0,-2.2,.7,-1.5,4)[1:],m_,cap=True)
+            capr(2.4,2.4,W-4.8,H-4.8,7,-4.5,blk)
         if sk=='deck':
             ring(0,0,W,H,10,[(0,-3)]+arc(0,-.6,1.6,1,6)+arc(1.6,1,3.4,-1.6,6,-1)[1:]+[(3.8,-5)],gl); capr(3,3,W-6,H-6,7.4,-4,mat('l','#ffffff',0,.35,img=TX+'glow.png',gain=.6,memis=.5) if on else mat('l','#06100f',0,.22,coat=.2,coat_rough=.12),(W-6,H-6))
         out(st)
@@ -85,6 +94,9 @@ for st in ('card','cardon'):
 for st in ('sw0','sw1'):
     if want(st):
         begin(st,60,34); mats(); on=st=='sw1'; kx=31 if on else 3
+        if sk=='flip':
+            ring(0,0,W,H,17,[(0,-.2),(1,-.8),(2,-2),(2.4,-8)],mat('w','#4a4842',0,.6)); capr(2,2,W-4,H-4,15,-7,mat('m','#1f1e1c',0,.5) if on else mat('m','#5f5c56',0,.6))
+            cx,cy=C(kx+1,3.5,26,26,4); sweep('k',26,26,13,[(0,-6),(0,1.6)]+arc(0,1.6,2.4,4,7),shell,cx,cy,0,cap=True)
         if sk=='box':
             ring(0,0,W,H,9,[(0,-.2)]+arc(0,0,1,1.2,5)+arc(1,1.2,2,-.6,4,-1)[1:]+[(2.2,-12)],chrome); capr(2,2,W-4,H-4,7,-11,blk)
             if on: capr(5,8,24,18,3,-10,mat('m','#c02306',0,.5,emis=.5))
@@ -113,7 +125,7 @@ if sk=='box' and want('hub'):
 if sk=='wood' and want('pin'):
     begin('pin',30,30); mats(); ring(0,0,W,H,15,[(0,-.2)]+[(15*(1-math.cos(a_)),7*math.sin(a_)) for a_ in [math.pi/2*i/16 for i in range(1,17)]],brass,seg=64); out('pin')
 
-if want('grille'):
+if sk!='flip' and want('grille'):
     begin('grille',150,230); mats()
     if sk=='box':
         am=mat('gm','#a9adb2',1,.32); hs=[]

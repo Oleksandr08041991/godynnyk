@@ -1,4 +1,4 @@
-tex/
-out/
-assets_dl/
 __pycache__/
+tex
+out
+assets_dl
