@@ -775,55 +775,20 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
   #mWrap .mItem { width: 98%; }
 }
 
-/* Separate silent fireplace screen. H.264 MP4 is loaded only when opened. */
 #pMeta { -webkit-flex-wrap:wrap; flex-wrap:wrap; }
-/* під повноекранними сценами й непрозорим радіо нічого не малюємо */
-html[data-screen] #app, html[data-radio] #app { visibility:hidden; }
-html[data-screen] #fx, html[data-screen] #flash, html[data-radio] #fx, html[data-radio] #flash { display:none; }
-html[data-screen] #npText.run, html[data-radio] #npText.run { -webkit-animation:none; animation:none; }
-#fireplace { display:none; position:fixed; top:0; left:0; right:0; bottom:0; z-index:30; background:#160b06; overflow:hidden; color:#fff; }
-#fireplace.on { display:block; }
-/* На весь екран без чорних смуг: пропорції збережено, зайве з країв кадру підрізається (iPad 4:3 — по 12,5% з боків). */
-#fireVideo { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:center center; pointer-events:none; background:#090503; }
-#fireNav { position:absolute; top:16px; top:calc(16px + env(safe-area-inset-top)); left:16px; right:16px; display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; opacity:1; -webkit-transition:opacity .35s; transition:opacity .35s; }
-#fireNav.quiet { opacity:0; pointer-events:none; visibility:hidden; }
-#fireNav button, #fireRetry { -webkit-appearance:none; appearance:none; min-height:46px; border:1px solid #a17c5b; border-radius:12px; padding:10px 15px; background:#241a15; color:#fff4e5; font:inherit; font-size:16px; font-weight:700; cursor:pointer; }
-#fireNav button:active, #fireRetry:active { background:#71472d; }
-#fireRadioLabel { max-width:46vw; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; border-radius:12px; padding:10px 14px; color:#fff4e5; background:#241a15; font-size:15px; font-weight:600; }
-#fireRadioLabel:empty { display:none; }
-#fireNotice { display:none; position:absolute; left:50%; top:50%; width:90%; max-width:380px; -webkit-transform:translate(-50%,-50%); transform:translate(-50%,-50%); padding:20px; border-radius:14px; background:#241a15; text-align:center; line-height:1.5; border:1px solid #a17c5b; }
-#fireNotice.on { display:block; }
-#fireRetry { margin-top:12px; }
-@media(max-width:540px) {
- #fireNav { left:10px; right:10px; }
- #fireNav button { font-size:14px; padding:10px; }
- #fireRadioLabel { max-width:35vw; font-size:12px; padding:8px; }
-}
-
-/* Навігація сцен: перший рядок бокової колонки. */
-#sceneDock { position:relative; z-index:5; -webkit-flex:0 0 auto; flex:0 0 auto; display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; width:100%; padding:0 0 10px; margin:0 0 12px; border-bottom:1px solid rgba(255,255,255,.14); }
-#sceneDock button { -webkit-appearance:none; appearance:none; -webkit-flex:1 1 auto; flex:1 1 auto; height:44px; margin:0 0 0 6px; padding:0 10px; border:1px solid rgba(255,255,255,.14); border-radius:10px; background:rgba(255,255,255,.075); color:inherit; font-family:inherit; font-size:14px; font-weight:800; white-space:nowrap; cursor:pointer; }
-#sceneDock button:first-child { margin-left:0; }
-#sceneDock button:active { background:rgba(255,255,255,.2); }
-#sceneDock #setBtn { -webkit-flex:0 0 44px; flex:0 0 44px; width:44px; padding:0; }
+/* під непрозорим радіо нічого не малюємо */
+html[data-radio] #app { visibility:hidden; }
+html[data-radio] #fx, html[data-radio] #flash { display:none; }
+html[data-radio] #npText.run { -webkit-animation:none; animation:none; }
+#setBtn { -webkit-appearance:none; appearance:none; -webkit-flex:0 0 42px; flex:0 0 42px; width:42px; height:42px; margin:0 0 0 12px; padding:0; border:1px solid rgba(255,255,255,.18); border-radius:12px; background:rgba(255,255,255,.12); color:inherit; cursor:pointer; }
+#setBtn:active { background:var(--acc); }
 #setBtn svg { display:block; width:24px; height:24px; margin:0 auto; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
-html[data-mode=light][data-lay=classic] #sceneDock { border-bottom-color:rgba(15,26,38,.16); }
-html[data-mode=light][data-lay=classic] #sceneDock button { background:rgba(255,255,255,.6); border-color:rgba(255,255,255,.8); }
+html[data-mode=light] #setBtn { background:rgba(255,255,255,.6); border-color:rgba(15,26,38,.14); }
 
 /* Slightly larger clock across layouts; existing fitClock/fitPanel keep digits within the viewport. */
 #hm { font-size: 18.5vw; }
 @media (orientation:portrait) { #hm { font-size: 26vw; } }
 @media (max-width: 700px) and (orientation:landscape) { #hm { font-size: 16.2vw; } }
-
-/* Акваріум: явна геометрія для старого Safari; кнопки виходу завжди видимі. */
-#aquarium {display:none;position:fixed;top:0;right:0;bottom:0;left:0;height:100vh;overflow:hidden;z-index:50;background:#020b13;}
-#aquarium.on {display:block;}
-#aquariumVideo {position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center center;background:#020b13;pointer-events:none;}
-#aquariumNav {position:absolute;top:12px;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:3;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;}
-#aquariumNav button {min-height:44px;padding:9px 13px;border-radius:12px;border:1px solid rgba(200,229,242,.55);background:rgba(7,29,43,.90);color:#fff;font:700 14px Arial,sans-serif;cursor:pointer;-webkit-appearance:none;appearance:none;}
-#aquariumNav button:active {background:#275a70;}
-#aquariumNotice {display:none;position:absolute;bottom:12%;left:5%;right:5%;z-index:4;text-align:center;color:#fff;background:rgba(0,0,0,.75);padding:14px;border-radius:12px;}
-@media(max-width:600px),(max-height:440px){#aquariumNav{left:6px;right:6px;}#aquariumNav button{padding:8px 9px;font-size:12px;min-height:42px;}}
 
 /* Direct touch resizing of time/date; hidden until long press. */
 #resizeFrame{display:none;position:fixed;z-index:110;box-sizing:border-box;border:2px dashed #8ed9ff;border-radius:12px;pointer-events:none;background:rgba(29,116,167,.07)}
@@ -883,7 +848,6 @@ html[data-theme] #bgBase{background-image:var(--th-bg)}
 html[data-mode=dark][data-theme] #shade{background-image:var(--th-shade)}
 html[data-lay=panel][data-theme] #right{background:var(--th-card);border:1px solid var(--th-line)}
 html[data-mode=dark][data-theme] .glass{background:var(--th-glass);border-color:var(--th-line)}
-html[data-mode=dark][data-theme] #sceneDock button{border-color:var(--th-line)}
 
 
 /* Touch-first settings: generous targets, clear sections and one-thumb navigation. */
@@ -910,9 +874,7 @@ html[data-mode=dark][data-theme] #sceneDock button{border-color:var(--th-line)}
 .settings-theme-title{font-size:17px;font-weight:800;color:#f5f7fa;margin:0 0 10px}
 @media(max-width:600px){#modal .theme-choice{width:calc(33.33% - 8px);min-height:74px}.theme-choice small{display:none}}
 
-/* Портрет: кнопки сцен окремим рядком на всю ширину, під ними — свята, прогноз і календар. */
 @media (orientation: portrait) {
-  #right { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
   #cal, #daily, #pSideA { min-width: 0; }
   html.sidebar-left #app #right { margin: 0 0 14px; }
 }
@@ -1004,7 +966,6 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 <div id="shade"></div>
 <div id="dim"></div>
 
-<nav id="sceneDock" aria-label="Екрани та налаштування"><button id="fireOpen" type="button" title="Камін — свайп ліворуч">Камін</button><button id="aquariumOpen" type="button">Акваріум</button><button id="setBtn" type="button" title="Налаштування" aria-label="Відкрити налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></button></nav>
 <div id="app">
   <div id="left">
     <div id="pTop"><div id="pTimeBox"></div><div id="pWx"><div id="pMeta"></div></div></div>
@@ -1012,7 +973,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     <div id="pChips"><div class="pc glass" id="pcHum"></div><div class="pc glass" id="pcAir"></div><div class="pc glass" id="pcFx" style="display:none"></div></div>
     <div id="top">
       <div id="place"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="placeName">Київ</span></div>
-      <div id="topR"><span id="mBtn"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg><span id="mBtnText">Радіо</span></span><span id="fxr"></span><span id="upd"></span></div>
+      <div id="topR"><span id="mBtn"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg><span id="mBtnText">Радіо</span></span><span id="fxr"></span><span id="upd"></span><button id="setBtn" type="button" title="Налаштування" aria-label="Відкрити налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></button></div>
     </div>
     <div id="clock"><span id="hm">--:--</span><span id="ss">--</span></div>
     <div id="date">&nbsp;</div>
@@ -1047,12 +1008,6 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 
 <div id="fx"></div>
 <div id="flash"></div>
-<section id="fireplace" aria-label="Камін — торкніться зображення для зміни відео" aria-hidden="true">
-  <video id="fireVideo" preload="none" muted loop playsinline webkit-playsinline aria-label="Вогонь у каміні"></video>
-  <div id="fireNav"><button id="fireBack" type="button">‹ Годинник</button><span id="fireRadioLabel"></span><button id="fireRadio" type="button">Радіо</button></div>
-  <div id="fireNotice" role="status"><div id="fireMessage">Відео не запустилося.</div><button id="fireRetry" type="button">Повторити</button></div>
-</section>
-<section id="aquarium" aria-label="Акваріум" aria-hidden="true"><video id="aquariumVideo" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture></video><div id="aquariumNav"><button id="aquariumBack" type="button">← Годинник</button><button id="aquariumFire" type="button">Камін</button><button id="aquariumRadio" type="button">♫ Радіо</button></div><div id="aquariumNotice" role="status">Не вдалося відтворити відео акваріума. Перевірте підключення.</div></section>
 <div id="night"><div id="nTime"></div><div id="nInfo"></div><div id="nHint">торкніться, щоб показати все</div></div>
 
 <div id="mWrap"><div id="mBox" role="dialog" aria-modal="true" aria-labelledby="mTitle">
@@ -1102,7 +1057,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     <label style="margin-top:16px">Шпалери</label>
     <div id="bgCats"></div>
     <div class="dimRow" style="margin-top:14px"><span class="lbl">☀&#xFE0E; Яскравість екрана</span><span class="dbtn" data-dim="-1">−</span><span class="dval"></span><span class="dbtn" data-dim="1">+</span></div>
-    </details><div id="credits">Погода і повітря — Open-Meteo.com · Курс — НБУ · Фото — Unsplash · Ретро-радіола — оригінальні згенеровані шпалери.<br>Відео каміна — <a href="https://mixkit.co/free-stock-video/wood-burning-in-a-fireplace-1242/" target="_blank" rel="noopener noreferrer" style="color:inherit">Mixkit, kovalrk</a> (Free License).<br>«Авто» підбирає фото за погодою; «Мінімалізм» — прості векторні фони різних тонів; «Градієнти» — кольорові фото-градієнти з Unsplash. «Закріпити» зупиняє зміну шпалер.<br>Торкніться порожнього місця на екрані, щоб змінити фото.</div>
+    </details><div id="credits">Погода і повітря — Open-Meteo.com · Курс — НБУ · Фото — Unsplash · Ретро-радіола — оригінальні згенеровані шпалери.<br>«Авто» підбирає фото за погодою; «Мінімалізм» — прості векторні фони різних тонів; «Градієнти» — кольорові фото-градієнти з Unsplash. «Закріпити» зупиняє зміну шпалер.<br>Торкніться порожнього місця на екрані, щоб змінити фото.</div>
     <div id="modalFoot"><button class="btn" id="closeBtn">Готово</button></div>
   </div>
 </div>
@@ -1500,7 +1455,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     $('night').className = cls;
     clearTimeout(nightHideTimer);
     if (on) {
-      fireClose(); aquariumClose(); mClose(); closeModal();
+      mClose(); closeModal();
       renderNightInfo(now);
       /* після затемнення ховаємо фото й анімацію — iPad відпочиває */
       nightHideTimer = setTimeout(function () {
@@ -2008,18 +1963,17 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     if (panel) {
       put($('pTimeBox'), ['clock', 'date']);
       $('pWx').insertBefore($('now'), $('pMeta'));
-      put($('pMeta'), ['place', 'upd']);
+      put($('pMeta'), ['place', 'upd', 'setBtn']);
       put(L, ['pTop', 'pChart', 'pChips', 'pl', 'top', 'sub', 'details', 'hourly']); L.appendChild(sp);
       put($('pSideA'), ['pHol', 'daily']);
       put(R, ['pSideA', 'cal']);
     } else {
       $('top').insertBefore($('place'), $('topR'));
-      put($('topR'), ['mBtn', 'fxr', 'upd']);
+      put($('topR'), ['mBtn', 'fxr', 'upd', 'setBtn']);
       put(L, ['top', 'clock', 'date', 'sub']); L.appendChild(sp);
       put(L, ['pl', 'now', 'details', 'hourly', 'pTop', 'pChart', 'pChips']);
       put(R, ['cal', 'daily', 'pSideA']);
     }
-    R.insertBefore($('sceneDock'), R.firstChild);
     applySidebarOrder();
     applyPlayerOrder();
     npShow();
@@ -2373,7 +2327,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   /* ================= вікна ================= */
   var lastTouch = 0, overlayClosedAt = 0, escHandlers = [];
   function dialogOpen() { return $('modalWrap').className === 'open' || $('mWrap').className === 'open'; }
-  function screenCovered() { return !!document.documentElement.getAttribute('data-screen') || $('mWrap').className === 'open' || $('night').className === 'on'; }
+  function screenCovered() { return $('mWrap').className === 'open' || $('night').className === 'on'; }
   function noteTouch() { lastTouch = Date.now(); }
   document.addEventListener('touchstart', noteTouch, { passive: true, capture: true });
   document.addEventListener('mousedown', noteTouch, true);
@@ -2526,7 +2480,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     var menu=document.createElement('div');menu.id='sidebarMoveMenu';menu.innerHTML='<button id="sidebarSwap" type="button">⇄ Перемістити колонку</button><button id="sidebarDone" type="button">Готово</button>';document.body.appendChild(menu);
     function hide(){menu.className='';}
     function show(){var r=$('right').getBoundingClientRect();menu.style.left=Math.max(8,Math.min(innerWidth-270,r.left))+'px';menu.style.top=Math.max(8,Math.min(innerHeight-65,r.top+50))+'px';menu.className='on';}
-    function interactive(t){return closest(t,'button,a,input,select,#sceneDock,#calNav,#calGrid');}
+    function interactive(t){return closest(t,'button,a,input,select,#calNav,#calGrid');}
     onLongPress($('right'),650,show,interactive);
     closeOnOutside(menu,hide);
     onEscape(function(){if(menu.className!=='on')return false;hide();return true;});
@@ -2818,7 +2772,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     document.addEventListener('visibilitychange',refresh);window.addEventListener('resize',refresh);
     /* Recover after browsers throttle rAF or miss a media state transition. */
     setInterval(function(){if(active()&&!frame)refresh();else if(!active()&&frame)refresh();},750);
-    if(window.MutationObserver){var obs=new MutationObserver(refresh);obs.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-screen','data-radio','data-lay']});obs.observe($('pl'),{attributes:true,attributeFilter:['class','style']});obs.observe($('night'),{attributes:true,attributeFilter:['class']});}
+    if(window.MutationObserver){var obs=new MutationObserver(refresh);obs.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-radio','data-lay']});obs.observe($('pl'),{attributes:true,attributeFilter:['class','style']});obs.observe($('night'),{attributes:true,attributeFilter:['class']});}
     refresh();
   })();
 
@@ -2834,7 +2788,6 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     $('rpName').textContent = media.radio ? media.radio.name : 'Радіо не грає';
     $('rpStatus').textContent = media.radio ? (media.state || (media.paused ? 'Пауза' : 'Підключення…')) : 'Оберіть станцію';
     $('rpPlay').textContent = media.radio && !media.paused ? 'Ⅱ' : '▸';
-    $('fireRadioLabel').textContent = media.radio ? (media.paused ? 'Ⅱ ' : '♪ ') + media.radio.name : '';
   }
   function mRender() {
     var list = CH[media.tab] || CH.p, h = '', i, x, count = 0, catalog = media.tab === 'p';
@@ -2875,7 +2828,6 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   function mOpen() {
     $('mWrap').className = 'open';
     document.documentElement.setAttribute('data-radio', 'open');
-    firePauseVideo(); aquariumVid.pause();
     mRender();
   }
   function mClose() {
@@ -2883,8 +2835,6 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     $('mWrap').className = ''; overlayClosedAt = Date.now();
     document.documentElement.removeAttribute('data-radio');
     dropKeyboard($('rpSearch'));
-    if (fireActive()) { fireReveal(); fireStartVideo(); }
-    aquariumStart();
   }
   function mBtn() {
     $('mBtn').className = media.radio ? 'play' : '';
@@ -3162,167 +3112,8 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   });
   $('rpSearch').addEventListener('input', function () { mRender(); $('mList').scrollTop = 0; });
   $('rpSearch').addEventListener('search', function () { mRender(); $('mList').scrollTop = 0; });
-  /* Screen navigation never stops, replaces or reloads the radio audio element. */
-  var fireVid = $('fireVideo'), fireNavTimer = null, fireTouch = null, fireGuardUntil = 0;
-  var fireLoaded = false, firePriority = false;
-  /* Tap the fireplace background to cycle through user-supplied silent clips. */
-  var fireClips = ['assets/fireplace.mp4', 'assets/fireplaces/6775928.mp4', 'assets/fireplaces/11353677.mp4', 'assets/fireplaces/12602475.mp4', 'assets/fireplaces/13521145.mp4', 'assets/fireplaces/16435495.mp4', 'assets/fireplaces/18573685.mp4', 'assets/fireplaces/19823739.mp4', 'assets/fireplaces/19906856.mp4', 'assets/fireplaces/2339304.mp4', 'assets/fireplaces/6093300.mp4', 'assets/fireplaces/6900893.mp4'];
-  var fireClipIndex = 0, fireTapGuard = 0;
-  function fireSelectClip(index) {
-    fireClipIndex = (index + fireClips.length) % fireClips.length;
-    fireLoaded = true;
-    firePauseVideo();
-    fireVid.src = fireClips[fireClipIndex];
-    fireVid.load();
-    if (fireActive()) fireStartVideo();
-    fireReveal();
-  }
-  function fireActive() { return $('fireplace').className === 'on'; }
-  function fireReveal() {
-    clearTimeout(fireNavTimer);
-    $('fireNav').className = '';
-    fireNavTimer = setTimeout(function () { if (fireActive() && $('fireNotice').className !== 'on') $('fireNav').className = 'quiet'; }, 4500);
-  }
-  function fireNotice(text) {
-    $('fireMessage').textContent = text;
-    $('fireNotice').className = 'on';
-    fireReveal();
-  }
-  function firePauseVideo() {
-    fireGuardUntil = 0;
-    try { fireVid.pause(); } catch (e) {}
-  }
-  function fireStartVideo() {
-    if (!fireActive() || document.hidden || $('mWrap').className === 'open' || firePriority) return;
-    fireVid.muted = true;
-    fireVid.defaultMuted = true;
-    fireGuardUntil = media.radio && !media.paused && !aud.paused ? Date.now() + 2500 : 0;
-    if (!fireLoaded) {
-      fireVid.poster = 'assets/fireplace.jpg';
-      fireVid.src = fireClips[fireClipIndex];
-      fireLoaded = true;
-    }
-    $('fireNotice').className = '';
-    try {
-      var promise = fireVid.play();
-      if (promise && promise.catch) promise.catch(function (err) {
-        if (fireActive() && $('mWrap').className !== 'open' && !document.hidden && (!err || err.name !== 'AbortError')) fireNotice('Торкніться, щоб запустити камін.');
-      });
-    } catch (e) { fireNotice('Торкніться, щоб запустити камін.'); }
-  }
-  function fireOpen() {
-    if (fireActive() || dialogOpen() || $('night').className === 'on') return;
-    aquariumClose();
-    firePriority = false;
-    document.documentElement.setAttribute('data-screen', 'fire');
-    $('fireplace').className = 'on';
-    $('fireplace').setAttribute('aria-hidden', 'false');
-    rpRenderStatus();
-    fireReveal();
-    fireStartVideo();
-  }
-  function fireClose() {
-    if (!fireActive()) return;
-    firePauseVideo();
-    clearTimeout(fireNavTimer);
-    $('fireplace').className = '';
-    $('fireplace').setAttribute('aria-hidden', 'true');
-    document.documentElement.removeAttribute('data-screen');
-    $('fireNotice').className = '';
-    firePriority = false;
-  }
-  /* Some older iOS versions can interrupt media when a second player starts.
-     Prefer the existing radio: stop the silent video and restore audio if needed. */
-  onRadioAudio('pause', function () {
-    if (!fireActive() || Date.now() > fireGuardUntil || !media.radio || media.paused) return;
-    firePriority = true;
-    firePauseVideo();
-    fireNotice('Для цієї версії браузера збережено пріоритет радіо.');
-    try { var p = aud.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
-  });
-  fireVid.addEventListener('playing', function () { if (fireActive() && !firePriority) { $('fireNotice').className = ''; fireReveal(); } });
-  fireVid.addEventListener('error', function () { if (!fireActive()) return; if (fireClipIndex !== 0) { fireSelectClip(0); fireNotice('Цей запис ще не завантажено на сайт. Показано стандартний камін.'); } else { fireLoaded = false; fireNotice('Відео каміна не завантажилося.'); } });
-  /* iOS 12 can occasionally stall a muted looping video; recover without touching radio. */
-  fireVid.addEventListener('ended', function () {
-    if (!fireActive() || firePriority || document.hidden) return;
-    try { fireVid.currentTime = 0; } catch (e) {}
-    fireStartVideo();
-  });
-  /* Single seamless aquarium movie, encoded with crossfades; radio remains untouched. */
-  var aquariumVid = $('aquariumVideo'), aquariumLoaded = false, aquariumGuardUntil = 0;
-  function aquariumActive() { return $('aquarium').className === 'on'; }
-  function aquariumClose() {
-    if (!aquariumActive()) return;
-    aquariumVid.pause(); $('aquarium').className = ''; $('aquarium').setAttribute('aria-hidden','true');
-    document.documentElement.removeAttribute('data-screen');
-  }
-  function aquariumStart() {
-    if (!aquariumActive() || document.hidden || $('mWrap').className === 'open') return;
-    aquariumVid.muted = true;
-    if (!aquariumLoaded) { aquariumVid.src='assets/aquarium_loop.mp4'; aquariumLoaded=true; }
-    aquariumGuardUntil = Date.now()+2500;
-    var p=aquariumVid.play(); if (p && p.catch) p.catch(function(){ $('aquariumNotice').style.display='block'; });
-  }
-  function aquariumOpen() {
-    if (aquariumActive() || dialogOpen() || $('night').className === 'on') return;
-    fireClose();
-    document.documentElement.setAttribute('data-screen','aquarium');
-    $('aquarium').className='on'; $('aquarium').setAttribute('aria-hidden','false');
-    $('aquariumNotice').style.display='none'; aquariumStart();
-  }
-  aquariumVid.addEventListener('error',function(){if(aquariumActive()) $('aquariumNotice').style.display='block';});
-  aquariumVid.addEventListener('playing',function(){ $('aquariumNotice').style.display='none'; });
-  onRadioAudio('pause',function(){if(aquariumActive() && Date.now()<aquariumGuardUntil && media.radio && !media.paused){aquariumVid.pause();try{var p=aud.play();if(p&&p.catch)p.catch(function(){});}catch(e){}}});
-  $('aquariumBack').addEventListener('click',function(e){e.stopPropagation();aquariumClose();});
-  $('aquariumFire').addEventListener('click',function(e){e.stopPropagation();aquariumClose();fireOpen();});
-  $('aquariumRadio').addEventListener('click',function(e){e.stopPropagation();mOpen();});
-  $('aquariumOpen').addEventListener('click',function(e){e.stopPropagation();aquariumOpen();});
-
-  document.addEventListener('visibilitychange',function(){if(aquariumActive()){if(document.hidden)aquariumVid.pause();else aquariumStart();}});
-  $('fireOpen').addEventListener('click', function(e) { e.stopPropagation(); fireOpen(); });
-  $('fireBack').addEventListener('click', function(e) { e.stopPropagation(); fireClose(); });
-  $('fireRadio').addEventListener('click', function(e) { e.stopPropagation(); mOpen(); });
-  $('fireRetry').addEventListener('click', function(e) { e.stopPropagation(); firePriority = false; fireStartVideo(); });
-  $('fireplace').addEventListener('click', function (e) {
-    if (fireGestureBlocked(e.target) || Date.now() < fireTapGuard) return;
-    fireSelectClip(fireClipIndex + 1);
-  });
-  function fireGestureBlocked(el) {
-    while (el && el !== document) {
-      if (/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(el.tagName || '') || /^(mWrap|modalWrap|pl|cal|topR|pMeta)$/.test(el.id || '')) return true;
-      el = el.parentNode;
-    }
-    return false;
-  }
-  document.addEventListener('touchstart', function(e) {
-    fireTouch = null;
-    if (e.touches.length !== 1 || fireGestureBlocked(e.target) || $('night').className === 'on' || dialogOpen()) return;
-    var t = e.touches[0];
-    fireTouch = {x:t.clientX,y:t.clientY,time:Date.now()};
-  }, {passive:true});
-  document.addEventListener('touchend', function(e) {
-    if (!fireTouch || !e.changedTouches.length) return;
-    var t=e.changedTouches[0], dx=t.clientX-fireTouch.x, dy=t.clientY-fireTouch.y, elapsed=Date.now()-fireTouch.time;
-    fireTouch=null;
-    if (elapsed>1000 || Math.abs(dx)<65 || Math.abs(dx)<Math.abs(dy)*1.5) return;
-    fireTapGuard = Date.now() + 500;
-    var scene = fireActive() || aquariumActive();
-    if (scene ? dx < 0 : dx > 0) return; /* ліворуч — відкрити камін, праворуч — назад до годинника */
-    if (e.cancelable) e.preventDefault();
-    if (scene) { fireClose(); aquariumClose(); } else fireOpen();
-  }, {passive:false});
-  document.addEventListener('touchcancel', function() { fireTouch=null; });
-  document.addEventListener('keydown', function(e) {
-    if (fireGestureBlocked(e.target) || dialogOpen()) return;
-    if (e.keyCode===39 && !fireActive()) fireOpen();
-    else if (e.keyCode===37) { fireClose(); aquariumClose(); }
-  });
-  onEscape(function () { if (!fireActive() && !aquariumActive()) return false; fireClose(); aquariumClose(); return true; });
   onEscape(function () { if ($('mWrap').className !== 'open') return false; mClose(); return true; });
   onEscape(function () { if ($('modalWrap').className !== 'open') return false; closeModal(); return true; });
-  document.addEventListener('visibilitychange', function() {
-    if (fireActive()) { if (document.hidden) firePauseVideo(); else fireStartVideo(); }
-  });
 
   $('night').addEventListener('click', function () { nightPeekUntil = Date.now() + 60000; checkNight(new Date()); });
 
@@ -3365,7 +3156,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     } catch (e) { return true; }
   }
   function applyUpdate() { if (busy()) return; var t = updWaiting; updWaiting = 0; if (!updTried(t)) location.reload(); }
-  function busy() { return fireActive() || aquariumActive() || (media.radio && !media.paused) || dialogOpen(); }
+  function busy() { return (media.radio && !media.paused) || dialogOpen(); }
   function checkUpdate() {
     if (updWaiting) { applyUpdate(); return; } /* радіо і відкриті меню не перериваємо — чекаємо, поки звільниться */
     if (location.protocol === 'file:' || !pageTime || Date.now() - updLastCheck < 10 * 60000) return;
@@ -3394,7 +3185,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   renderRates();
   fetchWeather();
   fetchRates();
-  /* змінювати фото за розкладом (bgMin) навіть без зміни погоди; під каміном чи вночі — не вантажити */
+  /* змінювати фото за розкладом (bgMin) навіть без зміни погоди; під радіо чи вночі — не вантажити */
   setInterval(function () { if (!bg.loading && !screenCovered()) updateBackground(false); }, 60000);
 })();
 </script>
