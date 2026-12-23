@@ -548,7 +548,7 @@ html[data-lay=panel] #right {
 }
 html[data-lay=panel] #pTop { display: -webkit-flex; display: flex; -webkit-align-items: flex-start; align-items: flex-start; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
 #pTimeBox { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; padding-left: 4px; }
-#pWx { -webkit-flex: 0 1 auto; flex: 0 1 auto; max-width: 270px; text-align: right; margin-left: 12px; }
+#pWx { -webkit-flex: 0 1 auto; flex: 0 1 auto; max-width: 310px; text-align: right; margin-left: 12px; }
 html[data-lay=panel] #clock { margin-top: 0; line-height: .9; }
 html[data-lay=panel] #hm { font-size: 13.6vw; font-weight: 700; letter-spacing: -.04em; }
 html[data-lay=panel] #ss { font-size: 3.2vw; margin: 1.2vw 0 0 .9vw; }
@@ -558,6 +558,7 @@ html[data-lay=panel] #nowIcon { display: inline-block; vertical-align: middle; w
 html[data-lay=panel] #nowIcon svg { width: 60px; height: 60px; }
 html[data-lay=panel] #nowTemp { display: inline-block; vertical-align: middle; font-size: 66px; font-weight: 700; margin: 0 0 0 8px; letter-spacing: -.03em; }
 html[data-lay=panel] #nowDesc { font-size: 20px; font-weight: 700; margin-top: 6px; }
+html[data-lay=panel] #now { max-width: 270px; margin-left: auto; }
 html[data-lay=panel] #nowFeels, html[data-lay=panel] #nowMeta { display: block; font-size: 15px; opacity: .82; margin-top: 3px; font-weight: 500; }
 html[data-lay=panel] #nowHint { font-size: 15px; font-weight: 700; margin-top: 7px; }
 #pMeta { display: -webkit-flex; display: flex; -webkit-justify-content: flex-end; justify-content: flex-end; -webkit-align-items: center; align-items: center; margin-top: 8px; }
@@ -780,10 +781,12 @@ html[data-mode=light] #mWrap, html[data-mode=light] #modalWrap, html[data-mode=l
 html[data-radio] #app { visibility:hidden; }
 html[data-radio] #fx, html[data-radio] #flash { display:none; }
 html[data-radio] #npText.run { -webkit-animation:none; animation:none; }
-#setBtn { -webkit-appearance:none; appearance:none; -webkit-flex:0 0 42px; flex:0 0 42px; width:42px; height:42px; margin:0 0 0 12px; padding:0; border:1px solid rgba(255,255,255,.18); border-radius:12px; background:rgba(255,255,255,.12); color:inherit; cursor:pointer; }
-#setBtn:active { background:var(--acc); }
-#setBtn svg { display:block; width:24px; height:24px; margin:0 auto; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
-html[data-mode=light] #setBtn { background:rgba(255,255,255,.6); border-color:rgba(15,26,38,.14); }
+.hBtn { -webkit-appearance:none; appearance:none; -webkit-flex:0 0 auto; flex:0 0 auto; min-width:42px; height:42px; margin:0 0 0 10px; padding:0; font:inherit; font-size:16px; font-weight:700; border:1px solid rgba(255,255,255,.18); border-radius:12px; background:rgba(255,255,255,.12); color:inherit; cursor:pointer; }
+.hBtn:active { background:var(--acc); }
+#timeBtn.has { padding:0 11px 0 7px; }
+#timeBtn.has svg { display:inline-block; vertical-align:-6px; margin-right:5px; }
+.hBtn svg { display:block; width:24px; height:24px; margin:0 auto; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+html[data-mode=light] .hBtn { background:rgba(255,255,255,.6); border-color:rgba(15,26,38,.14); }
 
 /* Slightly larger clock across layouts; existing fitClock/fitPanel keep digits within the viewport. */
 #hm { font-size: 18.5vw; }
@@ -956,6 +959,76 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
  #plName,html[data-lay=panel] #plName{font-size:16px}
  #plViz{min-height:48px}
 }
+
+/* ================= будильник, сон, таймери ================= */
+@media (min-width: 601px) { #pMeta { -webkit-flex-wrap: nowrap; flex-wrap: nowrap; white-space: nowrap; } }
+/* класичний альбомний вигляд: рядок угорі вузький, тож з будильником стискаємо його */
+@media (orientation: landscape) and (max-width: 1100px) {
+  html[data-lay=classic] #mBtn { -webkit-flex: 0 0 auto; flex: 0 0 auto; font-size: 16px; padding: 0 12px 0 10px; margin-right: 10px; max-width: 150px; }
+  html[data-lay=classic] #fxr { font-size: 15px; margin-right: 8px; }
+  html[data-lay=classic] #upd:not(.err) span { display: none; }
+  html[data-lay=classic] .hBtn { margin-left: 8px; }
+}
+/* рядок активного на головному екрані; порожній — місця не займає */
+#tBar { display: none; -webkit-flex: 0 0 auto; flex: 0 0 auto; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 10px -4px 0; }
+#tBar.on { display: -webkit-flex; display: flex; }
+.tChip {
+  display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; min-height: 48px; margin: 4px; padding: 5px 16px;
+  border-radius: 15px; background: rgba(9,13,20,.84); border: 1px solid rgba(255,255,255,.16); color: #f2f6fc; text-shadow: none; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.tChip b { margin-left: 12px; font-size: 30px; font-weight: 700; line-height: 1.1; }
+.tChip.warn { background: var(--acc); border-color: transparent; color: #172130; }
+.tChip b, .tCard .left, #ringTime { font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum"; }
+#tWrap { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 101; background: rgba(3,9,16,.72); display: none; }
+#tWrap.open { display: block; }
+#tBox {
+  position: absolute; left: 50%; top: 12px; bottom: 12px; width: 620px; max-width: calc(100vw - 16px);
+  top: calc(12px + env(safe-area-inset-top)); bottom: calc(12px + env(safe-area-inset-bottom));
+  -webkit-transform: translateX(-50%); transform: translateX(-50%);
+  display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+  padding: 0 18px; background: #0b1018; color: #eef2f8; border: 1px solid rgba(255,255,255,.16); border-radius: 22px; overflow: hidden; font-size: 16px;
+}
+#tHead { -webkit-flex: 0 0 auto; flex: 0 0 auto; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 14px 0; }
+#tTabs { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; display: -webkit-flex; display: flex; }
+#tBox button { -webkit-appearance: none; appearance: none; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+#tBox .tBtn { min-height: 48px; margin: 4px; padding: 8px 15px; border: 1px solid rgba(255,255,255,.18); border-radius: 13px; background: rgba(255,255,255,.08); font-weight: 700; }
+#tBox .tBtn:active { background: rgba(255,255,255,.26); }
+#tBox .tBtn.on { background: var(--acc); border-color: transparent; color: #172130; }
+#tBox #tTabs .tBtn { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; padding: 8px 4px; }
+#tBody { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 0 16px; }
+.tCard { margin: 0 0 12px; padding: 13px; border: 1px solid rgba(255,255,255,.13); border-radius: 17px; background: rgba(255,255,255,.045); }
+.tRow { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.tGrow { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; }
+.tNote { margin: 6px 4px; font-size: 14px; line-height: 1.45; color: #aebaca; }
+#tBody h3 { margin: 6px 4px 10px; font-size: 18px; }
+#tBody input, #tBody select {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box; min-height: 48px; margin: 4px; padding: 6px 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 13px;
+  background: #18212f; color: #fff; font: inherit; font-weight: 600; -webkit-user-select: text; user-select: text;
+}
+#tBody input[type=time]::-webkit-calendar-picker-indicator { display: none; }
+#tBody input[type=time] { width: 172px; font-size: 42px; font-weight: 700; line-height: 1.1; color-scheme: dark; }
+#tBox .aDay { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 36px; padding: 8px 0; }
+#tBox .aSw { min-width: 100px; }
+.tCard.off .aTime, .tCard.off .aDays { opacity: .5; }
+.tCard .left { font-size: 54px; font-weight: 700; line-height: 1.05; }
+.tProg { height: 6px; margin: 8px 4px 6px; border-radius: 3px; background: rgba(255,255,255,.14); overflow: hidden; }
+.tProg i { display: block; height: 6px; border-radius: 3px; background: var(--acc); }
+#tMin { min-width: 104px; text-align: center; font-size: 26px; font-weight: 700; }
+#rpNow #rpSleep { -webkit-appearance: none; appearance: none; -webkit-flex: 0 0 auto; flex: 0 0 auto; height: 48px; min-width: 56px; margin-left: 8px; padding: 0 12px; border: 0; border-radius: 12px; background: #35465c; color: #f4f6fa; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+/* сигнал: поверх усього, зокрема нічного екрана й затемнення */
+#ring { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 130; background: #0b1018; background-image: radial-gradient(circle at 50% 110%, #a34a1e 0%, #3a1d22 45%, #0b1018 85%); color: #fff; text-align: center; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; padding: 20px; }
+#ring.on { display: -webkit-flex; display: flex; }
+#ringTitle { font-size: 34px; font-weight: 700; }
+#ringTime { margin: 8px 0; font-size: 24vw; font-weight: 700; line-height: 1; letter-spacing: -.03em; -webkit-animation: ringPulse 1.6s ease-in-out infinite alternate; animation: ringPulse 1.6s ease-in-out infinite alternate; }
+@-webkit-keyframes ringPulse { from { opacity: 1; } to { opacity: .55; } }
+@keyframes ringPulse { from { opacity: 1; } to { opacity: .55; } }
+#ringHint { min-height: 26px; font-size: 19px; opacity: .85; }
+#ringBtns { width: 100%; max-width: 760px; margin-top: 26px; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+#ringBtns button { -webkit-appearance: none; appearance: none; -webkit-flex: 1 1 200px; flex: 1 1 200px; min-height: 84px; margin: 7px; padding: 10px; border: 1px solid rgba(255,255,255,.32); border-radius: 22px; background: rgba(255,255,255,.13); color: #fff; font: inherit; font-size: 23px; font-weight: 700; cursor: pointer; touch-action: manipulation; }
+#ringBtns .main { background: var(--acc); border-color: transparent; color: #172130; }
+#ringBtns button:active { opacity: .7; }
+@media (max-height: 500px) { #ringTime { font-size: 30vh; } #ringBtns { margin-top: 8px; } #ringBtns button { min-height: 60px; } }
+@media (max-width: 600px) { #tBox { padding: 0 10px; } #tBox .tBtn { padding: 8px 11px; font-size: 15px; } #tBox #tTabs .tBtn, #tBox .aDay { padding: 8px 0; } #tBody input[type=time] { width: 140px; font-size: 34px; } .aSound, .tCard .left { -webkit-flex: 1 0 100%; flex: 1 0 100%; } .aSound { width: calc(100% - 8px); -webkit-flex-basis: calc(100% - 8px); flex-basis: calc(100% - 8px); } .tCard .aSound ~ .tBtn, .tCard .left ~ .tBtn { -webkit-flex: 1 1 0; flex: 1 1 0; } #tBox .tPre { min-width: 29% !important; } }
 </style>
 </head>
 <body>
@@ -973,11 +1046,12 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     <div id="pChips"><div class="pc glass" id="pcHum"></div><div class="pc glass" id="pcAir"></div><div class="pc glass" id="pcFx" style="display:none"></div></div>
     <div id="top">
       <div id="place"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="placeName">Київ</span></div>
-      <div id="topR"><span id="mBtn"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg><span id="mBtnText">Радіо</span></span><span id="fxr"></span><span id="upd"></span><button id="setBtn" type="button" title="Налаштування" aria-label="Відкрити налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></button></div>
+      <div id="topR"><span id="mBtn"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg><span id="mBtnText">Радіо</span></span><span id="fxr"></span><span id="upd"></span><button id="timeBtn" class="hBtn" type="button" title="Будильник і таймери" aria-label="Будильник і таймери"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.3l2.8 1.8M5 3.5L2.5 6M19 3.5L21.5 6"/></svg><span id="timeBtnText"></span></button><button id="setBtn" class="hBtn" type="button" title="Налаштування" aria-label="Відкрити налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></button></div>
     </div>
     <div id="clock"><span id="hm">--:--</span><span id="ss">--</span></div>
     <div id="date">&nbsp;</div>
     <div id="sub">&nbsp;</div>
+    <div id="tBar"></div>
     <div class="spacer"></div>
     <div id="pl" class="glass">
       <div id="plVisualGroup"><div id="plInfo"><div id="plName"></div><div id="npBox"><span id="npText"></span></div></div><button id="plViz" type="button" title="Змінити візуалізацію" aria-label="Змінити візуалізацію"><canvas id="plVizCanvas" width="120" height="48" aria-hidden="true"></canvas><span id="plVizMode">Кольоровий спектр</span></button></div>
@@ -1024,10 +1098,18 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       <span id="rpCount"></span>
     </div>
     <div id="mList"></div>
-    <div id="rpNow"><div id="rpNowText"><strong id="rpName">Радіо не грає</strong><div id="rpStatus">Оберіть станцію</div></div><button id="rpPlay" type="button" aria-label="Відтворити або призупинити">▸</button><button id="mStop" type="button" aria-label="Зупинити радіо">■</button></div>
+    <div id="rpNow"><div id="rpNowText"><strong id="rpName">Радіо не грає</strong><div id="rpStatus">Оберіть станцію</div></div><button id="rpPlay" type="button" aria-label="Відтворити або призупинити">▸</button><button id="rpSleep" type="button" title="Вимкнути радіо через певний час">Сон</button><button id="mStop" type="button" aria-label="Зупинити радіо">■</button></div>
     <div id="mNote"></div>
   </div>
 </div></div>
+<div id="tWrap"><div id="tBox" role="dialog" aria-modal="true" aria-label="Будильник і таймери">
+  <div id="tHead"><div id="tTabs"><button type="button" class="tBtn" data-tab="alarm">Будильник</button><button type="button" class="tBtn" data-tab="sleep">Сон</button><button type="button" class="tBtn" data-tab="timer">Таймери</button></div><button id="tClose" class="xBtn" type="button" title="Закрити" aria-label="Закрити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="tBody"></div>
+</div></div>
+<div id="ring" role="alertdialog" aria-labelledby="ringTitle"><div id="ringTitle"></div><div id="ringTime"></div><div id="ringHint"></div>
+  <div id="ringBtns"><button id="ringLater" type="button"></button><button id="ringKeep" type="button">Слухати далі</button><button id="ringOff" class="main" type="button">Вимкнути</button></div>
+</div>
+<audio id="audAlarm" preload="none"></audio>
 <audio id="aud" preload="none"></audio>
 <audio id="audGraph" preload="none" crossorigin="anonymous"></audio>
 <div id="dimmer"></div>
@@ -1410,6 +1492,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     }
     var sv = settings.sec && document.body.className !== 'isnight' ? pad(now.getSeconds()) : '';
     if (sv !== lastSec) { lastSec = sv; $('ss').textContent = sv; }
+    alarmTick(now);
     checkNight(now);
     /* графік перемалювати, якщо його блок змінив розмір (догрузилися шрифти, фото, поворот) */
     if (settings.lay !== 'classic' && weather) { var ce = $('pChart'); if (ce.offsetWidth && ce.clientWidth + 'x' + ce.clientHeight !== chartSz) renderChart(); }
@@ -1455,7 +1538,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     $('night').className = cls;
     clearTimeout(nightHideTimer);
     if (on) {
-      mClose(); closeModal();
+      mClose(); closeModal(); closeTimers();
       renderNightInfo(now);
       /* після затемнення ховаємо фото й анімацію — iPad відпочиває */
       nightHideTimer = setTimeout(function () {
@@ -1469,6 +1552,8 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   }
   function renderNightInfo(now) {
     var t = cap(DAYS[now.getDay()]) + ', ' + now.getDate() + ' ' + MONTHS_GEN[now.getMonth()];
+    var al = nextAlarm();
+    if (al && al.next - now < 86400000) t += ' · будильник ' + al.time;
     $('nInfo').textContent = t;
   }
 
@@ -1603,7 +1688,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     var el = $('upd');
     if (!lastOk) { el.textContent = err ? 'Немає з’єднання з погодою' : ''; el.className = err ? 'err' : ''; return; }
     var t = new Date(lastOk);
-    el.textContent = (err ? 'Немає мережі · ' : '↻ ') + pad(t.getHours()) + ':' + pad(t.getMinutes());
+    el.innerHTML = (err ? 'Немає мережі · ' : '↻ ') + '<span>' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + '</span>';
     el.className = err ? 'err' : '';
   }
 
@@ -1963,14 +2048,14 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     if (panel) {
       put($('pTimeBox'), ['clock', 'date']);
       $('pWx').insertBefore($('now'), $('pMeta'));
-      put($('pMeta'), ['place', 'upd', 'setBtn']);
-      put(L, ['pTop', 'pChart', 'pChips', 'pl', 'top', 'sub', 'details', 'hourly']); L.appendChild(sp);
+      put($('pMeta'), ['place', 'upd', 'timeBtn', 'setBtn']);
+      put(L, ['pTop', 'tBar', 'pChart', 'pChips', 'pl', 'top', 'sub', 'details', 'hourly']); L.appendChild(sp);
       put($('pSideA'), ['pHol', 'daily']);
       put(R, ['pSideA', 'cal']);
     } else {
       $('top').insertBefore($('place'), $('topR'));
-      put($('topR'), ['mBtn', 'fxr', 'upd', 'setBtn']);
-      put(L, ['top', 'clock', 'date', 'sub']); L.appendChild(sp);
+      put($('topR'), ['mBtn', 'fxr', 'upd', 'timeBtn', 'setBtn']);
+      put(L, ['top', 'clock', 'date', 'sub', 'tBar']); L.appendChild(sp);
       put(L, ['pl', 'now', 'details', 'hourly', 'pTop', 'pChart', 'pChips']);
       put(R, ['cal', 'daily', 'pSideA']);
     }
@@ -2326,8 +2411,8 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 
   /* ================= вікна ================= */
   var lastTouch = 0, overlayClosedAt = 0, escHandlers = [];
-  function dialogOpen() { return $('modalWrap').className === 'open' || $('mWrap').className === 'open'; }
-  function screenCovered() { return $('mWrap').className === 'open' || $('night').className === 'on'; }
+  function dialogOpen() { return $('modalWrap').className === 'open' || $('mWrap').className === 'open' || $('tWrap').className === 'open' || !!ring; }
+  function screenCovered() { return $('mWrap').className === 'open' || $('night').className === 'on' || !!ring; }
   function noteTouch() { lastTouch = Date.now(); }
   document.addEventListener('touchstart', noteTouch, { passive: true, capture: true });
   document.addEventListener('mousedown', noteTouch, true);
@@ -2343,11 +2428,12 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   });
   /* сховати клавіатуру; старий Safari лишає після неї сторінку зсунутою вгору */
   function dropKeyboard(input) {
-    if (document.activeElement === input) input.blur();
+    if (input && document.activeElement === input) input.blur();
     window.scrollTo(0, 0);
   }
   $('q').addEventListener('blur', function () { window.scrollTo(0, 0); });
   $('rpSearch').addEventListener('blur', function () { window.scrollTo(0, 0); });
+  $('tBody').addEventListener('blur', function () { window.scrollTo(0, 0); }, true);
 
   /* ================= налаштування: UI ================= */
   /* яскравість: 100% = без затемнення, крок 10%, мінімум 20% */
@@ -2433,7 +2519,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       $('resizeLabel').textContent=(active==='clock'?'Годинник':'Дата')+' · '+value()+'%';
     }
     function show(id){
-      if(($('modalWrap')&&$('modalWrap').className==='open')||($('mWrap')&&$('mWrap').className==='open'))return;
+      if(dialogOpen())return;
       active=id;frame.className='on';gridOn();draw();
     }
     function hide(){active=null;drag=null;frame.className='';gridOff();}
@@ -2719,7 +2805,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   if (!settings.rq) settings.rq = 'sd';
   var media = { tab: 'p', radio: null, rtab: null, paused: false, failed: false, started: false, retry: 0, state: '', retryTimer: null, stallTimer: null };
   var nativeAud=$('aud'), graphAud=$('audGraph'), aud=nativeAud;
-  var radioGraph=null, radioGraphReady=null, graphBlocked=Object.create(null), radioAttempt=0, radioCurrentUrl="", graphTimer=null;
+  var radioGraph=null, radioGraphReady=null, radioGain=null, graphBlocked=Object.create(null), radioAttempt=0, radioCurrentUrl="", graphTimer=null;
   function onRadioAudio(ev, fn){[nativeAud,graphAud].forEach(function(el){el.addEventListener(ev,function(e){if(el===aud)fn(e);});});}
   function selectRadioAudio(el){if(el===aud)return;var old=aud;aud=el;old.pause();old.removeAttribute("src");try{old.load();}catch(e){}}
 
@@ -2731,15 +2817,16 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     if(settings.vizModeVersion!==2){if(mode===1||mode===2)mode++;settings.vizMode=mode>=0&&mode<4?mode:0;settings.vizModeVersion=2;store('hc_settings',settings);}
     if(!(mode>=0&&mode<names.length&&mode%1===0))mode=0;
     var ac=null, analyser=null, input=null, stream=null, freq=null, wave=null, attempted=false, frame=0, last=0, captionKey='';
-    var AC=window.AudioContext||window.webkitAudioContext, graphAnalyser=null, graphSource=null, zeroSince=0, peaks=[], lowSmooth=0;
+    var AC=window.AudioContext||window.webkitAudioContext, graphAnalyser=null, graphSource=null, graphGain=null, zeroSince=0, peaks=[], lowSmooth=0;
     function enabled(){return !(settings.hide&&settings.hide.viz);}
     function active(){return mode!==4&&!!media.radio&&!media.paused&&!aud.paused&&!document.hidden&&enabled()&&!screenCovered()&&btn.offsetWidth>0;}
     function release(){if(input){try{input.disconnect();}catch(e){}} if(analyser){try{analyser.disconnect();}catch(e){}} if(stream){try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){}} input=analyser=stream=freq=wave=null;attempted=false;}
     function unlock(){if(!enabled()||!AC)return;try{if(!ac)ac=new AC();if(ac.state==='suspended'||ac.state==='interrupted'){var p=ac.resume();if(p&&p.catch)p.catch(function(){});}}catch(e){}}
+    radioGain=function(v){if(graphGain)graphGain.gain.value=v;};
     radioGraphReady=function(){return ac&&ac.state==='running';};
     function configure(a){a.fftSize=1024;a.smoothingTimeConstant=.70;a.minDecibels=-90;a.maxDecibels=-20;return a;}
     radioGraph=function(){if(mode===4||!enabled()||!AC)return false;unlock();if(!ac||ac.state==='closed')return false;
-      if(!graphAnalyser){try{graphSource=ac.createMediaElementSource(graphAud);graphAnalyser=configure(ac.createAnalyser());graphSource.connect(graphAnalyser);graphAnalyser.connect(ac.destination);}catch(e){graphAnalyser=null;return false;}}
+      if(!graphAnalyser){try{graphSource=ac.createMediaElementSource(graphAud);graphAnalyser=configure(ac.createAnalyser());graphGain=ac.createGain();graphSource.connect(graphAnalyser);graphAnalyser.connect(graphGain);graphGain.connect(ac.destination);}catch(e){graphAnalyser=null;return false;}}
       return true;
     };
     function attach(){var cap=aud.captureStream||aud.mozCaptureStream;if(aud===graphAud||attempted||!ac||!cap||!active()||aud.readyState<2)return;attempted=true;try{
@@ -2925,6 +3012,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     npShow(); mRender();
   }
   function radioStop() {
+    sleepSet(0);
     clearRadioTimers(); media.retryTimer = null; media.radio = null; media.paused = false; media.failed = false; media.state = '';
     aud.pause(); aud.removeAttribute('src'); try { aud.load(); } catch (e) {}
     mBtn(); mRender();
@@ -3087,6 +3175,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     while (el && el !== this) {
       if (el.id === 'mClose') { mClose(); return; }
       if (el.id === 'mStop') { radioStop(); return; }
+      if (el.id === 'rpSleep') { openTimers('sleep'); return; }
       if (el.id === 'rpPlay') { radioPause(); return; }
       if (el.id === 'rpFilter') { rpOnlyFav = !rpOnlyFav; mRender(); $('mList').scrollTop = 0; return; }
       if (el.getAttribute && el.getAttribute('data-fav') !== null) {
@@ -3121,6 +3210,8 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     var el = e.target;
     while (el && el !== this) {
       if (el.id === 'place' || el.id === 'setBtn') { openModal(); return; }
+      if (el.id === 'timeBtn') { openTimers('alarm'); return; }
+      if (el.id === 'tBar') { barClick(e.target); return; }
       if (el.id === 'upd') { fetchWeather(); $('upd').textContent = 'Оновлюю…'; return; }
       if (el.id === 'calBack') { calShift(-1); return; }
       if (el.id === 'calFwd') { calShift(1); return; }
@@ -3155,8 +3246,9 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       return false;
     } catch (e) { return true; }
   }
-  function applyUpdate() { if (busy()) return; var t = updWaiting; updWaiting = 0; if (!updTried(t)) location.reload(); }
-  function busy() { return (media.radio && !media.paused) || dialogOpen(); }
+  /* з увімкненим будильником сторінка сама не перезавантажується (після цього Safari вимагає дотику для звуку) — пропонуємо кнопкою */
+  function applyUpdate() { if (busy()) { renderBar(); return; } var t = updWaiting; updWaiting = 0; if (!updTried(t)) location.reload(); }
+  function busy() { return (media.radio && !media.paused) || dialogOpen() || soundArmed(); }
   function checkUpdate() {
     if (updWaiting) { applyUpdate(); return; } /* радіо і відкриті меню не перериваємо — чекаємо, поки звільниться */
     if (location.protocol === 'file:' || !pageTime || Date.now() - updLastCheck < 10 * 60000) return;
@@ -3171,6 +3263,340 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     };
     x.send();
   }
+  /* ================= будильник, таймер сну, кухонні таймери =================
+     Час зберігається як абсолютна мітка, тому перезавантаження сторінки нічого не збиває. */
+  var alarms = load('hc_alarms') || [], timers = load('hc_timers') || [], snooze = load('hc_snooze');
+  var ring = null, ringQueue = [], missed = '', sleepAt = 0, tTab = 'alarm', newMin = 10;
+  var RING_MAX = { alarm: 10 * 60000, timer: 3 * 60000 }, SNOOZE_MIN = 9, LATE_MAX = 10 * 60000, SLEEP_FADE = 30000;
+  var WEEK = [1, 2, 3, 4, 5, 6, 0];
+  var PRESETS = [['Чай', 4], ['Яйця', 8], ['Паста', 10], ['Рис', 18], ['Піца', 15], ['', 1], ['', 3], ['', 5], ['', 20], ['', 30], ['', 45], ['', 60]];
+
+  function saveAlarms() { store('hc_alarms', alarms); alarmsChanged(); }
+  function saveTimers() { store('hc_timers', timers); renderBar(); }
+  function byId(list, id) { for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(id)) return list[i]; return null; }
+  function newId() { return Date.now() + '-' + Math.floor(Math.random() * 1000); }
+  function clockText(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000)), hrs = Math.floor(s / 3600), m = Math.floor(s / 60) % 60;
+    return (hrs ? hrs + ':' + pad(m) : m) + ':' + pad(s % 60);
+  }
+  /* найближчий момент після from; без днів тижня — один раз */
+  function alarmAfter(a, from) {
+    var f = new Date(from), hh = +a.time.substr(0, 2), mm = +a.time.substr(3, 2), i, d;
+    for (i = 0; i <= 7; i++) {
+      d = new Date(f.getFullYear(), f.getMonth(), f.getDate() + i, hh, mm);
+      if (+d > from && (!a.days.length || a.days.indexOf(d.getDay()) >= 0)) return +d;
+    }
+    return 0;
+  }
+  function nextAlarm() {
+    var best = null, i;
+    for (i = 0; i < alarms.length; i++) if (alarms[i].on && (!best || alarms[i].next < best.next)) best = alarms[i];
+    return best;
+  }
+  function soundArmed() { return !!(ring || snooze || timers.length || nextAlarm()); }
+
+  /* ---------- звук ----------
+     Окремий <audio>: його один раз «відмикає» дотик, і далі сигнал може звучати сам. Не WebAudio, бо той глушиться боковим перемикачем iPad. */
+  var alAud = $('audAlarm'), soundReady = false, soundTry = false, alMode = '', alWatch = null, alFade = null, wavCache = {};
+  function wavUri(kind) {
+    if (wavCache[kind]) return wavCache[kind];
+    var rate = 8000, sec = kind === 'silent' ? 0.1 : kind === 'rise' ? 18 : 3.6, n = Math.round(rate * sec), out = [], buf = '', i;
+    function u16(v) { return String.fromCharCode(v & 255, (v >> 8) & 255); }
+    function u32(v) { return u16(v & 65535) + u16((v >>> 16) & 65535); }
+    for (i = 0; i < n; i++) {
+      var t = i / rate, cyc = t % 1.2, beat = Math.floor(cyc / 0.2), pos = (cyc % 0.2) / 0.2, v = 0;
+      if (kind !== 'silent' && beat < 4) {
+        var f = beat % 2 ? 1175 : 880, env = Math.min(1, pos * 12) * Math.pow(1 - pos, 0.6);
+        v = (Math.sin(2 * Math.PI * f * t) + 0.35 * Math.sin(4 * Math.PI * f * t)) / 1.35 * env * (kind === 'rise' ? 0.04 + 0.9 * Math.pow(t / sec, 2) : 0.94);
+      }
+      buf += u16(Math.round(v * 32000));
+      if (buf.length > 8190) { out.push(buf); buf = ''; }
+    }
+    out.push(buf);
+    wavCache[kind] = 'data:audio/wav;base64,' + btoa('RIFF' + u32(36 + n * 2) + 'WAVEfmt ' + u32(16) + u16(1) + u16(1) + u32(rate) + u32(rate * 2) + u16(2) + u16(16) + 'data' + u32(n * 2) + out.join(''));
+    return wavCache[kind];
+  }
+  function unlockSound() {
+    if (soundReady || soundTry || ring) return;
+    soundTry = true;
+    function done(ok) {
+      soundTry = false;
+      if (ring) return;
+      if (ok) { soundReady = true; alAud.pause(); }
+      /* старі iOS можуть зупинити радіо, коли стартує другий звук */
+      if (media.radio && !media.paused && aud.paused) { var q = aud.play(); if (q && q['catch']) q['catch'](function () {}); }
+      renderBar();
+    }
+    alAud.loop = false; alAud.src = wavUri('silent');
+    var p = alAud.play();
+    if (p && p.then) p.then(function () { done(true); }, function () { done(false); }); else done(!alAud.paused);
+  }
+  function onGesture() {
+    if (ring) { if (ring.silent) ringSound(); }
+    else if (!soundReady && soundArmed()) unlockSound();
+  }
+  document.addEventListener('touchend', onGesture, true);
+  document.addEventListener('click', onGesture, true);
+
+  function alPlay() {
+    var r = ring, p = alAud.play();
+    if (p && p.then) p.then(function () {
+      soundReady = true;
+      if (ring === r && r) { r.silent = false; ringHint(); }
+    }, function (e) {
+      if (ring === r && r && e && e.name === 'NotAllowedError') { r.silent = true; ringHint(); }
+    });
+  }
+  function alStop() {
+    alMode = ''; clearTimeout(alWatch); clearInterval(alFade);
+    alAud.pause(); alAud.loop = false; alAud.removeAttribute('src');
+    try { alAud.load(); } catch (e) {}
+    alAud.volume = 1;
+  }
+  function alBeep(rising) {
+    clearTimeout(alWatch); clearInterval(alFade);
+    alMode = rising ? 'rise' : 'loud'; alAud.volume = 1; alAud.loop = !rising; alAud.src = wavUri(rising ? 'rise' : 'loud');
+    alPlay();
+  }
+  function alRadio(x) {
+    alMode = 'radio'; alAud.loop = false; alAud.volume = 0.12; alAud.src = radioUrl(x);
+    alPlay();
+    /* станція не відповіла за 12 с або затихла — звичайний сигнал */
+    clearTimeout(alWatch); alWatch = setTimeout(function () { if (alMode === 'radio' && !(ring && ring.silent) && alAud.readyState < 3) alBeep(true); }, 12000);
+    clearInterval(alFade);
+    alFade = setInterval(function () { var v = Math.min(1, alAud.volume + 0.03); alAud.volume = v; if (v >= 1) clearInterval(alFade); }, 1000);
+  }
+  alAud.addEventListener('ended', function () { if (alMode === 'rise') alBeep(false); else if (alMode === 'radio') alBeep(true); });
+  alAud.addEventListener('error', function () { if (alMode === 'radio') alBeep(true); });
+  alAud.addEventListener('waiting', function () {
+    if (alMode !== 'radio') return;
+    clearTimeout(alWatch); alWatch = setTimeout(function () { if (alMode === 'radio' && alAud.readyState < 3) alBeep(true); }, 12000);
+  });
+
+  /* ---------- сигнал на весь екран ---------- */
+  function stationOf(name) { for (var i = 0; i < CH.p.length; i++) if (CH.p[i].name === name) return CH.p[i]; return null; }
+  function ringSound() {
+    var x = ring.kind === 'alarm' && stationOf(ring.alarm.st);
+    if (x) alRadio(x); else alBeep(ring.kind === 'alarm');
+  }
+  function ringHint() {
+    $('ringHint').textContent = !ring ? '' : ring.silent ? 'Торкніться екрана, щоб увімкнути звук' : ring.test ? 'Перевірка звуку' : ring.kind === 'alarm' && ring.alarm.st ? ring.alarm.st : '';
+  }
+  function ringStart(r) {
+    if (ring) { ringQueue.push(r); return; }
+    ring = r;
+    r.until = Date.now() + RING_MAX[r.kind];
+    if (media.radio && !media.paused) { r.resume = true; radioPause(); } /* радіо стихає на час сигналу */
+    $('ringTitle').textContent = r.kind === 'alarm' ? 'Будильник' : (r.name || 'Таймер') + ' — час вийшов';
+    $('ringTime').textContent = r.kind === 'alarm' ? $('hm').textContent : clockText(r.total);
+    $('ringLater').textContent = r.kind === 'alarm' ? 'Ще ' + SNOOZE_MIN + ' хв' : 'Ще 1 хв';
+    $('ringLater').style.display = r.test ? 'none' : '';
+    $('ringKeep').style.display = r.kind === 'alarm' && r.alarm.st && !r.test ? '' : 'none';
+    $('ring').className = 'on';
+    ringHint(); ringSound(); renderBar();
+  }
+  function ringEnd(how) {
+    var r = ring;
+    if (!r) return;
+    ring = null; alStop();
+    $('ring').className = ''; overlayClosedAt = Date.now();
+    if (how === 'later') {
+      if (r.kind === 'alarm') { snooze = { at: Date.now() + SNOOZE_MIN * 60000, alarm: r.alarm }; store('hc_snooze', snooze); }
+      else addTimer(r.name, 1);
+    } else if (how === 'missed') missed = r.kind === 'alarm' ? 'Будильник ' + r.alarm.time + ' пропущено' : (r.name || 'Таймер') + ': час вийшов';
+    if (how === 'keep') radioKeep(r.alarm.st);
+    else if (r.resume && !(r.kind === 'alarm' && how === 'later')) {
+      if (ringQueue.length) ringQueue[0].resume = true; /* одразу дзвонить наступний — радіо повернеться після нього */
+      else if (media.radio && media.paused) radioPause();
+    }
+    if (r.kind === 'alarm' && how === 'off' || how === 'keep') nightPeekUntil = Math.max(nightPeekUntil, Date.now() + 5 * 60000); /* прокинулися — показати годинник, погоду */
+    renderBar(); if ($('tWrap').className === 'open') renderTimers();
+    if (ringQueue.length) ringStart(ringQueue.shift());
+  }
+  function radioKeep(name) { var x = stationOf(name); if (x && (media.radio !== x || media.paused)) { media.paused = true; radioPlay(x, 'p'); } }
+  $('ringOff').addEventListener('click', function () { ringEnd('off'); });
+  $('ringLater').addEventListener('click', function () { ringEnd('later'); });
+  $('ringKeep').addEventListener('click', function () { ringEnd('keep'); });
+
+  /* ---------- щосекундна перевірка (викликає tick) ---------- */
+  function alarmTick(date) {
+    var now = +date, i, a, t, late;
+    for (i = 0; i < alarms.length; i++) {
+      a = alarms[i];
+      if (!a.on || now < a.next) continue;
+      late = now - a.next > LATE_MAX;
+      if (a.days.length) a.next = alarmAfter(a, now); else a.on = false;
+      saveAlarms();
+      if (late) { missed = 'Будильник ' + a.time + ' пропущено'; renderBar(); } else ringStart({ kind: 'alarm', alarm: a });
+    }
+    if (snooze && now >= snooze.at) {
+      a = snooze; snooze = null; store('hc_snooze', null);
+      if (now - a.at < LATE_MAX) ringStart({ kind: 'alarm', alarm: a.alarm }); else renderBar();
+    }
+    for (i = timers.length - 1; i >= 0; i--) {
+      t = timers[i];
+      if (!t.end || now < t.end) continue;
+      timers.splice(i, 1); saveTimers();
+      if (now - t.end > LATE_MAX) { missed = (t.name || 'Таймер') + ': час вийшов'; renderBar(); } else ringStart({ kind: 'timer', name: t.name, total: t.total });
+      if (tTab === 'timer' && $('tWrap').className === 'open') renderTimers();
+    }
+    if (ring) {
+      if (ring.kind === 'alarm') $('ringTime').textContent = $('hm').textContent;
+      if (now > ring.until) ringEnd('missed');
+    }
+    if (sleepAt) {
+      if (now >= sleepAt) radioStop();
+      else if (sleepAt - now < SLEEP_FADE) radioVolume((sleepAt - now) / SLEEP_FADE);
+    }
+    showLeft(now);
+  }
+  /* оновити лише цифри, без перемальовування */
+  function showLeft(now) {
+    var el = document.querySelectorAll('[data-left]'), i, id, t, s;
+    for (i = 0; i < el.length; i++) {
+      id = el[i].getAttribute('data-left');
+      if (id === 'sleep') s = sleepAt - now;
+      else { t = byId(timers, id); if (!t) continue; s = t.end ? t.end - now : t.left; }
+      el[i].textContent = clockText(s);
+    }
+    el = document.querySelectorAll('[data-prog]');
+    for (i = 0; i < el.length; i++) { t = byId(timers, el[i].getAttribute('data-prog')); if (t) el[i].style.width = Math.max(0, Math.min(100, (t.end ? t.end - now : t.left) / t.total * 100)).toFixed(1) + '%'; }
+    $('rpSleep').textContent = sleepAt ? clockText(sleepAt - now) : 'Сон';
+  }
+
+  /* ---------- рядок на головному екрані ---------- */
+  var barHtml = '';
+  function chip(act, text, left) { return '<div class="tChip' + (act === 'open' || act === 'sleep' || act === 'timer' ? '' : ' warn') + '" data-act="' + act + '"><span>' + esc(text) + '</span>' + (left ? '<b data-left="' + left + '"></b>' : '') + '</div>'; }
+  function renderBar() {
+    var out = '', i, d;
+    if (!soundReady && !ring && soundArmed()) out += chip('unlock', 'Торкніться тут, щоб сигнал мав звук');
+    if (missed) out += chip('missed', missed);
+    if (updWaiting && soundArmed()) out += chip('update', 'Є нова версія — оновити');
+    if (snooze) { d = new Date(snooze.at); out += chip('snooze', 'Будильник відкладено до ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' · скасувати'); }
+    if (sleepAt) out += chip('sleep', 'Радіо стихне через', 'sleep');
+    for (i = 0; i < timers.length; i++) out += chip('timer', (timers[i].name || 'Таймер') + (timers[i].end ? '' : ' · пауза'), timers[i].id);
+    if (out !== barHtml) {
+      barHtml = out;
+      $('tBar').innerHTML = out; $('tBar').className = out ? 'on' : '';
+      fitClock();
+    }
+    showLeft(Date.now());
+  }
+  function barClick(el) {
+    var c = closest(el, '[data-act]'), act = c && c.getAttribute('data-act');
+    if (!act) return;
+    if (act === 'missed') { missed = ''; renderBar(); }
+    else if (act === 'update') location.reload();
+    else if (act === 'snooze') { snooze = null; store('hc_snooze', null); renderBar(); }
+    else if (act !== 'unlock') openTimers(act);
+  }
+  function alarmsChanged() {
+    var a = nextAlarm(), d = a && new Date(a.next), soon = a && a.next - Date.now() < 86400000;
+    $('timeBtnText').textContent = a ? (soon ? '' : DAYS_SHORT[d.getDay()] + ' ') + a.time : '';
+    $('timeBtn').className = a ? 'hBtn has' : 'hBtn';
+    renderNightInfo(new Date()); renderBar(); fitClock();
+  }
+
+  /* ---------- сон ---------- */
+  function radioVolume(v) { nativeAud.volume = graphAud.volume = v; if (radioGain) radioGain(v); }
+  function sleepSet(min) {
+    if (!min && !sleepAt) return;
+    sleepAt = min ? Date.now() + min * 60000 : 0;
+    radioVolume(1); renderBar();
+    if ($('tWrap').className === 'open' && tTab === 'sleep') renderTimers();
+  }
+
+  /* ---------- таймери ---------- */
+  function addTimer(name, min) {
+    timers.push({ id: newId(), name: name || '', total: min * 60000, end: Date.now() + min * 60000, left: 0 });
+    saveTimers();
+  }
+
+  /* ---------- вікно ---------- */
+  function inText(ms) {
+    var m = Math.max(1, Math.round(ms / 60000)), d = Math.floor(m / 1440), hrs = Math.floor(m / 60) % 24;
+    return 'через ' + (d ? d + ' ' + plural(d, 'день', 'дні', 'днів') + ' ' : '') + (hrs ? hrs + ' год ' : '') + (d ? '' : m % 60 + ' хв');
+  }
+  function alarmNote(a) { return !a.on ? 'Вимкнено' : (a.days.length ? '' : 'Один раз, ') + inText(a.next - Date.now()); }
+  function alarmHtml(a) {
+    var out = '<div class="tCard' + (a.on ? '' : ' off') + '" data-id="' + a.id + '"><div class="tRow"><input class="aTime" type="time" aria-label="Час" value="' + esc(a.time) + '"><div class="tGrow tNote aNote">' + alarmNote(a) + '</div><button type="button" class="tBtn aSw' + (a.on ? ' on' : '') + '" data-do="toggle">' + (a.on ? 'Увімк.' : 'Вимк.') + '</button></div><div class="tRow aDays">', i, d;
+    for (i = 0; i < 7; i++) { d = WEEK[i]; out += '<button type="button" class="tBtn aDay' + (a.days.indexOf(d) >= 0 ? ' on' : '') + '" data-do="day" data-day="' + d + '">' + DAYS_SHORT[d] + '</button>'; }
+    out += '</div><div class="tRow"><select class="tGrow aSound" aria-label="Звук"><option value="">Звичайний сигнал</option>';
+    for (i = 0; i < CH.p.length; i++) out += '<option' + (CH.p[i].name === a.st ? ' selected' : '') + '>' + esc(CH.p[i].name) + '</option>';
+    return out + '</select><button type="button" class="tBtn" data-do="test">Перевірити</button><button type="button" class="tBtn" data-do="del">Видалити</button></div></div>';
+  }
+  function renderTimers() {
+    var out = '', i, t, tabs = $('tTabs').children, top = $('tBody').scrollTop;
+    for (i = 0; i < tabs.length; i++) tabs[i].className = 'tBtn' + (tabs[i].getAttribute('data-tab') === tTab ? ' on' : '');
+    if (tTab === 'alarm') {
+      for (i = 0; i < alarms.length; i++) out += alarmHtml(alarms[i]);
+      if (!alarms.length) out += '<div class="tNote">Будильників ще немає. Можна прокидатися під сигнал або під улюблену станцію.</div>';
+      if (alarms.length < 8) out += '<button type="button" class="tBtn on" data-do="add">+ Додати будильник</button>';
+      out += '<div class="tNote">Працює, поки ця сторінка відкрита, а екран не заблокований. На iPad: Параметри → Дисплей і яскравість → Автоблокування → Ніколи, і достатня гучність.</div>';
+    } else if (tTab === 'sleep') {
+      out = '<h3>Вимкнути радіо через</h3><div class="tRow">';
+      var S = [15, 30, 45, 60, 90, 120];
+      for (i = 0; i < S.length; i++) out += '<button type="button" class="tBtn tGrow" style="min-width:29%" data-do="sleep" data-min="' + S[i] + '">' + S[i] + ' хв</button>';
+      out += '</div>';
+      if (sleepAt) out += '<div class="tCard" style="margin-top:12px"><div class="tRow"><div class="tGrow"><div class="tNote">Радіо стихне через</div><div class="left" data-left="sleep"></div></div><button type="button" class="tBtn" data-do="sleepoff">Скасувати</button></div></div>';
+      out += '<div class="tNote">Останні пів хвилини звук плавно стихає. Якщо радіо зараз не грає, увімкнеться остання станція.</div>';
+    } else {
+      for (i = 0; i < timers.length; i++) {
+        t = timers[i];
+        out += '<div class="tCard" data-id="' + t.id + '"><div class="tNote">' + esc(t.name || 'Таймер') + '</div><div class="tRow"><div class="tGrow left" data-left="' + t.id + '"></div><button type="button" class="tBtn" data-do="tplus">+1 хв</button><button type="button" class="tBtn" data-do="tpause">' + (t.end ? 'Пауза' : 'Далі') + '</button><button type="button" class="tBtn" data-do="tdel">Скинути</button></div><div class="tProg"><i data-prog="' + t.id + '"></i></div></div>';
+      }
+      if (timers.length < 6) {
+        out += '<h3>Новий таймер</h3><div class="tRow">';
+        for (i = 0; i < PRESETS.length; i++) out += '<button type="button" class="tBtn tGrow tPre" style="min-width:21%" data-do="preset" data-i="' + i + '">' + (PRESETS[i][0] ? PRESETS[i][0] + ' · ' : '') + PRESETS[i][1] + ' хв</button>';
+        out += '</div><div class="tCard" style="margin-top:12px"><div class="tRow"><button type="button" class="tBtn" data-do="min" data-d="-5">−5</button><button type="button" class="tBtn" data-do="min" data-d="-1">−1</button><div id="tMin" class="tGrow">' + newMin + ' хв</div><button type="button" class="tBtn" data-do="min" data-d="1">+1</button><button type="button" class="tBtn" data-do="min" data-d="5">+5</button></div><div class="tRow"><input id="tName" class="tGrow" type="text" maxlength="20" placeholder="Назва (необов’язково)" autocomplete="off"><button type="button" class="tBtn on" data-do="start">Старт</button></div></div>';
+      } else out += '<div class="tNote">Одночасно може йти до 6 таймерів.</div>';
+    }
+    $('tBody').innerHTML = out; $('tBody').scrollTop = top;
+    showLeft(Date.now());
+  }
+  function openTimers(tab) { tTab = tab === 'alarm' || tab === 'sleep' ? tab : 'timer'; $('tWrap').className = 'open'; $('tBody').scrollTop = 0; renderTimers(); }
+  function closeTimers() {
+    if ($('tWrap').className !== 'open') return;
+    $('tWrap').className = ''; overlayClosedAt = Date.now(); dropKeyboard($('tName'));
+  }
+  function reschedule(a) { a.next = a.on ? alarmAfter(a, Date.now()) : 0; saveAlarms(); }
+  $('tWrap').addEventListener('click', function (e) {
+    if (e.target === this || closest(e.target, '#tClose')) { closeTimers(); return; }
+    var b = closest(e.target, 'button');
+    if (!b) return;
+    if (b.getAttribute('data-tab')) { tTab = b.getAttribute('data-tab'); $('tBody').scrollTop = 0; renderTimers(); return; }
+    var act = b.getAttribute('data-do'), card = closest(b, '[data-id]'), id = card && card.getAttribute('data-id'), a = byId(alarms, id), t = byId(timers, id), i;
+    if (act === 'add') { a = { id: newId(), time: '07:00', days: [1, 2, 3, 4, 5], on: true, st: settings.lastSt || '' }; alarms.push(a); reschedule(a); }
+    else if (act === 'toggle') { a.on = !a.on; reschedule(a); }
+    else if (act === 'day') { i = a.days.indexOf(+b.getAttribute('data-day')); if (i >= 0) a.days.splice(i, 1); else a.days.push(+b.getAttribute('data-day')); a.on = true; reschedule(a); }
+    else if (act === 'del') { alarms.splice(alarms.indexOf(a), 1); if (snooze && snooze.alarm.id === a.id) { snooze = null; store('hc_snooze', null); } saveAlarms(); }
+    else if (act === 'test') { ringStart({ kind: 'alarm', alarm: a, test: true }); return; }
+    else if (act === 'sleep') { if (!media.radio) playLast(); else if (media.paused) radioPause(); sleepSet(+b.getAttribute('data-min')); return; }
+    else if (act === 'sleepoff') { sleepSet(0); return; }
+    else if (act === 'min') { newMin = Math.max(1, Math.min(600, newMin + +b.getAttribute('data-d'))); $('tMin').textContent = newMin + ' хв'; return; }
+    else if (act === 'preset') { i = PRESETS[+b.getAttribute('data-i')]; addTimer(i[0], i[1]); $('tBody').scrollTop = 0; }
+    else if (act === 'start') { addTimer($('tName').value.replace(/^\s+|\s+$/g, ''), newMin); $('tBody').scrollTop = 0; }
+    else if (act === 'tplus') { if (t.end) t.end += 60000; else t.left += 60000; t.total += 60000; saveTimers(); }
+    else if (act === 'tpause') { if (t.end) { t.left = Math.max(1000, t.end - Date.now()); t.end = 0; } else { t.end = Date.now() + t.left; t.left = 0; } saveTimers(); }
+    else if (act === 'tdel') { timers.splice(timers.indexOf(t), 1); saveTimers(); }
+    else return;
+    if (soundArmed()) unlockSound(); /* саме в обробнику дотику */
+    renderTimers();
+  });
+  /* без перемальовування: інакше закриється системний вибір часу на iPad */
+  $('tWrap').addEventListener('change', function (e) {
+    var card = closest(e.target, '[data-id]'), a = card && byId(alarms, card.getAttribute('data-id'));
+    if (!a) return;
+    if (e.target.type === 'time') { if (!/^\d\d:\d\d/.test(e.target.value)) return; a.time = e.target.value.substr(0, 5); a.on = true; }
+    else a.st = e.target.value;
+    reschedule(a);
+    card.className = a.on ? 'tCard' : 'tCard off';
+    card.querySelector('.aNote').textContent = alarmNote(a);
+    var sw = card.querySelector('.aSw'); sw.className = 'tBtn aSw' + (a.on ? ' on' : ''); sw.textContent = a.on ? 'Увімк.' : 'Вимк.';
+  });
+  onEscape(function () { if ($('tWrap').className !== 'open') return false; closeTimers(); return true; });
+  onEscape(function () { if (!ring) return false; ringEnd('off'); return true; });
+
   /* після повного завантаження (фото, шрифти) — ще раз припасувати годинник */
   window.addEventListener('load', function () { setTimeout(fitClock, 1500); setTimeout(fitClock, 6000); });
   setTimeout(checkUpdate, 20000);
@@ -3183,6 +3609,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   tick();
   if (weather) { renderWeather(); updateBackground(false); }
   renderRates();
+  alarmsChanged();
   fetchWeather();
   fetchRates();
   /* змінювати фото за розкладом (bgMin) навіть без зміни погоди; під радіо чи вночі — не вантажити */
