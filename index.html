@@ -783,8 +783,8 @@ html[data-screen] #fx, html[data-screen] #flash, html[data-radio] #fx, html[data
 html[data-screen] #npText.run, html[data-radio] #npText.run { -webkit-animation:none; animation:none; }
 #fireplace { display:none; position:fixed; top:0; left:0; right:0; bottom:0; z-index:30; background:#160b06; overflow:hidden; color:#fff; }
 #fireplace.on { display:block; }
-/* Keep the entire hearth in view at every aspect ratio, including iPad mini 2. */
-#fireVideo { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:contain; object-position:center center; pointer-events:none; background:#090503; }
+/* На весь екран без чорних смуг: пропорції збережено, зайве з країв кадру підрізається (iPad 4:3 — по 12,5% з боків). */
+#fireVideo { position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:center center; pointer-events:none; background:#090503; }
 #fireNav { position:absolute; top:16px; top:calc(16px + env(safe-area-inset-top)); left:16px; right:16px; display:-webkit-flex; display:flex; -webkit-align-items:center; align-items:center; -webkit-justify-content:space-between; justify-content:space-between; opacity:1; -webkit-transition:opacity .35s; transition:opacity .35s; }
 #fireNav.quiet { opacity:0; pointer-events:none; visibility:hidden; }
 #fireNav button, #fireRetry { -webkit-appearance:none; appearance:none; min-height:46px; border:1px solid #a17c5b; border-radius:12px; padding:10px 15px; background:#241a15; color:#fff4e5; font:inherit; font-size:16px; font-weight:700; cursor:pointer; }
@@ -818,7 +818,7 @@ html[data-mode=light][data-lay=classic] #sceneDock button { background:rgba(255,
 /* Акваріум: явна геометрія для старого Safari; кнопки виходу завжди видимі. */
 #aquarium {display:none;position:fixed;top:0;right:0;bottom:0;left:0;height:100vh;overflow:hidden;z-index:50;background:#020b13;}
 #aquarium.on {display:block;}
-#aquariumVideo {position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center center;background:#020b13;pointer-events:none;}
+#aquariumVideo {position:absolute;top:0;left:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center center;background:#020b13;pointer-events:none;}
 #aquariumNav {position:absolute;top:12px;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;z-index:3;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;}
 #aquariumNav button {min-height:44px;padding:9px 13px;border-radius:12px;border:1px solid rgba(200,229,242,.55);background:rgba(7,29,43,.90);color:#fff;font:700 14px Arial,sans-serif;cursor:pointer;-webkit-appearance:none;appearance:none;}
 #aquariumNav button:active {background:#275a70;}
@@ -874,28 +874,17 @@ html.sidebar-left #app #right{margin-right:22px}html.sidebar-left #app #left{mar
 
 /* Three independent appearance themes; layout choice remains Panel/Classic. */
 .theme-choices{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:-4px}
-.theme-choice{width:calc(50% - 8px);margin:4px;text-align:left;padding:8px;border:1px solid rgba(180,200,220,.25);border-radius:13px;background:rgba(255,255,255,.055);color:#f2f6fc;font:inherit;cursor:pointer}
+.theme-choice{width:calc(25% - 8px);min-width:0;margin:4px;text-align:left;padding:8px;border:1px solid rgba(180,200,220,.25);border-radius:13px;background:rgba(255,255,255,.055);color:#f2f6fc;font:inherit;cursor:pointer}
 .theme-choice.selected{border:2px solid #8fd8f6;padding:7px}
-.theme-choice strong,.theme-choice small{display:block;margin:5px 2px 0}.theme-choice strong{font-size:14px}.theme-choice small{font-size:11px;color:#afbbca}
+.theme-choice strong,.theme-choice small{display:block;margin:5px 2px 0}.theme-choice strong{font-size:13px;line-height:1.2}.theme-choice small{font-size:11px;color:#afbbca}
 .theme-preview{display:block;height:46px;border-radius:8px;background:linear-gradient(125deg,#1b2a4a,#485875)}
-.theme-aurora .theme-preview{background:linear-gradient(130deg,#071d35,#146b77 55%,#63c6b4)}
-.theme-graphite .theme-preview{background:linear-gradient(130deg,#11151b,#303943 55%,#77828b)}
-.theme-sunset .theme-preview{background:linear-gradient(130deg,#271c38,#7b3c58 55%,#e9a169)}
-html[data-theme=aurora] #bgBase{background:#092235;background-image:linear-gradient(135deg,#071827,#0d4655 58%,#287e78)}
-html[data-mode=dark][data-theme=aurora] #shade{background-image:linear-gradient(180deg,rgba(0,24,35,.48),rgba(0,60,67,.28),rgba(0,20,34,.65))}
-html[data-lay=panel][data-theme=aurora] #right{background:rgba(6,34,46,.89);border:1px solid rgba(112,220,210,.22)}
-html[data-mode=dark][data-theme=aurora] .glass{background:rgba(8,51,65,.66);border-color:rgba(133,231,217,.24)}
-html[data-mode=dark][data-theme=aurora] #sceneDock button{border-color:rgba(120,225,212,.3)}
-html[data-theme=graphite] #bgBase{background:#181e26;background-image:linear-gradient(135deg,#11161e,#353e48)}
-html[data-mode=dark][data-theme=graphite] #shade{background-image:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.28),rgba(0,0,0,.72))}
-html[data-lay=panel][data-theme=graphite] #right{background:rgba(20,25,31,.94);border:1px solid rgba(208,217,226,.16);border-radius:18px}
-html[data-mode=dark][data-theme=graphite] .glass{background:rgba(32,39,47,.74);border-color:rgba(211,222,230,.18);border-radius:15px}
-html[data-theme=sunset] #bgBase{background:#3b233a;background-image:linear-gradient(135deg,#241a37,#673b59 56%,#a66665)}
-html[data-mode=dark][data-theme=sunset] #shade{background-image:linear-gradient(180deg,rgba(28,12,32,.52),rgba(76,31,48,.22),rgba(32,12,28,.72))}
-html[data-lay=panel][data-theme=sunset] #right{background:rgba(45,24,43,.91);border:1px solid rgba(255,184,155,.21)}
-html[data-mode=dark][data-theme=sunset] .glass{background:rgba(70,36,59,.68);border-color:rgba(255,187,165,.22)}
-html[data-mode=dark][data-theme=sunset] #sceneDock button{border-color:rgba(255,185,164,.28)}
-/* Theme colors are independent from chosen wallpaper, but backdrop tint persists. */
+/* Кольори тем рахує applyTheme() з таблиці THEMES; без теми атрибута data-theme немає. */
+html[data-theme] #bgBase{background-image:var(--th-bg)}
+html[data-mode=dark][data-theme] #shade{background-image:var(--th-shade)}
+html[data-lay=panel][data-theme] #right{background:var(--th-card);border:1px solid var(--th-line)}
+html[data-mode=dark][data-theme] .glass{background:var(--th-glass);border-color:var(--th-line)}
+html[data-mode=dark][data-theme] #sceneDock button{border-color:var(--th-line)}
+
 
 /* Touch-first settings: generous targets, clear sections and one-thumb navigation. */
 #settingsJump{display:-webkit-flex;display:flex;margin:0 -3px 14px}
@@ -907,9 +896,9 @@ html[data-mode=dark][data-theme=sunset] #sceneDock button{border-color:rgba(255,
 #modal .bgc.on{border-color:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
 #modal .opt{min-height:52px;margin-top:8px;padding:10px 8px;line-height:1.4;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025)}
 #modal .opt .box{width:29px;height:29px;min-width:29px;line-height:25px}
-#modal .theme-choice{min-height:112px;padding:11px;border-radius:15px;touch-action:manipulation}
-#modal .theme-choice.selected{padding:10px}
-#modal .theme-preview{height:52px}
+#modal .theme-choice{min-height:96px;padding:8px;border-radius:13px;touch-action:manipulation}
+#modal .theme-choice.selected{padding:7px}
+#modal .theme-preview{height:40px}
 #modal .btn,#modal button,#modal .dbtn{touch-action:manipulation}
 #modal .dbtn{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;border-radius:12px;background:rgba(255,255,255,.1)}
 #modal #closeBtn{min-height:54px;font-size:16px}
@@ -919,7 +908,7 @@ html[data-mode=dark][data-theme=sunset] #sceneDock button{border-color:rgba(255,
 /* Theme selection is always visible at the top of settings. */
 #settingsThemeQuick{margin:0 0 15px;padding:13px;border:1px solid rgba(175,205,230,.25);border-radius:15px;background:rgba(255,255,255,.035)}
 .settings-theme-title{font-size:17px;font-weight:800;color:#f5f7fa;margin:0 0 10px}
-#settingsThemeQuick .theme-choice{min-height:102px}
+@media(max-width:600px){#modal .theme-choice{width:calc(33.33% - 8px);min-height:74px}.theme-choice small{display:none}}
 
 /* Портрет: кнопки сцен окремим рядком на всю ширину, під ними — свята, прогноз і календар. */
 @media (orientation: portrait) {
@@ -1167,7 +1156,34 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     snow: ['#7f97b0', '#dce6ef'], snow_night: ['#18212f', '#46566b'], fog: ['#7a8590', '#c4cbd2'], storm: ['#171a24', '#3a3e57'], gradient: ['#3a3160', '#c98aa8']
   };
 
+  /* Теми: [ключ, назва, опис, темний, середній, світлий колір градієнта]. Щоб додати тему, досить рядка тут. */
+  var THEMES = [
+    ['default', 'Оригінальна', 'Звичний вигляд', '#14203a', '#2c4266', '#5f7ba6'],
+    ['aurora', 'Аврора', 'Сяйво та бірюза', '#071d35', '#146b77', '#63c6b4'],
+    ['graphite', 'Графіт', 'Стриманий', '#11151b', '#303943', '#77828b'],
+    ['sunset', 'Захід сонця', 'Теплий вечір', '#271c38', '#7b3c58', '#e9a169'],
+    ['ocean', 'Океан', 'Глибока синь', '#04182f', '#0b4f8a', '#3fb6e8'],
+    ['forest', 'Ліс', 'Смарагд і мох', '#0b1f14', '#1f5a3a', '#8fc56a'],
+    ['mint', 'М’ята', 'Свіжа зелень', '#06231f', '#17705f', '#a5ecc9'],
+    ['carpathy', 'Карпати', 'Гори на світанку', '#10202a', '#3d6b6a', '#e7c27a'],
+    ['north', 'Північ', 'Нічне небо', '#050b1c', '#1c2f66', '#6f8fe0'],
+    ['lavender', 'Лаванда', 'М’який бузок', '#1c1636', '#5a4a9c', '#c3a6f0'],
+    ['cosmos', 'Космос', 'Туманність', '#0a0618', '#3d1a6b', '#d155b8'],
+    ['neon', 'Неон', 'Яскравий контраст', '#12082e', '#6a1fb0', '#17d4e0'],
+    ['cherry', 'Вишня', 'Рожевий і бордо', '#2a0a1c', '#8e1f4f', '#ff86a8'],
+    ['ruby', 'Рубін', 'Гарячий червоний', '#1f060a', '#7c1420', '#f0614a'],
+    ['copper', 'Мідь', 'Метал і бурштин', '#21130c', '#7d4326', '#e6a35c'],
+    ['peach', 'Персик', 'Ніжний захід', '#33172a', '#a8505a', '#ffc48a']
+  ];
+
   /* ================= утиліти ================= */
+  function rgbOf(hex) { return [parseInt(hex.substr(1, 2), 16), parseInt(hex.substr(3, 2), 16), parseInt(hex.substr(5, 2), 16)]; }
+  /* суміш двох кольорів: k = 0 — перший, 1 — другий */
+  function mix(a, b, k, alpha) {
+    var x = rgbOf(a), y = rgbOf(b), c = [], i;
+    for (i = 0; i < 3; i++) c.push(Math.round(x[i] + (y[i] - x[i]) * k));
+    return 'rgba(' + c.join(',') + ',' + (alpha === undefined ? 1 : alpha) + ')';
+  }
   function $(id) { return document.getElementById(id); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -1270,7 +1286,28 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   /* вигляд: «panel» (новий, за замовчуванням) або «classic»; режим: темний або світлий */
   document.documentElement.setAttribute('data-lay', settings.lay === 'classic' ? 'classic' : 'panel');
   document.documentElement.setAttribute('data-mode', settings.mode === 'light' ? 'light' : 'dark');
-  document.documentElement.setAttribute('data-theme', /^(aurora|graphite|sunset)$/.test(settings.theme) ? settings.theme : 'default');
+  function themeOf(key) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i][0] === key) return THEMES[i]; return THEMES[0]; }
+  /* шпалери «Градієнт теми»: 4 варіанти напрямку; у світлому режимі — розбілені, щоб читався темний текст */
+  var THEME_BG_N = 4;
+  function themeGradient(idx) {
+    var t = themeOf(settings.theme), a = t[3], b = t[4], c = t[5], light = settings.mode === 'light';
+    var c1 = light ? mix(c, '#ffffff', 0.8) : mix(a, b, 0.1), c2 = light ? mix(c, '#ffffff', 0.55) : mix(b, a, 0.1), c3 = light ? mix(b, '#ffffff', 0.55) : mix(c, b, 0.3);
+    if (idx === 1) return 'linear-gradient(170deg,' + c1 + ' 0%,' + c2 + ' 60%,' + c3 + ' 100%)';
+    if (idx === 2) return 'radial-gradient(circle at 80% 105%,' + c3 + ' 0%,' + c2 + ' 45%,' + c1 + ' 100%)';
+    if (idx === 3) return 'radial-gradient(circle at 5% 100%,' + c3 + ' 0%,' + c2 + ' 40%,' + c1 + ' 90%)';
+    return 'linear-gradient(130deg,' + c1 + ' 0%,' + c2 + ' 55%,' + c3 + ' 100%)';
+  }
+  function applyTheme() {
+    var el = document.documentElement, t = themeOf(settings.theme), a = t[3], b = t[4], c = t[5];
+    if (t === THEMES[0]) { el.removeAttribute('data-theme'); return; }
+    el.setAttribute('data-theme', t[0]);
+    el.style.setProperty('--th-bg', themeGradient(0));
+    el.style.setProperty('--th-shade', 'linear-gradient(180deg,' + mix(a, '#000000', 0.3, 0.46) + ',' + mix(a, b, 0.4, 0.2) + ',' + mix(a, '#000000', 0.3, 0.62) + ')');
+    el.style.setProperty('--th-card', mix(a, b, 0.12, 0.9));
+    el.style.setProperty('--th-glass', mix(a, b, 0.32, 0.66));
+    el.style.setProperty('--th-line', mix(c, '#ffffff', 0.15, 0.25));
+  }
+  applyTheme();
   var place = load('hc_place') || { name: 'Київ', lat: 50.4501, lon: 30.5234 };
   if (qparam('lat') && qparam('lon')) {
     place = { name: qparam('city') || 'Моє місто', lat: parseFloat(qparam('lat')), lon: parseFloat(qparam('lon')) };
@@ -1835,7 +1872,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 
   /* ================= фон ================= */
   var BG_CATS = [
-    ['auto', 'Авто: за погодою'], ['vector', 'Мінімалізм'], ['light', 'Світлі'], ['dark', 'Темні'], ['gradient', 'Градієнти'], ['retro', 'Ретро-радіола'],
+    ['auto', 'Авто: за погодою'], ['theme', 'Градієнт теми'], ['vector', 'Мінімалізм'], ['light', 'Світлі'], ['dark', 'Темні'], ['gradient', 'Градієнти'], ['retro', 'Ретро-радіола'],
     ['clear_day', 'Сонячно'], ['clear_winter', 'Ясна зима'], ['clear_night', 'Зоряна ніч'],
     ['cloudy_day', 'Хмари'], ['cloudy_night', 'Хмарна ніч'], ['overcast', 'Похмуро'],
     ['winter_grey', 'Сіра зима'], ['rain', 'Дощ'], ['rain_night', 'Дощова ніч'],
@@ -1966,7 +2003,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     var panel = settings.lay !== 'classic', L = $('left'), R = $('right'), sp = L.querySelector('.spacer');
     document.documentElement.setAttribute('data-lay', panel ? 'panel' : 'classic');
     document.documentElement.setAttribute('data-mode', settings.mode === 'light' ? 'light' : 'dark');
-    document.documentElement.setAttribute('data-theme', /^(aurora|graphite|sunset)$/.test(settings.theme) ? settings.theme : 'default');
+    applyTheme();
     function put(parent, ids) { for (var j = 0; j < ids.length; j++) parent.appendChild($(ids[j])); }
     if (panel) {
       put($('pTimeBox'), ['clock', 'date']);
@@ -1991,9 +2028,12 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   }
   function renderLay() {
     var L = settings.lay === 'classic' ? 'classic' : 'panel', M = settings.mode === 'light' ? 'light' : 'dark';
-    var themes=[['default','Оригінальна','Звичний вигляд'],['aurora','Aurora','Сяйво та бірюза'],['graphite','Graphite','Стриманий мінімалізм'],['sunset','Sunset','Теплий градієнт']];
-    var themeHTML='',ti;for(ti=0;ti<themes.length;ti++){var th=themes[ti];themeHTML+='<button type="button" class="theme-choice theme-'+th[0]+((settings.theme||'default')===th[0]?' selected':'')+'" data-theme-choice="'+th[0]+'"><span class="theme-preview"></span><strong>'+th[1]+'</strong><small>'+th[2]+'</small></button>';}
-    $('themeOpts').innerHTML=themeHTML;
+    var cur = themeOf(settings.theme), themeHTML = '', i, t;
+    for (i = 0; i < THEMES.length; i++) {
+      t = THEMES[i];
+      themeHTML += '<button type="button" class="theme-choice' + (t === cur ? ' selected' : '') + '" aria-pressed="' + (t === cur) + '" data-theme-choice="' + t[0] + '"><span class="theme-preview" style="background-image:linear-gradient(130deg,' + t[3] + ',' + t[4] + ' 55%,' + t[5] + ')"></span><strong>' + t[1] + '</strong><small>' + t[2] + '</small></button>';
+    }
+    $('themeOpts').innerHTML = themeHTML;
     $('layOpts').innerHTML =
       '<span class="bgc' + (L === 'panel' ? ' on' : '') + '" data-l="panel">Панель (новий)</span>' +
       '<span class="bgc' + (L === 'classic' ? ' on' : '') + '" data-l="classic">Класичний</span>' +
@@ -2180,10 +2220,6 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     ['#2fbf5b', '', 'Зелений'], ['#84cc16', '', 'Лаймовий'], ['#8b6a4f', '#c9a27f', 'Кавовий'], ['#a68a64', '', 'Пісочний'],
     ['#6b7685', '#b4bcc8', 'Графітовий'], ['#8f9bab', '', 'Сріблястий']
   ];
-  function darker(hex, k) {
-    function ch(i) { return Math.round(parseInt(hex.substr(i, 2), 16) * k); }
-    return 'rgb(' + ch(1) + ',' + ch(3) + ',' + ch(5) + ')';
-  }
   function applyAccent() {
     var c = settings.acc || '#ff8a4c', t, i;
     if (c === 'classic') document.documentElement.setAttribute('data-classic', '1'); else document.documentElement.removeAttribute('data-classic');
@@ -2192,7 +2228,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     /* для тексту на темному тлі темні кольори (графіт, бордо…) мають світліший відтінок */
     for (i = 0; i < ACCENTS.length; i++) if (ACCENTS[i][0] === c && ACCENTS[i][1]) t = ACCENTS[i][1];
     var onDark = t;
-    if (settings.mode === 'light') t = darker(c, 0.62); /* текст на світлому тлі має бути темнішим */
+    if (settings.mode === 'light') t = mix(c, '#000000', 0.38); /* текст на світлому тлі має бути темнішим */
     try {
       document.documentElement.style.setProperty('--acc-dark-bg', onDark);
       document.documentElement.style.setProperty('--acc', c);
@@ -2207,7 +2243,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   function renderBgCats() {
     var h = '', c = settings.bgCat || 'auto', i;
     for (i = 0; i < BG_CATS.length; i++) {
-      var k = BG_CATS[i][0], g = k === 'vector' ? [VPAL[7][1], VPAL[7][4]] : k === 'light' ? [VPAL_L[0][1], VPAL_L[3][2]] : k === 'dark' ? [DPAL[0][1], DPAL[0][0]] : GRADS[k];
+      var k = BG_CATS[i][0], g = k === 'vector' ? [VPAL[7][1], VPAL[7][4]] : k === 'light' ? [VPAL_L[0][1], VPAL_L[3][2]] : k === 'dark' ? [DPAL[0][1], DPAL[0][0]] : k === 'theme' ? [themeOf(settings.theme)[4], themeOf(settings.theme)[5]] : GRADS[k];
       h += '<span class="bgc' + (k === c ? ' on' : '') + '" data-c="' + k + '">' + (g ? '<i style="background:' + g[1] + '"></i>' : '') + BG_CATS[i][1] + '</span>';
     }
     $('bgCats').innerHTML = h;
@@ -2233,25 +2269,32 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     return night ? 'cloudy_night' : (t <= 0 ? 'winter_grey' : 'overcast');
   }
 
+  /* шпалери, які малює код, без завантаження фото */
+  function isDrawn(cat) { return cat === 'vector' || cat === 'light' || cat === 'dark' || cat === 'theme'; }
+  function drawBackground(cat, idx) {
+    bg.token++; bg.at = Date.now(); bg.loading = false;
+    setLayer(cat === 'theme' ? themeGradient(idx) : 'url("' + genSvg(cat, idx) + '")');
+    $('dim').style.opacity = 0;
+  }
   function updateBackground(next) {
     /* закріплені шпалери: показати саме їх і більше нічого не змінювати */
     var L = settings.bgLock;
-    if (L && (L.cat === 'vector' || L.cat === 'light' || L.cat === 'dark' || PHOTOS[L.cat])) {
+    if (L && (isDrawn(L.cat) || PHOTOS[L.cat])) {
       var key = 'lock:' + L.cat + ':' + L.idx;
       if (bg.cat === key) return;
       bg.cat = key; bg.idx = L.idx;
-      if (L.cat === 'vector' || L.cat === 'light' || L.cat === 'dark') { bg.token++; bg.at = Date.now(); setLayer(genSvg(L.cat, L.idx)); $('dim').style.opacity = 0; }
+      if (isDrawn(L.cat)) drawBackground(L.cat, L.idx);
       else showPhoto(PHOTOS[L.cat], L.idx % PHOTOS[L.cat].length, 0);
       return;
     }
     var cat = settings.bgCat && settings.bgCat !== 'auto' ? settings.bgCat : (settings.mode === 'light' ? 'light' : bgCategory());
-    var isV = cat === 'vector' || cat === 'light' || cat === 'dark';
-    var list = isV ? { length: cat === 'dark' ? DTOT : VTOT } : PHOTOS[cat], fresh = cat !== bg.cat;
+    var isV = isDrawn(cat);
+    var list = isV ? { length: cat === 'theme' ? THEME_BG_N : cat === 'dark' ? DTOT : VTOT } : PHOTOS[cat], fresh = cat !== bg.cat;
     if (cat !== bg.cat) {
       bg.cat = cat;
-      bg.idx = Math.floor(Math.random() * list.length);
+      bg.idx = cat === 'theme' ? 0 : Math.floor(Math.random() * list.length);
       var g = cat === 'vector' ? [VPAL[0][0], VPAL[0][2]] : cat === 'light' ? [VPAL_L[0][0], VPAL_L[0][2]] : cat === 'dark' ? [DPAL[0][1], DPAL[0][2]] : GRADS[cat];
-      $('bgBase').style.backgroundImage = 'linear-gradient(160deg,' + g[0] + ' 0%,' + g[1] + ' 100%)';
+      $('bgBase').style.backgroundImage = cat === 'theme' ? themeGradient(0) : 'linear-gradient(160deg,' + g[0] + ' 0%,' + g[1] + ' 100%)';
     } else if (next || (settings.bgMin && Date.now() - bg.at > settings.bgMin * 60000 - 5000)) {
       bg.idx = (bg.idx + 1) % list.length;
     } else {
@@ -2259,25 +2302,25 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     }
     if (isV) {
       /* наступний фон — інший малюнок і інший тон */
-      if (!fresh) bg.idx = cat === 'dark' ? (bg.idx + 11) % list.length : (bg.idx + VN) % list.length; /* інший тон і малюнок */
-      bg.token++; bg.at = Date.now();
-      setLayer(genSvg(cat, bg.idx));
-      $('dim').style.opacity = 0;
+      if (!fresh && cat !== 'theme') bg.idx = cat === 'dark' ? (bg.idx + 11) % list.length : (bg.idx + VN) % list.length; /* інший тон і малюнок */
+      drawBackground(cat, bg.idx);
       return;
     }
     showPhoto(list, bg.idx, 0);
   }
-  function setLayer(url) {
+  function setLayer(image) { /* image — значення background-image: url("…") або градієнт */
     var nextL = bg.layer === 0 ? $('bgB') : $('bgA');
     var prevL = bg.layer === 0 ? $('bgA') : $('bgB');
-    if (/^assets\/wallpapers\/retro\//.test(url)) nextL.setAttribute('data-retro','1');
+    if (/^url\("assets\/wallpapers\/retro\//.test(image)) nextL.setAttribute('data-retro','1');
     else nextL.removeAttribute('data-retro');
-    nextL.style.backgroundImage = 'url("' + url + '")';
+    nextL.style.backgroundImage = image;
+    /* таймери попередньої зміни не мають зачепити новий фон */
+    clearTimeout(bg.showTimer); clearTimeout(bg.freeTimer);
     /* дати браузеру намалювати шар до початку переходу */
-    setTimeout(function () {
+    bg.showTimer = setTimeout(function () {
       nextL.className = 'bg on';
       prevL.className = 'bg';
-      setTimeout(function () { if (prevL.className === 'bg') prevL.style.backgroundImage = 'none'; }, 3000); /* звільнити пам'ять */
+      bg.freeTimer = setTimeout(function () { prevL.style.backgroundImage = 'none'; }, 3000); /* звільнити пам'ять */
     }, 60);
     bg.layer = 1 - bg.layer;
   }
@@ -2314,7 +2357,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       if (token !== bg.token) return; /* за цей час уже попросили інше фото */
       bg.loading = false;
       bg.at = Date.now();
-      setLayer(url);
+      setLayer('url("' + url + '")');
       if (local) $('dim').style.opacity = 0;
       else measureBrightness(list[idx]);
     };
@@ -2615,7 +2658,19 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     applyAccent(); applyLayout(); syncOpts();
     if (m && !settings.bgLock) { bg.cat = null; updateBackground(false); }
   });
-  $('themeOpts').addEventListener('click',function(e){var t=e.target;while(t&&t!==this&&!t.getAttribute('data-theme-choice'))t=t.parentNode;if(!t||t===this)return;var v=t.getAttribute('data-theme-choice');if(!/^(default|aurora|graphite|sunset)$/.test(v))return;settings.theme=v;store('hc_settings',settings);document.documentElement.setAttribute('data-theme',v);renderLay();});
+  $('themeOpts').addEventListener('click', function (e) {
+    var b = closest(e.target, '[data-theme-choice]');
+    if (!b) return;
+    settings.theme = b.getAttribute('data-theme-choice');
+    /* тема одразу показує свій градієнт; інші шпалери можна вибрати після цього. Закріплені не чіпаємо */
+    if (!settings.bgLock) {
+      if (settings.theme !== 'default') settings.bgCat = 'theme';
+      else if (settings.bgCat === 'theme') settings.bgCat = 'auto';
+    }
+    store('hc_settings', settings);
+    applyTheme(); renderLay(); renderBgCats();
+    if (!settings.bgLock || settings.bgLock.cat === 'theme') { bg.cat = null; updateBackground(false); }
+  });
   $('optFx').addEventListener('click', function () { settings.fx = !settings.fx; store('hc_settings', settings); syncOpts(); renderFx(); });
   $('modalWrap').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
 
