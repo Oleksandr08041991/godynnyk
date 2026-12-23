@@ -872,6 +872,7 @@ html[data-mode=dark][data-theme] .glass{background:var(--th-glass);border-color:
 #modal .theme-choice{min-height:96px;padding:8px;border-radius:13px;touch-action:manipulation}
 #modal .theme-choice.selected{padding:7px}
 #modal .theme-preview{height:40px}
+#modal .skin .theme-preview{height:0;padding-bottom:75%;background-size:cover}
 #modal .btn,#modal button,#modal .dbtn{touch-action:manipulation}
 #modal .dbtn{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;border-radius:12px;background:rgba(255,255,255,.1)}
 #modal #closeBtn{min-height:54px;font-size:16px}
@@ -932,18 +933,10 @@ html[data-lay=panel] #app { padding-top: 20px; padding-top: calc(20px + env(safe
   html[data-lay=classic] #right { -webkit-flex-basis: 320px; flex-basis: 320px; width: 320px; }
 }
 
-/* Full-width radio visualizer — transparent and aligned with player height. */
-#plVisualGroup{display:-webkit-flex;display:flex;-webkit-flex:1 1 0;flex:1 1 0;-webkit-align-items:center;align-items:center;-webkit-align-self:stretch;align-self:stretch;min-width:0;min-height:44px;overflow:hidden;margin-right:8px}
-html[data-lay=panel] #plVisualGroup{-webkit-order:4;order:4;margin:0 6px 0 16px}
-#plVisualGroup #plInfo,html[data-lay=panel] #plVisualGroup #plInfo{-webkit-flex:0 1 28%;flex:0 1 28%;min-width:84px;max-width:250px;margin:0;-webkit-order:0;order:0}
-#plViz{position:relative;display:block;-webkit-flex:1 1 0;flex:1 1 0;-webkit-align-self:stretch;align-self:stretch;min-width:50px;min-height:44px;margin:0 0 0 12px;padding:0;box-sizing:border-box;background:transparent;color:inherit;border:0;border-radius:0;cursor:pointer;overflow:hidden;-webkit-appearance:none;appearance:none}
-#plViz canvas{position:absolute;top:0;left:0;display:block;width:100%;height:100%;pointer-events:none}
-#plVizMode{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;pointer-events:none}
-#plViz[data-signal=auto] #plVizMode{width:auto;height:auto;clip:auto;left:4px;bottom:5px;max-width:calc(100% - 8px);font-size:9px;opacity:.85;white-space:normal;text-align:left;background:rgba(10,15,24,.72);border-radius:4px;padding:2px 4px;bottom:3px}
-#plViz[data-signal=off] #plVizMode{width:auto;height:auto;clip:auto;left:0;right:0;top:50%;transform:translateY(-50%);-webkit-transform:translateY(-50%);font-size:12px;font-weight:600;opacity:.60;white-space:normal;text-align:center;padding:0 4px}
-#plViz:focus-visible{outline:2px solid #87dfd4;outline-offset:-2px}
-.h-viz #plViz{display:none!important}
-html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plInfo{-webkit-flex:1 1 auto;flex:1 1 auto;max-width:none;min-width:0}
+/* Назва станції займає всю вільну ширину плеєра. */
+#plMain{display:-webkit-flex;display:flex;-webkit-flex:1 1 0;flex:1 1 0;-webkit-align-items:center;align-items:center;-webkit-align-self:stretch;align-self:stretch;min-width:0;min-height:44px;overflow:hidden;margin-right:8px}
+html[data-lay=panel] #plMain{-webkit-order:4;order:4;margin:0 6px 0 16px}
+#plMain #plInfo,html[data-lay=panel] #plMain #plInfo{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;max-width:none;margin:0;-webkit-order:0;order:0}
 @media(max-width:1100px) and (orientation:landscape), (max-width:800px) and (orientation:portrait){
  html[data-lay=panel] #pl .pb,#pl .pb{width:44px;height:44px;margin-left:5px;padding:0;border-radius:14px}
  html[data-lay=panel] #pl .pb.big,#pl .pb.big{width:50px;height:48px}
@@ -951,19 +944,15 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
  #pl .pb{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
  html[data-lay=panel] #pl .plTxt{display:none}
  html[data-lay=panel] #plList{width:44px;padding:0}
- #plVisualGroup{margin:0 5px;min-width:0}
- html[data-lay=panel] #plVisualGroup{margin:0 5px 0 14px;min-width:0}
- #plVisualGroup #plInfo,html[data-lay=panel] #plVisualGroup #plInfo{-webkit-flex-basis:36%;flex-basis:36%;min-width:76px}
- #plViz{margin-left:8px}
+ #plMain{margin:0 5px;min-width:0}
+ html[data-lay=panel] #plMain{margin:0 5px 0 14px;min-width:0}
 }
 @media(max-width:700px) and (orientation:portrait),(max-height:500px) and (max-width:900px) and (orientation:landscape){
  #pl,html[data-lay=panel] #pl{-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:space-between;justify-content:space-between;padding:8px}
- #plVisualGroup,html[data-lay=panel] #plVisualGroup{-webkit-order:0;order:0;-webkit-flex:1 0 100%;flex:1 0 100%;margin:0 0 5px;min-width:0;min-height:48px}
- #plVisualGroup #plInfo,html[data-lay=panel] #plVisualGroup #plInfo{-webkit-flex-basis:42%;flex-basis:42%;min-width:76px}
+ #plMain,html[data-lay=panel] #plMain{-webkit-order:0;order:0;-webkit-flex:1 0 100%;flex:1 0 100%;margin:0 0 5px;min-width:0;min-height:48px}
  #pl .pb,html[data-lay=panel] #pl .pb{-webkit-flex:0 0 44px;flex:0 0 44px;margin:2px 0 0}
  #pl .pb.big,html[data-lay=panel] #pl .pb.big{-webkit-flex:0 0 50px;flex:0 0 50px}
  #plName,html[data-lay=panel] #plName{font-size:16px}
- #plViz{min-height:48px}
 }
 
 /* ================= будильник, сон, таймери ================= */
@@ -1055,7 +1044,230 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 @media (max-height: 500px) { #ringTime { font-size: 30vh; } #ringBtns { margin-top: 8px; } #ringBtns button { min-height: 60px; } }
 @media (max-width: 600px) { #tBox { padding: 0 10px; } #tBox .tBtn { padding: 8px 11px; font-size: 15px; } #tBox #tTabs .tBtn, #tBox .aDay { padding: 8px 0; } #tBody input[type=time] { width: 140px; font-size: 34px; } .aSound, .tCard .left { -webkit-flex: 1 0 100%; flex: 1 0 100%; } .aSound { width: calc(100% - 8px); -webkit-flex-basis: calc(100% - 8px); flex-basis: calc(100% - 8px); } .tCard .aSound ~ .tBtn, .tCard .left ~ .tBtn { -webkit-flex: 1 1 0; flex: 1 1 0; } #tBox .tPre { min-width: 29% !important; } }
 #nVol { min-width: 120px; text-align: center; font-weight: 700; }
+/* ================= ретро-вигляди: магнітола, радіола, автомагнітола =================
+   Сцена має умовний розмір (наприклад, 1024×768) і масштабується під екран; розкладку вибирає layoutRetro(). */
+#retro { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2; overflow: hidden; background: #141518; color: #f2f3f5; text-shadow: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+html[data-skin] #retro { display: block; }
+html[data-skin] #app, html[data-skin] #fx, html[data-skin] #flash { display: none; }
+body.isnight #retro, html[data-radio] #retro { visibility: hidden; }
+#rFit { position: relative; width: 100%; height: 100%; }
+#rStage { position: absolute; left: 0; top: 0; -webkit-transform-origin: 0 0; transform-origin: 0 0; }
+.rKey, .wNames button { -webkit-appearance: none; appearance: none; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+#rStage .num { font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum"; }
+.seg { display: block; overflow: visible; -webkit-filter: drop-shadow(0 0 6px currentColor); filter: drop-shadow(0 0 6px currentColor); }
+.rRow { display: -webkit-flex; display: flex; }
+.rCut { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#rInfo { min-width: 0; }
+/* інформаційний рядок усередині табло */
+html[data-skin] #rInfo #tBar { margin: 0; border: 0; border-radius: 10px; background: transparent; color: inherit; }
+html[data-skin] #rInfo .iIco { color: inherit; } html[data-skin] #rInfo .iDots i.on { background: currentColor; opacity: .85; }
+html[data-skin] #rInfo .iSlide { padding-left: 0; }
+html[data-skin] #rInfo .iText b { font-size: 18px; } html[data-skin=box] #rInfo .iText b, html[data-skin=deck] #rInfo .iText b { font-size: 16px; }
+html[data-skin] #rInfo #tBar.warn #iMain { background: var(--acc); color: var(--on-acc2); }
+html[data-skin] #rInfo #tBar.warn .iSlide { padding-left: 10px; }
+html[data-skin] #rInfo #tBar.warn .iIco { color: var(--on-acc2); }
+.rFc { text-align: center; -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; }
+.rFc b { display: block; font-size: 14px; font-weight: 800; opacity: .8; }
+.rFc strong { display: block; font-size: 25px; font-weight: 800; line-height: 1.25; }
+.rFc span { display: block; font-size: 13px; opacity: .78; white-space: nowrap; }
+/* календар поверх */
+#rCalWrap { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 64; background: rgba(0,0,0,.62); }
+#rCalWrap.open { display: block; }
+#rCalBox { position: absolute; left: 50%; top: 50%; width: 420px; max-width: calc(100vw - 32px); max-height: calc(100vh - 24px); overflow-y: auto; -webkit-transform: translate(-50%,-50%); transform: translate(-50%,-50%); padding: 18px 20px; border-radius: 22px; background: var(--s-win); color: #eef2f8; }
+#rCalBox #cal { width: auto !important; margin: 12px 0 0 !important; padding: 12px 0 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--s-line) !important; border-radius: 0; }
+#rCalBox #pHol .ph { padding: 10px 0 8px; }
+#rCalClose { position: absolute; right: 14px; top: 14px; }
+
+/* ---------- магнітола 80-х ---------- */
+html[data-skin=box] #retro { background: #1d1e22 url(assets/retro/plastic.jpg) 0 0/128px; }
+.xBody { position: absolute; left: 10px; top: 10px; right: 10px; bottom: 10px; padding: 44px 32px 24px; border-radius: 26px;
+  background: #b4b7bb url(assets/retro/alu.jpg) center/100% 100%;
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.95), inset 2px 0 1px rgba(255,255,255,.4), inset -2px 0 2px rgba(0,0,0,.3), inset 0 -3px 3px rgba(0,0,0,.5), inset 0 0 60px rgba(0,0,0,.16), 0 0 0 2px #050506;
+  display: grid; grid-gap: 20px; grid-template-columns: minmax(200px,1fr) 400px minmax(200px,1fr); grid-template-rows: 206px minmax(0,1fr) 72px 88px; grid-template-areas: "lcd lcd lcd" "s1 deck s2" "keys keys keys" "fc fc fc"; }
+.xTop { position: absolute; left: 44px; right: 44px; top: 16px; display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; font-size: 11px; font-weight: 800; letter-spacing: .2em; color: #34373c; text-shadow: 0 1px 0 rgba(255,255,255,.75); }
+.lcd { position: relative; border: 6px solid transparent; border-radius: 14px; background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0, rgba(0,0,0,.22) 1px, transparent 1px, transparent 3px) padding-box, radial-gradient(ellipse at 40% 30%, #231d0e, #100e08 55%, #070604) padding-box, linear-gradient(165deg,#fbfcfd 0,#9aa0a8 16%,#2b2d31 40%,#6d727a 66%,#e9ecef 88%,#888d95) border-box; color: var(--acc); }
+.xLcd { grid-area: lcd; padding: 18px 24px 10px; display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-rows: 88px 44px minmax(0,1fr); grid-column-gap: 48px; grid-template-areas: "clk wx" "clk info" "date info"; }
+.xClk { grid-area: clk; } .xClk #rSs { margin: 4px 0 0 18px; }
+.xWx { grid-area: wx; border-left: 1px solid rgba(255,255,255,.12); padding: 2px 0 0 28px; -webkit-align-items: flex-start; align-items: flex-start; }
+.xWx .t { margin-left: 26px; min-width: 0; font-size: 15px; line-height: 1.45; } .xWx .t b { display: block; font-size: 22px; line-height: 1.2; }
+.xLcd #rDate { grid-area: date; -webkit-align-self: center; align-self: center; font-size: 23px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; white-space: nowrap; padding-top: 6px; }
+.xLcd #rInfo { grid-area: info; -webkit-align-self: stretch; align-self: stretch; padding-top: 10px; border-left: 1px solid rgba(255,255,255,.12); padding-left: 28px; }
+.lcd:after, .vfd:after, .plate:after { content: ""; position: absolute; z-index: 2; left: 0; top: 0; right: 0; bottom: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(112deg, rgba(255,255,255,.13) 0, rgba(255,255,255,.05) 30%, rgba(255,255,255,0) 30.3%); box-shadow: inset 0 4px 14px rgba(0,0,0,.95), inset 0 0 3px #000; } /* скло */
+.scr { position: absolute; width: 17px; height: 17px; border-radius: 50%; background: url(assets/retro/screw.jpg) center/100%; box-shadow: 0 0 0 2px rgba(0,0,0,.35), 0 1px 0 2px rgba(255,255,255,.4); }
+.spk { display: -webkit-flex; display: flex; min-width: 0; min-height: 0; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.spk i { display: block; -webkit-flex: 0 0 auto; flex: 0 0 auto; border-radius: 50%; background: url(assets/retro/speaker.jpg) center/100%; box-shadow: 0 0 0 3px rgba(0,0,0,.45), 0 1px 0 4px rgba(255,255,255,.55), 0 10px 18px rgba(0,0,0,.45); }
+.xDeck { grid-area: deck; min-height: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; width: 400px; margin: 0 auto; }
+.plate { position: relative; border: 4px solid transparent; border-radius: 13px; background: linear-gradient(180deg,#08090a,#1a1b1e) padding-box, linear-gradient(180deg,#26282b,#5d6167 40%,#f4f6f8) border-box; overflow: hidden; }
+.tuner { height: 54px; width: 400px; margin-left: 0; margin-bottom: 12px; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
+.tuner svg, .tape > svg { display: block; margin-left: -4px; }
+#rNeedle { position: absolute; top: 4px; bottom: 4px; left: 0; width: 3px; border-radius: 2px; background: linear-gradient(90deg,#ff8d7a,#ff2a1a); box-shadow: 0 0 9px 1px rgba(255,60,40,.85); -webkit-transition: -webkit-transform .8s ease-in-out; transition: transform .8s ease-in-out; }
+.tape { width: 400px; height: 204px; -webkit-flex: 0 0 auto; flex: 0 0 auto; cursor: pointer; }
+.tapeName { position: absolute; left: 60px; top: 33px; font-family: "Marker Felt", "Bradley Hand", inherit; width: 280px; height: 28px; line-height: 28px; font-size: 19px; font-weight: 800; color: #2a2320; }
+.tapeWin { position: absolute; left: 92px; top: 76px; box-shadow: inset 0 2px 6px #000; width: 208px; height: 64px; border-radius: 32px; background: #1b1b1d; overflow: hidden; -webkit-transform: translateZ(0); transform: translateZ(0); }
+.reel { position: absolute; -webkit-animation: rSpin 5s linear infinite paused; animation: rSpin 5s linear infinite paused; }
+.reel svg { display: block; }
+.playing .reel { -webkit-animation-play-state: running; animation-play-state: running; }
+@-webkit-keyframes rSpin { to { -webkit-transform: rotate(-360deg); } }
+@keyframes rSpin { to { transform: rotate(-360deg); } }
+.xKeys { grid-area: keys; min-width: 0; }
+.rCell { min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; } .rCell span { display: block; font-size: 11px; font-weight: 700; opacity: .8; } .rCell b { display: block; font-size: 23px; font-weight: 800; line-height: 1.2; }
+.xKeys .rCell { -webkit-flex: 1 1 0; flex: 1 1 0; margin: 2px 14px 0; height: 64px; padding-top: 11px; box-sizing: border-box; border-radius: 8px; color: var(--acc); background: linear-gradient(112deg, rgba(255,255,255,.12) 0, rgba(255,255,255,.05) 34%, rgba(255,255,255,0) 34.5%), radial-gradient(ellipse at 40% 30%, #231d0e, #0b0904); box-shadow: inset 0 3px 8px #000, 0 0 0 2px #2b2d31, 0 1px 0 3px rgba(255,255,255,.6); }
+.xKeys .rCell[data-cell=fx] { padding-top: 13px; } .xKeys .rCell[data-cell=fx] span, .xKeys .rCell[data-cell=fx] b { font-size: 16px; font-weight: 800; line-height: 1.25; opacity: 1; }
+.xCells .rCell { -webkit-flex: 1 1 0; flex: 1 1 0; } .xCells .rCell[data-cell=fx] span, .xCells .rCell[data-cell=fx] b { font-size: 16px; font-weight: 800; line-height: 1.3; opacity: 1; } .phone .xCells .rCell b { font-size: 18px; } .phone .xCells .rCell span { font-size: 10px; } .phone .xCells .rCell[data-cell=fx] span, .phone .xCells .rCell[data-cell=fx] b { font-size: 13px; }
+.xCells .rCell + .rCell { border-left: 1px solid rgba(255,255,255,.12); }
+.xWell { -webkit-flex: 0 0 auto; flex: 0 0 auto; height: 72px; margin-top: -2px; padding: 3px 4px 0; border-radius: 9px; background: #060708; box-shadow: inset 0 3px 8px #000, 0 1px 0 rgba(255,255,255,.75); }
+.rKey { text-align: center; }
+.rKey svg { display: block; width: 28px; height: 28px; margin: 0 auto; fill: currentColor; pointer-events: none; }
+.rKey span { display: block; font-size: 10px; font-weight: 800; letter-spacing: .02em; margin-top: 3px; }
+html[data-skin=box] .rKey { -webkit-flex: 0 0 76px; flex: 0 0 76px; height: 61px; margin: 0 1px !important; border-radius: 4px 4px 7px 7px; background: linear-gradient(180deg, #fff 0, #eceef0 9%, #d5d8dc 50%, #b9bdc3 84%, #8f949b 86%, #757a81); box-shadow: inset 1px 0 0 rgba(255,255,255,.75), inset -1px 0 1px rgba(0,0,0,.28), 0 4px 0 #44474c, 0 5px 0 #1a1b1d, 0 8px 6px rgba(0,0,0,.8); color: #22242a; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
+html[data-skin=box] .rKey svg { width: 25px; height: 25px; }
+html[data-skin=box] .rKey.play { background: linear-gradient(180deg, #ffc3a3 0, #f4794c 10%, #e25a2f 52%, #c64519 84%, #8e2c0c 86%, #7a2407); color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.4); }
+html[data-skin=box] .rKey:active, html[data-skin=box] .playing .rKey.play { -webkit-transform: translateY(4px); transform: translateY(4px); box-shadow: inset 0 3px 6px rgba(0,0,0,.35), 0 1px 0 #1a1b1d; }
+.xFc { grid-area: fc; padding: 5px 12px 0; } .xFc #rDays { -webkit-flex: 5 1 0; flex: 5 1 0; } .xFc #rHours { -webkit-flex: 6 1 0; flex: 6 1 0; border-left: 1px solid rgba(255,255,255,.12); margin-left: 10px; padding-left: 10px; }
+.port .xBody { padding: 44px 34px 28px; grid-template-columns: 1fr 400px 1fr; grid-template-rows: 262px 270px minmax(40px,1fr) 88px 172px; grid-template-areas: "lcd lcd lcd" "s1 deck s2" "eq eq eq" "keys keys keys" "fc fc fc"; }
+.port .xLcd, .phone .xLcd { grid-template-rows: auto auto minmax(0,1fr); grid-template-areas: "clk wx" "date date" "info info"; grid-column-gap: 22px; }
+.port .xWx, .phone .xWx { padding-left: 20px; } .port .xWx .t { margin-left: 0; margin-top: 8px; } .port .xWx { display: block; }
+.port .xLcd #rInfo, .phone .xLcd #rInfo { border: 0; border-top: 1px solid rgba(255,255,255,.12); padding: 0; }
+.xCells { display: none; grid-area: eq; min-height: 0; -webkit-align-items: center; align-items: center; } .port .xCells, .phone .xCells { display: -webkit-flex; display: flex; } .phone .xCells .rCell:nth-child(2) { display: none; }
+.port .xKeys .rCell, .phone .xKeys .rCell { display: none; }
+.port .xWell, .phone .xWell { -webkit-flex: 1 1 0; flex: 1 1 0; height: auto; border-radius: 0; margin: 0; } .port .xWell.five, .phone .xWell.five { -webkit-flex: 5 1 0; flex: 5 1 0; padding-left: 0; padding-right: 0; }
+.port .xWell:first-child, .phone .xWell:first-child { border-radius: 9px 0 0 9px; } .port .xWell:last-child, .phone .xWell:last-child { border-radius: 0 9px 9px 0; }
+.port .xKeys .rKey { -webkit-flex: 1 1 0; flex: 1 1 0; height: 76px; padding-top: 4px !important; }
+.port .xFc, .phone .xFc { display: block; } .port .xFc #rHours { border-left: 0; border-top: 1px solid rgba(255,255,255,.12); margin: 8px 0 0; padding: 8px 0 0; }
+.phone .xBody { padding: 36px 20px 20px; grid-gap: 16px; grid-template-columns: minmax(0,1fr); grid-template-rows: 306px 236px minmax(52px,1fr) 78px 92px; grid-template-areas: "lcd" "deck" "eq" "keys" "fc"; }
+.phone .spk, .phone .scr { display: none; } .phone .xDeck { zoom: .87; }
+.phone .xLcd { padding: 16px 16px 6px; grid-template-rows: auto auto auto minmax(0,1fr); grid-template-columns: minmax(0,1fr); grid-template-areas: "clk" "date" "wx" "info"; }
+.phone .xWx { border: 0; padding: 4px 0 6px; } .phone .xWx .t { margin-left: 18px; font-size: 14px; } .phone .xWx .t b { font-size: 18px; } .phone .xLcd #rDate { font-size: 20px; padding: 10px 0 6px; }
+.phone .xKeys .rKey { -webkit-flex: 1 1 0; flex: 1 1 0; height: 66px; } .phone .rKey span { display: none; } .phone .rKey svg { margin-top: 0; }
+.phone .xFc { padding: 8px 6px 0; } .phone .xFc #rHours { display: none; }
+
+/* ---------- лампова радіола ---------- */
+html[data-skin=wood] #retro { background: #3a1f10 url(assets/retro/wood.jpg) center center; background-size: cover; }
+.wEye { width: 88px; height: 88px; margin-left: -7px; box-sizing: border-box; border: 7px solid transparent; border-radius: 50%; background: #071007 padding-box, linear-gradient(155deg,#fff2c2 0,#d9ae58 18%,#8a5f22 42%,#f0d08a 60%,#a87a33 78%,#5d3d14) border-box; background: linear-gradient(#071007,#071007) padding-box, linear-gradient(155deg,#fff2c2 0,#d9ae58 18%,#8a5f22 42%,#f0d08a 60%,#a87a33 78%,#5d3d14) border-box; box-shadow: 0 0 0 2px rgba(40,18,4,.85), 0 6px 14px rgba(0,0,0,.6), 0 0 26px 5px rgba(89,255,122,.3); }
+.wEye canvas { display: block; width: 74px; height: 74px; border-radius: 37px; }
+.wBody { position: absolute; left: 0; top: 0; right: 0; bottom: 0; padding: 26px 28px 20px; display: grid; grid-gap: 24px; grid-template-columns: minmax(0,1fr); grid-template-rows: 392px 112px minmax(0,1fr); }
+.cloth { border-radius: 46px 46px 18px 18px; padding: 28px 38px 18px; display: grid; grid-template-columns: minmax(0,1.7fr) 250px 74px; grid-template-rows: minmax(0,1fr) 64px; grid-gap: 22px 40px; -webkit-align-items: center; align-items: center;
+  border: 7px solid transparent; background: radial-gradient(ellipse at 45% 35%, rgba(255,214,140,.16), rgba(30,12,0,.62) 95%) padding-box, url(assets/retro/cloth.jpg) 0 0/96px padding-box, linear-gradient(155deg,#fff2c2 0,#d9ae58 18%,#8a5f22 42%,#f0d08a 60%,#a87a33 78%,#5d3d14) border-box;
+  box-shadow: 0 0 0 2px #2a1507, 0 10px 24px rgba(0,0,0,.6), 0 1px 0 3px rgba(255,220,170,.25), inset 0 8px 26px rgba(20,6,0,.95), inset 0 0 6px #140600; }
+.wGlass { position: relative; border: 7px solid transparent; background: radial-gradient(ellipse at 50% 58%, #fff0c4 0, #fbd081 30%, #e79f45 68%, #94521a 100%) padding-box, linear-gradient(155deg,#fff2c2 0,#d9ae58 18%,#8a5f22 42%,#f0d08a 60%,#a87a33 78%,#5d3d14) border-box; box-shadow: 0 0 0 2px rgba(40,18,4,.85), 0 8px 18px rgba(0,0,0,.65), 0 0 46px rgba(255,170,60,.28), inset 0 6px 18px rgba(80,30,0,.75), inset 0 0 4px rgba(60,20,0,.9); color: #2c1207; }
+.wGlass { z-index: 0; }
+.wGlass:before { content: ""; position: absolute; z-index: -1; left: 5%; right: 5%; top: 3px; height: 44%; border-radius: 50% 50% 50% 50%/80% 80% 20% 20%; background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.04)); pointer-events: none; }
+.wDial:before { left: 0; right: 0; top: 0; height: 40%; border-radius: 10px 10px 60% 60%/10px 10px 14px 14px; opacity: .7; }
+.wGauge:before { left: 12%; right: 12%; top: 2%; height: 40%; border-radius: 50%; }
+.wClock { height: 250px; border-radius: 125px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+html[data-skin=wood] #rHm { font-family: Didot, "Bodoni 72", "Times New Roman", "Liberation Serif", serif; font-weight: 700; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+html[data-skin=wood] #rDate { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 30px; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+html[data-skin=wood] #rSs { font-size: 19px; font-weight: 700; opacity: .65; height: 24px; }
+.wGauge { width: 250px; height: 250px; border-radius: 125px; margin: 0 auto; }
+.wGauge svg { display: block; margin: -7px; }
+#rHand { position: absolute; left: 114px; top: 27px; width: 8px; height: 91px; -webkit-transform-origin: 4px 91px; transform-origin: 4px 91px; -webkit-transition: -webkit-transform 1.2s ease-out; transition: transform 1.2s ease-out; background: linear-gradient(90deg, #8d1a14, #d63a2c); -webkit-clip-path: polygon(50% 0, 100% 100%, 0 100%); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.wGauge:after { content: ""; position: absolute; left: 105px; top: 105px; width: 26px; height: 26px; border-radius: 50%; box-sizing: border-box; background: radial-gradient(circle at 35% 28%, #fff6d8, #e0b45c 35%, #7a5220 80%); box-shadow: 0 3px 5px rgba(50,15,0,.6); }
+.wGauge .v { position: absolute; left: 33px; right: 33px; top: 143px; text-align: center; font-size: 15px; font-weight: 700; line-height: 1.15; }
+.wGauge .v b { display: block; font-family: "Times New Roman", "Liberation Serif", serif; font-size: 38px; line-height: 1; }
+.cloth #rInfo { grid-column: 1 / -1; padding: 0 18px; border: 4px solid transparent; border-radius: 11px; background: linear-gradient(180deg, #fffaea, #f3e2ba 45%, #dcc18a) padding-box, linear-gradient(155deg,#fff2c2 0,#d9ae58 18%,#8a5f22 42%,#f0d08a 60%,#a87a33 78%,#5d3d14) border-box; box-shadow: 0 0 0 1px rgba(40,18,4,.8), 0 6px 14px rgba(0,0,0,.55), inset 0 2px 5px rgba(90,45,0,.45); color: #3b2010; overflow: hidden; }
+html[data-skin=wood] #rInfo #tBar.warn { margin: 0 -18px; border-radius: 0; }
+.wDial { margin: 0 20px; border-radius: 16px; padding: 0 22px; overflow: hidden; }
+.wNames { position: relative; z-index: 2; height: 38px; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; }
+.wNames button { height: 38px; -webkit-flex: 0 1 auto; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 16px !important; font-weight: 600 !important; white-space: nowrap; padding: 0 5px !important; }
+.wNames button.on { color: #a51f14; font-weight: 800 !important; }
+.wNames.low { padding: 0 46px; }
+.wTicks { height: 28px; background: repeating-linear-gradient(90deg, #4a2110 0, #4a2110 2px, transparent 2px, transparent 11px) 0 7px/100% 10px no-repeat, repeating-linear-gradient(90deg, #4a2110 0, #4a2110 2px, transparent 2px, transparent 55px) 0 3px/100% 20px no-repeat; }
+.wDial #rNeedle { top: 32px; bottom: auto; height: 42px; width: 4px; background: linear-gradient(90deg,#ff7a62,#c01c10 50%,#7c0f08); box-shadow: 2px 3px 4px rgba(70,20,0,.55); }
+.wCtl { min-height: 0; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; padding: 0 16px; }
+.knob { position: relative; -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 134px; height: 158px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; cursor: pointer; touch-action: none; }
+.knob .k { position: relative; width: 126px; height: 126px; margin: 4px auto 10px; border-radius: 50%; } .knob .m { position: absolute; left: 0; top: 0; right: 0; bottom: 0; } /* світло на ручці стоїть, обертається лише мітка */
+.wCtl .knob { color: #f0d096; text-shadow: 0 1px 2px #000; } .wCtl .knob .k { background: url(assets/retro/knob-wood.jpg) center/100%; box-shadow: 0 0 0 2px rgba(30,12,2,.85), 0 12px 18px rgba(0,0,0,.7); }
+.knob i { position: absolute; left: 50%; top: 13%; width: 6px; height: 15%; margin-left: -3px; border-radius: 3px; background: #5c1d0c; box-shadow: inset 0 1px 2px #000, 0 1px 0 rgba(255,255,255,.6); }
+.wMid { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; margin: 0 26px; color: #ffe2a6; text-shadow: 0 1px 2px rgba(0,0,0,.9); } .wMid .rFc b, .wMid .rFc span { opacity: .92; }
+.wMid #rDays { margin-bottom: 14px; } .wMid .rFc + .rFc { border-left: 1px solid rgba(217,178,100,.4); }
+.wMid .rFc strong { font-family: "Times New Roman", "Liberation Serif", serif; }
+html[data-skin=wood] .rKey { -webkit-flex: 1 1 0; flex: 1 1 0; height: 56px; margin: 0 4px !important; border-radius: 7px; background: linear-gradient(180deg, #fffdf6 0, #fbf0d6 14%, #ecd9b0 62%, #cbb07c 86%, #a88a55); box-shadow: inset 1px 0 0 rgba(255,255,255,.8), inset -1px 0 1px rgba(90,55,10,.4), 0 0 0 1px rgba(40,18,4,.9), 0 5px 0 #6a4a21, 0 6px 0 1px #22100a, 0 11px 12px rgba(0,0,0,.65); color: #43230f; }
+html[data-skin=wood] .rKey span { display: none; }
+html[data-skin=wood] .rKey.play { background: linear-gradient(180deg, #ffd9b0 0, #f08c4c 14%, #d5602a 62%, #a53f10 86%, #7d2c08); color: #2a0d02; }
+html[data-skin=wood] .rKey:active, html[data-skin=wood] .playing .rKey.play { -webkit-transform: translateY(4px); transform: translateY(4px); box-shadow: inset 0 3px 6px rgba(60,20,0,.45), 0 0 0 1px rgba(40,18,4,.9), 0 1px 0 1px #22100a; }
+.port .wBody { grid-template-rows: 580px 116px minmax(0,1fr); }
+.port .cloth, .phone .cloth { grid-template-columns: minmax(0,1fr) 250px 74px minmax(0,1fr); grid-template-rows: 214px minmax(0,1fr) 64px; }
+.port .wClock, .phone .wClock { grid-column: 1 / -1; height: 214px; } .port .wGauge { grid-column: 2; -webkit-transform: scale(.8); transform: scale(.8); margin: -25px 0; }
+.port .wDial { margin: 0 8px; }
+.port .wMid .rKeys, .phone .wMid .rKeys { -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-justify-content: center; justify-content: center; }
+.port .wMid .rKey, .phone .wMid .rKey { -webkit-flex: 0 0 21%; flex: 0 0 21%; margin: 0 5px 13px !important; }
+.phone .wBody { padding: 16px 16px 12px; grid-gap: 14px; grid-template-rows: 466px 108px minmax(0,1fr); }
+.phone .cloth { padding: 18px 18px 14px; grid-gap: 14px 18px; border-radius: 34px 34px 14px 14px; grid-template-columns: minmax(0,1fr) 74px; grid-template-rows: 146px minmax(0,1fr) 60px; } .phone .wClock { height: 146px; border-radius: 73px; }
+.phone .wGauge { -webkit-transform: scale(.78); transform: scale(.78); margin: -28px auto; }
+.phone .wDial { margin: 0 4px; padding: 0 10px; } .phone .wNames { height: 34px; } .phone .wNames.low { padding: 0 28px; } .phone .wNames button { height: 34px; font-size: 14px !important; padding: 0 3px !important; } .phone .wTicks { height: 26px; } .phone .wDial #rNeedle { top: 28px; height: 36px; } .phone .wClock #rDate { font-size: 24px !important; }
+.phone .wCtl { -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-content: space-around; align-content: space-around; -webkit-justify-content: space-around; justify-content: space-around; padding: 0; } .phone .wMid { -webkit-order: -1; order: -1; -webkit-flex: 1 0 100%; flex: 1 0 100%; margin: 0; } .phone .wMid #rDays { margin-bottom: 10px; }
+.phone .wMid .rKeys { -webkit-flex-wrap: nowrap; flex-wrap: nowrap; } .phone .wMid .rKey { -webkit-flex: 1 1 0; flex: 1 1 0; height: 56px; margin: 0 4px !important; }
+.phone .knob { height: 118px; } .phone .knob .k { width: 86px; height: 86px; }
+
+/* ---------- автомагнітола 90-х ---------- */
+html[data-skin=deck] #retro { background: #15161a url(assets/retro/plastic.jpg) 0 0/128px; }
+.dBody { background: linear-gradient(180deg, rgba(255,255,255,.07) 0, rgba(0,0,0,0) 5%, rgba(0,0,0,.12) 66%, rgba(0,0,0,.6)); position: absolute; left: 0; top: 0; right: 0; bottom: 0; padding: 24px 26px 28px; display: grid; grid-gap: 30px; grid-template-rows: minmax(0,1fr) 190px; }
+.vfd { position: relative; border: 9px solid transparent; border-radius: 16px; padding: 18px 24px 14px; background: linear-gradient(90deg, rgba(0,0,0,.4) 1px, transparent 1px) 0 0/3px 3px padding-box, linear-gradient(0deg, rgba(0,0,0,.4) 1px, transparent 1px) 0 0/3px 3px padding-box, radial-gradient(ellipse at 38% 30%, #0b2421, #04100f 60%, #010404) padding-box, linear-gradient(170deg, #4a4d54 0, #17181b 14%, #0a0b0c 60%, #2a2c31 92%, #6b6f77) border-box; box-shadow: 0 0 0 1px #000, 0 12px 22px rgba(0,0,0,.7); color: var(--acc); min-height: 0;
+  display: grid; grid-template-columns: minmax(0,1fr) 330px; grid-template-rows: auto 66px minmax(0,1fr); grid-gap: 14px 24px; grid-template-areas: "clk wx" "st info" "eq eq"; }
+.vfd .or { color: #ff8a3c; }
+.dClk { grid-area: clk; min-width: 0; } .dClk .side { margin-left: 22px; } .dClk .side p { margin: 12px 0 0; font-size: 15px; font-weight: 800; letter-spacing: .06em; opacity: .25; } .dClk .side p.on { opacity: 1; }
+.dClk #rDate { margin-top: 18px; font-size: 27px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; cursor: pointer; }
+.dWx { grid-area: wx; border-left: 1px solid rgba(255,255,255,.13); padding-left: 24px; min-width: 0; }
+.dWx .t { margin-left: 20px; min-width: 0; font-size: 15px; line-height: 1.4; } .dWx .t b { display: block; font-size: 20px; line-height: 1.15; }
+.dWx #rDays { margin-top: 20px; } .dWx .rFc span + span { color: #ff8a3c; opacity: 1; }
+.dSt { grid-area: st; border-top: 1px solid rgba(255,255,255,.13); padding-top: 12px; font-size: 32px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; line-height: 46px; cursor: pointer; }
+.vfd #rInfo { grid-area: info; border-top: 1px solid rgba(255,255,255,.13); padding-top: 4px; overflow: hidden; }
+html[data-skin=deck] .iIco { display: none; } html[data-skin=deck] #rInfo .iText span { font-size: 13px; }
+.dHrs { grid-area: eq; min-height: 0; overflow: hidden; border-top: 1px solid rgba(255,255,255,.13); padding-top: 10px; } .dHrs .rFc { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; } .dHrs .rFc span { color: #ff8a3c; opacity: 1; }
+.dBar { position: relative; -webkit-flex: 1 1 0; flex: 1 1 0; min-height: 0; margin: 4px 22%; background: repeating-linear-gradient(0deg, transparent 0, transparent 2px, rgba(95,240,220,.10) 2px, rgba(95,240,220,.10) 7px); } .dBar i { position: absolute; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(0deg, transparent 0, transparent 2px, currentColor 2px, currentColor 7px); }
+.port .dBar, .phone .dHrs { display: none; }
+.dCtl { display: grid; grid-template-columns: 184px minmax(0,1fr); grid-gap: 26px; -webkit-align-items: center; align-items: center; }
+.dCtl .knob { width: 184px; height: 190px; color: #cfd3da; } .dCtl .knob .k { width: 150px; height: 150px; margin: 10px auto 18px; background: url(assets/retro/knob-deck.jpg) center/100%; box-shadow: 0 0 0 5px #060708, 0 0 0 8px var(--acc), 0 0 0 11px #060708, 0 0 20px 9px rgba(95,240,220,.28), 0 0 0 12px #3a3d43; } .dCtl .knob i { top: 15%; height: 17%; background: #ff8a3c; box-shadow: 0 0 9px 1px rgba(255,138,60,.9); }
+.dBtns { display: grid; grid-template-rows: 1fr 1fr; grid-gap: 18px; height: 100%; }
+.dBtns .rRow { margin: 0 -5px; }
+html[data-skin=deck] .rKey { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; margin: 0 5px !important; border-radius: 9px; background: linear-gradient(180deg, #55585f 0, #3a3c42 6%, #2b2d32 45%, #1d1e22 90%, #101114); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 3px rgba(0,0,0,.6), 0 0 0 2px #050506, 0 5px 7px 1px rgba(0,0,0,.85), 0 1px 0 3px rgba(255,255,255,.07); color: #ffb070; }
+html[data-skin=deck] .rKey svg, html[data-skin=deck] .rKey.pre b { -webkit-filter: drop-shadow(0 0 5px rgba(255,140,60,.75)); filter: drop-shadow(0 0 5px rgba(255,140,60,.75)); }
+html[data-skin=deck] .rKey svg { width: 34px; height: 34px; } html[data-skin=deck] .rKey span { display: none; }
+html[data-skin=deck] .rKey:active { background: #ff8a3c; color: #1b0d04; }
+html[data-skin=deck] .rKey.pre b { display: block; font-size: 23px; line-height: 1.1; } html[data-skin=deck] .rKey.pre span { display: block; margin: 4px 5px 0; font-size: 13px; line-height: 1.15; max-height: 2.3em; overflow: hidden; color: #d5d8de; }
+html[data-skin=deck] .rKey.pre.on { background: linear-gradient(180deg, #ffd0a4 0, #ffa35f 8%, #f08336 50%, #c9560f 92%); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 2px #050506, 0 0 20px 3px rgba(255,130,50,.45); color: #1b0d04; } html[data-skin=deck] .rKey.pre.on b { -webkit-filter: none; filter: none; } html[data-skin=deck] .rKey.pre.on span { color: #1b0d04; }
+.port .dBody { grid-template-rows: minmax(0,1fr) 300px; } .port .dWx { display: -webkit-flex; display: flex; } .port .dWx > div { -webkit-flex: 1 1 0; flex: 1 1 0; } .port .dWx #rDays { margin: 0; }
+.port .vfd { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto 58px 54px minmax(80px,1fr); grid-template-areas: "clk" "wx" "st" "info" "eq"; }
+.port .dWx, .phone .dWx { border-left: 0; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,.13); } .port .dBtns, .phone .dBtns { grid-template-rows: 2fr 1fr; }
+.phone .rKey.pre span { white-space: nowrap; text-overflow: ellipsis; } .port .dPre, .phone .dPre { -webkit-flex-wrap: wrap; flex-wrap: wrap; } .port .rKey.pre, .phone .rKey.pre { -webkit-flex: 1 0 28% !important; flex: 1 0 28% !important; margin: 0 5px 12px !important; }
+.phone .dBody { padding: 20px 18px 18px; grid-gap: 24px; grid-template-rows: minmax(0,1fr) 316px; } .phone .vfd { padding: 18px 16px 14px; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto 54px minmax(66px,1fr); grid-template-areas: "clk" "wx" "st" "info"; grid-gap: 8px; }
+.phone .dCtl { grid-template-columns: minmax(0,1fr); grid-template-rows: 112px minmax(0,1fr); grid-gap: 8px; } .phone .dCtl .knob { height: 122px; margin: 0 auto; } .phone .dCtl .knob .k { width: 78px; height: 78px; margin: 10px auto 17px; } .phone .dSt { font-size: 25px; } .phone .dClk #rDate { font-size: 21px; margin-top: 12px; } .phone .dWx #rDays { margin-top: 12px; }
+.phone .dClk .side { margin-left: 8px; } .phone .dClk .side p { margin-top: 6px; font-size: 11px; letter-spacing: 0; } .phone .vfd #rInfo, .port .vfd #rInfo { border-top: 0; }
+
+/* ---------- меню, радіо, налаштування й будильник у тому ж стилі ---------- */
+html[data-skin=box] { --k-bg: linear-gradient(180deg,#f4f5f6,#c3c7cc 70%,#959aa1); --k-fg: #1b1c1f; --k-sh: 0 3px 0 #4d5157; --k-on: linear-gradient(180deg,#ff9a6b,#e2552d 75%,#b43c19); --k-onfg: #fff; --c-bg: linear-gradient(180deg,#e2552d 0,#e2552d 7px,#e9a13b 7px,#e9a13b 11px,#f6eedb 11px); --c-fg: #2a2320; --c-mute: #6d5f52; --c-on: linear-gradient(180deg,#fffaf0 0,#fffaf0 7px,#e9a13b 7px,#e9a13b 11px,#e2552d 11px); --c-onfg: #fff; --w-ring: 0 0 0 3px #1b1c1f, 0 0 0 9px #b4b8be, 0 0 0 11px #4d5157; }
+html[data-skin=wood] { --k-bg: linear-gradient(180deg,#fff8e6,#e9d6ac 75%,#c2a46d); --k-fg: #3b2010; --k-sh: 0 3px 0 #6a4a21; --k-on: linear-gradient(180deg,#ffb27a,#d1551f 75%,#a03c0f); --k-onfg: #2a0f04; --c-bg: radial-gradient(ellipse at 50% 40%,#ffe3a1,#f2b552 70%,#d08d35); --c-fg: #33160a; --c-mute: #6b3d18; --c-on: linear-gradient(180deg,#fffaf0,#ffe9bd); --c-onfg: #a51f14; --w-ring: 0 0 0 3px #d9b264, 0 0 0 5px #6d4a1d; }
+html[data-skin=deck] { --k-bg: linear-gradient(180deg,#34373d,#1a1b1f); --k-fg: #ffb070; --k-sh: inset 0 1px 0 #6a6e77, 0 2px 0 #000; --k-on: linear-gradient(180deg,#ff9a55,#d8601a); --k-onfg: #1b0d04; --c-bg: linear-gradient(180deg,#08201d,#041110); --c-fg: var(--acc); --c-mute: #7fb8af; --c-on: linear-gradient(180deg,#5a2c10,#2c1407); --c-onfg: #ffb070; --w-ring: 0 0 0 2px #2c2f34, 0 0 0 9px #0b0c0e, 0 0 0 10px #3b3e45; }
+html[data-skin] #mWrap { background: var(--s-bg); }
+html[data-skin=wood] #mWrap, html[data-skin=wood] #modal, html[data-skin=wood] #tBox, html[data-skin=wood] #rCalBox { background: linear-gradient(rgba(24,9,2,.42),rgba(24,9,2,.42)), #3a1b0c url(assets/retro/wood.jpg) center center; background-size: cover; }
+html[data-skin=box] #mSide, html[data-skin=deck] #mSide { background: #15161a url(assets/retro/plastic.jpg) 0 0/128px; }
+html[data-skin=wood] #mBox, html[data-skin=wood] #mMain, html[data-skin=wood] #mList { background: transparent; } html[data-skin=wood] #mSide { background: rgba(30,10,0,.42); }
+html[data-skin=wood] .settings-header, html[data-skin=wood] #modalFoot { background: #34180a; } html[data-skin] .settings-header, html[data-skin] #modalFoot { margin-left: -18px; margin-right: -18px; padding-left: 20px; padding-right: 20px; }
+html[data-skin=wood] #modal .settings-group, html[data-skin=wood] #settingsThemeQuick, html[data-skin=wood] .tCard { background: rgba(30,10,0,.42) !important; border-color: rgba(217,178,100,.4); }
+html[data-skin] #mBox { left: 24px; right: 24px; top: 24px; bottom: 24px; border: 0; border-radius: 16px; box-shadow: var(--w-ring); }
+html[data-skin] #modal, html[data-skin] #tBox, html[data-skin] #rCalBox { border: 0; box-shadow: var(--w-ring); border-radius: 16px; }
+html[data-skin] #modal, html[data-skin] #tBox { top: 16px; bottom: 16px; }
+html[data-skin] #mWrap .mTab, html[data-skin] #mWrap #mQ, html[data-skin] #mWrap .dbtn, html[data-skin] #modal .dbtn, html[data-skin] #tBox .xBtn, html[data-skin] .xBtn, html[data-skin] #rpFilter, html[data-skin] #rpNow #rpSleep, html[data-skin] #rpNow #mStop, html[data-skin] #tBox .tBtn, html[data-skin] #modal .bgc, html[data-skin] #settingsJump button, html[data-skin] #rCalBox .cnav { background: var(--k-bg); color: var(--k-fg); border: 0; border-radius: 8px; box-shadow: var(--k-sh); }
+html[data-skin] #mWrap .mTab .ic { stroke: currentColor; }
+html[data-skin] #mWrap .mTab.on, html[data-skin] #rpFilter.on, html[data-skin] #rpPlay, html[data-skin] #tBox .tBtn.on, html[data-skin] #modal .bgc.on, html[data-skin] #modal #closeBtn, html[data-skin] #modal .btn.main { background: var(--k-on); color: var(--k-onfg); border: 0; box-shadow: var(--k-sh); }
+html[data-skin] #mWrap .mTab:active, html[data-skin] #tBox .tBtn:active, html[data-skin] .xBtn:active, html[data-skin] #rpPlay:active, html[data-skin] #modal .bgc:active { -webkit-transform: translateY(2px); transform: translateY(2px); }
+html[data-skin] .rpCard, html[data-skin] #mWrap .mItem { background: var(--c-bg); color: var(--c-fg); border: 0; border-radius: 9px; box-shadow: 0 2px 5px rgba(0,0,0,.5); }
+html[data-skin] .rpCard .rpStation, html[data-skin] .rpCard .rpHeart { background: transparent; color: inherit; border-left-color: rgba(120,100,70,.35); }
+html[data-skin] .rpCard small, html[data-skin] #mWrap .mItem small { color: var(--c-mute); opacity: 1; }
+html[data-skin] .rpCard.on, html[data-skin] #mWrap .mItem.on { background: var(--c-on); color: var(--c-onfg); } html[data-skin] .rpCard.on small, html[data-skin] #mWrap .mItem.on small { color: inherit; opacity: .85; }
+html[data-skin] .rpMark, html[data-skin] .rpCard.on .rpMark { background: var(--k-bg); color: var(--k-fg); box-shadow: var(--k-sh); }
+html[data-skin=box] .rpStation { padding-top: 16px !important; } html[data-skin] .rpHeart.on { color: #e2552d; } html[data-skin] .rpCard.on .rpHeart.on { color: inherit; }
+html[data-skin] #rpNow { border: 0; background: linear-gradient(180deg,#151a12,#0c100a); box-shadow: inset 0 3px 12px #000, 0 0 0 2px var(--s-line); color: var(--acc); } html[data-skin] #rpStatus { color: inherit; opacity: .8; }
+html[data-skin] #mTitle, html[data-skin] #modal .settings-header h2 { color: var(--acc); } html[data-skin=wood] #mTitle, html[data-skin=wood] #modal .settings-header h2, html[data-skin=wood] #tBody h3 { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 27px; }
+html[data-skin=deck] #mTitle, html[data-skin=deck] #tBox .tCard .left, html[data-skin=deck] #rpName { text-shadow: 0 0 9px var(--acc); }
+html[data-skin] .tCard .left, html[data-skin] #tBody input[type=time] { color: var(--acc); }
+html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); border: 0; box-shadow: var(--k-sh); } html[data-skin] #ringBtns .main { background: var(--k-on); color: var(--k-onfg); } html[data-skin] #ringTime { color: var(--acc); }
+.theme-group { width: 100%; margin: 6px 6px 2px; font-size: 13px; font-weight: 700; color: #aebaca; }
+.theme-choice.skin { width: calc(33.33% - 8px); }
+.skin .theme-preview { background-position: center; background-size: cover; }
+@media (max-width: 540px) { html[data-skin] #mBox { left: 12px; right: 12px; top: 12px; bottom: 12px; } }
 </style>
+
 </head>
 <body>
 
@@ -1080,7 +1292,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     <div id="tBar" class="glass"><div id="iMain"></div><div id="iPins"></div></div>
     <div class="spacer"></div>
     <div id="pl" class="glass">
-      <div id="plVisualGroup"><div id="plInfo"><div id="plName"></div><div id="npBox"><span id="npText"></span></div></div><button id="plViz" type="button" title="Змінити візуалізацію" aria-label="Змінити візуалізацію"><canvas id="plVizCanvas" width="120" height="48" aria-hidden="true"></canvas><span id="plVizMode">Кольоровий спектр</span></button></div>
+      <div id="plMain"><div id="plInfo"><div id="plName"></div><div id="npBox"><span id="npText"></span></div></div></div>
       <div class="pb" id="plPrev" role="button" title="Попередня станція" aria-label="Попередня станція"><svg viewBox="0 0 24 24"><path d="M6 5v14" class="ln"/><path d="M19 5L9 12l10 7z"/></svg></div>
       <div class="pb big" id="plPlay" role="button" aria-label="Відтворити або призупинити"><svg viewBox="0 0 24 24" id="plPlayIc"></svg></div>
       <div class="pb" id="plNext" role="button" title="Наступна станція" aria-label="Наступна станція"><svg viewBox="0 0 24 24"><path d="M18 5v14" class="ln"/><path d="M5 5l10 7-10 7z"/></svg></div>
@@ -1106,6 +1318,8 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   </div>
 </div>
 
+<div id="retro"><div id="rFit"><div id="rStage"></div></div></div>
+<div id="rCalWrap"><div id="rCalBox" role="dialog" aria-modal="true" aria-label="Календар"><button type="button" id="rCalClose" class="xBtn" aria-label="Закрити"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 <div id="fx"></div>
 <div id="flash"></div>
 <div id="night"><div id="nTime"></div><div id="nInfo"></div><div id="nHint">торкніться, щоб показати все</div></div>
@@ -1240,6 +1454,13 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     ['peach', 'Персик', 'Ніжний захід', '#33172a', '#a8505a', '#ffc48a', '#ffbb85']
   ];
 
+  /* ретро-вигляди: повністю інший екран, а меню беруть кольори звідси */
+  var SKINS = [
+    ['box', 'Магнітола', 'Касетна, 80-ті', '#15171a', '#3c4149', '#c9cdd2', '#ffb347'],
+    ['wood', 'Радіола', 'Лампова, 60-ті', '#2a1208', '#6d3a1a', '#e2bd6f', '#ffc766'],
+    ['deck', 'Автомагнітола', 'Табло, 90-ті', '#070b0c', '#1f3b3a', '#8fe9dc', '#5ff0dc']
+  ];
+
   /* ================= утиліти ================= */
   function rgbOf(hex) { return [parseInt(hex.substr(1, 2), 16), parseInt(hex.substr(3, 2), 16), parseInt(hex.substr(5, 2), 16)]; }
   /* суміш двох кольорів: k = 0 — перший, 1 — другий */
@@ -1349,12 +1570,17 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   if (settings.bgMin === undefined) settings.bgMin = 10; /* хвилин між фото: 0 = не змінювати */
   /* вигляд: «panel» (новий, за замовчуванням) або «classic»; режим: темний або світлий */
   document.documentElement.setAttribute('data-lay', settings.lay === 'classic' ? 'classic' : 'panel');
-  document.documentElement.setAttribute('data-mode', settings.mode === 'light' ? 'light' : 'dark');
+  if (settings.skin && !skinOf()) settings.skin = '';
+  document.documentElement.setAttribute('data-mode', isLight() ? 'light' : 'dark');
+  if (settings.skin) document.documentElement.setAttribute('data-skin', settings.skin);
+  function skinOf() { for (var i = 0; i < SKINS.length; i++) if (SKINS[i][0] === settings.skin) return SKINS[i]; return null; }
+  function isLight() { return settings.mode === 'light' && !settings.skin; } /* ретро-вигляди лише темні */
+  function palette() { return skinOf() || themeOf(settings.theme); }
   function themeOf(key) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i][0] === key) return THEMES[i]; return THEMES[0]; }
   /* шпалери «Градієнт теми»: 4 варіанти напрямку; у світлому режимі — розбілені, щоб читався темний текст */
   var THEME_BG_N = 4;
   function themeGradient(idx) {
-    var t = themeOf(settings.theme), a = t[3], b = t[4], c = t[5], light = settings.mode === 'light';
+    var t = themeOf(settings.theme), a = t[3], b = t[4], c = t[5], light = isLight();
     var c1 = light ? mix(c, '#ffffff', 0.8) : mix(a, b, 0.1), c2 = light ? mix(c, '#ffffff', 0.55) : mix(b, a, 0.1), c3 = light ? mix(b, '#ffffff', 0.55) : mix(c, b, 0.3);
     if (idx === 1) return 'linear-gradient(170deg,' + c1 + ' 0%,' + c2 + ' 60%,' + c3 + ' 100%)';
     if (idx === 2) return 'radial-gradient(circle at 80% 105%,' + c3 + ' 0%,' + c2 + ' 45%,' + c1 + ' 100%)';
@@ -1371,7 +1597,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   }
   function applyTheme() {
-    var el = document.documentElement, t = themeOf(settings.theme), a = t[3], b = t[4], c = t[5], i, item, S;
+    var el = document.documentElement, t = palette(), a = t[3], b = t[4], c = t[5], i, item, S;
     if (t === THEMES[0]) {
       el.removeAttribute('data-theme');
       for (i = 0; i < SURFACES.length; i++) el.style.removeProperty('--s-' + SURFACES[i]);
@@ -1536,6 +1762,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     if (sv !== lastSec) { lastSec = sv; $('ss').textContent = sv; }
     alarmTick(now);
     checkNight(now);
+    retroTick(now);
     /* графік перемалювати, якщо його блок змінив розмір (догрузилися шрифти, фото, поворот) */
     if (settings.lay !== 'classic' && weather) { var ce = $('pChart'); if (ce.offsetWidth && ce.clientWidth + 'x' + ce.clientHeight !== chartSz) renderChart(); }
     var key = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
@@ -1637,7 +1864,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
         if (list[i].cc === 'USD') r.usd = list[i].rate;
         if (list[i].cc === 'EUR') r.eur = list[i].rate;
       }
-      if (r.usd && r.eur) { rates = r; store('hc_rates', r); renderRates(); }
+      if (r.usd && r.eur) { rates = r; store('hc_rates', r); renderRates(); retroCells(); }
       setTimeout(fetchRates, 3 * 3600000);
     }, function () { setTimeout(fetchRates, 10 * 60000); });
   }
@@ -1774,6 +2001,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 
   function setStatus(err) {
     var el = $('upd');
+    retroWeather();
     if (!lastOk) { el.textContent = err ? 'Немає з’єднання з погодою' : ''; el.className = err ? 'err' : ''; return; }
     var t = new Date(lastOk);
     el.innerHTML = (err ? 'Немає мережі · ' : '↻ ') + '<span>' + pad(t.getHours()) + ':' + pad(t.getMinutes()) + '</span>';
@@ -2109,7 +2337,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   var SHOW = [
     ['date', 'Дата'], ['sub', 'Тиждень і місяць'], ['now', 'Погода зараз'], ['info', 'Інформаційний рядок'], ['details', 'Вітер, тиск…'],
     ['hourly', 'Погодинно'], ['cal', 'Календар'], ['daily', 'Прогноз на 5 днів'],
-    ['fxr', 'Курс валют'], ['upd', 'Час оновлення'], ['mbtn', 'Кнопка Радіо'], ['viz', 'Візуалізація плеєра']
+    ['fxr', 'Курс валют'], ['upd', 'Час оновлення'], ['mbtn', 'Кнопка Радіо']
   ];
   /* Shared 8px visual editing grid; radio height snaps to the same rhythm. */
   var EDIT_GRID=8;
@@ -2131,7 +2359,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   function applyLayout() {
     var panel = settings.lay !== 'classic', L = $('left'), R = $('right'), sp = L.querySelector('.spacer');
     document.documentElement.setAttribute('data-lay', panel ? 'panel' : 'classic');
-    document.documentElement.setAttribute('data-mode', settings.mode === 'light' ? 'light' : 'dark');
+    document.documentElement.setAttribute('data-mode', isLight() ? 'light' : 'dark');
     applyTheme();
     function put(parent, ids) { for (var j = 0; j < ids.length; j++) parent.appendChild($(ids[j])); }
     if (panel) {
@@ -2146,27 +2374,35 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       put($('topR'), ['mBtn', 'fxr', 'upd', 'timeBtn', 'setBtn']);
       put(L, ['top', 'clock', 'date', 'sub']); L.appendChild(sp);
       put(L, ['pl', 'now', 'tBar', 'details', 'hourly', 'pTop', 'pChart', 'pChips']);
+      put($('pSideA'), ['pHol']);
       put(R, ['cal', 'daily', 'pSideA']);
     }
     applySidebarOrder();
     applyPlayerOrder();
+    layoutRetro();
     npShow();
     fitClock();
     if (weather) renderWeather();
   }
   function renderLay() {
     var L = settings.lay === 'classic' ? 'classic' : 'panel', M = settings.mode === 'light' ? 'light' : 'dark';
-    var cur = themeOf(settings.theme), themeHTML = '', i, t;
+    var cur = palette(), themeHTML = '<div class="theme-group">Ретро — повністю інший екран</div>', i, t, bg;
+    for (i = 0; i < SKINS.length; i++) {
+      t = SKINS[i];
+      bg = 'url(assets/retro/look-' + t[0] + '.jpg)';
+      themeHTML += '<button type="button" class="theme-choice skin' + (t === cur ? ' selected' : '') + '" aria-pressed="' + (t === cur) + '" data-skin-choice="' + t[0] + '"><span class="theme-preview" style="background-image:' + bg + '"></span><strong>' + t[1] + '</strong><small>' + t[2] + '</small></button>';
+    }
+    themeHTML += '<div class="theme-group">Кольори</div>';
     for (i = 0; i < THEMES.length; i++) {
       t = THEMES[i];
       themeHTML += '<button type="button" class="theme-choice' + (t === cur ? ' selected' : '') + '" aria-pressed="' + (t === cur) + '" data-theme-choice="' + t[0] + '"><span class="theme-preview" style="background-image:linear-gradient(130deg,' + t[3] + ',' + t[4] + ' 55%,' + t[5] + ')"></span><strong>' + t[1] + '</strong><small>' + t[2] + '</small></button>';
     }
     $('themeOpts').innerHTML = themeHTML;
     $('layOpts').innerHTML =
-      '<span class="bgc' + (L === 'panel' ? ' on' : '') + '" data-l="panel">Панель (новий)</span>' +
-      '<span class="bgc' + (L === 'classic' ? ' on' : '') + '" data-l="classic">Класичний</span>' +
-      '<span class="bgc' + (M === 'dark' ? ' on' : '') + '" data-mo="dark">Темний режим</span>' +
-      '<span class="bgc' + (M === 'light' ? ' on' : '') + '" data-mo="light">Світлий режим</span>';
+      '<span class="bgc' + (L === 'panel' && !settings.skin ? ' on' : '') + '" data-l="panel">Панель (новий)</span>' +
+      '<span class="bgc' + (L === 'classic' && !settings.skin ? ' on' : '') + '" data-l="classic">Класичний</span>' +
+      '<span class="bgc' + (M === 'dark' && !settings.skin ? ' on' : '') + '" data-mo="dark">Темний режим</span>' +
+      '<span class="bgc' + (M === 'light' && !settings.skin ? ' on' : '') + '" data-mo="light">Світлий режим</span>';
   }
   /* «Панель»: годинник лише вміщається в ширину, решту місця бере графік */
   function scaleClockDate() {
@@ -2352,13 +2588,13 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     var c = settings.acc || 'auto', t, i, k, st = document.documentElement.style;
     if (c === 'classic') document.documentElement.setAttribute('data-classic', '1'); else document.documentElement.removeAttribute('data-classic');
     if (c === 'classic') c = '#ff8a4c'; /* плеєр і кнопки, що були помаранчеві від початку */
-    if (c === 'auto') c = themeOf(settings.theme)[6];
+    if (c === 'auto') c = palette()[6];
     t = c;
     /* для тексту на темному тлі темні кольори (графіт, бордо…) мають світліший відтінок */
     for (i = 0; i < ACCENTS.length; i++) if (ACCENTS[i][0] === c && ACCENTS[i][1]) t = ACCENTS[i][1];
     var onDark = t;
     /* текст на світлому тлі має бути темнішим: світлі акценти затемнюємо сильніше */
-    if (settings.mode === 'light') for (k = 0.38; k < 0.8; k += 0.06) { t = mix(c, '#000000', k); if (lumOf(hexOf(t)) < 0.15) break; }
+    if (isLight()) for (k = 0.38; k < 0.8; k += 0.06) { t = mix(c, '#000000', k); if (lumOf(hexOf(t)) < 0.15) break; }
     try {
       st.setProperty('--acc-dark-bg', onDark);
       st.setProperty('--acc', c);
@@ -2369,7 +2605,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   }
   function renderAccents() {
     var c = settings.acc || 'auto', out = '', i;
-    for (i = 0; i < ACCENTS.length; i++) out += '<span class="bgc' + (ACCENTS[i][0] === c ? ' on' : '') + '" data-a="' + ACCENTS[i][0] + '"><i style="background:' + (ACCENTS[i][0] === 'auto' ? themeOf(settings.theme)[6] : ACCENTS[i][0] === 'classic' ? 'linear-gradient(90deg,#fff 50%,#9ad6ff 50%)' : ACCENTS[i][0]) + ';box-shadow:0 0 0 1.5px #fff"></i>' + ACCENTS[i][2] + '</span>';
+    for (i = 0; i < ACCENTS.length; i++) out += '<span class="bgc' + (ACCENTS[i][0] === c ? ' on' : '') + '" data-a="' + ACCENTS[i][0] + '"><i style="background:' + (ACCENTS[i][0] === 'auto' ? palette()[6] : ACCENTS[i][0] === 'classic' ? 'linear-gradient(90deg,#fff 50%,#9ad6ff 50%)' : ACCENTS[i][0]) + ';box-shadow:0 0 0 1.5px #fff"></i>' + ACCENTS[i][2] + '</span>';
     $('accOpts').innerHTML = out;
   }
   function renderBgCats() {
@@ -2409,6 +2645,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     $('dim').style.opacity = 0;
   }
   function updateBackground(next) {
+    if (settings.skin) { bg.cat = null; return; } /* фону не видно — не качати фото */
     /* закріплені шпалери: показати саме їх і більше нічого не змінювати */
     var L = settings.bgLock;
     if (L && (isDrawn(L.cat) || PHOTOS[L.cat])) {
@@ -2504,7 +2741,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 
   /* ================= вікна ================= */
   var lastTouch = 0, overlayClosedAt = 0, escHandlers = [];
-  function dialogOpen() { return $('modalWrap').className === 'open' || $('mWrap').className === 'open' || $('tWrap').className === 'open' || !!ring; }
+  function dialogOpen() { return $('modalWrap').className === 'open' || $('mWrap').className === 'open' || $('tWrap').className === 'open' || $('rCalWrap').className === 'open' || !!ring; }
   function screenCovered() { return $('mWrap').className === 'open' || $('night').className === 'on' || !!ring; }
   function noteTouch() { lastTouch = Date.now(); }
   document.addEventListener('touchstart', noteTouch, { passive: true, capture: true });
@@ -2626,7 +2863,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     document.body.appendChild(playerMenu);
     function closePlayerMenu(){playerMenu.className='';gridOff();}
     function showPlayerMenu(){var r=$('pl').getBoundingClientRect();playerMenu.style.left=Math.max(8,Math.min(window.innerWidth-310,r.left))+'px';playerMenu.style.top=Math.max(8,r.top-104)+'px';playerMenu.className='on';gridOn();$('playerHeightLabel').textContent=(settings.playerHeight||88)+' px';}
-    onLongPress($('pl'),600,showPlayerMenu,function(t){return closest(t,'.pb,#plViz');}); /* швидкі натискання «далі» не мають відкривати меню */
+    onLongPress($('pl'),600,showPlayerMenu,function(t){return closest(t,'.pb');}); /* швидкі натискання «далі» не мають відкривати меню */
     closeOnOutside(playerMenu,closePlayerMenu);
     onEscape(function(){if(playerMenu.className!=='on')return false;closePlayerMenu();return true;});
     $('playerMoveSwap').addEventListener('click',function(){settings.playerAboveClock=!settings.playerAboveClock;store('hc_settings',settings);applyPlayerOrder();closePlayerMenu();});
@@ -2787,13 +3024,22 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     if (l) settings.lay = l;
     else if (m) settings.mode = m;
     else return;
+    if (settings.skin) skinChoose('');
     store('hc_settings', settings);
     applyAccent(); applyLayout(); syncOpts();
-    if (m && !settings.bgLock) { bg.cat = null; updateBackground(false); }
+    if (m && !settings.bgLock) bg.cat = null;
+    if (!bg.cat) updateBackground(false);
   });
+  function skinChoose(key) { settings.skin = key; settings.acc = 'auto'; radioVolume(fadeLevel); }
   $('themeOpts').addEventListener('click', function (e) {
-    var b = closest(e.target, '[data-theme-choice]');
+    var b = closest(e.target, '[data-skin-choice]'), was = settings.skin;
+    if (b) {
+      skinChoose(b.getAttribute('data-skin-choice')); store('hc_settings', settings);
+      applyAccent(); applyLayout(); syncOpts(); return;
+    }
+    b = closest(e.target, '[data-theme-choice]');
     if (!b) return;
+    if (was) skinChoose('');
     settings.theme = b.getAttribute('data-theme-choice');
     settings.acc = 'auto'; /* тема міняє весь вигляд; інший акцент можна вибрати після цього */
     /* тема одразу показує свій градієнт; інші шпалери можна вибрати після цього. Закріплені не чіпаємо */
@@ -2802,7 +3048,8 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       else if (settings.bgCat === 'theme') settings.bgCat = 'auto';
     }
     store('hc_settings', settings);
-    applyTheme(); applyAccent(); renderLay(); renderBgCats(); renderAccents();
+    applyAccent(); if (was) applyLayout(); else applyTheme();
+    renderLay(); renderBgCats(); renderAccents();
     if (!settings.bgLock || settings.bgLock.cat === 'theme') { bg.cat = null; updateBackground(false); }
   });
   $('optFx').addEventListener('click', function () { settings.fx = !settings.fx; store('hc_settings', settings); syncOpts(); renderFx(); });
@@ -2903,58 +3150,31 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   function onRadioAudio(ev, fn){[nativeAud,graphAud].forEach(function(el){el.addEventListener(ev,function(e){if(el===aud)fn(e);});});}
   function selectRadioAudio(el){if(el===aud)return;var old=aud;aud=el;old.pause();old.removeAttribute("src");try{old.load();}catch(e){}}
 
-  /* The graph receives the very same decoded stream as the speakers. If CORS or Web Audio fails, use native audio and never fabricate the spectrum. */
-  (function initRadioVisualization(){
-    var btn=$('plViz'), canvas=$('plVizCanvas'), label=$('plVizMode'), g=canvas.getContext('2d');
-    if(!g)return;
-    var names=['Кольоровий спектр','Білий спектр','Хвиля','VU-метр','Вимкнено','Дзеркальний спектр','Неонова хвиля','Басовий імпульс','Піковий спектр'], order=[0,1,2,3,5,6,7,8,4], mode=Number(settings.vizMode);
-    if(settings.vizModeVersion!==2){if(mode===1||mode===2)mode++;settings.vizMode=mode>=0&&mode<4?mode:0;settings.vizModeVersion=2;store('hc_settings',settings);}
-    if(!(mode>=0&&mode<names.length&&mode%1===0))mode=0;
-    var ac=null, analyser=null, input=null, stream=null, freq=null, wave=null, attempted=false, frame=0, last=0, captionKey='';
-    var AC=window.AudioContext||window.webkitAudioContext, graphAnalyser=null, graphSource=null, graphGain=null, zeroSince=0, peaks=[], lowSmooth=0;
-    function enabled(){return !(settings.hide&&settings.hide.viz);}
-    function active(){return mode!==4&&!!media.radio&&!media.paused&&!aud.paused&&!document.hidden&&enabled()&&!screenCovered()&&btn.offsetWidth>0;}
-    function release(){if(input){try{input.disconnect();}catch(e){}} if(analyser){try{analyser.disconnect();}catch(e){}} if(stream){try{stream.getTracks().forEach(function(t){t.stop();});}catch(e){}} input=analyser=stream=freq=wave=null;attempted=false;}
-    function unlock(){if(!enabled()||!AC)return;try{if(!ac)ac=new AC();if(ac.state==='suspended'||ac.state==='interrupted'){var p=ac.resume();if(p&&p.catch)p.catch(function(){});}}catch(e){}}
-    radioGain=function(v){if(graphGain)graphGain.gain.value=v;};
-    radioGraphReady=function(){return ac&&ac.state==='running';};
-    function configure(a){a.fftSize=1024;a.smoothingTimeConstant=.70;a.minDecibels=-90;a.maxDecibels=-20;return a;}
-    radioGraph=function(){if(mode===4||!enabled()||!AC)return false;unlock();if(!ac||ac.state==='closed')return false;
-      if(!graphAnalyser){try{graphSource=ac.createMediaElementSource(graphAud);graphAnalyser=configure(ac.createAnalyser());graphGain=ac.createGain();graphSource.connect(graphAnalyser);graphAnalyser.connect(graphGain);graphGain.connect(ac.destination);}catch(e){graphAnalyser=null;return false;}}
+  /* Звук станції йде через WebAudio заради гучності: на iOS її не можна змінити в <audio> (ручка, затихання таймера сну).
+     Потоки без CORS грають звичайним шляхом — див. radioFail(). */
+  (function initRadioGraph() {
+    var AC = window.AudioContext || window.webkitAudioContext, ac = null, gain = null;
+    function unlock() {
+      if (!AC) return;
+      try {
+        if (!ac) ac = new AC();
+        if (ac.state === 'suspended' || ac.state === 'interrupted') { var p = ac.resume(); if (p && p['catch']) p['catch'](function () {}); }
+      } catch (e) {}
+    }
+    radioGain = function (v) { if (gain) gain.gain.value = v; };
+    radioGraphReady = function () { return ac && ac.state === 'running'; };
+    radioGraph = function () {
+      unlock();
+      if (!ac || ac.state === 'closed') return false;
+      if (!gain) {
+        try {
+          var src = ac.createMediaElementSource(graphAud), g = ac.createGain();
+          src.connect(g); g.connect(ac.destination); gain = g;
+        } catch (e) { return false; }
+      }
       return true;
     };
-    function attach(){var cap=aud.captureStream||aud.mozCaptureStream;if(aud===graphAud||attempted||!ac||!cap||!active()||aud.readyState<2)return;attempted=true;try{
-      stream=cap.call(aud);if(!stream.getAudioTracks().length){release();attempted=true;return;}
-      input=ac.createMediaStreamSource(stream);analyser=configure(ac.createAnalyser());
-      input.connect(analyser);freq=new Uint8Array(analyser.frequencyBinCount);wave=new Uint8Array(analyser.fftSize);
-    }catch(e){release();attempted=true;}}
-    function caption(real,playing){var key=mode+'|'+real+'|'+playing;if(key===captionKey)return;captionKey=key; /* не чіпати DOM 25 разів на секунду */
-      if(mode===4){label.textContent='Увімкнути спектр';btn.title='Візуалізацію вимкнено — натисніть, щоб увімкнути';btn.setAttribute('aria-label',btn.title);btn.setAttribute('data-signal','off');return;}var value=names[mode]+(playing?(real?' · наживо':' · автоанімація'):'');if(label.textContent!==value)label.textContent=value;btn.title=names[mode]+' — натисніть для зміни. '+(playing?(real?'Аналіз реального звуку.':'Автоанімація: потік не надає доступу до аудіоаналізу. Додаткові дозволи не потрібні.'):'Радіо не грає.');btn.setAttribute('aria-label',btn.title);btn.setAttribute('data-signal',playing?(real?'live':'auto'):'idle');}
-    function draw(t,playing){var w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;var d=Math.min(window.devicePixelRatio||1,2);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
-      if(mode===4){caption(false,false);return;}
-      var n=Math.max(12,Math.min(112,Math.floor(w/6))),v=[],bw=w/n,i,x,y,bar,sig,phase=t/1000,a=(aud===graphAud?graphAnalyser:analyser),real=!!(playing&&aud.readyState>=2&&a&&ac&&ac.state==='running');
-      if(real){if(!freq||freq.length!==a.frequencyBinCount){freq=new Uint8Array(a.frequencyBinCount);wave=new Uint8Array(a.fftSize);}a.getByteFrequencyData(freq);a.getByteTimeDomainData(wave);var max=0;for(i=0;i<freq.length;i++)max=Math.max(max,freq[i]);if(max>3)zeroSince=0;else{if(!zeroSince)zeroSince=t;if(t-zeroSince>1500)real=false;}}else zeroSince=0; /* коротка тиша — ще не втрата сигналу */
-      for(i=0;i<n;i++){var val=0;if(real){var hz1=45*Math.pow(16000/45,i/n),hz2=45*Math.pow(16000/45,(i+1)/n),lo=Math.max(1,Math.min(freq.length-1,Math.floor(hz1*a.fftSize/ac.sampleRate))),hi=Math.max(lo+1,Math.min(freq.length,Math.ceil(hz2*a.fftSize/ac.sampleRate)));for(var j=lo;j<hi;j++)val=Math.max(val,freq[j]/255);}else if(playing){var pulse=.5+.5*Math.sin(phase*6.6+i*.37);val=Math.max(.035,Math.min(1,.30+.25*Math.sin(phase*5.3+i*.83)+.19*Math.sin(phase*9.2-i*.57)+.21*pulse));}v.push(val);}
-      if(mode===0||mode===1){var gap=Math.min(2.5,bw*.34);for(i=0;i<n;i++){var bh=Math.max(1,v[i]*(h-1));g.fillStyle=mode===1?'#ffffff':'hsl('+Math.round(190-165*i/Math.max(1,n-1))+',86%,64%)';g.globalAlpha=playing ? .88+.12*v[i] : .22;g.fillRect(i*bw+gap/2,h-bh,Math.max(1,bw-gap),bh);}g.globalAlpha=1;}
-      else if(mode===2){g.strokeStyle='#45636b';g.lineWidth=1;g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();g.strokeStyle='#76e7db';g.lineWidth=1.6;g.beginPath();for(i=0;i<=64;i++){sig=real?(wave[Math.min(wave.length-1,Math.floor(i*wave.length/65))]-128)/128:(playing?.43*Math.sin(i*.43-phase*6)*Math.sin(i*.11+phase*1.4)+.16*Math.sin(i*.94+phase*4):0);y=h*.5+sig*h*.48;if(!i)g.moveTo(0,y);else g.lineTo(w*i/64,y);}g.stroke();}
-      else if(mode===3) {var rms=0;if(real){for(i=0;i<wave.length;i++){var sample=(wave[i]-128)/128;rms+=sample*sample;}rms=Math.sqrt(rms/wave.length);}else if(playing){rms=.025+.28*Math.pow(.5+.5*Math.sin(phase*4.1),2);}var level=Math.max(0,Math.min(1,(20*Math.log(Math.max(.001,rms))/Math.LN10+48)/48));var cx=w*.5,cy=h*1.05,r=Math.min(w*.43,h*.87);g.lineWidth=2.4;for(i=0;i<12;i++){var aa=Math.PI*1.08+i*Math.PI*.84/12;g.strokeStyle=i<8?'#65cbbb':i<10?'#e6c674':'#e78959';g.beginPath();g.moveTo(cx+Math.cos(aa)*r*.86,cy+Math.sin(aa)*r*.86);g.lineTo(cx+Math.cos(aa)*r,cy+Math.sin(aa)*r);g.stroke();}var ang=Math.PI*1.08+level*Math.PI*.84;g.strokeStyle='#f4e8ce';g.lineWidth=1.5;g.beginPath();g.moveTo(cx,cy-1);g.lineTo(cx+Math.cos(ang)*r*.8,cy+Math.sin(ang)*r*.8);g.stroke();}
-      else if(mode===5){for(i=0;i<n;i++){bar=Math.max(1,v[i]*h*.48);x=i*bw;g.fillStyle='hsl('+Math.round(190+140*i/n)+',87%,64%)';g.globalAlpha=playing ? .88 : .18;g.fillRect(x+1,h*.5-bar,Math.max(1,bw-2),bar*2);}g.globalAlpha=1;}
-      else if(mode===6){var grad=g.createLinearGradient(0,0,w,0);grad.addColorStop(0,'#49e6ff');grad.addColorStop(.5,'#d59cff');grad.addColorStop(1,'#f8bd7c');g.strokeStyle=grad;g.lineWidth=2;g.shadowColor='#6dcfff';g.shadowBlur=playing?6:0;g.beginPath();for(i=0;i<n;i++){x=i*w/(n-1);y=h*.90-v[i]*h*.82;if(!i)g.moveTo(x,y);else g.lineTo(x,y);}g.stroke();g.shadowBlur=0;}
-      else if(mode===7){var bass=0,mid=0,high=0;if(playing){for(i=0;i<n;i++){if(i<n*.23)bass=Math.max(bass,v[i]);else if(i<n*.65)mid=Math.max(mid,v[i]);else high=Math.max(high,v[i]);}}lowSmooth=Math.max(bass,lowSmooth*.80);var count=Math.max(3,Math.min(13,Math.floor(w/42))),cell=w/count;for(i=0;i<count;i++){var power=i%3===0?lowSmooth:i%3===1?mid:high;var rad=Math.min(cell*.43,h*.46)*(.12+.88*power);g.beginPath();g.arc(cell*(i+.5),h*.5,Math.max(1,rad),0,Math.PI*2);g.fillStyle=['#6defff','#c991ff','#ffbf72'][i%3];g.globalAlpha=playing ? .25+.70*power : .15;g.fill();}g.globalAlpha=1;}
-      else if(mode===8){for(i=0;i<n;i++){peaks[i]=Math.max(v[i],(peaks[i]||0)-.022);bar=Math.max(1,v[i]*(h-2));g.fillStyle='hsl('+Math.round(195-150*i/n)+',80%,56%)';g.globalAlpha=.85;g.fillRect(i*bw+1,h-bar,Math.max(1,bw-2),bar);g.fillStyle='#fff';g.globalAlpha=.75;g.fillRect(i*bw+1,Math.max(0,h-2-peaks[i]*(h-2)),Math.max(1,bw-2),2);}g.globalAlpha=1;}
-      caption(real,playing);
-    }
-    function loop(t){frame=0;if(!active()){draw(t,false);release();return;}attach();if(t-last>=40){draw(t,true);last=t;}frame=requestAnimationFrame(loop);}
-    function refresh(){if(active()){if(!frame)frame=requestAnimationFrame(loop);}else{if(frame)cancelAnimationFrame(frame);frame=0;release();draw(Date.now(),false);}}
-    btn.addEventListener('click',function(e){e.stopPropagation();mode=order[(order.indexOf(mode)+1)%order.length];zeroSince=0;peaks=[];lowSmooth=0;settings.vizMode=mode;store('hc_settings',settings);unlock();refresh();draw(performance.now ? performance.now():Date.now(),active());});
-    btn.addEventListener('touchstart',function(e){e.stopPropagation();},{passive:true});btn.addEventListener('dblclick',function(e){e.stopPropagation();});
-    document.addEventListener('click',function(){if(!media.radio)return;unlock();refresh();},true);
-    ['playing','pause','waiting','ended','emptied','loadedmetadata','error'].forEach(function(ev){onRadioAudio(ev,function(){if(ev==='emptied'||ev==='loadedmetadata'){release();zeroSince=0;}refresh();});});
-    document.addEventListener('visibilitychange',refresh);window.addEventListener('resize',refresh);
-    /* Recover after browsers throttle rAF or miss a media state transition. */
-    setInterval(function(){if(active()&&!frame)refresh();else if(!active()&&frame)refresh();},750);
-    if(window.MutationObserver){var obs=new MutationObserver(refresh);obs.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-radio','data-lay']});obs.observe($('pl'),{attributes:true,attributeFilter:['class','style']});obs.observe($('night'),{attributes:true,attributeFilter:['class']});}
-    refresh();
+    document.addEventListener('click', function () { if (media.radio) unlock(); }, true);
   })();
 
   function radioUrl(x) { var q = settings.rq === 'hd' && x.hd ? 'hd' : 'sd'; return chk.alt[x.name + '|' + q] || x[q]; }
@@ -3027,6 +3247,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   var PLAY_IC = '<path d="M7 4l13 8-13 8z"/>', PAUSE_IC = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
   function npShow() {
     var x = media.radio, panel = settings.lay !== 'classic', ac = x && !panel ? 'pl' : '';
+    retroRadio();
     $('pl').className = x || panel ? 'glass on' : 'glass';
     if ($('app').className !== ac) { $('app').className = ac; setTimeout(fitClock, 30); }
     if (!x) {
@@ -3053,7 +3274,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   function clearRadioTimers() {
     clearTimeout(media.retryTimer); clearTimeout(media.stallTimer); clearTimeout(graphTimer);
   }
-  function radioState(s) { media.state = s; rpRenderStatus(); }
+  function radioState(s) { media.state = s; rpRenderStatus(); retroRadio(); }
   function radioFail() {
     if (!media.radio || media.paused || media.retryTimer) return;
     if(aud===graphAud&&!media.started){ /* потік без CORS — грати звичайним шляхом; обрив уже запущеного потоку сюди не потрапляє */
@@ -3078,6 +3299,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     var attempt=++radioAttempt;
     radioCurrentUrl=url;
     selectRadioAudio(!forceNative&&!graphBlocked[url]&&radioGraph&&radioGraph()?graphAud:nativeAud);
+    radioVolume(fadeLevel); /* підсилювач міг щойно з’явитися */
     var el=aud;
     if(el===graphAud)graphTimer=setTimeout(function(){if(attempt===radioAttempt&&!media.paused&&el.readyState<2)radioFail();},8000);
     aud.src = url;
@@ -3275,7 +3497,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       if (el.id === 'rpFilter') { rpOnlyFav = !rpOnlyFav; mRender(); $('mList').scrollTop = 0; return; }
       if (el.getAttribute && el.getAttribute('data-fav') !== null) {
         var f = CH.p[+el.getAttribute('data-fav')];
-        if (f) { if (rpFav[f.name]) delete rpFav[f.name]; else rpFav[f.name] = true; store('hc_radio_favorites', rpFav); mRender(); }
+        if (f) { if (rpFav[f.name]) delete rpFav[f.name]; else rpFav[f.name] = true; store('hc_radio_favorites', rpFav); mRender(); retroRadio(); }
         return;
       }
       if (el.id === 'mCheck') { checkStreams(true); return; }
@@ -3301,6 +3523,13 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 
   $('night').addEventListener('click', function () { nightPeekUntil = Date.now() + 60000; checkNight(new Date()); });
 
+  function calClick(t) {
+    var d = closest(t, '[data-d]');
+    if (closest(t, '#calBack')) calShift(-1);
+    else if (closest(t, '#calFwd')) calShift(1);
+    else if (d) calPick(d.getAttribute('data-d'));
+    else calTouched();
+  }
   $('app').addEventListener('click', function (e) {
     var el = e.target;
     while (el && el !== this) {
@@ -3308,10 +3537,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       if (el.id === 'timeBtn') { openTimers('alarm'); return; }
       if (el.id === 'tBar') { barClick(e.target); return; }
       if (el.id === 'upd') { fetchWeather(); $('upd').textContent = 'Оновлюю…'; return; }
-      if (el.id === 'calBack') { calShift(-1); return; }
-      if (el.id === 'calFwd') { calShift(1); return; }
-      if (el.getAttribute && el.getAttribute('data-d')) { calPick(el.getAttribute('data-d')); return; }
-      if (el.id === 'cal') { calTouched(); return; }
+      if (el.id === 'cal') { calClick(e.target); return; }
       if (el.id === 'clock' || el.id === 'date') return; /* їх довго натискають, щоб змінити розмір */
       el = el.parentNode;
     }
@@ -3319,9 +3545,333 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     if (!bg.loading) updateBackground(true);
   });
 
+  /* ================= ретро-вигляди =================
+     Окрема сцена #retro замість звичайної розкладки; дані й дії ті самі, лише інше оформлення.
+     Рядок: [ключ, назва, опис, темний, середній, світлий, акцент] — як у THEMES, щоб меню теж міняли колір. */
+  var skinKind = '', skinHm = '', skinDay = '', skinSec = '', skinMin = '', dialList = [], stPick = null, stPickTimer = null, R_KEYS = {
+    prev: ['Назад', '<path d="M4 5h3v14H4zM21 5v14L9 12z"/>'], play: ['Грати', PLAY_IC], next: ['Далі', '<path d="M17 5h3v14h-3zM3 5v14l12-7z"/>'],
+    stop: ['Стоп', '<path d="M5 5h14v14H5z"/>'], list: ['Станції', '<path d="M4 5h16v3H4zM4 10.5h16v3H4zM4 16h16v3H4z"/>'],
+    alarm: ['Будильник', '<path fill-rule="evenodd" d="M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm1 9.5h-4v-2h2V8h2zM2 6l4-4 1.5 1.5-4 4zM22 6l-4-4-1.5 1.5 4 4z"/>'],
+    set: ['Налаштування', '<path fill-rule="evenodd" d="M10 2h4l.6 3 2.6 1.5 2.9-1 2 3.5-2.3 2v3l2.3 2-2 3.5-2.9-1-2.6 1.5-.6 3h-4l-.6-3-2.6-1.5-2.9 1-2-3.5 2.3-2v-3l-2.3-2 2-3.5 2.9 1L9.4 5zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>']
+  };
+  /* висоти семисегментних цифр: години, секунди, температура */
+  var SEG_H = { box: { land: [132, 44, 72], port: [120, 36, 46], phone: [96, 28, 52] }, deck: { land: [166, 58, 80], port: [196, 60, 80], phone: [90, 30, 54] } };
+  var SERIF_H = { land: 146, port: 142, phone: 80 };
+  /* умовні ширина й найменша висота сцени */
+  var STAGE = { box: { land: [1024, 768], port: [768, 960], phone: [412, 880] }, wood: { land: [1024, 764], port: [768, 1010], phone: [412, 880] }, deck: { land: [1024, 740], port: [768, 1000], phone: [412, 900] } };
+  var DIAL = ['Українське радіо', 'Хіт FM', 'Радіо Промінь', 'Kiss FM', 'Радіо Культура', 'Radio ROKS', 'Radio Relax', 'Люкс FM', 'Мелодія FM', 'Radio Jazz', 'Країна FM', 'Lounge FM'];
+  var SEG_ON = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g' };
+  var SEG_P = { a: '12,2 52,2 45,11 19,11', b: '54,4 54,49 47,44 47,13', c: '54,53 54,98 47,89 47,58', d: '12,100 52,100 45,91 19,91', e: '10,53 10,98 17,89 17,58', f: '10,4 10,49 17,44 17,13', g: '14,51 20,46 44,46 50,51 44,56 20,56' };
+  function seg(str, h) {
+    var x = 0, out = '', i, k, c;
+    for (i = 0; i < str.length; i++) {
+      c = str.charAt(i);
+      if (c === ':') { out += '<g transform="translate(' + x + ')"><rect x="4" y="28" width="10" height="10"/><rect x="4" y="66" width="10" height="10"/></g>'; x += 20; continue; }
+      if (c === '°') { out += '<circle cx="' + (x + 10) + '" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="5"/>'; x += 22; continue; }
+      out += '<g transform="translate(' + (x - 4) + ')">';
+      for (k in SEG_P) out += '<polygon points="' + SEG_P[k] + '"' + ((SEG_ON[c] || '').indexOf(k) < 0 ? ' fill-opacity=".07"' : '') + '/>';
+      out += '</g>'; x += 60;
+    }
+    return '<svg class="seg" fill="currentColor" width="' + Math.round(x * h / 102) + '" height="' + h + '" viewBox="0 0 ' + x + ' 102" aria-hidden="true"><g transform="skewX(-5) translate(5)">' + out + '</g></svg>';
+  }
+  function keysHtml(list) {
+    var out = '', i, k;
+    for (i = 0; i < list.length; i++) {
+      k = R_KEYS[list[i]];
+      out += '<button type="button" class="rKey ' + list[i] + '" data-k="' + list[i] + '" aria-label="' + k[0] + '"><svg viewBox="0 0 24 24">' + k[1] + '</svg><span>' + (list[i] === 'set' ? 'Налашт.' : k[0]) + '</span></button>';
+    }
+    return out;
+  }
+  /* віконця з підписом і значенням; наповнює retroCells() */
+  function cellHtml(key) { return '<div class="rCell num" data-cell="' + key + '"></div>'; }
+  function retroCells() {
+    if (!skinKind) return;
+    var c = $('rStage').querySelectorAll('[data-cell]'), a = nextAlarm(), w = weather && weather.current, v = {}, i, html;
+    v.alarm = snooze ? ['Ще трохи', pad(new Date(snooze.at).getHours()) + ':' + pad(new Date(snooze.at).getMinutes())] : a ? [a.next - Date.now() < 86400000 ? 'Будильник' : 'Будильник · ' + DAYS_SHORT[new Date(a.next).getDay()], a.time] : ['Будильник', '--:--'];
+    v.fx = rates ? ['USD ' + fmtRate(rates.usd), 'EUR ' + fmtRate(rates.eur)] : ['Курс', '—'];
+    v.air = air ? ['Повітря ' + aqiInfo(air.aqi)[0], Math.round(air.aqi)] : ['Повітря', '—'];
+    v.hum = w ? ['Вологість', Math.round(w.relative_humidity_2m) + '%'] : ['Вологість', '—'];
+    for (i = 0; i < c.length; i++) {
+      a = v[c[i].getAttribute('data-cell')]; html = '<span>' + a[0] + '</span><b>' + a[1] + '</b>';
+      if (c[i].innerHTML !== html) c[i].innerHTML = html;
+    }
+  }
+  function knobHtml(kind, label) { return '<div class="knob" data-knob="' + kind + '" role="slider" aria-label="' + label + '"><div class="k"><div class="m"><i></i></div></div><span>' + label + '</span></div>'; }
+  function reelHtml(cx, cy, r) {
+    var t = '', i;
+    for (i = 0; i < 6; i++) t += '<rect x="-3" y="-17" width="6" height="8" fill="#e9e4d6" transform="rotate(' + i * 60 + ')"/>';
+    return '<div class="reel" style="left:' + (cx - r) + 'px;top:' + (cy - r) + 'px"><svg width="' + 2 * r + '" height="' + 2 * r + '" viewBox="' + -r + ' ' + -r + ' ' + 2 * r + ' ' + 2 * r + '"><circle r="' + r + '" fill="#2a1a12"/><circle r="' + (r - 3) + '" fill="none" stroke="#3d281c"/><circle r="' + (r + 22) / 2 + '" fill="none" stroke="#3d281c"/><circle r="21" fill="#f3efe4"/><circle r="17" fill="#1a1a1c"/>' + t + '</svg></div>';
+  }
+  function boxHtml() {
+    var sc = '', i;
+    for (i = 0; i <= 60; i++) sc += '<rect x="' + (22 + i * 5.9).toFixed(1) + '" y="' + (i % 5 ? 30 : 24) + '" width="1.5" height="' + (i % 5 ? 7 : 13) + '"/>';
+    for (i = 0; i < 6; i++) sc += '<text x="' + (14 + i * 68) + '" y="18" font-size="13" font-weight="700">' + (88 + i * 4) + '</text>';
+    return '<div class="xBody"><i class="scr" style="left:13px;top:13px"></i><i class="scr" style="right:13px;top:13px"></i><i class="scr" style="left:13px;bottom:13px"></i><i class="scr" style="right:13px;bottom:13px"></i><div class="xTop"><span>СТЕРЕО · МАГНІТОЛА</span><span>ІНТЕРНЕТ-РАДІО</span></div>' +
+      '<div class="lcd xLcd"><div class="xClk rRow"><div id="rHm"></div><div id="rSs"></div></div><div class="xWx rRow"><div id="rTemp"></div><div class="t" id="rWx"></div></div><div id="rDate"></div><div id="rInfo"></div></div>' +
+      '<div class="spk" style="grid-area:s1"><i></i></div>' +
+      '<div class="xDeck"><div class="plate tuner"><svg width="400" height="46" fill="#e8e2cf" aria-hidden="true">' + sc + '</svg><div id="rNeedle"></div></div>' +
+      '<div class="plate tape" data-k="list"><svg width="400" height="202" aria-hidden="true"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f0e0"/><stop offset=".5" stop-color="#e2d9c1"/><stop offset="1" stop-color="#bdb294"/></linearGradient><linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f2e8d0"/></linearGradient><radialGradient id="cs" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b8b19c"/><stop offset="1" stop-color="#6f6853"/></radialGradient><linearGradient id="ct" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cfb4"/><stop offset="1" stop-color="#b0a583"/></linearGradient></defs><rect x="34" y="14" width="332" height="182" rx="12" fill="#000" opacity=".55"/><rect x="34" y="8" width="332" height="184" rx="11" fill="url(#cb)"/><rect x="35" y="9" width="330" height="182" rx="10" fill="none" stroke="#fffaf0" stroke-opacity=".8"/><path d="M36 60v84M40 60v84M360 60v84M364 60v84" stroke="#9d9375" stroke-width="1.5"/><rect x="56" y="17" width="288" height="136" rx="7" fill="url(#cl)" stroke="#8f8668" stroke-width=".8"/><path d="M57 24a6 6 0 0 1 6-6h274a6 6 0 0 1 6 6v4H57z" fill="#e2552d"/><path d="M62 60h276M62 47h0" stroke="#7b98b8" stroke-width="1"/><path d="M57 66h286v80a6 6 0 0 1-6 6H63a6 6 0 0 1-6-6z" fill="#dd4f28"/><path d="M57 66h286v9H57z" fill="#f3b04a"/><path d="M57 77h286v9H57z" fill="#eb8033"/><rect x="86" y="70" width="228" height="76" rx="38" fill="#c8bfa6" stroke="#7a7258"/><text x="322" y="138" font-size="21" font-weight="900" fill="#fff3dc">A</text><text x="64" y="138" font-size="12" font-weight="800" fill="#fff3dc">60</text><path d="M100 192l12-34h176l12 34z" fill="url(#ct)" stroke="#8a8061"/><path d="M112 158h176" stroke="#fffaf0" stroke-opacity=".7"/><circle cx="134" cy="178" r="5.5" fill="#0d0d0e"/><circle cx="266" cy="178" r="5.5" fill="#0d0d0e"/><rect x="164" y="180" width="9" height="9" fill="#0d0d0e"/><rect x="227" y="180" width="9" height="9" fill="#0d0d0e"/><g transform="translate(46 22) rotate(20)"><circle r="6.5" fill="url(#cs)" stroke="#6f6853" stroke-width=".8"/><path d="M-4 0h8M0-4v8" stroke="#4a4536" stroke-width="1.6"/></g><g transform="translate(354 22) rotate(50)"><circle r="6.5" fill="url(#cs)" stroke="#6f6853" stroke-width=".8"/><path d="M-4 0h8M0-4v8" stroke="#4a4536" stroke-width="1.6"/></g><g transform="translate(46 180) rotate(75)"><circle r="6.5" fill="url(#cs)" stroke="#6f6853" stroke-width=".8"/><path d="M-4 0h8M0-4v8" stroke="#4a4536" stroke-width="1.6"/></g><g transform="translate(354 180) rotate(10)"><circle r="6.5" fill="url(#cs)" stroke="#6f6853" stroke-width=".8"/><path d="M-4 0h8M0-4v8" stroke="#4a4536" stroke-width="1.6"/></g><g transform="translate(200 166) rotate(35)"><circle r="6.5" fill="url(#cs)" stroke="#6f6853" stroke-width=".8"/><path d="M-4 0h8M0-4v8" stroke="#4a4536" stroke-width="1.6"/></g></svg>' +
+      '<div class="tapeName rCut" id="rName"></div><div class="tapeWin">' + reelHtml(42, 32, 48) + reelHtml(166, 32, 30) + '</div></div></div>' +
+      '<div class="spk" style="grid-area:s2"><i></i></div><div class="xCells lcd rRow">' + cellHtml('alarm') + cellHtml('hum') + cellHtml('air') + cellHtml('fx') + '</div>' +
+      '<div class="xKeys rRow">' + '<div class="xWell rRow">' + keysHtml(['alarm']) + '</div>' + cellHtml('alarm') + '<div class="xWell five rRow">' + keysHtml(['prev', 'play', 'next', 'stop', 'list']) + '</div>' + cellHtml('fx') + '<div class="xWell rRow">' + keysHtml(['set']) + '</div>' + '</div>' +
+      '<div class="lcd xFc rRow"><div id="rDays" class="rRow"></div><div id="rHours" class="rRow"></div></div></div>';
+  }
+  var G_MIN = -30, G_DEG = 240 / 70; /* шкала термометра: −30…40° на 240 градусів */
+  function woodHtml() {
+    var t = '', i, a, r;
+    for (i = 0; i <= 35; i++) {
+      a = (-120 + i * 2 * G_DEG) * Math.PI / 180; r = i % 5 ? 104 : 96;
+      t += '<line x1="' + (125 + r * Math.sin(a)).toFixed(1) + '" y1="' + (125 - r * Math.cos(a)).toFixed(1) + '" x2="' + (125 + 112 * Math.sin(a)).toFixed(1) + '" y2="' + (125 - 112 * Math.cos(a)).toFixed(1) + '" stroke="#4a2110" stroke-width="' + (i % 5 ? 1.5 : 3) + '"/>';
+      if (i % 5 === 0) t += '<text x="' + (125 + 80 * Math.sin(a)).toFixed(1) + '" y="' + (131 - 80 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="700" fill="#4a2110">' + String(G_MIN + i * 2).replace('-', '−') + '</text>';
+    }
+    return '<div class="wBody"><div class="cloth"><div class="wGlass wClock"><div id="rHm"></div><div id="rDate"></div><div id="rSs" class="num"></div></div>' +
+      '<div class="wGlass wGauge"><svg width="250" height="250" aria-hidden="true">' + t + '</svg><div class="v" id="rWx"></div><div id="rHand"></div></div>' +
+      '<div class="wEye"><canvas id="rEye" width="148" height="148"></canvas></div><div id="rInfo"></div></div>' +
+      '<div class="wGlass wDial"><div class="wNames rRow" id="rNames1"></div><div class="wTicks"></div><div class="wNames low rRow" id="rNames2"></div><div id="rNeedle"></div></div>' +
+      '<div class="wCtl rRow">' + knobHtml('vol', 'ГУЧНІСТЬ') + '<div class="wMid"><div id="rDays" class="rRow"></div><div class="rKeys rRow">' + keysHtml(['prev', 'play', 'next', 'stop', 'list', 'alarm', 'set']) + '</div></div>' + knobHtml('st', 'СТАНЦІЯ') + '</div></div>';
+  }
+  function deckHtml() {
+    return '<div class="dBody"><div class="vfd"><div class="dClk"><div class="rRow"><div id="rHm"></div><div class="side"><div id="rSs" class="or"></div><p id="rOnRadio">РАДІО</p><p id="rOnAlarm" class="or">БУДИЛЬНИК</p><p id="rOnSleep">СОН</p></div></div><div id="rDate" class="rCut"></div></div>' +
+      '<div class="dWx"><div class="rRow"><div id="rTemp"></div><div class="t" id="rWx"></div></div><div id="rDays" class="rRow"></div></div>' +
+      '<div class="dSt rCut" id="rName" data-k="list"></div><div id="rInfo"></div><div id="rHours" class="dHrs rRow"></div></div>' +
+      '<div class="dCtl">' + knobHtml('vol', 'ГУЧНІСТЬ') + '<div class="dBtns"><div class="dPre rRow" id="rPre"></div><div class="rRow">' + keysHtml(['prev', 'play', 'next', 'stop', 'list', 'alarm', 'set']) + '</div></div></div></div>';
+  }
+  function skinSize() {
+    var W = $('rFit').clientWidth, H = $('rFit').parentNode.clientHeight || window.innerHeight;
+    return { W: W || window.innerWidth, H: H, scroll: Math.min(window.innerWidth, window.innerHeight) <= 540, kind: Math.min(window.innerWidth, window.innerHeight) <= 540 ? (window.innerWidth < window.innerHeight ? 'phone' : 'land') : (window.innerWidth < window.innerHeight ? 'port' : 'land') };
+  }
+  /* викликається при виборі вигляду, повороті й зміні розміру вікна */
+  function layoutRetro() {
+    var skin = settings.skin, el = document.documentElement;
+    if (!skin) {
+      if (!skinKind) return;
+      skinKind = ''; el.removeAttribute('data-skin'); $('rCalWrap').className = '';
+      $('rStage').innerHTML = ''; /* tBar і календар уже повернув applyLayout() */
+      return;
+    }
+    el.setAttribute('data-skin', skin);
+    var z = skinSize(), st = STAGE[skin][z.kind], k = z.W / st[0], stage = $('rStage'), scroll = z.scroll, i;
+    if (!scroll && z.H / k < st[1]) k = z.H / st[1]; /* планшет: усе на один екран; телефон — гортається */
+    stage.style.width = Math.round(z.W / k) + 'px'; stage.style.height = Math.max(st[1], Math.floor(z.H / k)) + 'px';
+    stage.style.webkitTransform = stage.style.transform = 'scale(' + k.toFixed(4) + ')';
+    $('retro').style.overflowY = scroll ? 'auto' : 'hidden';
+    $('rFit').style.height = scroll ? Math.max(z.H, Math.floor(st[1] * k)) + 'px' : '';
+    if (skinKind !== skin + z.kind) {
+      $('rCalBox').appendChild($('tBar')); /* не загубити рядок при заміні розмітки */
+      skinKind = skin + z.kind; skinHm = skinDay = skinSec = skinMin = ''; dialList = []; stPick = null;
+      stage.innerHTML = skin === 'box' ? boxHtml() : skin === 'wood' ? woodHtml() : deckHtml();
+      $('rInfo').appendChild($('tBar'));
+    }
+    $('rCalBox').appendChild($('pHol')); $('rCalBox').appendChild($('cal'));
+    skinClass(); /* розміри нижче залежать від класу сцени */
+    var sp = stage.querySelectorAll('.spk'), d;
+    for (i = 0; i < sp.length; i++) { d = Math.max(0, Math.min(sp[i].clientWidth, sp[i].clientHeight) - 12); sp[i].firstChild.style.width = sp[i].firstChild.style.height = d + 'px'; }
+    retroTick(new Date()); retroWeather(); retroRadio(); knobShow();
+  }
+  function skinClass() { /* розмір сцени й чи грає радіо */
+    var c = skinKind.replace(settings.skin, '') + (media.radio && !media.paused ? ' playing' : '');
+    if ($('rStage').className !== c) $('rStage').className = c;
+  }
+  function retroTick(now) {
+    if (!skinKind) return;
+    var serif = settings.skin === 'wood', kind = skinKind.replace(settings.skin, ''), size = serif ? null : SEG_H[settings.skin][kind];
+    var hm = pad(now.getHours()) + ':' + pad(now.getMinutes()), sec = settings.sec && document.body.className !== 'isnight' ? pad(now.getSeconds()) : '', day = now.toDateString();
+    if (hm !== skinHm) {
+      skinHm = hm;
+      if (serif) { $('rHm').style.fontSize = SERIF_H[kind] + 'px'; $('rHm').textContent = hm; } else $('rHm').innerHTML = seg(hm, size[0]);
+      $('rHm').setAttribute('aria-label', hm);
+    }
+    if (sec !== skinSec) { skinSec = sec; if (serif) $('rSs').textContent = sec; else $('rSs').innerHTML = sec ? seg(sec, size[1]) : ''; }
+    if (day !== skinDay) { skinDay = day; $('rDate').textContent = cap(DAYS[now.getDay()]) + ', ' + now.getDate() + ' ' + MONTHS_GEN[now.getMonth()]; if (weather) retroWeather(); }
+    if (hm.charAt(4) !== skinMin) { skinMin = hm.charAt(4); retroCells(); }
+    if ($('rOnRadio')) {
+      $('rOnRadio').className = media.radio && !media.paused ? 'on' : '';
+      $('rOnAlarm').className = 'or' + (nextAlarm() || snooze ? ' on' : '');
+      $('rOnSleep').className = sleepAt ? 'on' : '';
+    }
+  }
+  function retroWeather() {
+    if (!skinKind) return;
+    var w = weather, wx = $('rWx');
+    if (!w) { wx.textContent = weatherErr ? 'Немає зв’язку з погодою' : 'Оновлюю погоду…'; return; }
+    var c = w.current, H = w.hourly, D = w.daily, t = deg(c.temperature_2m), desc = WMO[c.weather_code] || '—', di = Math.max(0, D.time.indexOf(c.time.substr(0, 10))), out = '', i, hi = 0, p;
+    if (settings.skin === 'wood') {
+      wx.innerHTML = '<b>' + t + '</b>' + esc(desc);
+      var a = -120 + (Math.max(G_MIN, Math.min(40, c.temperature_2m)) - G_MIN) * G_DEG;
+      $('rHand').style.webkitTransform = $('rHand').style.transform = 'rotate(' + a.toFixed(1) + 'deg)';
+    } else {
+      $('rTemp').innerHTML = seg(Math.round(c.temperature_2m) + '°', SEG_H[settings.skin][skinKind.replace(settings.skin, '')][2]);
+      wx.innerHTML = '<b>' + esc(desc) + '</b>відчувається ' + deg(c.apparent_temperature) + '<br>' + esc(place.name) + (weatherErr ? ' · немає мережі' : '');
+    }
+    for (i = di; i < di + 5 && i < D.time.length; i++) {
+      p = D.precipitation_probability_max ? D.precipitation_probability_max[i] : null;
+      out += '<div class="rFc num"><b>' + (i === di && settings.skin !== 'deck' ? 'Сьогодні' : DAYS_SHORT[ymd(D.time[i]).getDay()]) + '</b><strong>' + deg(D.temperature_2m_max[i]) + '</strong>' +
+        (settings.skin === 'deck' ? '<span>' + deg(D.temperature_2m_min[i]) + '</span><span>' + (p === null ? '' : p + '%') + '</span>' : '<span>' + deg(D.temperature_2m_min[i]) + (p === null ? '' : ' · ' + p + '%') + '</span>') + '</div>';
+    }
+    $('rDays').innerHTML = out;
+    retroCells();
+    if (!$('rHours')) return;
+    var deck = settings.skin === 'deck', step = deck && skinKind !== 'deckphone' ? 1 : 2;
+    for (i = 0; i < H.time.length; i++) if (H.time[i].substr(0, 13) === c.time.substr(0, 13)) { hi = i; break; }
+    for (out = '', i = hi + 1; i <= hi + 11 && i < H.time.length; i += step) {
+      p = H.precipitation_probability ? H.precipitation_probability[i] : null;
+      out += '<div class="rFc num"><b>' + H.time[i].substr(11, 5) + '</b><strong>' + deg(H.temperature_2m[i]) + '</strong>' +
+        (deck ? '<div class="dBar"><i style="height:' + Math.round((p || 0) / 10) * 10 + '%"></i></div>' : '') + '<span>' + (p === null ? '' : p + '%') + '</span></div>';
+    }
+    $('rHours').innerHTML = out;
+  }
+  /* обрані станції попереду, решта місць — найвідоміші; станція, що грає, завжди є на шкалі */
+  function dialStations(n) {
+    var out = [], i, x, L = CH.p;
+    for (i = 0; i < L.length; i++) if (rpFav[L[i].name] && out.length < n) out.push(L[i]);
+    for (i = 0; i < DIAL.length && out.length < n; i++) { x = stationByName(DIAL[i]); if (x && out.indexOf(x) < 0) out.push(x); }
+    if (media.radio && out.indexOf(media.radio) < 0) out[out.length - 1] = media.radio;
+    return out;
+  }
+  function stationByName(name) { for (var i = 0; i < CH.p.length; i++) if (CH.p[i].name === name) return CH.p[i]; return null; }
+  function sameList(a, b) { if (a.length !== b.length) return false; for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; }
+  function retroRadio() {
+    if (!skinKind) return;
+    var skin = settings.skin, kind = skinKind.replace(skin, ''), x = media.radio, on = x && !media.paused, i, n, top, list, h, b, cur, needle = $('rNeedle'), pos;
+    skinClass();
+    if ($('rEye')) eyeDraw($('rEye'));
+    b = $('rStage').querySelector('.rKey.play'); b.firstChild.innerHTML = on ? PAUSE_IC : R_KEYS.play[1]; b.lastChild.textContent = on ? 'Пауза' : 'Грати'; b.setAttribute('aria-label', b.lastChild.textContent);
+    if ($('rName')) $('rName').textContent = (skin === 'deck' ? (on ? '▶\uFE0E ' : '') : '') + (x ? x.name + (media.state && media.state !== 'В ефірі' ? ' · ' + media.state : '') : settings.lastSt || 'Оберіть станцію');
+    if (skin === 'box') {
+      i = x ? CH.p.indexOf(x) : -1; if (i < 0 && x) i = CH.p.indexOf(stationByName(x.name));
+      pos = i < 0 ? 30 : 32 + 336 * i / Math.max(1, CH.p.length - 1);
+    } else {
+      n = skin === 'deck' ? 6 : kind === 'phone' ? 4 : kind === 'port' ? 8 : 11;
+      list = stPick && dialList.length ? dialList : dialStations(n);
+      if (!sameList(list, dialList)) {
+        dialList = list;
+        for (h = ['', ''], i = 0, top = Math.ceil(n * 0.51 - 0.1); i < list.length; i++) {
+          if (skin === 'deck') h[0] += '<button type="button" class="rKey pre" data-st="' + i + '"><b>' + (i + 1) + '</b><span>' + esc(list[i].name) + '</span></button>';
+          else h[i % 2 && Math.floor(i / 2) < n - top ? 1 : 0] += '<button type="button" data-st="' + i + '">' + esc(list[i].name) + '</button>';
+        }
+        if (skin === 'deck') $('rPre').innerHTML = h[0]; else { $('rNames1').innerHTML = h[0]; $('rNames2').innerHTML = h[1]; }
+      }
+      cur = list.indexOf(stPick || x);
+      b = $('rStage').querySelectorAll('[data-st]');
+      for (i = 0; i < b.length; i++) {
+        top = +b[i].getAttribute('data-st') === cur;
+        b[i].className = (skin === 'deck' ? 'rKey pre' : '') + (top ? ' on' : '');
+        if (top) pos = b[i].offsetLeft + b[i].offsetWidth / 2 - 2;
+      }
+      if (pos === undefined) pos = 14;
+    }
+    if (needle) needle.style.webkitTransform = needle.style.transform = 'translateX(' + Math.round(pos) + 'px)';
+    knobShow();
+  }
+  /* станції на шкалі зліва направо — у цьому порядку їх перебирає ручка */
+  function dialOrder() {
+    var b = $('rStage').querySelectorAll('[data-st]'), a = [], i;
+    for (i = 0; i < b.length; i++) a.push([b[i].offsetLeft + b[i].offsetWidth / 2, dialList[+b[i].getAttribute('data-st')]]);
+    a.sort(function (p, q) { return p[0] - q[0]; });
+    for (i = 0; i < a.length; i++) a[i] = a[i][1];
+    return a;
+  }
+  function dialTurn(dir) {
+    var o = dialOrder(), i = o.indexOf(stPick || media.radio);
+    if (!o.length) return;
+    stPick = o[i < 0 ? (dir > 0 ? 0 : o.length - 1) : Math.max(0, Math.min(o.length - 1, i + dir))];
+    retroRadio();
+    clearTimeout(stPickTimer);
+    stPickTimer = setTimeout(function () { var x = stPick; stPick = null; if (x && (x !== media.radio || media.paused)) radioPlay(x, 'p'); else retroRadio(); }, 800);
+  }
+
+  /* ---------- ручки ---------- */
+  function volPct() { return settings.vol === undefined ? 100 : settings.vol; }
+  /* гучність ручкою діє лише там, де ручка є: в інших виглядах її нічим було б повернути */
+  function userVolume() { return settings.skin === 'wood' || settings.skin === 'deck' ? Math.pow(volPct() / 100, 1.6) : 1; }
+  /* iOS не дає сторінці міняти гучність <audio> — лише WebAudio; тоді ручка чесно каже про це */
+  function volumeLocked() { return aud === nativeAud && !!media.radio && Math.abs(nativeAud.volume - fadeLevel * userVolume()) > 0.02; }
+  function volumeSet(v) { settings.vol = Math.max(0, Math.min(100, Math.round(v))); radioVolume(fadeLevel); knobShow(); }
+  function knobShow() {
+    var k = $('rStage').querySelectorAll('.knob'), i, o, a, lab;
+    for (i = 0; i < k.length; i++) {
+      if (k[i].getAttribute('data-knob') === 'vol') {
+        a = -135 + volPct() * 2.7; lab = volumeLocked() ? 'КНОПКИ iPad' : 'ГУЧНІСТЬ ' + volPct();
+        k[i].setAttribute('aria-valuenow', volPct());
+      } else { o = dialOrder(); a = -120 + 240 * Math.max(0, o.indexOf(stPick || media.radio)) / Math.max(1, o.length - 1); lab = 'СТАНЦІЯ'; }
+      k[i].firstChild.firstChild.style.webkitTransform = k[i].firstChild.firstChild.style.transform = 'rotate(' + a.toFixed(0) + 'deg)';
+      if (k[i].lastChild.textContent !== lab) k[i].lastChild.textContent = lab;
+    }
+  }
+  (function initKnobs() {
+    var knob = null, last = 0, acc = 0, moved = false, startX = 0, touchAt = 0;
+    function pt(e) { return e.touches ? e.touches[0] || e.changedTouches[0] : e; }
+    function angle(p) { var r = knob.firstChild.getBoundingClientRect(); return Math.atan2(p.clientY - r.top - r.height / 2, p.clientX - r.left - r.width / 2) * 180 / Math.PI; }
+    function down(e) {
+      if (!e.touches && Date.now() - touchAt < 900) return;
+      if (e.touches) touchAt = Date.now();
+      knob = closest(e.target, '.knob');
+      if (!knob) return;
+      e.preventDefault(); moved = false; startX = pt(e).clientX; last = angle(pt(e));
+      acc = knob.getAttribute('data-knob') === 'vol' ? volPct() : 0;
+    }
+    function move(e) {
+      if (!knob) return;
+      e.preventDefault();
+      var a = angle(pt(e)), d = a - last;
+      if (d > 180) d -= 360; if (d < -180) d += 360;
+      if (!moved && Math.abs(d) < 5) return;
+      moved = true; last = a;
+      if (knob.getAttribute('data-knob') === 'vol') { acc = Math.max(0, Math.min(100, acc + d / 2.7)); volumeSet(acc); }
+      else { acc += d; if (Math.abs(acc) >= 22) { dialTurn(acc > 0 ? 1 : -1); acc = 0; } }
+    }
+    function up() {
+      if (!knob) return;
+      var k = knob, r = k.getBoundingClientRect(), dir = startX < r.left + r.width / 2 ? -1 : 1; knob = null;
+      if (!moved) { if (k.getAttribute('data-knob') === 'vol') volumeSet(volPct() + 10 * dir); else dialTurn(dir); } /* дотик: лівий бік — менше, правий — більше */
+      store('hc_settings', settings);
+    }
+    $('retro').addEventListener('touchstart', down, false); $('retro').addEventListener('mousedown', down);
+    document.addEventListener('touchmove', move, { passive: false }); document.addEventListener('mousemove', move);
+    document.addEventListener('touchend', up); document.addEventListener('touchcancel', up); document.addEventListener('mouseup', up);
+  })();
+
+  /* «Зелене око» показує прийом, як у справжній радіолі: тінь широка — тиша, вужчає — ловить, змикається — станція в ефірі */
+  function eyeDraw(cv) {
+    var g = cv.getContext('2d'), i, gr, a = (!media.radio || media.paused ? 0.95 : media.state === 'В ефірі' ? 0.12 : 0.5) * Math.PI / 2;
+    g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 74, 74);
+    gr = g.createRadialGradient(37, 37, 8, 37, 37, 36);
+    gr.addColorStop(0, '#d8ffc9'); gr.addColorStop(0.35, '#6dff8a'); gr.addColorStop(1, '#17b84a');
+    g.fillStyle = gr; g.beginPath(); g.arc(37, 37, 36, 0, 7); g.fill();
+    gr = g.createRadialGradient(37, 37, 8, 37, 37, 36);
+    gr.addColorStop(0, '#1d5a2b'); gr.addColorStop(1, '#082411'); g.fillStyle = gr;
+    for (i = -1; i < 2; i += 2) { g.beginPath(); g.moveTo(37, 37); g.arc(37, 37, 36, i * Math.PI / 2 - a, i * Math.PI / 2 + a); g.fill(); }
+    gr = g.createRadialGradient(33, 32, 1, 37, 37, 13);
+    gr.addColorStop(0, '#5a6158'); gr.addColorStop(0.5, '#141a14'); gr.addColorStop(1, '#050805');
+    g.fillStyle = gr; g.beginPath(); g.arc(37, 37, 12, 0, 7); g.fill();
+    gr = g.createLinearGradient(0, 4, 0, 34); /* відблиск на склі */
+    gr.addColorStop(0, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.ellipse ? g.ellipse(37, 17, 24, 13, 0, 0, 7) : g.arc(37, 20, 14, 0, 7); g.fill();
+  }
+
+  function calClose() { if (!$('rCalWrap').className) return; $('rCalWrap').className = ''; overlayClosedAt = Date.now(); calReset(); }
+  $('rCalWrap').addEventListener('click', function (e) {
+    if (e.target === this || closest(e.target, '#rCalClose')) { calClose(); return; }
+    calClick(e.target);
+  });
+  onEscape(function () { if (!$('rCalWrap').className) return false; calClose(); return true; });
+  $('retro').addEventListener('click', function (e) {
+    var b, k;
+    if (closest(e.target, '#tBar')) { barClick(e.target); return; }
+    if (closest(e.target, '#rDate')) { $('rCalWrap').className = 'open'; return; }
+    if ((b = closest(e.target, '[data-st]'))) { stPick = null; radioPlay(dialList[+b.getAttribute('data-st')], 'p'); return; }
+    if ((b = closest(e.target, '[data-k]'))) {
+      k = b.getAttribute('data-k'); stPick = null;
+      if (k === 'play') radioPause(); else if (k === 'prev') plStep(-1); else if (k === 'next') plStep(1); else if (k === 'stop') radioStop();
+      else if (k === 'list') { media.tab = media.rtab || 'p'; mOpen(); } else if (k === 'alarm') openTimers('alarm'); else if (k === 'set') openModal();
+      return;
+    }
+    if (closest(e.target, '#rWx,#rTemp')) fetchWeather();
+  });
+
   /* поворот екрана — перемалювати кількість годин */
   var resizeTimer = null;
-  function relayout() { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { renderWeather(); fitClock(); }, 350); }
+  function relayout() { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { layoutRetro(); renderWeather(); fitClock(); }, 350); }
   window.addEventListener('orientationchange', relayout);
   window.addEventListener('resize', relayout);
 
@@ -3664,7 +4214,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     var a = nextAlarm(), d = a && new Date(a.next), soon = a && a.next - Date.now() < 86400000;
     $('timeBtnText').textContent = a ? (soon ? '' : DAYS_SHORT[d.getDay()] + ' ') + a.time : '';
     $('timeBtn').className = a ? 'hBtn has' : 'hBtn';
-    renderNightInfo(new Date()); renderBar(); fitClock();
+    renderNightInfo(new Date()); renderBar(); fitClock(); retroCells();
   }
 
   /* ---------- звуки для сну ----------
@@ -3735,7 +4285,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   document.addEventListener('visibilitychange', function () { if (!document.hidden) noiseWake(); });
 
   /* ---------- сон ---------- */
-  function radioVolume(v) { nativeAud.volume = graphAud.volume = v; if (radioGain) radioGain(v); fadeLevel = v; noiseLevel(); }
+  function radioVolume(v) { fadeLevel = v; nativeAud.volume = v * userVolume(); if (radioGain) radioGain(v * userVolume()); noiseLevel(); }
   function sleepSet(min) {
     if (!min && !sleepAt) return;
     sleepAt = min ? Date.now() + min * 60000 : 0;
