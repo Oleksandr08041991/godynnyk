@@ -1,0 +1,18 @@
+# Картинки ретро-виглядів
+
+Корпуси, клавіші та деталі меню в `assets/retro/` — це рендери 3D-сцен (Blender, Cycles). Тут лежать самі сцени.
+
+- `layout.json` — розміщення всіх деталей у пікселях сторінки. Ті самі числа записані в `LAY` в `index.html`: змінюєш тут — зміни й там.
+- `tex.py` — текстури (дерево, тканина, метал, шкали) → `tex/`.
+- `scene.py` + `sk_box.py`, `sk_wood.py`, `sk_deck.py` — корпуси; `ui.py` — рамки, клавіші й перемикачі меню; `lib3.py` — спільне.
+- `post.py` — перетворює `out/` на готові файли в `assets/retro/`.
+
+```sh
+pip install bpy numpy scipy pillow imagequant opencv-python-headless
+# карти освітлення (CC0): *.exr з пакета @pmndrs/assets скопіювати в assets_dl/
+python tex.py
+python scene.py box land up 2 64 -F     # вигляд: box|wood|deck, екран: land|port|phone (для phone масштаб 2.5)
+python scene.py box land dn 2 64 -F     # ті самі клавіші натиснутими
+python ui.py box
+python post.py -F
+```

@@ -1045,16 +1045,19 @@ html[data-lay=panel] #plMain{-webkit-order:4;order:4;margin:0 6px 0 16px}
 @media (max-width: 600px) { #tBox { padding: 0 10px; } #tBox .tBtn { padding: 8px 11px; font-size: 15px; } #tBox #tTabs .tBtn, #tBox .aDay { padding: 8px 0; } #tBody input[type=time] { width: 140px; font-size: 34px; } .aSound, .tCard .left { -webkit-flex: 1 0 100%; flex: 1 0 100%; } .aSound { width: calc(100% - 8px); -webkit-flex-basis: calc(100% - 8px); flex-basis: calc(100% - 8px); } .tCard .aSound ~ .tBtn, .tCard .left ~ .tBtn { -webkit-flex: 1 1 0; flex: 1 1 0; } #tBox .tPre { min-width: 29% !important; } }
 #nVol { min-width: 120px; text-align: center; font-weight: 700; }
 /* ================= ретро-вигляди: магнітола, радіола, автомагнітола =================
-   Сцена має умовний розмір (наприклад, 1024×768) і масштабується під екран; розкладку вибирає layoutRetro(). */
-#retro { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2; overflow: hidden; background: #141518; color: #f2f3f5; text-shadow: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+   Корпус кожного вигляду — готовий 3D-рендер assets/retro/<вигляд>-<розкладка>.jpg, зроблений точно за координатами LAY.
+   Поверх нього лежать лише живі дані, стрілки, котушки й спрайти натиснутих клавіш (…-k.jpg). Масштаб вибирає layoutRetro(). */
+#retro { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2; overflow: hidden; background: #070709; color: #f2f3f5; text-shadow: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 html[data-skin] #retro { display: block; }
 html[data-skin] #app, html[data-skin] #fx, html[data-skin] #flash { display: none; }
 body.isnight #retro, html[data-radio] #retro { visibility: hidden; }
-#rFit { position: relative; width: 100%; height: 100%; }
+#rFit { position: relative; width: 100%; height: 100%; overflow: hidden; }
 #rStage { position: absolute; left: 0; top: 0; -webkit-transform-origin: 0 0; transform-origin: 0 0; }
+#rStage > *, #rPre .rKey { position: absolute; box-sizing: border-box; }
+.rBack { display: block; max-width: none; pointer-events: none; }
 .rKey, .wNames button { -webkit-appearance: none; appearance: none; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
 #rStage .num { font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum"; }
-.seg { display: block; overflow: visible; -webkit-filter: drop-shadow(0 0 6px currentColor); filter: drop-shadow(0 0 6px currentColor); }
+.seg { display: block; overflow: visible; -webkit-filter: drop-shadow(0 0 5px currentColor); filter: drop-shadow(0 0 5px currentColor); }
 .rRow { display: -webkit-flex; display: flex; }
 .rCut { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 #rInfo { min-width: 0; }
@@ -1070,202 +1073,186 @@ html[data-skin] #rInfo #tBar.warn .iIco { color: var(--on-acc2); }
 .rFc b { display: block; font-size: 14px; font-weight: 800; opacity: .8; }
 .rFc strong { display: block; font-size: 25px; font-weight: 800; line-height: 1.25; }
 .rFc span { display: block; font-size: 13px; opacity: .78; white-space: nowrap; }
+/* клавіша: у звичайному стані її видно на рендері корпусу, <i> — той самий рендер із натиснутою */
+.rKey { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; text-align: center; }
+.rKey i { position: absolute; left: -2px; top: -2px; right: -2px; bottom: -5px; background-repeat: no-repeat; opacity: 0; }
+.rKey svg { position: relative; display: block; width: 28px; height: 28px; fill: currentColor; pointer-events: none; }
+.rKey span, .rKey b { position: relative; display: block; }
+.rKey span { font-size: 10px; font-weight: 800; letter-spacing: .02em; margin-top: 2px; }
+.rKey:active i, .rKey.on i, .playing .rKey.play i { opacity: 1; }
+.rKey:active svg, .rKey:active span, .rKey:active b, .rKey.on span, .rKey.on b, .playing .rKey.play svg, .playing .rKey.play span { -webkit-transform: translateY(2px); transform: translateY(2px); }
+/* ручка: світло на ній відрендерене й стоїть на місці, обертається лише мітка */
+.knob { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; cursor: pointer; touch-action: none; }
+.knob .k, .knob .m { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 50%; }
+.knob i { position: absolute; left: 50%; top: 14%; width: 6px; height: 17%; margin-left: -3px; border-radius: 3px; }
+.knob span { position: absolute; left: -30px; right: -30px; top: 100%; margin-top: 12px; white-space: nowrap; }
+/* рівень гучності на табло, поки крутять ручку */
+#rVol { display: none; position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 3; -webkit-align-items: center; align-items: center; padding: 0 14px; font-size: 13px; font-weight: 800; white-space: nowrap; } #rVol.on { display: -webkit-flex; display: flex; }
+#rVol em { -webkit-flex: 1 1 0; flex: 1 1 0; display: -webkit-flex; display: flex; height: 16px; margin: 0 12px; } #rVol u { -webkit-flex: 1 1 0; flex: 1 1 0; margin-right: 3px; background: currentColor; opacity: .16; } #rVol u.on { opacity: 1; } #rVol b { min-width: 34px; font-size: 20px; text-align: right; }
 /* календар поверх */
 #rCalWrap { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 64; background: rgba(0,0,0,.62); }
-#rCalWrap.open { display: block; }
-#rCalBox { position: absolute; left: 50%; top: 50%; width: 420px; max-width: calc(100vw - 32px); max-height: calc(100vh - 24px); overflow-y: auto; -webkit-transform: translate(-50%,-50%); transform: translate(-50%,-50%); padding: 18px 20px; border-radius: 22px; background: var(--s-win); color: #eef2f8; }
+#rCalWrap.open { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+#rCalBox { position: relative; width: 440px; max-width: calc(100vw - 48px); max-height: calc(100vh - 56px); overflow-y: auto; padding: 18px 20px; color: #eef2f8; }
 #rCalBox #cal { width: auto !important; margin: 12px 0 0 !important; padding: 12px 0 0 !important; background: none !important; border: 0 !important; border-top: 1px solid var(--s-line) !important; border-radius: 0; }
 #rCalBox #pHol .ph { padding: 10px 0 8px; }
 #rCalClose { position: absolute; right: 14px; top: 14px; }
 
 /* ---------- магнітола 80-х ---------- */
-html[data-skin=box] #retro { background: #1d1e22 url(assets/retro/plastic.jpg) 0 0/128px; }
-.xBody { position: absolute; left: 10px; top: 10px; right: 10px; bottom: 10px; padding: 44px 32px 24px; border-radius: 26px;
-  background: #b4b7bb url(assets/retro/alu.jpg) center/100% 100%;
-  box-shadow: inset 0 2px 1px rgba(255,255,255,.95), inset 2px 0 1px rgba(255,255,255,.4), inset -2px 0 2px rgba(0,0,0,.3), inset 0 -3px 3px rgba(0,0,0,.5), inset 0 0 60px rgba(0,0,0,.16), 0 0 0 2px #050506;
-  display: grid; grid-gap: 20px; grid-template-columns: minmax(200px,1fr) 400px minmax(200px,1fr); grid-template-rows: 206px minmax(0,1fr) 72px 88px; grid-template-areas: "lcd lcd lcd" "s1 deck s2" "keys keys keys" "fc fc fc"; }
-.xTop { position: absolute; left: 44px; right: 44px; top: 16px; display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; font-size: 11px; font-weight: 800; letter-spacing: .2em; color: #34373c; text-shadow: 0 1px 0 rgba(255,255,255,.75); }
-.lcd { position: relative; border: 6px solid transparent; border-radius: 14px; background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0, rgba(0,0,0,.22) 1px, transparent 1px, transparent 3px) padding-box, radial-gradient(ellipse at 40% 30%, #231d0e, #100e08 55%, #070604) padding-box, linear-gradient(165deg,#fbfcfd 0,#9aa0a8 16%,#2b2d31 40%,#6d727a 66%,#e9ecef 88%,#888d95) border-box; color: var(--acc); }
-.xLcd { grid-area: lcd; padding: 18px 24px 10px; display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-rows: 88px 44px minmax(0,1fr); grid-column-gap: 48px; grid-template-areas: "clk wx" "clk info" "date info"; }
+.xTop { font-size: 11px; font-weight: 800; letter-spacing: .2em; color: #2c2e32; text-shadow: 0 1px 0 rgba(255,255,255,.55); -webkit-justify-content: space-between; justify-content: space-between; }
+.lcd { border: 9px solid transparent; color: var(--acc); text-shadow: 0 0 9px rgba(255,160,50,.35); }
+.lcd:after, .vfd:after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border-radius: 8px; pointer-events: none; background: linear-gradient(112deg, rgba(255,255,255,.075) 0, rgba(255,255,255,.025) 30%, rgba(255,255,255,0) 30.3%); } /* скло */
+.xLcd { padding: 16px 22px 8px; display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-rows: 88px 44px minmax(0,1fr); grid-column-gap: 48px; grid-template-areas: "clk wx" "clk info" "date info"; }
 .xClk { grid-area: clk; } .xClk #rSs { margin: 4px 0 0 18px; }
-.xWx { grid-area: wx; border-left: 1px solid rgba(255,255,255,.12); padding: 2px 0 0 28px; -webkit-align-items: flex-start; align-items: flex-start; }
+.xWx { grid-area: wx; border-left: 1px solid rgba(255,190,90,.16); padding: 2px 0 0 28px; -webkit-align-items: flex-start; align-items: flex-start; }
 .xWx .t { margin-left: 26px; min-width: 0; font-size: 15px; line-height: 1.45; } .xWx .t b { display: block; font-size: 22px; line-height: 1.2; }
-.xLcd #rDate { grid-area: date; -webkit-align-self: center; align-self: center; font-size: 23px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; white-space: nowrap; padding-top: 6px; }
-.xLcd #rInfo { grid-area: info; -webkit-align-self: stretch; align-self: stretch; padding-top: 10px; border-left: 1px solid rgba(255,255,255,.12); padding-left: 28px; }
-.lcd:after, .vfd:after, .plate:after { content: ""; position: absolute; z-index: 2; left: 0; top: 0; right: 0; bottom: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(112deg, rgba(255,255,255,.13) 0, rgba(255,255,255,.05) 30%, rgba(255,255,255,0) 30.3%); box-shadow: inset 0 4px 14px rgba(0,0,0,.95), inset 0 0 3px #000; } /* скло */
-.scr { position: absolute; width: 17px; height: 17px; border-radius: 50%; background: url(assets/retro/screw.jpg) center/100%; box-shadow: 0 0 0 2px rgba(0,0,0,.35), 0 1px 0 2px rgba(255,255,255,.4); }
-.spk { display: -webkit-flex; display: flex; min-width: 0; min-height: 0; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
-.spk i { display: block; -webkit-flex: 0 0 auto; flex: 0 0 auto; border-radius: 50%; background: url(assets/retro/speaker.jpg) center/100%; box-shadow: 0 0 0 3px rgba(0,0,0,.45), 0 1px 0 4px rgba(255,255,255,.55), 0 10px 18px rgba(0,0,0,.45); }
-.xDeck { grid-area: deck; min-height: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; width: 400px; margin: 0 auto; }
-.plate { position: relative; border: 4px solid transparent; border-radius: 13px; background: linear-gradient(180deg,#08090a,#1a1b1e) padding-box, linear-gradient(180deg,#26282b,#5d6167 40%,#f4f6f8) border-box; overflow: hidden; }
-.tuner { height: 54px; width: 400px; margin-left: 0; margin-bottom: 12px; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
-.tuner svg, .tape > svg { display: block; margin-left: -4px; }
-#rNeedle { position: absolute; top: 4px; bottom: 4px; left: 0; width: 3px; border-radius: 2px; background: linear-gradient(90deg,#ff8d7a,#ff2a1a); box-shadow: 0 0 9px 1px rgba(255,60,40,.85); -webkit-transition: -webkit-transform .8s ease-in-out; transition: transform .8s ease-in-out; }
-.tape { width: 400px; height: 204px; -webkit-flex: 0 0 auto; flex: 0 0 auto; cursor: pointer; }
-.tapeName { position: absolute; left: 60px; top: 33px; font-family: "Marker Felt", "Bradley Hand", inherit; width: 280px; height: 28px; line-height: 28px; font-size: 19px; font-weight: 800; color: #2a2320; }
-.tapeWin { position: absolute; left: 92px; top: 76px; box-shadow: inset 0 2px 6px #000; width: 208px; height: 64px; border-radius: 32px; background: #1b1b1d; overflow: hidden; -webkit-transform: translateZ(0); transform: translateZ(0); }
-.reel { position: absolute; -webkit-animation: rSpin 5s linear infinite paused; animation: rSpin 5s linear infinite paused; }
-.reel svg { display: block; }
-.playing .reel { -webkit-animation-play-state: running; animation-play-state: running; }
+.xLcd #rDate { grid-area: date; -webkit-align-self: center; align-self: center; font-size: 23px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; white-space: nowrap; padding-top: 4px; }
+.xLcd #rInfo { grid-area: info; -webkit-align-self: stretch; align-self: stretch; padding-top: 8px; border-left: 1px solid rgba(255,190,90,.16); padding-left: 28px; }
+.tuner { border: 7px solid transparent; overflow: hidden; } .tuner svg { display: block; } .tuner #rVol { color: #ffb347; background: #141416; }
+#rNeedle { position: absolute; top: 3px; bottom: 3px; left: 0; width: 3px; border-radius: 2px; background: linear-gradient(90deg,#ff8d7a,#ff2a1a); box-shadow: 0 0 9px 1px rgba(255,60,40,.85); -webkit-transition: -webkit-transform .8s ease-in-out; transition: transform .8s ease-in-out; }
+.tape { cursor: pointer; }
+.tapeName { position: absolute; font-family: "Marker Felt", "Noteworthy", "Bradley Hand", inherit; font-weight: 800; color: #2a2320; }
+.hub { position: absolute; background: url(assets/retro/ui-box-hub.png) center/100%; -webkit-animation: rSpin 5s linear infinite paused; animation: rSpin 5s linear infinite paused; }
+.playing .hub { -webkit-animation-play-state: running; animation-play-state: running; }
+.tape:after { content: ""; position: absolute; left: 6px; top: 6px; right: 6px; bottom: 6px; border-radius: 6px; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.17) 0, rgba(255,255,255,.05) 26%, rgba(255,255,255,0) 26.3%, rgba(255,255,255,0) 62%, rgba(255,255,255,.06) 62.3%, rgba(255,255,255,.02) 74%, rgba(255,255,255,0) 74.3%); } /* прозора кришка */
 @-webkit-keyframes rSpin { to { -webkit-transform: rotate(-360deg); } }
 @keyframes rSpin { to { transform: rotate(-360deg); } }
-.xKeys { grid-area: keys; min-width: 0; }
 .rCell { min-width: 0; text-align: center; white-space: nowrap; overflow: hidden; } .rCell span { display: block; font-size: 11px; font-weight: 700; opacity: .8; } .rCell b { display: block; font-size: 23px; font-weight: 800; line-height: 1.2; }
-.xKeys .rCell { -webkit-flex: 1 1 0; flex: 1 1 0; margin: 2px 14px 0; height: 64px; padding-top: 11px; box-sizing: border-box; border-radius: 8px; color: var(--acc); background: linear-gradient(112deg, rgba(255,255,255,.12) 0, rgba(255,255,255,.05) 34%, rgba(255,255,255,0) 34.5%), radial-gradient(ellipse at 40% 30%, #231d0e, #0b0904); box-shadow: inset 0 3px 8px #000, 0 0 0 2px #2b2d31, 0 1px 0 3px rgba(255,255,255,.6); }
-.xKeys .rCell[data-cell=fx] { padding-top: 13px; } .xKeys .rCell[data-cell=fx] span, .xKeys .rCell[data-cell=fx] b { font-size: 16px; font-weight: 800; line-height: 1.25; opacity: 1; }
-.xCells .rCell { -webkit-flex: 1 1 0; flex: 1 1 0; } .xCells .rCell[data-cell=fx] span, .xCells .rCell[data-cell=fx] b { font-size: 16px; font-weight: 800; line-height: 1.3; opacity: 1; } .phone .xCells .rCell b { font-size: 18px; } .phone .xCells .rCell span { font-size: 10px; } .phone .xCells .rCell[data-cell=fx] span, .phone .xCells .rCell[data-cell=fx] b { font-size: 13px; }
-.xCells .rCell + .rCell { border-left: 1px solid rgba(255,255,255,.12); }
-.xWell { -webkit-flex: 0 0 auto; flex: 0 0 auto; height: 72px; margin-top: -2px; padding: 3px 4px 0; border-radius: 9px; background: #060708; box-shadow: inset 0 3px 8px #000, 0 1px 0 rgba(255,255,255,.75); }
-.rKey { text-align: center; }
-.rKey svg { display: block; width: 28px; height: 28px; margin: 0 auto; fill: currentColor; pointer-events: none; }
-.rKey span { display: block; font-size: 10px; font-weight: 800; letter-spacing: .02em; margin-top: 3px; }
-html[data-skin=box] .rKey { -webkit-flex: 0 0 76px; flex: 0 0 76px; height: 61px; margin: 0 1px !important; border-radius: 4px 4px 7px 7px; background: linear-gradient(180deg, #fff 0, #eceef0 9%, #d5d8dc 50%, #b9bdc3 84%, #8f949b 86%, #757a81); box-shadow: inset 1px 0 0 rgba(255,255,255,.75), inset -1px 0 1px rgba(0,0,0,.28), 0 4px 0 #44474c, 0 5px 0 #1a1b1d, 0 8px 6px rgba(0,0,0,.8); color: #22242a; text-shadow: 0 1px 0 rgba(255,255,255,.7); }
-html[data-skin=box] .rKey svg { width: 25px; height: 25px; }
-html[data-skin=box] .rKey.play { background: linear-gradient(180deg, #ffc3a3 0, #f4794c 10%, #e25a2f 52%, #c64519 84%, #8e2c0c 86%, #7a2407); color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.4); }
-html[data-skin=box] .rKey:active, html[data-skin=box] .playing .rKey.play { -webkit-transform: translateY(4px); transform: translateY(4px); box-shadow: inset 0 3px 6px rgba(0,0,0,.35), 0 1px 0 #1a1b1d; }
-.xFc { grid-area: fc; padding: 5px 12px 0; } .xFc #rDays { -webkit-flex: 5 1 0; flex: 5 1 0; } .xFc #rHours { -webkit-flex: 6 1 0; flex: 6 1 0; border-left: 1px solid rgba(255,255,255,.12); margin-left: 10px; padding-left: 10px; }
-.port .xBody { padding: 44px 34px 28px; grid-template-columns: 1fr 400px 1fr; grid-template-rows: 262px 270px minmax(40px,1fr) 88px 172px; grid-template-areas: "lcd lcd lcd" "s1 deck s2" "eq eq eq" "keys keys keys" "fc fc fc"; }
+.rCell[data-cell=fx] span, .rCell[data-cell=fx] b { font-size: 16px; font-weight: 800; line-height: 1.3; opacity: 1; }
+.lcd.rCell { border-width: 6px; padding-top: 6px; } .lcd.rCell[data-cell=fx] { padding-top: 7px; }
+.xCells { -webkit-align-items: center; align-items: center; } .xCells .rCell { -webkit-flex: 1 1 0; flex: 1 1 0; } .xCells .rCell + .rCell { border-left: 1px solid rgba(255,190,90,.16); }
+.phone .xCells .rCell b { font-size: 18px; } .phone .xCells .rCell span { font-size: 10px; } .phone .xCells .rCell[data-cell=fx] span, .phone .xCells .rCell[data-cell=fx] b { font-size: 13px; line-height: 1.25; } .phone .xCells .rCell:nth-child(2) { display: none; }
+html[data-skin=box] .rKey { color: #1d1f23; text-shadow: 0 1px 0 rgba(255,255,255,.45); } html[data-skin=box] .rKey svg { width: 25px; height: 25px; } html[data-skin=box] .rKey.play { color: #fff3e6; text-shadow: 0 1px 1px rgba(0,0,0,.4); }
+html[data-skin=box] .knob span { display: none; } html[data-skin=box] .knob i { width: 4px; margin-left: -2px; background: #c4270b; box-shadow: inset 0 1px 1px rgba(0,0,0,.5), 0 1px 0 rgba(255,255,255,.6); }
+.xFc { padding: 3px 10px 0; } .xFc #rDays { -webkit-flex: 5 1 0; flex: 5 1 0; } .xFc #rHours { -webkit-flex: 6 1 0; flex: 6 1 0; border-left: 1px solid rgba(255,190,90,.16); margin-left: 10px; padding-left: 10px; } .xFc .rFc b { margin-top: 1px; } .xFc .rFc strong { line-height: 1.18; }
 .port .xLcd, .phone .xLcd { grid-template-rows: auto auto minmax(0,1fr); grid-template-areas: "clk wx" "date date" "info info"; grid-column-gap: 22px; }
 .port .xWx, .phone .xWx { padding-left: 20px; } .port .xWx .t { margin-left: 0; margin-top: 8px; } .port .xWx { display: block; }
-.port .xLcd #rInfo, .phone .xLcd #rInfo { border: 0; border-top: 1px solid rgba(255,255,255,.12); padding: 0; }
-.xCells { display: none; grid-area: eq; min-height: 0; -webkit-align-items: center; align-items: center; } .port .xCells, .phone .xCells { display: -webkit-flex; display: flex; } .phone .xCells .rCell:nth-child(2) { display: none; }
-.port .xKeys .rCell, .phone .xKeys .rCell { display: none; }
-.port .xWell, .phone .xWell { -webkit-flex: 1 1 0; flex: 1 1 0; height: auto; border-radius: 0; margin: 0; } .port .xWell.five, .phone .xWell.five { -webkit-flex: 5 1 0; flex: 5 1 0; padding-left: 0; padding-right: 0; }
-.port .xWell:first-child, .phone .xWell:first-child { border-radius: 9px 0 0 9px; } .port .xWell:last-child, .phone .xWell:last-child { border-radius: 0 9px 9px 0; }
-.port .xKeys .rKey { -webkit-flex: 1 1 0; flex: 1 1 0; height: 76px; padding-top: 4px !important; }
-.port .xFc, .phone .xFc { display: block; } .port .xFc #rHours { border-left: 0; border-top: 1px solid rgba(255,255,255,.12); margin: 8px 0 0; padding: 8px 0 0; }
-.phone .xBody { padding: 36px 20px 20px; grid-gap: 16px; grid-template-columns: minmax(0,1fr); grid-template-rows: 306px 236px minmax(52px,1fr) 78px 92px; grid-template-areas: "lcd" "deck" "eq" "keys" "fc"; }
-.phone .spk, .phone .scr { display: none; } .phone .xDeck { zoom: .87; }
-.phone .xLcd { padding: 16px 16px 6px; grid-template-rows: auto auto auto minmax(0,1fr); grid-template-columns: minmax(0,1fr); grid-template-areas: "clk" "date" "wx" "info"; }
+.port .xLcd #rDate { padding: 8px 0; }
+.port .xLcd #rInfo, .phone .xLcd #rInfo { border: 0; border-top: 1px solid rgba(255,190,90,.16); padding: 0; }
+.port .xFc, .phone .xFc { display: block; } .port .xFc #rHours { border-left: 0; border-top: 1px solid rgba(255,190,90,.16); margin: 7px 0 0; padding: 7px 0 0; }
+.phone .xLcd { padding: 12px 14px 4px; grid-template-rows: auto auto auto minmax(0,1fr); grid-template-columns: minmax(0,1fr); grid-template-areas: "clk" "date" "wx" "info"; }
 .phone .xWx { border: 0; padding: 4px 0 6px; } .phone .xWx .t { margin-left: 18px; font-size: 14px; } .phone .xWx .t b { font-size: 18px; } .phone .xLcd #rDate { font-size: 20px; padding: 10px 0 6px; }
-.phone .xKeys .rKey { -webkit-flex: 1 1 0; flex: 1 1 0; height: 66px; } .phone .rKey span { display: none; } .phone .rKey svg { margin-top: 0; }
-.phone .xFc { padding: 8px 6px 0; } .phone .xFc #rHours { display: none; }
+.phone .rKey span { display: none; } .phone .xFc { padding: 4px 4px 0; } .phone .xFc #rHours { display: none; }
 
 /* ---------- лампова радіола ---------- */
-html[data-skin=wood] #retro { background: #3a1f10 url(assets/retro/wood.jpg) center center; background-size: cover; }
-.wEye { width: 88px; height: 88px; margin-left: -7px; box-sizing: border-box; border: 7px solid transparent; border-radius: 50%; background: #071007 padding-box, linear-gradient(155deg,#fff2c2 0,#d9ae58 18%,#8a5f22 42%,#f0d08a 60%,#a87a33 78%,#5d3d14) border-box; background: linear-gradient(#071007,#071007) padding-box, linear-gradient(155deg,#fff2c2 0,#d9ae58 18%,#8a5f22 42%,#f0d08a 60%,#a87a33 78%,#5d3d14) border-box; box-shadow: 0 0 0 2px rgba(40,18,4,.85), 0 6px 14px rgba(0,0,0,.6), 0 0 26px 5px rgba(89,255,122,.3); }
-.wEye canvas { display: block; width: 74px; height: 74px; border-radius: 37px; }
-.wBody { position: absolute; left: 0; top: 0; right: 0; bottom: 0; padding: 26px 28px 20px; display: grid; grid-gap: 24px; grid-template-columns: minmax(0,1fr); grid-template-rows: 392px 112px minmax(0,1fr); }
-.cloth { border-radius: 46px 46px 18px 18px; padding: 28px 38px 18px; display: grid; grid-template-columns: minmax(0,1.7fr) 250px 74px; grid-template-rows: minmax(0,1fr) 64px; grid-gap: 22px 40px; -webkit-align-items: center; align-items: center;
-  border: 7px solid transparent; background: radial-gradient(ellipse at 45% 35%, rgba(255,214,140,.16), rgba(30,12,0,.62) 95%) padding-box, url(assets/retro/cloth.jpg) 0 0/96px padding-box, linear-gradient(155deg,#fff2c2 0,#d9ae58 18%,#8a5f22 42%,#f0d08a 60%,#a87a33 78%,#5d3d14) border-box;
-  box-shadow: 0 0 0 2px #2a1507, 0 10px 24px rgba(0,0,0,.6), 0 1px 0 3px rgba(255,220,170,.25), inset 0 8px 26px rgba(20,6,0,.95), inset 0 0 6px #140600; }
-.wGlass { position: relative; border: 7px solid transparent; background: radial-gradient(ellipse at 50% 58%, #fff0c4 0, #fbd081 30%, #e79f45 68%, #94521a 100%) padding-box, linear-gradient(155deg,#fff2c2 0,#d9ae58 18%,#8a5f22 42%,#f0d08a 60%,#a87a33 78%,#5d3d14) border-box; box-shadow: 0 0 0 2px rgba(40,18,4,.85), 0 8px 18px rgba(0,0,0,.65), 0 0 46px rgba(255,170,60,.28), inset 0 6px 18px rgba(80,30,0,.75), inset 0 0 4px rgba(60,20,0,.9); color: #2c1207; }
-.wGlass { z-index: 0; }
-.wGlass:before { content: ""; position: absolute; z-index: -1; left: 5%; right: 5%; top: 3px; height: 44%; border-radius: 50% 50% 50% 50%/80% 80% 20% 20%; background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.04)); pointer-events: none; }
-.wDial:before { left: 0; right: 0; top: 0; height: 40%; border-radius: 10px 10px 60% 60%/10px 10px 14px 14px; opacity: .7; }
-.wGauge:before { left: 12%; right: 12%; top: 2%; height: 40%; border-radius: 50%; }
-.wClock { height: 250px; border-radius: 125px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+.wClock { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; color: #2c1207; }
+.wClock:after, .wGauge:after, .wDial:after { content: ""; position: absolute; pointer-events: none; }
+.wClock:after { left: 4.5%; right: 4.5%; top: 6%; height: 40%; border-radius: 120px 120px 50% 50%/100% 100% 26% 26%; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.02)); } /* опукле скло */
+.wGauge:after { left: 13%; right: 13%; top: 6.5%; height: 42%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0)); }
+.wDial:after { left: 1px; right: 1px; top: 1px; height: 34%; border-radius: 9px 9px 0 0; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.04)); }
 html[data-skin=wood] #rHm { font-family: Didot, "Bodoni 72", "Times New Roman", "Liberation Serif", serif; font-weight: 700; line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
-html[data-skin=wood] #rDate { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 30px; line-height: 1.2; cursor: pointer; white-space: nowrap; }
+html[data-skin=wood] #rDate { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 30px; line-height: 1.2; cursor: pointer; white-space: nowrap; } html[data-skin=wood] .phone #rDate { font-size: 24px; }
 html[data-skin=wood] #rSs { font-size: 19px; font-weight: 700; opacity: .65; height: 24px; }
-.wGauge { width: 250px; height: 250px; border-radius: 125px; margin: 0 auto; }
-.wGauge svg { display: block; margin: -7px; }
-#rHand { position: absolute; left: 114px; top: 27px; width: 8px; height: 91px; -webkit-transform-origin: 4px 91px; transform-origin: 4px 91px; -webkit-transition: -webkit-transform 1.2s ease-out; transition: transform 1.2s ease-out; background: linear-gradient(90deg, #8d1a14, #d63a2c); -webkit-clip-path: polygon(50% 0, 100% 100%, 0 100%); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.wGauge:after { content: ""; position: absolute; left: 105px; top: 105px; width: 26px; height: 26px; border-radius: 50%; box-sizing: border-box; background: radial-gradient(circle at 35% 28%, #fff6d8, #e0b45c 35%, #7a5220 80%); box-shadow: 0 3px 5px rgba(50,15,0,.6); }
-.wGauge .v { position: absolute; left: 33px; right: 33px; top: 143px; text-align: center; font-size: 15px; font-weight: 700; line-height: 1.15; }
-.wGauge .v b { display: block; font-family: "Times New Roman", "Liberation Serif", serif; font-size: 38px; line-height: 1; }
-.cloth #rInfo { grid-column: 1 / -1; padding: 0 18px; border: 4px solid transparent; border-radius: 11px; background: linear-gradient(180deg, #fffaea, #f3e2ba 45%, #dcc18a) padding-box, linear-gradient(155deg,#fff2c2 0,#d9ae58 18%,#8a5f22 42%,#f0d08a 60%,#a87a33 78%,#5d3d14) border-box; box-shadow: 0 0 0 1px rgba(40,18,4,.8), 0 6px 14px rgba(0,0,0,.55), inset 0 2px 5px rgba(90,45,0,.45); color: #3b2010; overflow: hidden; }
-html[data-skin=wood] #rInfo #tBar.warn { margin: 0 -18px; border-radius: 0; }
-.wDial { margin: 0 20px; border-radius: 16px; padding: 0 22px; overflow: hidden; }
-.wNames { position: relative; z-index: 2; height: 38px; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; }
-.wNames button { height: 38px; -webkit-flex: 0 1 auto; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 16px !important; font-weight: 600 !important; white-space: nowrap; padding: 0 5px !important; }
+.wGauge { color: #2c1207; } .wGauge > svg { display: block; width: 100%; height: 100%; }
+.wHand { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -webkit-filter: drop-shadow(.2em .5em .2em rgba(70,25,0,.5)); filter: drop-shadow(.2em .5em .2em rgba(70,25,0,.5)); } /* тінь падає вниз, куди б не вказувала стрілка */
+#rHand { position: absolute; left: 50%; top: 2.6em; width: 1.2em; height: 12.6em; margin-left: -.6em; -webkit-transform-origin: .6em 10.2em; transform-origin: .6em 10.2em; -webkit-transition: -webkit-transform 1.2s ease-out; transition: transform 1.2s ease-out; } #rHand svg { display: block; width: 100%; height: 100%; }
+.wPin { position: absolute; left: 50%; top: 50%; width: 2.8em; height: 2.8em; margin: -1.4em 0 0 -1.4em; background: url(assets/retro/ui-wood-pin.png) center/100%; }
+.wGauge .v { position: absolute; left: 3.4em; right: 3.4em; top: 14.9em; text-align: center; font-weight: 700; line-height: 1.15; } .wGauge .v span { display: block; font-size: 1.5em; } .wGauge .v b { display: block; font-family: "Times New Roman", "Liberation Serif", serif; font-size: 3.8em; line-height: 1; }
+.wEye canvas { position: absolute; left: 10px; top: 10px; }
+html[data-skin=wood] #rInfo { padding: 0 20px; color: #33190b; overflow: hidden; -webkit-align-items: center; align-items: center; display: -webkit-flex; display: flex; } html[data-skin=wood] #rInfo #tBar { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; }
+html[data-skin=wood] #rInfo #tBar.warn { margin: 0 -12px; }
+.wDial { border: 9px solid transparent; padding: 0 24px; color: #2c1207; overflow: hidden; }
+.wNames { position: relative; z-index: 2; height: 34px; -webkit-justify-content: space-between; justify-content: space-between; -webkit-align-items: center; align-items: center; }
+.wNames button { height: 34px; -webkit-flex: 0 1 auto; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 16px !important; font-weight: 600 !important; white-space: nowrap; padding: 0 5px !important; }
 .wNames button.on { color: #a51f14; font-weight: 800 !important; }
 .wNames.low { padding: 0 46px; }
 .wTicks { height: 28px; background: repeating-linear-gradient(90deg, #4a2110 0, #4a2110 2px, transparent 2px, transparent 11px) 0 7px/100% 10px no-repeat, repeating-linear-gradient(90deg, #4a2110 0, #4a2110 2px, transparent 2px, transparent 55px) 0 3px/100% 20px no-repeat; }
-.wDial #rNeedle { top: 32px; bottom: auto; height: 42px; width: 4px; background: linear-gradient(90deg,#ff7a62,#c01c10 50%,#7c0f08); box-shadow: 2px 3px 4px rgba(70,20,0,.55); }
-.wCtl { min-height: 0; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between; padding: 0 16px; }
-.knob { position: relative; -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 134px; height: 158px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .08em; cursor: pointer; touch-action: none; }
-.knob .k { position: relative; width: 126px; height: 126px; margin: 4px auto 10px; border-radius: 50%; } .knob .m { position: absolute; left: 0; top: 0; right: 0; bottom: 0; } /* світло на ручці стоїть, обертається лише мітка */
-.wCtl .knob { color: #f0d096; text-shadow: 0 1px 2px #000; } .wCtl .knob .k { background: url(assets/retro/knob-wood.jpg) center/100%; box-shadow: 0 0 0 2px rgba(30,12,2,.85), 0 12px 18px rgba(0,0,0,.7); }
-.knob i { position: absolute; left: 50%; top: 13%; width: 6px; height: 15%; margin-left: -3px; border-radius: 3px; background: #5c1d0c; box-shadow: inset 0 1px 2px #000, 0 1px 0 rgba(255,255,255,.6); }
-.wMid { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; margin: 0 26px; color: #ffe2a6; text-shadow: 0 1px 2px rgba(0,0,0,.9); } .wMid .rFc b, .wMid .rFc span { opacity: .92; }
-.wMid #rDays { margin-bottom: 14px; } .wMid .rFc + .rFc { border-left: 1px solid rgba(217,178,100,.4); }
-.wMid .rFc strong { font-family: "Times New Roman", "Liberation Serif", serif; }
-html[data-skin=wood] .rKey { -webkit-flex: 1 1 0; flex: 1 1 0; height: 56px; margin: 0 4px !important; border-radius: 7px; background: linear-gradient(180deg, #fffdf6 0, #fbf0d6 14%, #ecd9b0 62%, #cbb07c 86%, #a88a55); box-shadow: inset 1px 0 0 rgba(255,255,255,.8), inset -1px 0 1px rgba(90,55,10,.4), 0 0 0 1px rgba(40,18,4,.9), 0 5px 0 #6a4a21, 0 6px 0 1px #22100a, 0 11px 12px rgba(0,0,0,.65); color: #43230f; }
-html[data-skin=wood] .rKey span { display: none; }
-html[data-skin=wood] .rKey.play { background: linear-gradient(180deg, #ffd9b0 0, #f08c4c 14%, #d5602a 62%, #a53f10 86%, #7d2c08); color: #2a0d02; }
-html[data-skin=wood] .rKey:active, html[data-skin=wood] .playing .rKey.play { -webkit-transform: translateY(4px); transform: translateY(4px); box-shadow: inset 0 3px 6px rgba(60,20,0,.45), 0 0 0 1px rgba(40,18,4,.9), 0 1px 0 1px #22100a; }
-.port .wBody { grid-template-rows: 580px 116px minmax(0,1fr); }
-.port .cloth, .phone .cloth { grid-template-columns: minmax(0,1fr) 250px 74px minmax(0,1fr); grid-template-rows: 214px minmax(0,1fr) 64px; }
-.port .wClock, .phone .wClock { grid-column: 1 / -1; height: 214px; } .port .wGauge { grid-column: 2; -webkit-transform: scale(.8); transform: scale(.8); margin: -25px 0; }
-.port .wDial { margin: 0 8px; }
-.port .wMid .rKeys, .phone .wMid .rKeys { -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-justify-content: center; justify-content: center; }
-.port .wMid .rKey, .phone .wMid .rKey { -webkit-flex: 0 0 21%; flex: 0 0 21%; margin: 0 5px 13px !important; }
-.phone .wBody { padding: 16px 16px 12px; grid-gap: 14px; grid-template-rows: 466px 108px minmax(0,1fr); }
-.phone .cloth { padding: 18px 18px 14px; grid-gap: 14px 18px; border-radius: 34px 34px 14px 14px; grid-template-columns: minmax(0,1fr) 74px; grid-template-rows: 146px minmax(0,1fr) 60px; } .phone .wClock { height: 146px; border-radius: 73px; }
-.phone .wGauge { -webkit-transform: scale(.78); transform: scale(.78); margin: -28px auto; }
-.phone .wDial { margin: 0 4px; padding: 0 10px; } .phone .wNames { height: 34px; } .phone .wNames.low { padding: 0 28px; } .phone .wNames button { height: 34px; font-size: 14px !important; padding: 0 3px !important; } .phone .wTicks { height: 26px; } .phone .wDial #rNeedle { top: 28px; height: 36px; } .phone .wClock #rDate { font-size: 24px !important; }
-.phone .wCtl { -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-content: space-around; align-content: space-around; -webkit-justify-content: space-around; justify-content: space-around; padding: 0; } .phone .wMid { -webkit-order: -1; order: -1; -webkit-flex: 1 0 100%; flex: 1 0 100%; margin: 0; } .phone .wMid #rDays { margin-bottom: 10px; }
-.phone .wMid .rKeys { -webkit-flex-wrap: nowrap; flex-wrap: nowrap; } .phone .wMid .rKey { -webkit-flex: 1 1 0; flex: 1 1 0; height: 56px; margin: 0 4px !important; }
-.phone .knob { height: 118px; } .phone .knob .k { width: 86px; height: 86px; }
+.wDial #rNeedle { top: 26px; bottom: auto; height: 44px; width: 4px; background: linear-gradient(90deg,#ff7a62,#c01c10 50%,#7c0f08); box-shadow: 3px 4px 4px rgba(70,20,0,.5); }
+html[data-skin=wood] .knob { color: #f0d9a4; text-shadow: 0 1px 2px #000; } html[data-skin=wood] .knob i { background: #4a1608; box-shadow: inset 0 1px 2px #000, 0 1px 0 rgba(255,240,200,.75); }
+html[data-skin=wood] #rDays { padding: 9px 12px 0; color: #ffe2a6; text-shadow: 0 0 8px rgba(255,170,60,.35); } html[data-skin=wood] #rDays .rFc { height: 64px; } html[data-skin=wood] #rDays .rFc + .rFc { border-left: 1px solid rgba(217,178,100,.32); }
+html[data-skin=wood] #rDays .rFc strong { font-family: "Times New Roman", "Liberation Serif", serif; line-height: 1.12; } html[data-skin=wood] #rDays .rFc b, html[data-skin=wood] #rDays .rFc span { opacity: .92; }
+html[data-skin=wood] .rKey { color: #3b1d0c; } html[data-skin=wood] .rKey svg { -webkit-filter: drop-shadow(0 1px 0 rgba(255,255,255,.55)); filter: drop-shadow(0 1px 0 rgba(255,255,255,.55)); } html[data-skin=wood] .rKey.play { color: #ffe3b0; } html[data-skin=wood] .rKey.play svg { -webkit-filter: none; filter: none; } html[data-skin=wood] .rKey span { display: none; }
+.phone .wDial { padding: 0 10px; } .phone .wNames { height: 31px; } .phone .wNames.low { padding: 0 28px; } .phone .wNames button { height: 31px; font-size: 14px !important; padding: 0 3px !important; } .phone .wTicks { height: 26px; } .phone .wDial #rNeedle { top: 24px; height: 38px; }
+html[data-skin=wood] .phone #rDays { padding: 8px 4px 0; } .phone .knob span { margin-top: 6px; font-size: 11px; }
 
 /* ---------- автомагнітола 90-х ---------- */
-html[data-skin=deck] #retro { background: #15161a url(assets/retro/plastic.jpg) 0 0/128px; }
-.dBody { background: linear-gradient(180deg, rgba(255,255,255,.07) 0, rgba(0,0,0,0) 5%, rgba(0,0,0,.12) 66%, rgba(0,0,0,.6)); position: absolute; left: 0; top: 0; right: 0; bottom: 0; padding: 24px 26px 28px; display: grid; grid-gap: 30px; grid-template-rows: minmax(0,1fr) 190px; }
-.vfd { position: relative; border: 9px solid transparent; border-radius: 16px; padding: 18px 24px 14px; background: linear-gradient(90deg, rgba(0,0,0,.4) 1px, transparent 1px) 0 0/3px 3px padding-box, linear-gradient(0deg, rgba(0,0,0,.4) 1px, transparent 1px) 0 0/3px 3px padding-box, radial-gradient(ellipse at 38% 30%, #0b2421, #04100f 60%, #010404) padding-box, linear-gradient(170deg, #4a4d54 0, #17181b 14%, #0a0b0c 60%, #2a2c31 92%, #6b6f77) border-box; box-shadow: 0 0 0 1px #000, 0 12px 22px rgba(0,0,0,.7); color: var(--acc); min-height: 0;
-  display: grid; grid-template-columns: minmax(0,1fr) 330px; grid-template-rows: auto 66px minmax(0,1fr); grid-gap: 14px 24px; grid-template-areas: "clk wx" "st info" "eq eq"; }
-.vfd .or { color: #ff8a3c; }
-.dClk { grid-area: clk; min-width: 0; } .dClk .side { margin-left: 22px; } .dClk .side p { margin: 12px 0 0; font-size: 15px; font-weight: 800; letter-spacing: .06em; opacity: .25; } .dClk .side p.on { opacity: 1; }
-.dClk #rDate { margin-top: 18px; font-size: 27px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; cursor: pointer; }
-.dWx { grid-area: wx; border-left: 1px solid rgba(255,255,255,.13); padding-left: 24px; min-width: 0; }
+.vfd { border: 13px solid transparent; padding: 14px 20px 10px; color: var(--acc); text-shadow: 0 0 9px rgba(95,240,220,.4); display: grid; grid-template-columns: minmax(0,1fr) 330px; grid-template-rows: auto 60px minmax(0,1fr); grid-gap: 10px 24px; grid-template-areas: "clk wx" "st info" "eq eq"; }
+.vfd:before { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; opacity: .55; background: linear-gradient(90deg, rgba(0,0,0,.4) 1px, transparent 1px) 0 0/3px 3px, linear-gradient(0deg, rgba(0,0,0,.4) 1px, transparent 1px) 0 0/3px 3px; z-index: 1; } /* сітка перед люмінофором */
+.vfd .or { color: #ff8a3c; text-shadow: 0 0 9px rgba(255,130,50,.45); }
+.dClk { grid-area: clk; min-width: 0; } .dClk .side { margin-left: 22px; } .dClk .side p { margin: 11px 0 0; font-size: 15px; font-weight: 800; letter-spacing: .06em; opacity: .2; } .dClk .side p.on { opacity: 1; }
+.dClk #rDate { margin-top: 15px; font-size: 27px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; cursor: pointer; }
+.dWx { grid-area: wx; border-left: 1px solid rgba(95,240,220,.16); padding-left: 24px; min-width: 0; }
 .dWx .t { margin-left: 20px; min-width: 0; font-size: 15px; line-height: 1.4; } .dWx .t b { display: block; font-size: 20px; line-height: 1.15; }
-.dWx #rDays { margin-top: 20px; } .dWx .rFc span + span { color: #ff8a3c; opacity: 1; }
-.dSt { grid-area: st; border-top: 1px solid rgba(255,255,255,.13); padding-top: 12px; font-size: 32px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; line-height: 46px; cursor: pointer; }
-.vfd #rInfo { grid-area: info; border-top: 1px solid rgba(255,255,255,.13); padding-top: 4px; overflow: hidden; }
+.dWx #rDays { margin-top: 18px; } .dWx .rFc span + span { color: #ff8a3c; opacity: 1; }
+.dSt { position: relative; grid-area: st; border-top: 1px solid rgba(95,240,220,.16); padding-top: 9px; font-size: 32px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; line-height: 44px; cursor: pointer; } .dSt #rVol { padding: 9px 0 0; font-size: 15px; text-transform: none; } .dSt #rVol.on ~ * { visibility: hidden; }
+.vfd #rInfo { grid-area: info; border-top: 1px solid rgba(95,240,220,.16); padding-top: 3px; overflow: hidden; }
 html[data-skin=deck] .iIco { display: none; } html[data-skin=deck] #rInfo .iText span { font-size: 13px; }
-.dHrs { grid-area: eq; min-height: 0; overflow: hidden; border-top: 1px solid rgba(255,255,255,.13); padding-top: 10px; } .dHrs .rFc { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; } .dHrs .rFc span { color: #ff8a3c; opacity: 1; }
+.dHrs { grid-area: eq; min-height: 0; overflow: hidden; border-top: 1px solid rgba(95,240,220,.16); padding-top: 8px; } .dHrs .rFc { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; } .dHrs .rFc span { color: #ff8a3c; opacity: 1; }
 .dBar { position: relative; -webkit-flex: 1 1 0; flex: 1 1 0; min-height: 0; margin: 4px 22%; background: repeating-linear-gradient(0deg, transparent 0, transparent 2px, rgba(95,240,220,.10) 2px, rgba(95,240,220,.10) 7px); } .dBar i { position: absolute; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(0deg, transparent 0, transparent 2px, currentColor 2px, currentColor 7px); }
 .port .dBar, .phone .dHrs { display: none; }
-.dCtl { display: grid; grid-template-columns: 184px minmax(0,1fr); grid-gap: 26px; -webkit-align-items: center; align-items: center; }
-.dCtl .knob { width: 184px; height: 190px; color: #cfd3da; } .dCtl .knob .k { width: 150px; height: 150px; margin: 10px auto 18px; background: url(assets/retro/knob-deck.jpg) center/100%; box-shadow: 0 0 0 5px #060708, 0 0 0 8px var(--acc), 0 0 0 11px #060708, 0 0 20px 9px rgba(95,240,220,.28), 0 0 0 12px #3a3d43; } .dCtl .knob i { top: 15%; height: 17%; background: #ff8a3c; box-shadow: 0 0 9px 1px rgba(255,138,60,.9); }
-.dBtns { display: grid; grid-template-rows: 1fr 1fr; grid-gap: 18px; height: 100%; }
-.dBtns .rRow { margin: 0 -5px; }
-html[data-skin=deck] .rKey { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; margin: 0 5px !important; border-radius: 9px; background: linear-gradient(180deg, #55585f 0, #3a3c42 6%, #2b2d32 45%, #1d1e22 90%, #101114); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 3px rgba(0,0,0,.6), 0 0 0 2px #050506, 0 5px 7px 1px rgba(0,0,0,.85), 0 1px 0 3px rgba(255,255,255,.07); color: #ffb070; }
+html[data-skin=deck] .knob { color: #cfd3da; } html[data-skin=deck] .knob i { top: 15%; background: #ff8a3c; box-shadow: 0 0 9px 1px rgba(255,138,60,.9); } html[data-skin=deck] .knob span { margin-top: 16px; }
+html[data-skin=deck] .rKey { color: #ffb070; } html[data-skin=deck] .rKey svg { width: 32px; height: 32px; } html[data-skin=deck] .rKey span { display: none; }
 html[data-skin=deck] .rKey svg, html[data-skin=deck] .rKey.pre b { -webkit-filter: drop-shadow(0 0 5px rgba(255,140,60,.75)); filter: drop-shadow(0 0 5px rgba(255,140,60,.75)); }
-html[data-skin=deck] .rKey svg { width: 34px; height: 34px; } html[data-skin=deck] .rKey span { display: none; }
-html[data-skin=deck] .rKey:active { background: #ff8a3c; color: #1b0d04; }
-html[data-skin=deck] .rKey.pre b { display: block; font-size: 23px; line-height: 1.1; } html[data-skin=deck] .rKey.pre span { display: block; margin: 4px 5px 0; font-size: 13px; line-height: 1.15; max-height: 2.3em; overflow: hidden; color: #d5d8de; }
-html[data-skin=deck] .rKey.pre.on { background: linear-gradient(180deg, #ffd0a4 0, #ffa35f 8%, #f08336 50%, #c9560f 92%); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 0 0 2px #050506, 0 0 20px 3px rgba(255,130,50,.45); color: #1b0d04; } html[data-skin=deck] .rKey.pre.on b { -webkit-filter: none; filter: none; } html[data-skin=deck] .rKey.pre.on span { color: #1b0d04; }
-.port .dBody { grid-template-rows: minmax(0,1fr) 300px; } .port .dWx { display: -webkit-flex; display: flex; } .port .dWx > div { -webkit-flex: 1 1 0; flex: 1 1 0; } .port .dWx #rDays { margin: 0; }
-.port .vfd { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto 58px 54px minmax(80px,1fr); grid-template-areas: "clk" "wx" "st" "info" "eq"; }
-.port .dWx, .phone .dWx { border-left: 0; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,.13); } .port .dBtns, .phone .dBtns { grid-template-rows: 2fr 1fr; }
-.phone .rKey.pre span { white-space: nowrap; text-overflow: ellipsis; } .port .dPre, .phone .dPre { -webkit-flex-wrap: wrap; flex-wrap: wrap; } .port .rKey.pre, .phone .rKey.pre { -webkit-flex: 1 0 28% !important; flex: 1 0 28% !important; margin: 0 5px 12px !important; }
-.phone .dBody { padding: 20px 18px 18px; grid-gap: 24px; grid-template-rows: minmax(0,1fr) 316px; } .phone .vfd { padding: 18px 16px 14px; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto 54px minmax(66px,1fr); grid-template-areas: "clk" "wx" "st" "info"; grid-gap: 8px; }
-.phone .dCtl { grid-template-columns: minmax(0,1fr); grid-template-rows: 112px minmax(0,1fr); grid-gap: 8px; } .phone .dCtl .knob { height: 122px; margin: 0 auto; } .phone .dCtl .knob .k { width: 78px; height: 78px; margin: 10px auto 17px; } .phone .dSt { font-size: 25px; } .phone .dClk #rDate { font-size: 21px; margin-top: 12px; } .phone .dWx #rDays { margin-top: 12px; }
+html[data-skin=deck] .rKey:active, html[data-skin=deck] .rKey.on, html[data-skin=deck] .playing .rKey.play { color: #2a0f02; } html[data-skin=deck] .rKey:active svg, html[data-skin=deck] .playing .rKey.play svg, html[data-skin=deck] .rKey.pre:active b, html[data-skin=deck] .rKey.pre.on b { -webkit-filter: none; filter: none; }
+html[data-skin=deck] .rKey.pre b { font-size: 23px; line-height: 1.1; } html[data-skin=deck] .rKey.pre span { display: block; width: 100%; box-sizing: border-box; padding: 0 5px; margin-top: 3px; font-size: 13px; line-height: 1.15; max-height: 2.3em; overflow: hidden; color: #d5d8de; } html[data-skin=deck] .rKey.pre:active span, html[data-skin=deck] .rKey.pre.on span { color: #2a0f02; }
+.port .dWx { display: -webkit-flex; display: flex; } .port .dWx > div { -webkit-flex: 1 1 0; flex: 1 1 0; } .port .dWx #rDays { margin: 0; }
+.port .vfd { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto 56px 54px minmax(80px,1fr); grid-template-areas: "clk" "wx" "st" "info" "eq"; grid-gap: 12px; }
+.port .dWx, .phone .dWx { border-left: 0; padding: 12px 0 0; border-top: 1px solid rgba(95,240,220,.16); }
+.phone .rKey.pre b { font-size: 19px !important; } .phone .rKey.pre span { white-space: nowrap; text-overflow: ellipsis; margin-top: 1px !important; font-size: 12px !important; }
+.phone.phone .vfd { padding: 12px 12px 8px; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto 52px minmax(60px,1fr); grid-template-areas: "clk" "wx" "st" "info"; grid-gap: 8px; }
+.phone .dSt { font-size: 24px; } .phone .dClk #rDate { font-size: 21px; margin-top: 12px; } .phone .dWx #rDays { margin-top: 12px; }
 .phone .dClk .side { margin-left: 8px; } .phone .dClk .side p { margin-top: 6px; font-size: 11px; letter-spacing: 0; } .phone .vfd #rInfo, .port .vfd #rInfo { border-top: 0; }
 
-/* ---------- меню, радіо, налаштування й будильник у тому ж стилі ---------- */
-html[data-skin=box] { --k-bg: linear-gradient(180deg,#f4f5f6,#c3c7cc 70%,#959aa1); --k-fg: #1b1c1f; --k-sh: 0 3px 0 #4d5157; --k-on: linear-gradient(180deg,#ff9a6b,#e2552d 75%,#b43c19); --k-onfg: #fff; --c-bg: linear-gradient(180deg,#e2552d 0,#e2552d 7px,#e9a13b 7px,#e9a13b 11px,#f6eedb 11px); --c-fg: #2a2320; --c-mute: #6d5f52; --c-on: linear-gradient(180deg,#fffaf0 0,#fffaf0 7px,#e9a13b 7px,#e9a13b 11px,#e2552d 11px); --c-onfg: #fff; --w-ring: 0 0 0 3px #1b1c1f, 0 0 0 9px #b4b8be, 0 0 0 11px #4d5157; }
-html[data-skin=wood] { --k-bg: linear-gradient(180deg,#fff8e6,#e9d6ac 75%,#c2a46d); --k-fg: #3b2010; --k-sh: 0 3px 0 #6a4a21; --k-on: linear-gradient(180deg,#ffb27a,#d1551f 75%,#a03c0f); --k-onfg: #2a0f04; --c-bg: radial-gradient(ellipse at 50% 40%,#ffe3a1,#f2b552 70%,#d08d35); --c-fg: #33160a; --c-mute: #6b3d18; --c-on: linear-gradient(180deg,#fffaf0,#ffe9bd); --c-onfg: #a51f14; --w-ring: 0 0 0 3px #d9b264, 0 0 0 5px #6d4a1d; }
-html[data-skin=deck] { --k-bg: linear-gradient(180deg,#34373d,#1a1b1f); --k-fg: #ffb070; --k-sh: inset 0 1px 0 #6a6e77, 0 2px 0 #000; --k-on: linear-gradient(180deg,#ff9a55,#d8601a); --k-onfg: #1b0d04; --c-bg: linear-gradient(180deg,#08201d,#041110); --c-fg: var(--acc); --c-mute: #7fb8af; --c-on: linear-gradient(180deg,#5a2c10,#2c1407); --c-onfg: #ffb070; --w-ring: 0 0 0 2px #2c2f34, 0 0 0 9px #0b0c0e, 0 0 0 10px #3b3e45; }
-html[data-skin] #mWrap { background: var(--s-bg); }
-html[data-skin=wood] #mWrap, html[data-skin=wood] #modal, html[data-skin=wood] #tBox, html[data-skin=wood] #rCalBox { background: linear-gradient(rgba(24,9,2,.42),rgba(24,9,2,.42)), #3a1b0c url(assets/retro/wood.jpg) center center; background-size: cover; }
-html[data-skin=box] #mSide, html[data-skin=deck] #mSide { background: #15161a url(assets/retro/plastic.jpg) 0 0/128px; }
-html[data-skin=wood] #mBox, html[data-skin=wood] #mMain, html[data-skin=wood] #mList { background: transparent; } html[data-skin=wood] #mSide { background: rgba(30,10,0,.42); }
-html[data-skin=wood] .settings-header, html[data-skin=wood] #modalFoot { background: #34180a; } html[data-skin] .settings-header, html[data-skin] #modalFoot { margin-left: -18px; margin-right: -18px; padding-left: 20px; padding-right: 20px; }
-html[data-skin=wood] #modal .settings-group, html[data-skin=wood] #settingsThemeQuick, html[data-skin=wood] .tCard { background: rgba(30,10,0,.42) !important; border-color: rgba(217,178,100,.4); }
-html[data-skin] #mBox { left: 24px; right: 24px; top: 24px; bottom: 24px; border: 0; border-radius: 16px; box-shadow: var(--w-ring); }
-html[data-skin] #modal, html[data-skin] #tBox, html[data-skin] #rCalBox { border: 0; box-shadow: var(--w-ring); border-radius: 16px; }
-html[data-skin] #modal, html[data-skin] #tBox { top: 16px; bottom: 16px; }
-html[data-skin] #mWrap .mTab, html[data-skin] #mWrap #mQ, html[data-skin] #mWrap .dbtn, html[data-skin] #modal .dbtn, html[data-skin] #tBox .xBtn, html[data-skin] .xBtn, html[data-skin] #rpFilter, html[data-skin] #rpNow #rpSleep, html[data-skin] #rpNow #mStop, html[data-skin] #tBox .tBtn, html[data-skin] #modal .bgc, html[data-skin] #settingsJump button, html[data-skin] #rCalBox .cnav { background: var(--k-bg); color: var(--k-fg); border: 0; border-radius: 8px; box-shadow: var(--k-sh); }
-html[data-skin] #mWrap .mTab .ic { stroke: currentColor; }
-html[data-skin] #mWrap .mTab.on, html[data-skin] #rpFilter.on, html[data-skin] #rpPlay, html[data-skin] #tBox .tBtn.on, html[data-skin] #modal .bgc.on, html[data-skin] #modal #closeBtn, html[data-skin] #modal .btn.main { background: var(--k-on); color: var(--k-onfg); border: 0; box-shadow: var(--k-sh); }
-html[data-skin] #mWrap .mTab:active, html[data-skin] #tBox .tBtn:active, html[data-skin] .xBtn:active, html[data-skin] #rpPlay:active, html[data-skin] #modal .bgc:active { -webkit-transform: translateY(2px); transform: translateY(2px); }
-html[data-skin] .rpCard, html[data-skin] #mWrap .mItem { background: var(--c-bg); color: var(--c-fg); border: 0; border-radius: 9px; box-shadow: 0 2px 5px rgba(0,0,0,.5); }
-html[data-skin] .rpCard .rpStation, html[data-skin] .rpCard .rpHeart { background: transparent; color: inherit; border-left-color: rgba(120,100,70,.35); }
-html[data-skin] .rpCard small, html[data-skin] #mWrap .mItem small { color: var(--c-mute); opacity: 1; }
-html[data-skin] .rpCard.on, html[data-skin] #mWrap .mItem.on { background: var(--c-on); color: var(--c-onfg); } html[data-skin] .rpCard.on small, html[data-skin] #mWrap .mItem.on small { color: inherit; opacity: .85; }
-html[data-skin] .rpMark, html[data-skin] .rpCard.on .rpMark { background: var(--k-bg); color: var(--k-fg); box-shadow: var(--k-sh); }
-html[data-skin=box] .rpStation { padding-top: 16px !important; } html[data-skin] .rpHeart.on { color: #e2552d; } html[data-skin] .rpCard.on .rpHeart.on { color: inherit; }
-html[data-skin] #rpNow { border: 0; background: linear-gradient(180deg,#151a12,#0c100a); box-shadow: inset 0 3px 12px #000, 0 0 0 2px var(--s-line); color: var(--acc); } html[data-skin] #rpStatus { color: inherit; opacity: .8; }
-html[data-skin] #mTitle, html[data-skin] #modal .settings-header h2 { color: var(--acc); } html[data-skin=wood] #mTitle, html[data-skin=wood] #modal .settings-header h2, html[data-skin=wood] #tBody h3 { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 27px; }
-html[data-skin=deck] #mTitle, html[data-skin=deck] #tBox .tCard .left, html[data-skin=deck] #rpName { text-shadow: 0 0 9px var(--acc); }
-html[data-skin] .tCard .left, html[data-skin] #tBody input[type=time] { color: var(--acc); }
-html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); border: 0; box-shadow: var(--k-sh); } html[data-skin] #ringBtns .main { background: var(--k-on); color: var(--k-onfg); } html[data-skin] #ringTime { color: var(--acc); }
+/* ---------- меню, радіо, налаштування, будильник і календар: ті самі матеріали, рамки розтягуються за схемою 9 частин ---------- */
+html[data-skin=box] { --i-win: url(assets/retro/ui-box-win.png); --i-key: url(assets/retro/ui-box-key.png); --i-on: url(assets/retro/ui-box-keyon.png); --i-slot: url(assets/retro/ui-box-slot.png); --i-group: url(assets/retro/ui-box-group.png); --i-lcd: url(assets/retro/ui-box-lcd.png); --i-card: url(assets/retro/ui-box-card.png); --i-cardon: url(assets/retro/ui-box-cardon.png); --i-sw0: url(assets/retro/ui-box-sw0.png); --i-sw1: url(assets/retro/ui-box-sw1.png); --k-fg: #1b1c1f; --k-onfg: #fff3e6; --c-fg: #2a2320; --c-mute: #6d5f52; --c-onfg: #fff6e8; --l-fg: var(--acc); --w-bg: linear-gradient(180deg,#2b2d32,#1b1c20 60%,#17181b); }
+html[data-skin=wood] { --i-win: url(assets/retro/ui-wood-win.png); --i-key: url(assets/retro/ui-wood-key.png); --i-on: url(assets/retro/ui-wood-keyon.png); --i-slot: url(assets/retro/ui-wood-slot.png); --i-group: url(assets/retro/ui-wood-group.png); --i-lcd: url(assets/retro/ui-wood-lcd.png); --i-card: url(assets/retro/ui-wood-card.png); --i-cardon: url(assets/retro/ui-wood-cardon.png); --i-sw0: url(assets/retro/ui-wood-sw0.png); --i-sw1: url(assets/retro/ui-wood-sw1.png); --k-fg: #3b2010; --k-onfg: #ffe8c0; --c-fg: #ffe2a6; --c-mute: #d2ab6c; --c-onfg: #33160a; --l-fg: #33160a; --w-bg: #2a130a url(assets/retro/wood.jpg) center/cover; }
+html[data-skin=deck] { --i-win: url(assets/retro/ui-deck-win.png); --i-key: url(assets/retro/ui-deck-key.png); --i-on: url(assets/retro/ui-deck-keyon.png); --i-slot: url(assets/retro/ui-deck-slot.png); --i-group: url(assets/retro/ui-deck-group.png); --i-lcd: url(assets/retro/ui-deck-lcd.png); --i-card: url(assets/retro/ui-deck-card.png); --i-cardon: url(assets/retro/ui-deck-cardon.png); --i-sw0: url(assets/retro/ui-deck-sw0.png); --i-sw1: url(assets/retro/ui-deck-sw1.png); --k-fg: #ffb070; --k-onfg: #2a0f02; --c-fg: var(--acc); --c-mute: #7fb8af; --c-onfg: #2a0f02; --l-fg: var(--acc); --w-bg: linear-gradient(180deg,#1a1c1f,#101114); }
+html[data-skin] #mWrap, html[data-skin] #tWrap, html[data-skin] #modalWrap { background: rgba(0,0,0,.72); }
+html[data-skin] #mBox, html[data-skin] #modal, html[data-skin] #tBox, html[data-skin] #rCalBox { background: var(--w-bg); border: 1px solid transparent; border-radius: 6px; border-image: var(--i-win) 80 / 40px / 20px stretch; box-shadow: 0 14px 50px 22px rgba(0,0,0,.65), inset 0 6px 16px rgba(0,0,0,.55); }
+html[data-skin] #mBox { left: 28px; right: 28px; top: 28px; bottom: 28px; top: calc(28px + env(safe-area-inset-top)); bottom: calc(28px + env(safe-area-inset-bottom)); }
+html[data-skin] #modal, html[data-skin] #tBox { top: 28px; bottom: 28px; top: calc(28px + env(safe-area-inset-top)); bottom: calc(28px + env(safe-area-inset-bottom)); max-width: calc(100vw - 52px); }
+html[data-skin] #mMain, html[data-skin] #mList { background: transparent; }
+html[data-skin] #mSide { background: rgba(0,0,0,.28); border-right: 1px solid rgba(0,0,0,.6); box-shadow: 1px 0 0 rgba(255,255,255,.07); } html[data-skin=box] #mSide { background: #a5a9ae url(assets/retro/alu.jpg) center/cover; box-shadow: inset -7px 0 9px -6px rgba(0,0,0,.6); } html[data-skin=box] #mSide .dimRow, html[data-skin=box] #mSide .dimRow .lbl { color: #1d1f23; font-weight: 700; } html[data-skin=box] #mSideEnd { border-top-color: rgba(0,0,0,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
+html[data-skin=deck] #mSide { background: #15161a url(assets/retro/plastic.jpg) 0 0/128px; }
+html[data-skin] .settings-header, html[data-skin] #modalFoot { margin-left: -18px; margin-right: -18px; padding-left: 20px; padding-right: 20px; background: #2b2d32; border-bottom: 1px solid rgba(0,0,0,.7); box-shadow: 0 1px 0 rgba(255,255,255,.08), 0 8px 12px -6px rgba(0,0,0,.6); } html[data-skin] #modalFoot { background: #1a1b1f; border-bottom: 0; box-shadow: none; }
+html[data-skin=wood] .settings-header { background: #2c140a url(assets/retro/wood.jpg) center top/cover; } html[data-skin=wood] #modalFoot { background: #241008; } html[data-skin=deck] .settings-header { background: #1a1c1f; } html[data-skin=deck] #modalFoot { background: #111215; }
+/* вікна по центру без зсуву transform: від пів пікселя на рамках з’являються шви */
+html[data-skin] #tWrap.open { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; }
+html[data-skin] #tBox { position: relative; left: auto; top: auto; bottom: auto; max-height: calc(100% - 56px); min-height: 430px; -webkit-flex: 0 1 auto; flex: 0 1 auto; -webkit-transform: none; transform: none; }
+/* решітка динаміка в боковій панелі */
+html[data-skin] #mSide:before { content: ""; -webkit-order: 1; order: 1; -webkit-flex: 1 1 0; flex: 1 1 0; min-height: 0; margin: 14px 4px; background: center/contain no-repeat; } html[data-skin] #mSideEnd { -webkit-order: 2; order: 2; margin-top: 0; }
+html[data-skin=box] #mSide:before { background-image: url(assets/retro/ui-box-grille.png); } html[data-skin=wood] #mSide:before { background-image: url(assets/retro/ui-wood-grille.png); } html[data-skin=deck] #mSide:before { background-image: url(assets/retro/ui-deck-grille.png); }
+/* клавіші меню */
+html[data-skin] #mWrap .mTab, html[data-skin] #mWrap #mQ, html[data-skin] #mWrap .dbtn, html[data-skin] #modal .dbtn, html[data-skin] .xBtn, html[data-skin] #tBox .xBtn, html[data-skin] #rpFilter, html[data-skin] #rpNow #rpSleep, html[data-skin] #rpNow #mStop, html[data-skin] #tBox .tBtn, html[data-skin] #modal .bgc, html[data-skin] #settingsJump button, html[data-skin] #rCalBox .cnav, html[data-skin] #modal #optBg .box, html[data-skin] #ringBtns button { background: none; color: var(--k-fg); border: 1px solid transparent; border-radius: 0; border-image: var(--i-key) 36 fill / 18px / 0 stretch; box-shadow: none; opacity: 1; }
+html[data-skin] #mWrap .mTab.on, html[data-skin] #rpFilter.on, html[data-skin] #rpPlay, html[data-skin] #tBox .tBtn.on, html[data-skin] #modal .bgc.on, html[data-skin] #modal #closeBtn, html[data-skin] #modal .btn.main, html[data-skin] #ringBtns .main { background: none; color: var(--k-onfg); border: 1px solid transparent; border-radius: 0; border-image: var(--i-on) 36 fill / 18px / 0 stretch; box-shadow: none; }
+html[data-skin] #mWrap .mTab .ic, html[data-skin] #mWrap .mTab.on .ic { stroke: currentColor; } html[data-skin] #mWrap .mTab { min-height: 56px; }
+html[data-skin] #mWrap .mTab:active, html[data-skin] .dbtn:active, html[data-skin] #tBox .tBtn:active, html[data-skin] .xBtn:active, html[data-skin] #rpPlay:active, html[data-skin] #modal .bgc:active, html[data-skin] #settingsJump button:active, html[data-skin] #ringBtns button:active, html[data-skin] #rCalBox .cnav:active { background: none; opacity: 1; -webkit-filter: brightness(.8); filter: brightness(.8); -webkit-transform: translateY(1px); transform: translateY(1px); }
+html[data-skin] #modal .bgc { min-height: 52px; } html[data-skin] #modal .bgc i { box-shadow: 0 0 0 1px rgba(0,0,0,.45); }
+/* поля вводу */
+html[data-skin] #rpTools input, html[data-skin] #modal #q, html[data-skin] #modal input[type=time], html[data-skin] #tBody input, html[data-skin] #tBody select { background: none; border: 1px solid transparent; border-radius: 0; border-image: var(--i-slot) 32 fill / 16px / 0 stretch; color: #ffe9c8; color-scheme: dark; } html[data-skin=deck] #rpTools input, html[data-skin=deck] #tBody input, html[data-skin=deck] #modal #q, html[data-skin=deck] #modal input[type=time], html[data-skin=deck] #tBody select { color: var(--acc); }
+html[data-skin] #tBody input[type=time] { color: var(--acc); width: 190px; } html[data-skin] #rpTools input:focus { outline: 0; -webkit-filter: brightness(1.5); filter: brightness(1.5); }
+/* групи й картки */
+html[data-skin] #modal .settings-group, html[data-skin] #modal .settings-group[open], html[data-skin] #settingsThemeQuick, html[data-skin] .tCard { background: none !important; border: 1px solid transparent !important; border-radius: 0; border-image: var(--i-group) 36 fill / 18px / 0 stretch !important; padding-left: 16px; padding-right: 16px; } html[data-skin] #settingsThemeQuick { padding-top: 16px; padding-bottom: 14px; margin-bottom: 14px; } html[data-skin] .tCard { padding: 15px; }
+html[data-skin] #modal .theme-choice { background: rgba(255,255,255,.05); border: 2px solid rgba(255,255,255,.1); padding: 6px; } html[data-skin] #modal .theme-choice.selected { border-color: var(--acc); box-shadow: 0 0 12px -2px var(--acc); }
+html[data-skin] #modal .opt { border: 0; border-top: 1px solid rgba(255,255,255,.08); border-radius: 0; background: none; margin-top: 0; padding: 11px 2px; min-height: 58px; } html[data-skin] #modal summary + .opt { border-top: 0; }
+html[data-skin] #modal .opt .box { width: 60px; height: 34px; min-width: 60px; box-sizing: border-box; margin-right: 14px; border: 0; border-radius: 0; background: var(--i-sw0) center/60px 34px no-repeat; font-size: 0; } html[data-skin] #modal .opt.on .box { background-image: var(--i-sw1); }
+html[data-skin] #modal #optBg .box { background-image: none; font-size: 19px; line-height: 30px; }
+html[data-skin] .rpCard, html[data-skin] #mWrap .mItem { background: none; color: var(--c-fg); border: 1px solid transparent; border-radius: 0; border-image: var(--i-card) 44 fill / 22px / 0 stretch; }
+html[data-skin] .rpCard.on, html[data-skin] #mWrap .mItem.on { color: var(--c-onfg); border-image: var(--i-cardon) 44 fill / 22px / 0 stretch; }
+html[data-skin] .rpCard .rpStation, html[data-skin] .rpCard .rpHeart { background: transparent; color: inherit; border-left-color: rgba(120,100,70,.28); } html[data-skin] .rpStation { padding-left: 14px; } html[data-skin] .rpCard:active, html[data-skin] #mWrap .mItem:active { -webkit-filter: brightness(.85); filter: brightness(.85); }
+html[data-skin] .rpCard small, html[data-skin] #mWrap .mItem small { color: var(--c-mute); opacity: 1; } html[data-skin] .rpCard.on small, html[data-skin] #mWrap .mItem.on small { color: inherit; opacity: .85; }
+html[data-skin] .rpMark, html[data-skin] .rpCard.on .rpMark { box-sizing: border-box; -webkit-flex: 0 0 42px; flex: 0 0 42px; height: 38px; line-height: 34px; font-size: 19px; background: none; color: var(--k-fg); border: 1px solid transparent; border-radius: 0; border-image: var(--i-key) 36 fill / 18px / 0 stretch; }
+html[data-skin=box] .rpStation, html[data-skin=box] .rpHeart { padding-top: 22px !important; } html[data-skin=box] .rpStation, html[data-skin=box] .rpHeart { height: 88px; } html[data-skin=box] #mWrap .mItem { padding-top: 26px; }
+html[data-skin] .rpHeart.on { color: #e2552d; } html[data-skin=wood] .rpHeart.on { color: #ff9a5c; } html[data-skin] .rpCard.on .rpHeart.on { color: inherit; }
+/* «зараз грає» — табло, як на корпусі */
+html[data-skin] #rpNow { min-height: 84px; box-sizing: border-box; padding: 13px 18px; border: 1px solid transparent; border-radius: 0; background: none; border-image: var(--i-lcd) 52 fill / 26px / 0 stretch; box-shadow: none; color: var(--l-fg); } html[data-skin] #rpStatus { color: inherit; opacity: .8; } html[data-skin] #rpNow button { height: 50px; } html[data-skin] #rpPlay { -webkit-flex-basis: 56px; flex-basis: 56px; }
+html[data-skin] #mTitle, html[data-skin] #modal .settings-header h2 { color: var(--acc); } html[data-skin=wood] #mTitle, html[data-skin=wood] #modal .settings-header h2, html[data-skin=wood] #tBody h3 { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 27px; color: #ffd98c; text-shadow: 0 1px 2px #000; }
+html[data-skin=box] #mTitle, html[data-skin=box] #modal .settings-header h2 { text-transform: uppercase; letter-spacing: .08em; font-size: 21px; } html[data-skin=deck] #mTitle, html[data-skin=deck] #modal .settings-header h2, html[data-skin=deck] #tBox .tCard .left, html[data-skin=deck] #rpName { text-shadow: 0 0 9px var(--acc); }
+html[data-skin] .tCard .left { color: var(--acc); }
+/* календар: у радіолі — паперовий аркуш, в інших — табло */
+html[data-skin=wood] #rCalBox { background: linear-gradient(180deg,#f3e8ce,#e6d5ae); color: #33190b; } html[data-skin=wood] #rCalBox #cal, html[data-skin=wood] #rCalBox #pHol, html[data-skin=wood] #rCalBox #pHol * { color: inherit; } html[data-skin=wood] #rCalBox #pHol .ev i { border-color: #a51f14; } html[data-skin=wood] #rCalBox #pHol .ev.now i { background: #a51f14; } html[data-skin=wood] #rCalBox .we, html[data-skin=wood] #rCalBox .hol { color: #a51f14 !important; } html[data-skin=wood] #rCalBox #calTitle { font-family: "Times New Roman", "Liberation Serif", serif; font-size: 24px; }
+/* дзвінок будильника */
+html[data-skin] #ring { background: var(--w-bg); } html[data-skin] #ringTime { color: var(--l-fg); padding: .16em .3em; border: 1px solid transparent; border-image: var(--i-lcd) 52 fill / 52px / 0 stretch; font-size: 19vw; } html[data-skin=box] #ringTime, html[data-skin=deck] #ringTime { text-shadow: 0 0 .1em var(--acc); } html[data-skin=wood] #ringTime { font-family: Didot, "Bodoni 72", "Times New Roman", "Liberation Serif", serif; } html[data-skin] #ringBtns button { border-image-width: 22px; }
+@media (max-width: 540px) { html[data-skin] #mSide:before { display: none; } }
+@media (max-width: 600px) { html[data-skin] #mBox { left: 16px; right: 16px; top: 16px; bottom: 16px; } html[data-skin] #tBox { max-height: calc(100% - 32px); } html[data-skin] #modal { top: 16px; bottom: 16px; } html[data-skin] #modal, html[data-skin] #tBox { max-width: calc(100vw - 32px); } html[data-skin] #mBox, html[data-skin] #modal, html[data-skin] #tBox, html[data-skin] #rCalBox { border-image: var(--i-win) 80 / 26px / 13px stretch; } }
+html[data-skin] .phone .iIco { display: none; }
+html[data-skin=wood] .port .wClock { padding-bottom: 16px; } html[data-skin=wood] .phone .wClock { padding-bottom: 12px; } html[data-skin=wood] .port #rSs, html[data-skin=wood] .phone #rSs { font-size: 17px; height: 20px; line-height: 20px; }
+html[data-skin=box] .phone #rInfo .iText b, html[data-skin=wood] .phone #rInfo .iText b { font-size: 15px; letter-spacing: -.01em; } html[data-skin] .phone #rInfo .iSlide { padding-right: 6px; }
+.phone .rKey.pre { padding-left: 2px !important; padding-right: 2px !important; } .phone .rKey.pre span { max-width: 100%; font-size: 11.5px !important; letter-spacing: -.02em; }
+@media (max-width: 600px) { html[data-skin] #tBox #tTabs .tBtn { margin: 4px 2px; font-size: 13.5px; } html[data-skin] #tBox .aDay { min-width: 0; margin: 4px 2px; } html[data-skin] .theme-choice.skin strong { font-size: 12px; letter-spacing: -.02em; } html[data-skin] #rpNow #rpName { font-size: 15px; line-height: 1.2; white-space: normal; } }
+@media (min-width: 601px) { html[data-skin] #tBody input[type=time] { width: 196px; font-size: 34px; } }
 .theme-group { width: 100%; margin: 6px 6px 2px; font-size: 13px; font-weight: 700; color: #aebaca; }
 .theme-choice.skin { width: calc(33.33% - 8px); }
 .skin .theme-preview { background-position: center; background-size: cover; }
-@media (max-width: 540px) { html[data-skin] #mBox { left: 12px; right: 12px; top: 12px; bottom: 12px; } }
 </style>
 
 </head>
@@ -3555,10 +3542,30 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
     set: ['Налаштування', '<path fill-rule="evenodd" d="M10 2h4l.6 3 2.6 1.5 2.9-1 2 3.5-2.3 2v3l2.3 2-2 3.5-2.9-1-2.6 1.5-.6 3h-4l-.6-3-2.6-1.5-2.9 1-2-3.5 2.3-2v-3l-2.3-2 2-3.5 2.9 1L9.4 5zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>']
   };
   /* висоти семисегментних цифр: години, секунди, температура */
-  var SEG_H = { box: { land: [132, 44, 72], port: [120, 36, 46], phone: [96, 28, 52] }, deck: { land: [166, 58, 80], port: [196, 60, 80], phone: [90, 30, 54] } };
+  var SEG_H = { box: { land: [130, 44, 72], port: [122, 36, 46], phone: [94, 28, 50] }, deck: { land: [152, 54, 74], port: [190, 58, 78], phone: [88, 29, 52] } };
   var SERIF_H = { land: 146, port: 142, phone: 80 };
-  /* умовні ширина й найменша висота сцени */
-  var STAGE = { box: { land: [1024, 768], port: [768, 960], phone: [412, 880] }, wood: { land: [1024, 764], port: [768, 1010], phone: [412, 880] }, deck: { land: [1024, 740], port: [768, 1000], phone: [412, 900] } };
+  /* Розкладки: S — розмір сцени, решта — [x, y, ширина, висота] у її пікселях. За цими ж числами відрендерено
+     assets/retro/<вигляд>-<розкладка>.jpg, тож міняти їх можна лише разом із картинками. kbox — межі файлу з натиснутими клавішами. */
+  var LAY = {
+    box: {
+      land: {S:[1024,768],lcd:[42,50,940,206],tuner:[312,270,324,60],tape:[312,338,400,198],alarmcell:[142,554,156,66],fxcell:[726,554,156,66],fc:[42,642,940,92],keys:{alarm:[42,552,84,66],prev:[314,552,76,66],play:[394,552,76,66],next:[474,552,76,66],stop:[554,552,76,66],list:[634,552,76,66],set:[898,552,84,66]},vol:[648,268,64,64],kbox:[35,545,954,82]},
+      port: {S:[768,1024],lcd:[42,50,684,264],tuner:[190,328,312,60],tape:[190,396,388,192],cells:[42,606,684,66],fc:[42,798,684,176],keys:{alarm:[46,692,90,80],prev:[144,692,92,80],play:[240,692,92,80],next:[336,692,92,80],stop:[432,692,92,80],list:[528,692,92,80],set:[632,692,90,80]},vol:[513,326,64,64],kbox:[39,685,690,96]},
+      phone: {S:[412,892],lcd:[18,36,376,306],tuner:[18,354,294,54],tape:[18,416,376,186],cells:[18,616,376,54],fc:[18,770,376,94],keys:{alarm:[22,686,48,62],prev:[76,686,50,62],play:[129,686,50,62],next:[182,686,50,62],stop:[235,686,50,62],list:[288,686,50,62],set:[343,686,47,62]},vol:[326,352,58,58],kbox:[15,679,382,78]}
+    },
+    wood: {
+      land: {S:[1024,768],clock:[66,48,490,256],gauge:[594,48,256,256],eye:[878,130,92,92],info:[66,328,892,68],dial:[44,440,936,114],days:[206,574,612,82],vol:[46,584,132,132],st:[846,584,132,132],keys:{prev:[208,672,82,60],play:[296,672,82,60],next:[384,672,82,60],stop:[472,672,82,60],list:[560,672,82,60],alarm:[648,672,82,60],set:[736,672,82,60]},kbox:[201,665,624,76]},
+      port: {S:[768,1024],clock:[56,48,656,218],gauge:[184,280,232,232],eye:[482,350,96,96],info:[56,526,656,64],dial:[34,632,700,114],days:[34,766,700,84],vol:[44,866,118,118],st:[606,866,118,118],keys:{prev:[196,868,86,56],play:[290,868,86,56],next:[384,868,86,56],stop:[478,868,86,56],list:[243,940,86,56],alarm:[337,940,86,56],set:[431,940,86,56]},kbox:[189,861,382,144]},
+      phone: {S:[412,892],clock:[32,32,348,148],gauge:[36,192,200,200],eye:[270,244,96,96],info:[30,404,352,62],dial:[16,494,380,106],days:[16,612,380,80],vol:[66,779,78,78],st:[268,779,78,78],keys:{prev:[18,704,48,54],play:[72,704,48,54],next:[126,704,48,54],stop:[180,704,48,54],list:[234,704,48,54],alarm:[288,704,48,54],set:[342,704,50,54]},kbox:[11,697,388,70]}
+    },
+    deck: {
+      land: {S:[1024,768],vfd:[28,56,968,470],vol:[36,552,164,164],pre:[[236,552,120,82],[364,552,120,82],[492,552,120,82],[620,552,120,82],[748,552,120,82],[876,552,120,82]],keys:{prev:[236,656,101,78],play:[346,656,101,78],next:[456,656,101,78],stop:[566,656,101,78],list:[676,656,101,78],alarm:[786,656,101,78],set:[896,656,100,78]},kbox:[229,545,774,198]},
+      port: {S:[768,1024],vfd:[26,56,716,640],vol:[36,742,164,164],pre:[[230,720,164,76],[404,720,164,76],[578,720,164,76],[230,810,164,76],[404,810,164,76],[578,810,164,76]],keys:{prev:[230,910,66,80],play:[304,910,66,80],next:[378,910,66,80],stop:[452,910,66,80],list:[526,910,66,80],alarm:[600,910,66,80],set:[674,910,68,80]},kbox:[223,713,526,286]},
+      phone: {S:[412,892],vfd:[16,42,380,478],vol:[158,534,96,96],pre:[[18,664,120,54],[146,664,120,54],[274,664,120,54],[18,730,120,54],[146,730,120,54],[274,730,120,54]],keys:{prev:[18,804,48,62],play:[73,804,48,62],next:[128,804,48,62],stop:[183,804,48,62],list:[238,804,48,62],alarm:[293,804,48,62],set:[348,804,46,62]},kbox:[11,657,390,218]}
+    }
+  };
+  function skinLay() { return skinKind.replace(settings.skin, ''); }
+  function lay() { return LAY[settings.skin][skinLay()]; }
+  function at(r) { return ' style="left:' + r[0] + 'px;top:' + r[1] + 'px;width:' + r[2] + 'px;height:' + r[3] + 'px"'; }
   var DIAL = ['Українське радіо', 'Хіт FM', 'Радіо Промінь', 'Kiss FM', 'Радіо Культура', 'Radio ROKS', 'Radio Relax', 'Люкс FM', 'Мелодія FM', 'Radio Jazz', 'Країна FM', 'Lounge FM'];
   var SEG_ON = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g' };
   var SEG_P = { a: '12,2 52,2 45,11 19,11', b: '54,4 54,49 47,44 47,13', c: '54,53 54,98 47,89 47,58', d: '12,100 52,100 45,91 19,91', e: '10,53 10,98 17,89 17,58', f: '10,4 10,49 17,44 17,13', g: '14,51 20,46 44,46 50,51 44,56 20,56' };
@@ -3574,16 +3581,21 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
     }
     return '<svg class="seg" fill="currentColor" width="' + Math.round(x * h / 102) + '" height="' + h + '" viewBox="0 0 ' + x + ' 102" aria-hidden="true"><g transform="skewX(-5) translate(5)">' + out + '</g></svg>';
   }
-  function keysHtml(list) {
-    var out = '', i, k;
-    for (i = 0; i < list.length; i++) {
-      k = R_KEYS[list[i]];
-      out += '<button type="button" class="rKey ' + list[i] + '" data-k="' + list[i] + '" aria-label="' + k[0] + '"><svg viewBox="0 0 24 24">' + k[1] + '</svg><span>' + (list[i] === 'set' ? 'Налашт.' : k[0]) + '</span></button>';
+  /* <i> — фрагмент рендера з натиснутими клавішами, його видно лише під час дотику або коли клавіша ввімкнена */
+  function keyHtml(r, attrs, inner) {
+    var k = lay().kbox;
+    return '<button type="button" ' + attrs + at(r) + '><i style="background-image:url(assets/retro/' + settings.skin + '-' + skinLay() + '-k.jpg);background-size:' + k[2] + 'px ' + k[3] + 'px;background-position:' + (k[0] - r[0] + 2) + 'px ' + (k[1] - r[1] + 2) + 'px"></i>' + inner + '</button>';
+  }
+  function keysHtml() {
+    var out = '', keys = lay().keys, n, k;
+    for (n in keys) {
+      k = R_KEYS[n];
+      out += keyHtml(keys[n], 'class="rKey ' + n + '" data-k="' + n + '" aria-label="' + k[0] + '"', '<svg viewBox="0 0 24 24">' + k[1] + '</svg><span>' + (n === 'set' ? 'Налашт.' : k[0]) + '</span>');
     }
     return out;
   }
   /* віконця з підписом і значенням; наповнює retroCells() */
-  function cellHtml(key) { return '<div class="rCell num" data-cell="' + key + '"></div>'; }
+  function cellHtml(key, r) { return '<div class="rCell num' + (r ? ' lcd' : '') + '" data-cell="' + key + '"' + (r ? at(r) : '') + '></div>'; }
   function retroCells() {
     if (!skinKind) return;
     var c = $('rStage').querySelectorAll('[data-cell]'), a = nextAlarm(), w = weather && weather.current, v = {}, i, html;
@@ -3596,45 +3608,49 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
       if (c[i].innerHTML !== html) c[i].innerHTML = html;
     }
   }
-  function knobHtml(kind, label) { return '<div class="knob" data-knob="' + kind + '" role="slider" aria-label="' + label + '"><div class="k"><div class="m"><i></i></div></div><span>' + label + '</span></div>'; }
-  function reelHtml(cx, cy, r) {
-    var t = '', i;
-    for (i = 0; i < 6; i++) t += '<rect x="-3" y="-17" width="6" height="8" fill="#e9e4d6" transform="rotate(' + i * 60 + ')"/>';
-    return '<div class="reel" style="left:' + (cx - r) + 'px;top:' + (cy - r) + 'px"><svg width="' + 2 * r + '" height="' + 2 * r + '" viewBox="' + -r + ' ' + -r + ' ' + 2 * r + ' ' + 2 * r + '"><circle r="' + r + '" fill="#2a1a12"/><circle r="' + (r - 3) + '" fill="none" stroke="#3d281c"/><circle r="' + (r + 22) / 2 + '" fill="none" stroke="#3d281c"/><circle r="21" fill="#f3efe4"/><circle r="17" fill="#1a1a1c"/>' + t + '</svg></div>';
+  function knobHtml(kind, label) { return '<div class="knob" data-knob="' + kind + '" role="slider" aria-label="' + label + '"' + at(lay()[kind]) + '><div class="k"><div class="m"><i></i></div></div><span>' + label + '</span></div>'; }
+  function backHtml() { var s = lay().S; return '<img class="rBack" alt="" src="assets/retro/' + settings.skin + '-' + skinLay() + '.jpg"' + at([-24, -24, s[0] + 48, s[1] + 48]) + '>'; }
+  /* шкала приймача 88–108: ділення від 18 px до правого краю мінус 18 */
+  function tunerHtml(r) {
+    var w = r[2] - 14, h = r[3] - 14, s = (w - 36) / 40, t = '', i;
+    for (i = 0; i <= 40; i++) t += '<rect x="' + (17.2 + i * s).toFixed(1) + '" y="' + (h - (i % 8 ? 13 : 19)) + '" width="1.6" height="' + (i % 8 ? 7 : 13) + '"/>';
+    for (i = 0; i <= 5; i++) t += '<text x="' + (18 + i * 8 * s).toFixed(1) + '" y="' + (h - 27) + '" text-anchor="middle" font-size="12.5" font-weight="700">' + (88 + i * 4) + '</text>';
+    return '<div class="tuner"' + at(r) + '><svg width="' + w + '" height="' + h + '" fill="#efe6cd" aria-hidden="true">' + t + '</svg><div id="rNeedle"></div><div id="rVol" class="num"></div></div>';
+  }
+  /* касета відрендерена разом із корпусом; тут — напис на наклейці й дві котушки. Формули ті самі, що в 3D-сцені */
+  function tapeHtml(r) {
+    var f = Math.min((r[2] - 34) / 340, (r[3] - 20) / 180), x = (r[2] - 340 * f) / 2, y = (r[3] - 178 * f) / 2 + f, d = 38 * f;
+    function hub(cx) { return '<div class="hub" style="left:' + (x + cx * f - d / 2).toFixed(1) + 'px;top:' + (y + 94 * f - d / 2).toFixed(1) + 'px;width:' + d.toFixed(1) + 'px;height:' + d.toFixed(1) + 'px"></div>'; }
+    return '<div class="tape" data-k="list"' + at(r) + '><div class="tapeName rCut" id="rName" style="left:' + (x + 42 * f).toFixed(1) + 'px;top:' + (y + 20 * f).toFixed(1) + 'px;width:' + (256 * f).toFixed(1) + 'px;height:' + (28 * f).toFixed(1) + 'px;line-height:' + (28 * f).toFixed(1) + 'px;font-size:' + (19 * f).toFixed(1) + 'px"></div>' + hub(118) + hub(222) + '</div>';
   }
   function boxHtml() {
-    var sc = '', i;
-    for (i = 0; i <= 60; i++) sc += '<rect x="' + (22 + i * 5.9).toFixed(1) + '" y="' + (i % 5 ? 30 : 24) + '" width="1.5" height="' + (i % 5 ? 7 : 13) + '"/>';
-    for (i = 0; i < 6; i++) sc += '<text x="' + (14 + i * 68) + '" y="18" font-size="13" font-weight="700">' + (88 + i * 4) + '</text>';
-    return '<div class="xBody"><i class="scr" style="left:13px;top:13px"></i><i class="scr" style="right:13px;top:13px"></i><i class="scr" style="left:13px;bottom:13px"></i><i class="scr" style="right:13px;bottom:13px"></i><div class="xTop"><span>СТЕРЕО · МАГНІТОЛА</span><span>ІНТЕРНЕТ-РАДІО</span></div>' +
-      '<div class="lcd xLcd"><div class="xClk rRow"><div id="rHm"></div><div id="rSs"></div></div><div class="xWx rRow"><div id="rTemp"></div><div class="t" id="rWx"></div></div><div id="rDate"></div><div id="rInfo"></div></div>' +
-      '<div class="spk" style="grid-area:s1"><i></i></div>' +
-      '<div class="xDeck"><div class="plate tuner"><svg width="400" height="46" fill="#e8e2cf" aria-hidden="true">' + sc + '</svg><div id="rNeedle"></div></div>' +
-      '<div class="plate tape" data-k="list"><svg width="400" height="202" aria-hidden="true"><defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f0e0"/><stop offset=".5" stop-color="#e2d9c1"/><stop offset="1" stop-color="#bdb294"/></linearGradient><linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f2e8d0"/></linearGradient><radialGradient id="cs" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b8b19c"/><stop offset="1" stop-color="#6f6853"/></radialGradient><linearGradient id="ct" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9cfb4"/><stop offset="1" stop-color="#b0a583"/></linearGradient></defs><rect x="34" y="14" width="332" height="182" rx="12" fill="#000" opacity=".55"/><rect x="34" y="8" width="332" height="184" rx="11" fill="url(#cb)"/><rect x="35" y="9" width="330" height="182" rx="10" fill="none" stroke="#fffaf0" stroke-opacity=".8"/><path d="M36 60v84M40 60v84M360 60v84M364 60v84" stroke="#9d9375" stroke-width="1.5"/><rect x="56" y="17" width="288" height="136" rx="7" fill="url(#cl)" stroke="#8f8668" stroke-width=".8"/><path d="M57 24a6 6 0 0 1 6-6h274a6 6 0 0 1 6 6v4H57z" fill="#e2552d"/><path d="M62 60h276M62 47h0" stroke="#7b98b8" stroke-width="1"/><path d="M57 66h286v80a6 6 0 0 1-6 6H63a6 6 0 0 1-6-6z" fill="#dd4f28"/><path d="M57 66h286v9H57z" fill="#f3b04a"/><path d="M57 77h286v9H57z" fill="#eb8033"/><rect x="86" y="70" width="228" height="76" rx="38" fill="#c8bfa6" stroke="#7a7258"/><text x="322" y="138" font-size="21" font-weight="900" fill="#fff3dc">A</text><text x="64" y="138" font-size="12" font-weight="800" fill="#fff3dc">60</text><path d="M100 192l12-34h176l12 34z" fill="url(#ct)" stroke="#8a8061"/><path d="M112 158h176" stroke="#fffaf0" stroke-opacity=".7"/><circle cx="134" cy="178" r="5.5" fill="#0d0d0e"/><circle cx="266" cy="178" r="5.5" fill="#0d0d0e"/><rect x="164" y="180" width="9" height="9" fill="#0d0d0e"/><rect x="227" y="180" width="9" height="9" fill="#0d0d0e"/><g transform="translate(46 22) rotate(20)"><circle r="6.5" fill="url(#cs)" stroke="#6f6853" stroke-width=".8"/><path d="M-4 0h8M0-4v8" stroke="#4a4536" stroke-width="1.6"/></g><g transform="translate(354 22) rotate(50)"><circle r="6.5" fill="url(#cs)" stroke="#6f6853" stroke-width=".8"/><path d="M-4 0h8M0-4v8" stroke="#4a4536" stroke-width="1.6"/></g><g transform="translate(46 180) rotate(75)"><circle r="6.5" fill="url(#cs)" stroke="#6f6853" stroke-width=".8"/><path d="M-4 0h8M0-4v8" stroke="#4a4536" stroke-width="1.6"/></g><g transform="translate(354 180) rotate(10)"><circle r="6.5" fill="url(#cs)" stroke="#6f6853" stroke-width=".8"/><path d="M-4 0h8M0-4v8" stroke="#4a4536" stroke-width="1.6"/></g><g transform="translate(200 166) rotate(35)"><circle r="6.5" fill="url(#cs)" stroke="#6f6853" stroke-width=".8"/><path d="M-4 0h8M0-4v8" stroke="#4a4536" stroke-width="1.6"/></g></svg>' +
-      '<div class="tapeName rCut" id="rName"></div><div class="tapeWin">' + reelHtml(42, 32, 48) + reelHtml(166, 32, 30) + '</div></div></div>' +
-      '<div class="spk" style="grid-area:s2"><i></i></div><div class="xCells lcd rRow">' + cellHtml('alarm') + cellHtml('hum') + cellHtml('air') + cellHtml('fx') + '</div>' +
-      '<div class="xKeys rRow">' + '<div class="xWell rRow">' + keysHtml(['alarm']) + '</div>' + cellHtml('alarm') + '<div class="xWell five rRow">' + keysHtml(['prev', 'play', 'next', 'stop', 'list']) + '</div>' + cellHtml('fx') + '<div class="xWell rRow">' + keysHtml(['set']) + '</div>' + '</div>' +
-      '<div class="lcd xFc rRow"><div id="rDays" class="rRow"></div><div id="rHours" class="rRow"></div></div></div>';
+    var L = lay(), s = L.S;
+    return backHtml() + (skinLay() === 'phone' ? '' : '<div class="xTop rRow"' + at([46, 24, s[0] - 92, 16]) + '><span>СТЕРЕО · МАГНІТОЛА</span><span>ІНТЕРНЕТ-РАДІО</span></div>') +
+      '<div class="lcd xLcd"' + at(L.lcd) + '><div class="xClk rRow"><div id="rHm"></div><div id="rSs"></div></div><div class="xWx rRow"><div id="rTemp"></div><div class="t" id="rWx"></div></div><div id="rDate"></div><div id="rInfo"></div></div>' +
+      tunerHtml(L.tuner) + knobHtml('vol', 'ГУЧНІСТЬ') + tapeHtml(L.tape) +
+      (L.cells ? '<div class="xCells lcd rRow"' + at(L.cells) + '>' + cellHtml('alarm') + cellHtml('hum') + cellHtml('air') + cellHtml('fx') + '</div>' : cellHtml('alarm', L.alarmcell) + cellHtml('fx', L.fxcell)) +
+      keysHtml() + '<div class="lcd xFc rRow"' + at(L.fc) + '><div id="rDays" class="rRow"></div><div id="rHours" class="rRow"></div></div>';
   }
   var G_MIN = -30, G_DEG = 240 / 70; /* шкала термометра: −30…40° на 240 градусів */
   function woodHtml() {
-    var t = '', i, a, r;
+    var L = lay(), t = '', i, a, r, d = L.gauge[2], e = L.eye[2] - 20;
     for (i = 0; i <= 35; i++) {
-      a = (-120 + i * 2 * G_DEG) * Math.PI / 180; r = i % 5 ? 104 : 96;
-      t += '<line x1="' + (125 + r * Math.sin(a)).toFixed(1) + '" y1="' + (125 - r * Math.cos(a)).toFixed(1) + '" x2="' + (125 + 112 * Math.sin(a)).toFixed(1) + '" y2="' + (125 - 112 * Math.cos(a)).toFixed(1) + '" stroke="#4a2110" stroke-width="' + (i % 5 ? 1.5 : 3) + '"/>';
-      if (i % 5 === 0) t += '<text x="' + (125 + 80 * Math.sin(a)).toFixed(1) + '" y="' + (131 - 80 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="700" fill="#4a2110">' + String(G_MIN + i * 2).replace('-', '−') + '</text>';
+      a = (-120 + i * 2 * G_DEG) * Math.PI / 180; r = i % 5 ? 102 : 95;
+      t += '<line x1="' + (128 + r * Math.sin(a)).toFixed(1) + '" y1="' + (128 - r * Math.cos(a)).toFixed(1) + '" x2="' + (128 + 109 * Math.sin(a)).toFixed(1) + '" y2="' + (128 - 109 * Math.cos(a)).toFixed(1) + '" stroke="#4a2110" stroke-width="' + (i % 5 ? 1.5 : 3) + '"/>';
+      if (i % 5 === 0) t += '<text x="' + (128 + 79 * Math.sin(a)).toFixed(1) + '" y="' + (134 - 79 * Math.cos(a)).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="700" fill="#4a2110">' + String(G_MIN + i * 2).replace('-', '−') + '</text>';
     }
-    return '<div class="wBody"><div class="cloth"><div class="wGlass wClock"><div id="rHm"></div><div id="rDate"></div><div id="rSs" class="num"></div></div>' +
-      '<div class="wGlass wGauge"><svg width="250" height="250" aria-hidden="true">' + t + '</svg><div class="v" id="rWx"></div><div id="rHand"></div></div>' +
-      '<div class="wEye"><canvas id="rEye" width="148" height="148"></canvas></div><div id="rInfo"></div></div>' +
-      '<div class="wGlass wDial"><div class="wNames rRow" id="rNames1"></div><div class="wTicks"></div><div class="wNames low rRow" id="rNames2"></div><div id="rNeedle"></div></div>' +
-      '<div class="wCtl rRow">' + knobHtml('vol', 'ГУЧНІСТЬ') + '<div class="wMid"><div id="rDays" class="rRow"></div><div class="rKeys rRow">' + keysHtml(['prev', 'play', 'next', 'stop', 'list', 'alarm', 'set']) + '</div></div>' + knobHtml('st', 'СТАНЦІЯ') + '</div></div>';
+    return backHtml() + '<div class="wClock"' + at(L.clock) + '><div id="rHm"></div><div id="rDate"></div><div id="rSs" class="num"></div></div>' +
+      '<div class="wGauge"' + at(L.gauge).replace('left', 'font-size:' + (d / 25.6).toFixed(2) + 'px;left') + '><svg viewBox="0 0 256 256" aria-hidden="true">' + t + '</svg><div class="v" id="rWx"></div>' +
+      '<div class="wHand"><div id="rHand"><svg viewBox="0 0 12 126"><path d="M6 0L8.6 100L11 126H1L3.4 100Z" fill="#b3261a"/><path d="M6 0L8.6 100L11 126H6Z" fill="#7c140c"/></svg></div></div><div class="wPin"></div></div>' +
+      '<div class="wEye"' + at(L.eye) + '><canvas id="rEye" width="' + 2 * e + '" height="' + 2 * e + '" style="width:' + e + 'px;height:' + e + 'px"></canvas></div><div id="rInfo"' + at(L.info) + '></div>' +
+      '<div class="wDial"' + at(L.dial) + '><div class="wNames rRow" id="rNames1"></div><div class="wTicks"></div><div class="wNames low rRow" id="rNames2"></div><div id="rNeedle"></div></div>' +
+      knobHtml('vol', 'ГУЧНІСТЬ') + knobHtml('st', 'СТАНЦІЯ') + '<div id="rDays" class="rRow"' + at(L.days) + '></div>' + keysHtml();
   }
   function deckHtml() {
-    return '<div class="dBody"><div class="vfd"><div class="dClk"><div class="rRow"><div id="rHm"></div><div class="side"><div id="rSs" class="or"></div><p id="rOnRadio">РАДІО</p><p id="rOnAlarm" class="or">БУДИЛЬНИК</p><p id="rOnSleep">СОН</p></div></div><div id="rDate" class="rCut"></div></div>' +
+    return backHtml() + '<div class="vfd"' + at(lay().vfd) + '><div class="dClk"><div class="rRow"><div id="rHm"></div><div class="side"><div id="rSs" class="or"></div><p id="rOnRadio">РАДІО</p><p id="rOnAlarm" class="or">БУДИЛЬНИК</p><p id="rOnSleep">СОН</p></div></div><div id="rDate" class="rCut"></div></div>' +
       '<div class="dWx"><div class="rRow"><div id="rTemp"></div><div class="t" id="rWx"></div></div><div id="rDays" class="rRow"></div></div>' +
-      '<div class="dSt rCut" id="rName" data-k="list"></div><div id="rInfo"></div><div id="rHours" class="dHrs rRow"></div></div>' +
-      '<div class="dCtl">' + knobHtml('vol', 'ГУЧНІСТЬ') + '<div class="dBtns"><div class="dPre rRow" id="rPre"></div><div class="rRow">' + keysHtml(['prev', 'play', 'next', 'stop', 'list', 'alarm', 'set']) + '</div></div></div></div>';
+      '<div class="dSt" data-k="list"><div id="rVol" class="num"></div><div class="rCut" id="rName"></div></div><div id="rInfo"></div><div id="rHours" class="dHrs rRow"></div></div>' +
+      knobHtml('vol', 'ГУЧНІСТЬ') + '<div id="rPre" style="left:0;top:0"></div>' + keysHtml();
   }
   function skinSize() {
     var W = $('rFit').clientWidth, H = $('rFit').parentNode.clientHeight || window.innerHeight;
@@ -3650,12 +3666,17 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
       return;
     }
     el.setAttribute('data-skin', skin);
-    var z = skinSize(), st = STAGE[skin][z.kind], k = z.W / st[0], stage = $('rStage'), scroll = z.scroll, i;
-    if (!scroll && z.H / k < st[1]) k = z.H / st[1]; /* планшет: усе на один екран; телефон — гортається */
-    stage.style.width = Math.round(z.W / k) + 'px'; stage.style.height = Math.max(st[1], Math.floor(z.H / k)) + 'px';
-    stage.style.webkitTransform = stage.style.transform = 'scale(' + k.toFixed(4) + ')';
+    var z = skinSize(), st = LAY[skin][z.kind].S, k = z.W / st[0], stage = $('rStage'), scroll = z.scroll, h;
+    var kx = k, ky = k;
+    if (!scroll) { /* планшет: увесь корпус на екрані, до 4 % дотягується до країв; телефон — гортається */
+      k = Math.min(k, z.H / st[1]);
+      kx = Math.min(z.W / st[0], k * 1.04); ky = Math.min(z.H / st[1], k * 1.04);
+    }
+    h = scroll ? Math.max(z.H, Math.floor(st[1] * k)) : z.H;
+    stage.style.width = st[0] + 'px'; stage.style.height = st[1] + 'px';
+    stage.style.webkitTransform = stage.style.transform = 'translate(' + ((z.W - st[0] * kx) / 2).toFixed(1) + 'px,' + ((h - st[1] * ky) / 2).toFixed(1) + 'px) scale(' + kx.toFixed(4) + ',' + ky.toFixed(4) + ')';
     $('retro').style.overflowY = scroll ? 'auto' : 'hidden';
-    $('rFit').style.height = scroll ? Math.max(z.H, Math.floor(st[1] * k)) + 'px' : '';
+    $('rFit').style.height = scroll ? h + 'px' : '';
     if (skinKind !== skin + z.kind) {
       $('rCalBox').appendChild($('tBar')); /* не загубити рядок при заміні розмітки */
       skinKind = skin + z.kind; skinHm = skinDay = skinSec = skinMin = ''; dialList = []; stPick = null;
@@ -3663,10 +3684,7 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
       $('rInfo').appendChild($('tBar'));
     }
     $('rCalBox').appendChild($('pHol')); $('rCalBox').appendChild($('cal'));
-    skinClass(); /* розміри нижче залежать від класу сцени */
-    var sp = stage.querySelectorAll('.spk'), d;
-    for (i = 0; i < sp.length; i++) { d = Math.max(0, Math.min(sp[i].clientWidth, sp[i].clientHeight) - 12); sp[i].firstChild.style.width = sp[i].firstChild.style.height = d + 'px'; }
-    retroTick(new Date()); retroWeather(); retroRadio(); knobShow();
+    skinClass(); retroTick(new Date()); retroWeather(); retroRadio(); knobShow();
   }
   function skinClass() { /* розмір сцени й чи грає радіо */
     var c = skinKind.replace(settings.skin, '') + (media.radio && !media.paused ? ' playing' : '');
@@ -3696,7 +3714,7 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
     if (!w) { wx.textContent = weatherErr ? 'Немає зв’язку з погодою' : 'Оновлюю погоду…'; return; }
     var c = w.current, H = w.hourly, D = w.daily, t = deg(c.temperature_2m), desc = WMO[c.weather_code] || '—', di = Math.max(0, D.time.indexOf(c.time.substr(0, 10))), out = '', i, hi = 0, p;
     if (settings.skin === 'wood') {
-      wx.innerHTML = '<b>' + t + '</b>' + esc(desc);
+      wx.innerHTML = '<b>' + t + '</b><span>' + esc(desc) + '</span>';
       var a = -120 + (Math.max(G_MIN, Math.min(40, c.temperature_2m)) - G_MIN) * G_DEG;
       $('rHand').style.webkitTransform = $('rHand').style.transform = 'rotate(' + a.toFixed(1) + 'deg)';
     } else {
@@ -3734,19 +3752,20 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
     if (!skinKind) return;
     var skin = settings.skin, kind = skinKind.replace(skin, ''), x = media.radio, on = x && !media.paused, i, n, top, list, h, b, cur, needle = $('rNeedle'), pos;
     skinClass();
+    if ($('rOnRadio')) $('rOnRadio').className = on ? 'on' : '';
     if ($('rEye')) eyeDraw($('rEye'));
-    b = $('rStage').querySelector('.rKey.play'); b.firstChild.innerHTML = on ? PAUSE_IC : R_KEYS.play[1]; b.lastChild.textContent = on ? 'Пауза' : 'Грати'; b.setAttribute('aria-label', b.lastChild.textContent);
+    b = $('rStage').querySelector('.rKey.play'); b.querySelector('svg').innerHTML = on ? PAUSE_IC : R_KEYS.play[1]; b.lastChild.textContent = on ? 'Пауза' : 'Грати'; b.setAttribute('aria-label', b.lastChild.textContent);
     if ($('rName')) $('rName').textContent = (skin === 'deck' ? (on ? '▶\uFE0E ' : '') : '') + (x ? x.name + (media.state && media.state !== 'В ефірі' ? ' · ' + media.state : '') : settings.lastSt || 'Оберіть станцію');
     if (skin === 'box') {
       i = x ? CH.p.indexOf(x) : -1; if (i < 0 && x) i = CH.p.indexOf(stationByName(x.name));
-      pos = i < 0 ? 30 : 32 + 336 * i / Math.max(1, CH.p.length - 1);
+      pos = 16.5 + (lay().tuner[2] - 50) * (i < 0 ? 0.5 : 0.06 + 0.88 * i / Math.max(1, CH.p.length - 1));
     } else {
       n = skin === 'deck' ? 6 : kind === 'phone' ? 4 : kind === 'port' ? 8 : 11;
       list = stPick && dialList.length ? dialList : dialStations(n);
       if (!sameList(list, dialList)) {
         dialList = list;
         for (h = ['', ''], i = 0, top = Math.ceil(n * 0.51 - 0.1); i < list.length; i++) {
-          if (skin === 'deck') h[0] += '<button type="button" class="rKey pre" data-st="' + i + '"><b>' + (i + 1) + '</b><span>' + esc(list[i].name) + '</span></button>';
+          if (skin === 'deck') h[0] += keyHtml(lay().pre[i], 'class="rKey pre" data-st="' + i + '"', '<b>' + (i + 1) + '</b><span>' + esc(list[i].name) + '</span>');
           else h[i % 2 && Math.floor(i / 2) < n - top ? 1 : 0] += '<button type="button" data-st="' + i + '">' + esc(list[i].name) + '</button>';
         }
         if (skin === 'deck') $('rPre').innerHTML = h[0]; else { $('rNames1').innerHTML = h[0]; $('rNames2').innerHTML = h[1]; }
@@ -3783,15 +3802,25 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
   /* ---------- ручки ---------- */
   function volPct() { return settings.vol === undefined ? 100 : settings.vol; }
   /* гучність ручкою діє лише там, де ручка є: в інших виглядах її нічим було б повернути */
-  function userVolume() { return settings.skin === 'wood' || settings.skin === 'deck' ? Math.pow(volPct() / 100, 1.6) : 1; }
+  function userVolume() { return settings.skin ? Math.pow(volPct() / 100, 1.6) : 1; }
   /* iOS не дає сторінці міняти гучність <audio> — лише WebAudio; тоді ручка чесно каже про це */
-  function volumeLocked() { return aud === nativeAud && !!media.radio && Math.abs(nativeAud.volume - fadeLevel * userVolume()) > 0.02; }
-  function volumeSet(v) { settings.vol = Math.max(0, Math.min(100, Math.round(v))); radioVolume(fadeLevel); knobShow(); }
+  function volumeLocked() { return aud === nativeAud && !!media.radio && !media.paused && !noise.kind && Math.abs(nativeAud.volume - fadeLevel * userVolume()) > 0.02; }
+  function volumeSet(v) { settings.vol = Math.max(0, Math.min(100, Math.round(v))); radioVolume(fadeLevel); knobShow(); volShow(); }
+  /* поки крутять ручку, рівень видно на шкалі магнітоли й табло автомагнітоли; у радіолі — під ручкою */
+  var volTimer = null, IOS_NAME = /iPhone/.test(navigator.userAgent) ? 'iPhone' : 'iPad';
+  function volShow() {
+    var b = $('rVol'), n = volPct(), i, h = '<span>ГУЧНІСТЬ</span><em>';
+    if (!b) return;
+    for (i = 0; i < 20; i++) h += '<u' + (i * 5 < n ? ' class="on"' : '') + '></u>';
+    b.innerHTML = volumeLocked() ? '<span>ГУЧНІСТЬ — КНОПКАМИ ' + IOS_NAME + '</span>' : h + '</em><b>' + n + '</b>';
+    b.className = 'num on'; clearTimeout(volTimer);
+    volTimer = setTimeout(function () { if ($('rVol')) $('rVol').className = 'num'; }, 1800);
+  }
   function knobShow() {
     var k = $('rStage').querySelectorAll('.knob'), i, o, a, lab;
     for (i = 0; i < k.length; i++) {
       if (k[i].getAttribute('data-knob') === 'vol') {
-        a = -135 + volPct() * 2.7; lab = volumeLocked() ? 'КНОПКИ iPad' : 'ГУЧНІСТЬ ' + volPct();
+        a = -135 + volPct() * 2.7; lab = volumeLocked() ? 'КНОПКИ ' + IOS_NAME : 'ГУЧНІСТЬ ' + volPct();
         k[i].setAttribute('aria-valuenow', volPct());
       } else { o = dialOrder(); a = -120 + 240 * Math.max(0, o.indexOf(stPick || media.radio)) / Math.max(1, o.length - 1); lab = 'СТАНЦІЯ'; }
       k[i].firstChild.firstChild.style.webkitTransform = k[i].firstChild.firstChild.style.transform = 'rotate(' + a.toFixed(0) + 'deg)';
@@ -3829,26 +3858,46 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
     $('retro').addEventListener('touchstart', down, false); $('retro').addEventListener('mousedown', down);
     document.addEventListener('touchmove', move, { passive: false }); document.addEventListener('mousemove', move);
     document.addEventListener('touchend', up); document.addEventListener('touchcancel', up); document.addEventListener('mouseup', up);
+    var wheelAt = 0;
+    $('retro').addEventListener('wheel', function (e) { /* миша: коліщатко над ручкою */
+      var k = closest(e.target, '.knob'), dir = e.deltaY < 0 ? 1 : -1;
+      if (!k || !e.deltaY) return;
+      e.preventDefault();
+      if (k.getAttribute('data-knob') === 'vol') { volumeSet(volPct() + 4 * dir); store('hc_settings', settings); }
+      else if (Date.now() - wheelAt > 160) { wheelAt = Date.now(); dialTurn(dir); }
+    }, { passive: false });
   })();
 
+  /* час на екрані дзвінка: у магнітоли й автомагнітоли — такими ж сегментами, як на табло */
+  function ringClock(t) {
+    if ((settings.skin === 'box' || settings.skin === 'deck') && /^[\d:]+$/.test(t)) $('ringTime').innerHTML = seg(t, Math.round(Math.min(window.innerWidth * 0.17, window.innerHeight * 0.3)));
+    else $('ringTime').textContent = t;
+    $('ringTime').setAttribute('aria-label', t);
+  }
   /* «Зелене око» показує прийом, як у справжній радіолі: тінь широка — тиша, вужчає — ловить, змикається — станція в ефірі */
   function eyeDraw(cv) {
-    var g = cv.getContext('2d'), i, gr, a = (!media.radio || media.paused ? 0.95 : media.state === 'В ефірі' ? 0.12 : 0.5) * Math.PI / 2;
-    g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 74, 74);
-    gr = g.createRadialGradient(37, 37, 8, 37, 37, 36);
-    gr.addColorStop(0, '#d8ffc9'); gr.addColorStop(0.35, '#6dff8a'); gr.addColorStop(1, '#17b84a');
-    g.fillStyle = gr; g.beginPath(); g.arc(37, 37, 36, 0, 7); g.fill();
-    gr = g.createRadialGradient(37, 37, 8, 37, 37, 36);
-    gr.addColorStop(0, '#1d5a2b'); gr.addColorStop(1, '#082411'); g.fillStyle = gr;
-    for (i = -1; i < 2; i += 2) { g.beginPath(); g.moveTo(37, 37); g.arc(37, 37, 36, i * Math.PI / 2 - a, i * Math.PI / 2 + a); g.fill(); }
-    gr = g.createRadialGradient(33, 32, 1, 37, 37, 13);
-    gr.addColorStop(0, '#5a6158'); gr.addColorStop(0.5, '#141a14'); gr.addColorStop(1, '#050805');
-    g.fillStyle = gr; g.beginPath(); g.arc(37, 37, 12, 0, 7); g.fill();
-    gr = g.createLinearGradient(0, 4, 0, 34); /* відблиск на склі */
-    gr.addColorStop(0, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr; g.beginPath(); g.ellipse ? g.ellipse(37, 17, 24, 13, 0, 0, 7) : g.arc(37, 20, 14, 0, 7); g.fill();
+    var g = cv.getContext('2d'), R = cv.width / 4, i, n, gr, a = (!media.radio || media.paused ? 0.95 : media.state === 'В ефірі' ? 0.12 : 0.5) * Math.PI / 2;
+    g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, 2 * R, 2 * R);
+    g.save(); g.beginPath(); g.arc(R, R, R - 0.5, 0, 7); g.clip();
+    gr = g.createRadialGradient(R, R, R * 0.2, R, R, R); /* люмінофор */
+    gr.addColorStop(0, '#dcffd2'); gr.addColorStop(0.3, '#7dff96'); gr.addColorStop(0.72, '#25d25c'); gr.addColorStop(0.93, '#0d7a34'); gr.addColorStop(1, '#04240f');
+    g.fillStyle = gr; g.fillRect(0, 0, 2 * R, 2 * R);
+    for (i = -1; i < 2; i += 2) for (n = 0; n < 7; n++) { /* тінь із м’яким краєм */
+      g.fillStyle = 'rgba(3,26,11,' + (n < 6 ? 0.2 : 0.75) + ')';
+      g.beginPath(); g.moveTo(R, R); g.arc(R, R, R, i * Math.PI / 2 - a - (6 - n) * 0.014, i * Math.PI / 2 + a + (6 - n) * 0.014); g.fill();
+    }
+    g.strokeStyle = 'rgba(0,30,10,.16)'; g.lineWidth = 0.6; /* тонкі радіальні нитки */
+    for (i = 0; i < 40; i++) { g.beginPath(); g.moveTo(R + Math.cos(i * 0.157) * R * 0.3, R + Math.sin(i * 0.157) * R * 0.3); g.lineTo(R + Math.cos(i * 0.157) * R, R + Math.sin(i * 0.157) * R); g.stroke(); }
+    g.fillStyle = 'rgba(0,10,4,.55)'; g.beginPath(); g.arc(R + 0.6, R + 1.6, R * 0.35, 0, 7); g.fill();
+    gr = g.createRadialGradient(R * 0.88, R * 0.82, 1, R, R, R * 0.33); /* ковпачок */
+    gr.addColorStop(0, '#8b938b'); gr.addColorStop(0.4, '#2b322c'); gr.addColorStop(1, '#070a07');
+    g.fillStyle = gr; g.beginPath(); g.arc(R, R, R * 0.32, 0, 7); g.fill();
+    gr = g.createLinearGradient(0, R * 0.08, 0, R * 0.85); /* відблиск на склі */
+    gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.beginPath(); if (g.ellipse) g.ellipse(R, R * 0.48, R * 0.66, R * 0.36, 0, 0, 7); else g.arc(R, R * 0.55, R * 0.4, 0, 7); g.fill();
+    gr = g.createRadialGradient(R, R, R * 0.72, R, R, R); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.6)');
+    g.fillStyle = gr; g.fillRect(0, 0, 2 * R, 2 * R); g.restore();
   }
-
   function calClose() { if (!$('rCalWrap').className) return; $('rCalWrap').className = ''; overlayClosedAt = Date.now(); calReset(); }
   $('rCalWrap').addEventListener('click', function (e) {
     if (e.target === this || closest(e.target, '#rCalClose')) { calClose(); return; }
@@ -4036,7 +4085,7 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
     r.until = Date.now() + RING_MAX[r.kind];
     if (media.radio && !media.paused) { r.resume = true; radioPause(); } /* радіо стихає на час сигналу */
     $('ringTitle').textContent = r.kind === 'alarm' ? 'Будильник' : (r.name || 'Таймер') + ' — час вийшов';
-    $('ringTime').textContent = r.kind === 'alarm' ? $('hm').textContent : clockText(r.total);
+    ringClock(r.kind === 'alarm' ? $('hm').textContent : clockText(r.total));
     $('ringLater').textContent = r.kind === 'alarm' ? 'Ще ' + SNOOZE_MIN + ' хв' : 'Ще 1 хв';
     $('ringLater').style.display = r.test ? 'none' : '';
     $('ringKeep').style.display = r.kind === 'alarm' && r.alarm.st && !r.test ? '' : 'none';
@@ -4089,7 +4138,7 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
       if (tTab === 'timer' && $('tWrap').className === 'open') renderTimers();
     }
     if (ring) {
-      if (ring.kind === 'alarm') $('ringTime').textContent = $('hm').textContent;
+      if (ring.kind === 'alarm') ringClock($('hm').textContent);
       if (now > ring.until) ringEnd('missed');
     }
     if (sleepAt) {
@@ -4252,7 +4301,7 @@ html[data-skin] #ringBtns button { background: var(--k-bg); color: var(--k-fg); 
     return x.subarray(0, n);
   }
   function noiseLevel() {
-    if (noise.gain) noise.gain.gain.value = ring ? 0 : Math.pow((settings.noiseVol || 60) / 100, 2) * 2 * fadeLevel;
+    if (noise.gain) noise.gain.gain.value = ring ? 0 : Math.pow((settings.noiseVol || 60) / 100, 2) * 2 * fadeLevel * userVolume();
   }
   function noisePlay(kind) {
     var AC = window.AudioContext || window.webkitAudioContext, data, buf, el = $('audBed'), p;
