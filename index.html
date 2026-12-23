@@ -969,16 +969,35 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   html[data-lay=classic] #upd:not(.err) span { display: none; }
   html[data-lay=classic] .hBtn { margin-left: 8px; }
 }
-/* рядок активного на головному екрані; порожній — місця не займає */
-#tBar { display: none; -webkit-flex: 0 0 auto; flex: 0 0 auto; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 10px -4px 0; }
+/* інформаційний рядок: ліворуч підказки по черзі, праворуч — таймери та звук, що йдуть зараз */
+#tBar { display: none; position: relative; z-index: 2; -webkit-flex: 0 0 auto; flex: 0 0 auto; -webkit-align-items: stretch; align-items: stretch; margin-top: 12px; border-radius: 20px; overflow: hidden; }
 #tBar.on { display: -webkit-flex; display: flex; }
-.tChip {
-  display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; min-height: 48px; margin: 4px; padding: 5px 16px;
-  border-radius: 15px; background: rgba(9,13,20,.84); border: 1px solid rgba(255,255,255,.16); color: #f2f6fc; text-shadow: none; font-size: 16px; font-weight: 600; cursor: pointer;
-}
-.tChip b { margin-left: 12px; font-size: 30px; font-weight: 700; line-height: 1.1; }
-.tChip.warn { background: var(--acc); border-color: transparent; color: #172130; }
-.tChip b, .tCard .left, #ringTime { font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum"; }
+#iMain { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; height: 62px; cursor: pointer; }
+.iSlide { height: 62px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 0 14px 0 11px; -webkit-animation: iIn .6s ease-out; animation: iIn .6s ease-out; }
+@-webkit-keyframes iIn { from { opacity: 0; -webkit-transform: translateY(9px); } to { opacity: 1; -webkit-transform: none; } }
+@keyframes iIn { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: none; } }
+.iIco { position: relative; -webkit-flex: 0 0 42px; flex: 0 0 42px; height: 42px; margin-right: 13px; border-radius: 14px; overflow: hidden; color: var(--acc-t); }
+.iIco:before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: currentColor; opacity: .17; }
+.iIco svg { position: absolute; top: 9px; left: 9px; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.iText { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; }
+.iText b, .iText span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.iText b { white-space: nowrap; }
+.iText b { font-size: 17px; font-weight: 700; line-height: 1.25; }
+.iText span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-height: 34px; font-size: 14px; line-height: 17px; opacity: .78; }
+.iDots { -webkit-flex: 0 0 auto; flex: 0 0 auto; margin-left: 12px; line-height: 0; }
+.iDots i { display: inline-block; width: 5px; height: 5px; margin-left: 5px; border-radius: 3px; background: currentColor; opacity: .28; }
+.iDots i.on { width: 14px; background: var(--acc); opacity: 1; }
+#iPins { -webkit-flex: 0 0 auto; flex: 0 0 auto; display: -webkit-flex; display: flex; }
+.iPin { position: relative; min-width: 92px; height: 62px; padding: 9px 14px 0; border-left: 1px solid rgba(140,155,175,.28); text-align: center; cursor: pointer; }
+.iPin span { display: block; max-width: 110px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; font-weight: 600; line-height: 1.3; opacity: .75; }
+.iPin b { display: block; font-size: 23px; font-weight: 700; line-height: 1.2; }
+.iPin > i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--acc); }
+#tBar.warn #iMain { background: var(--acc); color: #172130; }
+#tBar.warn .iIco { color: #172130; }
+#tBar.warn .iText span { opacity: .9; }
+@media (max-width: 600px) { #tBar { -webkit-flex-wrap: wrap; flex-wrap: wrap; } #iMain { -webkit-flex: 1 0 100%; flex: 1 0 100%; } #iPins { -webkit-flex: 1 0 100%; flex: 1 0 100%; border-top: 1px solid rgba(140,155,175,.28); } #iPins:empty { display: none; } .iPin { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; padding: 9px 6px 0; } .iPin:first-child { border-left: 0; } .iPin span { max-width: none; } .iText span { font-size: 13px; }
+  #upd:not(.err) span { display: none; } .hBtn { margin-left: 8px; } }
+.iPin b, .tCard .left, #ringTime { font-variant-numeric: tabular-nums; -webkit-font-feature-settings: "tnum"; font-feature-settings: "tnum"; }
 #tWrap { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 101; background: rgba(3,9,16,.72); display: none; }
 #tWrap.open { display: block; }
 #tBox {
@@ -1029,6 +1048,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
 #ringBtns button:active { opacity: .7; }
 @media (max-height: 500px) { #ringTime { font-size: 30vh; } #ringBtns { margin-top: 8px; } #ringBtns button { min-height: 60px; } }
 @media (max-width: 600px) { #tBox { padding: 0 10px; } #tBox .tBtn { padding: 8px 11px; font-size: 15px; } #tBox #tTabs .tBtn, #tBox .aDay { padding: 8px 0; } #tBody input[type=time] { width: 140px; font-size: 34px; } .aSound, .tCard .left { -webkit-flex: 1 0 100%; flex: 1 0 100%; } .aSound { width: calc(100% - 8px); -webkit-flex-basis: calc(100% - 8px); flex-basis: calc(100% - 8px); } .tCard .aSound ~ .tBtn, .tCard .left ~ .tBtn { -webkit-flex: 1 1 0; flex: 1 1 0; } #tBox .tPre { min-width: 29% !important; } }
+#nVol { min-width: 120px; text-align: center; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -1046,12 +1066,12 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     <div id="pChips"><div class="pc glass" id="pcHum"></div><div class="pc glass" id="pcAir"></div><div class="pc glass" id="pcFx" style="display:none"></div></div>
     <div id="top">
       <div id="place"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="placeName">Київ</span></div>
-      <div id="topR"><span id="mBtn"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg><span id="mBtnText">Радіо</span></span><span id="fxr"></span><span id="upd"></span><button id="timeBtn" class="hBtn" type="button" title="Будильник і таймери" aria-label="Будильник і таймери"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.3l2.8 1.8M5 3.5L2.5 6M19 3.5L21.5 6"/></svg><span id="timeBtnText"></span></button><button id="setBtn" class="hBtn" type="button" title="Налаштування" aria-label="Відкрити налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></button></div>
+      <div id="topR"><span id="mBtn"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8.5" cy="14" r="2.5"/><path d="M14 12h4M14 16h4M7 8l10-5"/></svg><span id="mBtnText">Радіо</span></span><span id="fxr"></span><span id="upd"></span><button id="timeBtn" class="hBtn" type="button" title="Будильник, сон і таймери" aria-label="Будильник, сон і таймери"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.3l2.8 1.8M5 3.5L2.5 6M19 3.5L21.5 6"/></svg><span id="timeBtnText"></span></button><button id="setBtn" class="hBtn" type="button" title="Налаштування" aria-label="Відкрити налаштування"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></button></div>
     </div>
     <div id="clock"><span id="hm">--:--</span><span id="ss">--</span></div>
     <div id="date">&nbsp;</div>
     <div id="sub">&nbsp;</div>
-    <div id="tBar"></div>
+    <div id="tBar" class="glass"><div id="iMain"></div><div id="iPins"></div></div>
     <div class="spacer"></div>
     <div id="pl" class="glass">
       <div id="plVisualGroup"><div id="plInfo"><div id="plName"></div><div id="npBox"><span id="npText"></span></div></div><button id="plViz" type="button" title="Змінити візуалізацію" aria-label="Змінити візуалізацію"><canvas id="plVizCanvas" width="120" height="48" aria-hidden="true"></canvas><span id="plVizMode">Кольоровий спектр</span></button></div>
@@ -1110,6 +1130,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   <div id="ringBtns"><button id="ringLater" type="button"></button><button id="ringKeep" type="button">Слухати далі</button><button id="ringOff" class="main" type="button">Вимкнути</button></div>
 </div>
 <audio id="audAlarm" preload="none"></audio>
+<audio id="audBed" preload="none"></audio>
 <audio id="aud" preload="none"></audio>
 <audio id="audGraph" preload="none" crossorigin="anonymous"></audio>
 <div id="dimmer"></div>
@@ -1649,6 +1670,52 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     return 'Без опадів найближчу добу';
   }
 
+  /* ---------- «Що вдягнути»: години до 21:00, а після 20:00 — завтрашній день ---------- */
+  var CLOTHES = [[-15, 'Найтепліша куртка, шарф, шапка й рукавиці'], [-5, 'Тепла куртка, шапка й рукавиці'], [3, 'Зимова куртка й шапка'], [9, 'Куртка або пальто'],
+    [14, 'Легка куртка'], [19, 'Кофта або вітровка'], [25, 'Футболка й легкі штани'], [99, 'Найлегший одяг']];
+  function adviceFor(w) {
+    var H = w.hourly, now = w.current.time, F = H.apparent_temperature, tomorrow = +now.substr(11, 2) >= 20;
+    if (!F) return null; /* збережений прогноз старої версії */
+    var from = -1, to = -1, day = '', i, d, hr;
+    for (i = 0; i < H.time.length; i++) {
+      d = H.time[i].substr(0, 10); hr = +H.time[i].substr(11, 2);
+      if (tomorrow ? d <= now.substr(0, 10) || hr < 7 : H.time[i].substr(0, 13) < now.substr(0, 13)) continue;
+      if (!day) day = d;
+      if (d !== day || hr > 21) break;
+      if (from < 0) from = i;
+      to = i;
+    }
+    if (from < 0) return null;
+    var sum = 0, lo = 99, loAt = 0, hi = -99, hiAt = 0, wind = 0, uv = 0, ice = false, wet = null, melt = false, frost = false, code, k, p;
+    for (i = from; i <= to; i++) {
+      sum += F[i];
+      if (F[i] <= lo) { lo = F[i]; loAt = i; }
+      if (F[i] > hi) { hi = F[i]; hiAt = i; }
+      if (H.wind_speed_10m) wind = Math.max(wind, H.wind_speed_10m[i]);
+      if (H.uv_index) uv = Math.max(uv, H.uv_index[i] || 0);
+      if (H.temperature_2m[i] > 0) melt = true; else frost = true;
+      code = i === from && !tomorrow ? w.current.weather_code : H.weather_code[i];
+      p = H.precipitation_probability ? H.precipitation_probability[i] : 100;
+      k = precipKind(code, H.temperature_2m[i]);
+      if (!k || p < 40 && !(i === from && !tomorrow)) continue;
+      if (code === 56 || code === 57 || code === 66 || code === 67) ice = true;
+      /* дощ важливіший за сніг: від нього потрібна парасоля */
+      if (!wet || wet.kind === 'Сніг' && k !== 'Сніг') wet = { kind: k, at: i };
+    }
+    if (wet && melt && frost) ice = true;
+    var avg = sum / (to - from + 1), wear = '', tips = [], when;
+    for (i = 0; i < CLOTHES.length; i++) if (avg <= CLOTHES[i][0]) { wear = CLOTHES[i][1]; break; }
+    if (wet) {
+      when = wet.at === from && !tomorrow ? 'зараз ' + wet.kind.toLowerCase() : wet.kind.toLowerCase() + ' близько ' + H.time[wet.at].substr(11, 5);
+      tips.push((wet.kind === 'Сніг' ? 'взуття, що не промокає' : wind >= 12 ? 'дощовик замість парасолі, бо сильний вітер' : 'візьміть парасолю') + ': ' + when);
+    }
+    if (ice) tips.push('може бути слизько');
+    if (avg - lo >= 5 && lo < 17 && loAt > hiAt) tips.push('на вечір візьміть щось тепліше');
+    if (wind >= 10 && !(wet && wet.kind !== 'Сніг' && wind >= 12)) tips.push('вітер до ' + Math.round(wind) + ' м/с');
+    if (hi >= 30) tips.push('спека, візьміть воду');
+    if (uv >= 6) tips.push('сонцезахисний крем');
+    return { label: tomorrow ? 'Завтра: ' : '', wear: tomorrow ? wear.charAt(0).toLowerCase() + wear.substr(1) : wear, tips: tips.slice(0, 2), umbrella: !!wet && wet.kind !== 'Сніг' };
+  }
   /* ================= погода ================= */
   var weather = load('hc_weather');
   if (weather && (weather._lat !== place.lat || weather._lon !== place.lon)) weather = null;
@@ -1660,7 +1727,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     var req = ++weatherReq; /* відповідь на застарілий запит (інше місто, повторне оновлення) ігнорується */
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + place.lat + '&longitude=' + place.lon +
       '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl,is_day' +
-      '&hourly=temperature_2m,weather_code,precipitation_probability,is_day' +
+      '&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,wind_speed_10m,uv_index,is_day' +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max' +
       '&timezone=auto&forecast_days=8&wind_speed_unit=ms';
     getJSON(url, function (d) {
@@ -1779,6 +1846,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     $('daily').innerHTML = rows;
     renderChips(); renderChart();
     setStatus(weatherErr);
+    if (alarms) renderBar();
   }
 
   var chartSz = '';
@@ -2018,7 +2086,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice">' + b + '</svg>');
   }
   var SHOW = [
-    ['date', 'Дата'], ['sub', 'Тиждень і місяць'], ['now', 'Погода зараз'], ['details', 'Вітер, тиск…'],
+    ['date', 'Дата'], ['sub', 'Тиждень і місяць'], ['now', 'Погода зараз'], ['info', 'Інформаційний рядок'], ['details', 'Вітер, тиск…'],
     ['hourly', 'Погодинно'], ['cal', 'Календар'], ['daily', 'Прогноз на 5 днів'],
     ['fxr', 'Курс валют'], ['upd', 'Час оновлення'], ['mbtn', 'Кнопка Радіо'], ['viz', 'Візуалізація плеєра']
   ];
@@ -2055,8 +2123,8 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     } else {
       $('top').insertBefore($('place'), $('topR'));
       put($('topR'), ['mBtn', 'fxr', 'upd', 'timeBtn', 'setBtn']);
-      put(L, ['top', 'clock', 'date', 'sub', 'tBar']); L.appendChild(sp);
-      put(L, ['pl', 'now', 'details', 'hourly', 'pTop', 'pChart', 'pChips']);
+      put(L, ['top', 'clock', 'date', 'sub']); L.appendChild(sp);
+      put(L, ['pl', 'now', 'tBar', 'details', 'hourly', 'pTop', 'pChart', 'pChips']);
       put(R, ['cal', 'daily', 'pSideA']);
     }
     applySidebarOrder();
@@ -2654,7 +2722,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     settings.hide = settings.hide || {};
     settings.hide[k] = !settings.hide[k];
     store('hc_settings', settings);
-    renderShow(); applyHide();
+    renderShow(); applyHide(); renderBar();
     if (k === 'hourly' && weather) renderWeather(); /* звільнене місце */
   });
   applyHide();
@@ -2974,6 +3042,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   }
   function radioStart(forceNative) {
     if (!media.radio) return;
+    if (noise.kind) { noiseOff(); renderBar(); } /* або радіо, або шум */
     media.failed = media.started = false;
     clearRadioTimers(); media.retryTimer = null; media.stallTimer = null;
     radioState('Підключення…');
@@ -3012,7 +3081,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     npShow(); mRender();
   }
   function radioStop() {
-    sleepSet(0);
+    if (!noise.kind) sleepSet(0);
     clearRadioTimers(); media.retryTimer = null; media.radio = null; media.paused = false; media.failed = false; media.state = '';
     aud.pause(); aud.removeAttribute('src'); try { aud.load(); } catch (e) {}
     mBtn(); mRender();
@@ -3248,7 +3317,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   }
   /* з увімкненим будильником сторінка сама не перезавантажується (після цього Safari вимагає дотику для звуку) — пропонуємо кнопкою */
   function applyUpdate() { if (busy()) { renderBar(); return; } var t = updWaiting; updWaiting = 0; if (!updTried(t)) location.reload(); }
-  function busy() { return (media.radio && !media.paused) || dialogOpen() || soundArmed(); }
+  function busy() { return (media.radio && !media.paused) || !!noise.kind || dialogOpen() || soundArmed(); }
   function checkUpdate() {
     if (updWaiting) { applyUpdate(); return; } /* радіо і відкриті меню не перериваємо — чекаємо, поки звільниться */
     if (location.protocol === 'file:' || !pageTime || Date.now() - updLastCheck < 10 * 60000) return;
@@ -3300,12 +3369,12 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   var alAud = $('audAlarm'), soundReady = false, soundTry = false, alMode = '', alWatch = null, alFade = null, wavCache = {};
   function wavUri(kind) {
     if (wavCache[kind]) return wavCache[kind];
-    var rate = 8000, sec = kind === 'silent' ? 0.1 : kind === 'rise' ? 18 : 3.6, n = Math.round(rate * sec), out = [], buf = '', i;
+    var rate = 8000, sec = kind === 'silent' ? 0.1 : kind === 'bed' ? 5 : kind === 'rise' ? 18 : 3.6, n = Math.round(rate * sec), out = [], buf = '', i;
     function u16(v) { return String.fromCharCode(v & 255, (v >> 8) & 255); }
     function u32(v) { return u16(v & 65535) + u16((v >>> 16) & 65535); }
     for (i = 0; i < n; i++) {
       var t = i / rate, cyc = t % 1.2, beat = Math.floor(cyc / 0.2), pos = (cyc % 0.2) / 0.2, v = 0;
-      if (kind !== 'silent' && beat < 4) {
+      if (kind !== 'silent' && kind !== 'bed' && beat < 4) {
         var f = beat % 2 ? 1175 : 880, env = Math.min(1, pos * 12) * Math.pow(1 - pos, 0.6);
         v = (Math.sin(2 * Math.PI * f * t) + 0.35 * Math.sin(4 * Math.PI * f * t)) / 1.35 * env * (kind === 'rise' ? 0.04 + 0.9 * Math.pow(t / sec, 2) : 0.94);
       }
@@ -3332,6 +3401,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     if (p && p.then) p.then(function () { done(true); }, function () { done(false); }); else done(!alAud.paused);
   }
   function onGesture() {
+    noiseWake();
     if (ring) { if (ring.silent) ringSound(); }
     else if (!soundReady && soundArmed()) unlockSound();
   }
@@ -3385,6 +3455,8 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   function ringStart(r) {
     if (ring) { ringQueue.push(r); return; }
     ring = r;
+    if (r.kind === 'alarm' && !r.test && noise.kind) { noiseOff(); sleepSet(0); } /* ранок */
+    noiseLevel();
     r.until = Date.now() + RING_MAX[r.kind];
     if (media.radio && !media.paused) { r.resume = true; radioPause(); } /* радіо стихає на час сигналу */
     $('ringTitle').textContent = r.kind === 'alarm' ? 'Будильник' : (r.name || 'Таймер') + ' — час вийшов';
@@ -3398,7 +3470,7 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
   function ringEnd(how) {
     var r = ring;
     if (!r) return;
-    ring = null; alStop();
+    ring = null; alStop(); noiseLevel();
     $('ring').className = ''; overlayClosedAt = Date.now();
     if (how === 'later') {
       if (r.kind === 'alarm') { snooze = { at: Date.now() + SNOOZE_MIN * 60000, alarm: r.alarm }; store('hc_snooze', snooze); }
@@ -3445,9 +3517,10 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       if (now > ring.until) ringEnd('missed');
     }
     if (sleepAt) {
-      if (now >= sleepAt) radioStop();
+      if (now >= sleepAt) { noiseOff(); if (media.radio) radioStop(); sleepSet(0); }
       else if (sleepAt - now < SLEEP_FADE) radioVolume((sleepAt - now) / SLEEP_FADE);
     }
+    if (now - infoAt >= SLIDE_MS && !screenCovered() && !dialogOpen()) infoNext();
     showLeft(now);
   }
   /* оновити лише цифри, без перемальовування */
@@ -3464,28 +3537,99 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     $('rpSleep').textContent = sleepAt ? clockText(sleepAt - now) : 'Сон';
   }
 
-  /* ---------- рядок на головному екрані ---------- */
-  var barHtml = '';
-  function chip(act, text, left) { return '<div class="tChip' + (act === 'open' || act === 'sleep' || act === 'timer' ? '' : ' warn') + '" data-act="' + act + '"><span>' + esc(text) + '</span>' + (left ? '<b data-left="' + left + '"></b>' : '') + '</div>'; }
+  /* ---------- інформаційний рядок на головному екрані ---------- */
+  var ICO = {
+    shirt: '<path d="M8 3L3 6.5 5 11l2-1v11h10V10l2 1 2-4.5L16 3a4 3.5 0 0 1-8 0z"/>',
+    umbrella: '<path d="M12 3v1.5M3 13a9 8.5 0 0 1 18 0zM12 13v5.5a2 2 0 0 0 4 0"/>',
+    temp: '<path d="M14 14.5V5a2.5 2.5 0 0 0-5 0v9.5a4.5 4.5 0 1 0 5 0zM11.5 9v8M18 6h3M18 10h2"/>',
+    sun: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 4v4M4.5 9.5L6.8 11.8M19.5 9.5l-2.3 2.3"/>',
+    alarm: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.3l2.8 1.8M5 3.5L2.5 6M19 3.5L21.5 6"/>',
+    star: '<path d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',
+    air: '<path d="M3 9h11a2.7 2.7 0 1 0-2.6-3.5M3 13h15a2.7 2.7 0 1 1-2.6 3.5M3 17h8"/>',
+    sound: '<path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
+    update: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>'
+  };
+  var SLIDE_MS = 9000, PINS_MAX = 3, infoIdx = 0, infoAt = 0, infoHtml = '', pinsHtml = '';
+  /* «зараз» за часом вибраного міста; рядки часу прогнозу читаємо так само, як UTC */
+  function placeNow() {
+    var off = weather && weather.utc_offset_seconds;
+    return Date.now() + (typeof off === 'number' ? off * 1000 : -new Date().getTimezoneOffset() * 60000);
+  }
+  function stampOf(s) { return Date.UTC(+s.substr(0, 4), s.substr(5, 2) - 1, +s.substr(8, 2), +s.substr(11, 2) || 0, +s.substr(14, 2) || 0); }
+
+  /* важливе — показується саме, доки не торкнутися */
+  function infoWarning() {
+    var d;
+    if (!soundReady && !ring && soundArmed()) return ['unlock', 'sound', 'Торкніться тут', 'Щоб будильник і таймери мали звук'];
+    if (missed) return ['missed', 'alarm', missed, 'Торкніться, щоб прибрати'];
+    if (snooze) { d = new Date(snooze.at); return ['snooze', 'alarm', 'Будильник відкладено до ' + pad(d.getHours()) + ':' + pad(d.getMinutes()), 'Торкніться, щоб скасувати']; }
+    if (updWaiting && soundArmed()) return ['update', 'update', 'Є нова версія', 'Торкніться, щоб оновити'];
+    return null;
+  }
+  function infoSlides() {
+    var out = [], w = weather, now = placeNow(), a, i, k, di = -1, D, rise, set, d, name;
+    if (settings.hide && settings.hide.info) return out;
+    if (w) {
+      a = adviceFor(w);
+      if (a) out.push(['next', a.umbrella ? 'umbrella' : 'shirt', a.label + a.wear, a.tips.length ? cap(a.tips.join(', ')) : 'Опадів не чекаємо']);
+      D = w.daily; d = new Date(now).toISOString().substr(0, 10);
+      for (i = 0; i < D.time.length; i++) if (D.time[i] === d) di = i;
+      if (di >= 0 && di + 1 < D.time.length) {
+        k = Math.round(D.temperature_2m_max[di + 1]) - Math.round(D.temperature_2m_max[di]);
+        if (Math.abs(k) >= 3) out.push(['next', 'temp', 'Завтра ' + (k > 0 ? 'тепліше' : 'холодніше') + ' на ' + Math.abs(k) + '°', 'Удень ' + deg(D.temperature_2m_max[di + 1]) + ', уночі ' + deg(D.temperature_2m_min[di + 1])]);
+        if (D.sunrise[di] && D.sunset[di]) {
+          rise = stampOf(D.sunrise[di]); set = stampOf(D.sunset[di]);
+          if (now < rise) out.push(['next', 'sun', 'Схід сонця о ' + D.sunrise[di].substr(11, 5), cap(inText(rise - now))]);
+          else if (now < set) out.push(['next', 'sun', 'Захід сонця о ' + D.sunset[di].substr(11, 5), cap(inText(set - now))]);
+          else if (D.sunrise[di + 1]) out.push(['next', 'sun', 'Схід сонця завтра о ' + D.sunrise[di + 1].substr(11, 5), cap(inText(stampOf(D.sunrise[di + 1]) - now))]);
+        }
+      }
+    }
+    if (air && air.aqi > 60) out.push(['next', 'air', 'Повітря ' + aqiInfo(air.aqi)[0], 'Індекс ' + Math.round(air.aqi) + ', краще зачинити вікна']);
+    a = nextAlarm();
+    if (a && a.next - Date.now() < 86400000) out.push(['alarm', 'alarm', 'Будильник о ' + a.time, cap(inText(a.next - Date.now()))]);
+    d = new Date();
+    for (i = 0; i < 2; i++) { name = holidayOf(new Date(d.getFullYear(), d.getMonth(), d.getDate() + i)); if (name) out.push(['next', 'star', name, i ? 'Завтра' : 'Сьогодні']); }
+    return out;
+  }
+  function infoPins() {
+    var out = [], i, t, html = '';
+    if (sleepAt) out.push(['sleep', noiseName() || 'Радіо', '<b data-left="sleep"></b>']);
+    else if (noise.kind) out.push(['sleep', 'Грає', '<b style="font-size:16px;line-height:1.75">' + noiseName() + '</b>']);
+    for (i = 0; i < timers.length; i++) { t = timers[i]; out.push(['timer', (t.name || 'Таймер') + (t.end ? '' : ' · пауза'), '<b data-left="' + t.id + '"></b><i data-prog="' + t.id + '"></i>']); }
+    if (out.length > PINS_MAX) { i = out.length - PINS_MAX + 1; out.length = PINS_MAX - 1; out.push(['timer', 'Ще', '<b>+' + i + '</b>']); }
+    for (i = 0; i < out.length; i++) html += '<div class="iPin" data-act="' + out[i][0] + '"><span>' + esc(out[i][1]) + '</span>' + out[i][2] + '</div>';
+    return html;
+  }
   function renderBar() {
-    var out = '', i, d;
-    if (!soundReady && !ring && soundArmed()) out += chip('unlock', 'Торкніться тут, щоб сигнал мав звук');
-    if (missed) out += chip('missed', missed);
-    if (updWaiting && soundArmed()) out += chip('update', 'Є нова версія — оновити');
-    if (snooze) { d = new Date(snooze.at); out += chip('snooze', 'Будильник відкладено до ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' · скасувати'); }
-    if (sleepAt) out += chip('sleep', 'Радіо стихне через', 'sleep');
-    for (i = 0; i < timers.length; i++) out += chip('timer', (timers[i].name || 'Таймер') + (timers[i].end ? '' : ' · пауза'), timers[i].id);
-    if (out !== barHtml) {
-      barHtml = out;
-      $('tBar').innerHTML = out; $('tBar').className = out ? 'on' : '';
+    var warn = infoWarning(), list = warn ? [warn] : infoSlides(), pins = infoPins(), html = '', dots = '', s, i, bar = $('tBar'), cls;
+    if (infoIdx >= list.length) infoIdx = 0;
+    s = list[infoIdx];
+    if (s) {
+      if (list.length > 1) for (i = 0; i < list.length; i++) dots += '<i' + (i === infoIdx ? ' class="on"' : '') + '></i>';
+      html = '<div class="iSlide" data-act="' + s[0] + '"><div class="iIco"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[s[1]] + '</svg></div><div class="iText"><b>' + esc(s[2]) + '</b><span>' + esc(s[3]) + '</span></div><div class="iDots">' + dots + '</div></div>';
+    }
+    if (html !== infoHtml) {
+      /* той самий слайд із новими цифрами («через 5 хв») — без анімації */
+      var old = $('iMain').querySelector('.iText b'), same = old && s && old.textContent === s[2];
+      infoHtml = html; $('iMain').innerHTML = html;
+      if (same) $('iMain').firstChild.style.webkitAnimation = $('iMain').firstChild.style.animation = 'none';
+      else infoAt = Date.now();
+    }
+    cls = 'glass' + (html || pins ? ' on' : '') + (warn ? ' warn' : '');
+    if (pins !== pinsHtml || cls !== bar.className) {
+      if (pins !== pinsHtml) { pinsHtml = pins; $('iPins').innerHTML = pins; }
+      bar.className = cls;
       fitClock();
     }
     showLeft(Date.now());
   }
+  function infoNext() { infoIdx++; infoAt = Date.now(); renderBar(); }
   function barClick(el) {
     var c = closest(el, '[data-act]'), act = c && c.getAttribute('data-act');
     if (!act) return;
-    if (act === 'missed') { missed = ''; renderBar(); }
+    if (act === 'next') infoNext();
+    else if (act === 'missed') { missed = ''; renderBar(); }
     else if (act === 'update') location.reload();
     else if (act === 'snooze') { snooze = null; store('hc_snooze', null); renderBar(); }
     else if (act !== 'unlock') openTimers(act);
@@ -3497,8 +3641,75 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     renderNightInfo(new Date()); renderBar(); fitClock();
   }
 
+  /* ---------- звуки для сну ----------
+     Шум рахується на самому планшеті: без файлів та інтернету. Повтор безшовний, бо кінець плавно переходить у початок. */
+  var NOISES = [['rain', 'Дощ'], ['sea', 'Море'], ['wind', 'Вітер'], ['white', 'Білий шум'], ['brown', 'Глибокий шум']];
+  var noise = { kind: '', ac: null, gain: null, src: null }, fadeLevel = 1;
+  function noiseName() { for (var i = 0; i < NOISES.length; i++) if (NOISES[i][0] === noise.kind) return NOISES[i][1]; return ''; }
+  function noiseData(kind, rate, sec) {
+    var n = rate * sec, over = rate, x = new Float32Array(n + over), i, w, b = 0, p0 = 0, p1 = 0, p2 = 0, pink, drop = 0, dropAmp = 0, lp = 0, bp = 0, e1 = 0, e2 = 0, f = 0, v, sum = 0;
+    for (i = 0; i < n + over; i++) {
+      w = Math.random() * 2 - 1;
+      b = (b + 0.02 * w) / 1.02;
+      p0 = 0.99765 * p0 + w * 0.0990460; p1 = 0.963 * p1 + w * 0.2965164; p2 = 0.57 * p2 + w * 1.0526913;
+      pink = (p0 + p1 + p2 + w * 0.1848) * 0.2;
+      if (i % 64 === 0) { /* повільні зміни; періоди вкладаються в довжину запису цілу кількість разів */
+        var a = 2 * Math.PI * i / n;
+        e1 = Math.pow(0.5 + 0.5 * Math.sin(3 * a), 2); e2 = Math.pow(0.5 + 0.5 * Math.sin(2 * a + 1), 3);
+        f = 2 * Math.sin(Math.PI * (420 + 190 * Math.sin(2 * a) + 110 * Math.sin(5 * a + 2)) / rate);
+      }
+      if (kind === 'white') v = w * 0.6 + pink * 0.4;
+      else if (kind === 'brown') v = b * 3.5;
+      else if (kind === 'sea') v = b * 1.3 + pink * (0.1 + 0.9 * e1 + 0.6 * e2);
+      else if (kind === 'wind') { lp += f * bp; bp += f * (b * 3 - lp - 0.35 * bp); v = bp * (0.35 + 0.5 * e1 + 0.45 * e2) + b * 0.5; }
+      else { /* дощ: рівний шум і окремі краплі */
+        if (Math.random() < 0.0016) { dropAmp = 0.25 + Math.random() * 0.75; drop = 0; }
+        dropAmp *= 0.988; drop += 0.35 + dropAmp * 0.3;
+        v = w * 0.32 + pink * 0.5 + Math.sin(drop) * dropAmp * 0.3;
+      }
+      x[i] = v;
+    }
+    for (i = 0; i < over; i++) x[i] = x[i] * Math.sqrt(i / over) + x[n + i] * Math.sqrt(1 - i / over);
+    for (i = 0; i < n; i++) sum += x[i] * x[i];
+    var k = 0.16 / Math.sqrt(sum / n);
+    for (i = 0; i < n; i++) x[i] = Math.max(-0.98, Math.min(0.98, x[i] * k));
+    return x.subarray(0, n);
+  }
+  function noiseLevel() {
+    if (noise.gain) noise.gain.gain.value = ring ? 0 : Math.pow((settings.noiseVol || 60) / 100, 2) * 2 * fadeLevel;
+  }
+  function noisePlay(kind) {
+    var AC = window.AudioContext || window.webkitAudioContext, data, buf, el = $('audBed'), p;
+    noiseOff();
+    if (!AC) return;
+    if (media.radio && !media.paused) radioPause();
+    if (!noise.ac) { noise.ac = new AC(); noise.gain = noise.ac.createGain(); noise.gain.connect(noise.ac.destination); }
+    data = noiseData(kind, 22050, 24);
+    buf = noise.ac.createBuffer(1, data.length, 22050); buf.getChannelData(0).set(data);
+    noise.src = noise.ac.createBufferSource(); noise.src.buffer = buf; noise.src.loop = true;
+    noise.src.connect(noise.gain); noise.src.start(0);
+    noise.kind = kind; noiseLevel();
+    /* тихий <audio> поруч: інакше боковий перемикач iPad вимикає WebAudio */
+    el.loop = true; el.src = wavUri('bed'); p = el.play(); if (p && p['catch']) p['catch'](function () {});
+    noiseWake();
+  }
+  function noiseOff() {
+    if (!noise.kind) return;
+    try { noise.src.stop(0); } catch (e) {}
+    noise.src.disconnect(); noise.src = null; noise.kind = '';
+    $('audBed').pause();
+  }
+  function noiseStop() { noiseOff(); if (!media.radio || media.paused) sleepSet(0); renderBar(); }
+  /* після дзвінка, Siri чи блокування iOS призупиняє звук */
+  function noiseWake() {
+    if (!noise.kind) return;
+    if (noise.ac.state !== 'running') { var p = noise.ac.resume(); if (p && p['catch']) p['catch'](function () {}); }
+    if ($('audBed').paused) { p = $('audBed').play(); if (p && p['catch']) p['catch'](function () {}); }
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) noiseWake(); });
+
   /* ---------- сон ---------- */
-  function radioVolume(v) { nativeAud.volume = graphAud.volume = v; if (radioGain) radioGain(v); }
+  function radioVolume(v) { nativeAud.volume = graphAud.volume = v; if (radioGain) radioGain(v); fadeLevel = v; noiseLevel(); }
   function sleepSet(min) {
     if (!min && !sleepAt) return;
     sleepAt = min ? Date.now() + min * 60000 : 0;
@@ -3534,12 +3745,15 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
       if (alarms.length < 8) out += '<button type="button" class="tBtn on" data-do="add">+ Додати будильник</button>';
       out += '<div class="tNote">Працює, поки ця сторінка відкрита, а екран не заблокований. На iPad: Параметри → Дисплей і яскравість → Автоблокування → Ніколи, і достатня гучність.</div>';
     } else if (tTab === 'sleep') {
-      out = '<h3>Вимкнути радіо через</h3><div class="tRow">';
+      out = '<h3>Звуки для сну</h3><div class="tRow">';
+      for (i = 0; i < NOISES.length; i++) out += '<button type="button" class="tBtn tGrow' + (noise.kind === NOISES[i][0] ? ' on' : '') + '" style="min-width:29%" data-do="noise" data-kind="' + NOISES[i][0] + '" aria-pressed="' + (noise.kind === NOISES[i][0]) + '">' + NOISES[i][1] + '</button>';
+      if (noise.kind) out += '</div><div class="tRow"><button type="button" class="tBtn" data-do="nvol" data-d="-10">−</button><div id="nVol" class="tGrow">Гучність ' + (settings.noiseVol || 60) + '%</div><button type="button" class="tBtn" data-do="nvol" data-d="10">+</button><button type="button" class="tBtn" data-do="noiseoff">Зупинити</button>';
+      out += '</div><h3 style="margin-top:20px">Вимкнути ' + (noise.kind ? 'звук' : 'радіо') + ' через</h3><div class="tRow">';
       var S = [15, 30, 45, 60, 90, 120];
       for (i = 0; i < S.length; i++) out += '<button type="button" class="tBtn tGrow" style="min-width:29%" data-do="sleep" data-min="' + S[i] + '">' + S[i] + ' хв</button>';
       out += '</div>';
-      if (sleepAt) out += '<div class="tCard" style="margin-top:12px"><div class="tRow"><div class="tGrow"><div class="tNote">Радіо стихне через</div><div class="left" data-left="sleep"></div></div><button type="button" class="tBtn" data-do="sleepoff">Скасувати</button></div></div>';
-      out += '<div class="tNote">Останні пів хвилини звук плавно стихає. Якщо радіо зараз не грає, увімкнеться остання станція.</div>';
+      if (sleepAt) out += '<div class="tCard" style="margin-top:12px"><div class="tRow"><div class="tGrow"><div class="tNote">' + (noiseName() || 'Радіо') + ' · стихне через</div><div class="left" data-left="sleep"></div></div><button type="button" class="tBtn" data-do="sleepoff">Скасувати</button></div></div>';
+      out += '<div class="tNote">Останні пів хвилини звук плавно стихає. ' + (noise.kind ? '' : 'Якщо зараз нічого не грає, увімкнеться остання станція.') + '</div>';
     } else {
       for (i = 0; i < timers.length; i++) {
         t = timers[i];
@@ -3571,7 +3785,10 @@ html.h-viz #plVisualGroup #plInfo,html.h-viz[data-lay=panel] #plVisualGroup #plI
     else if (act === 'day') { i = a.days.indexOf(+b.getAttribute('data-day')); if (i >= 0) a.days.splice(i, 1); else a.days.push(+b.getAttribute('data-day')); a.on = true; reschedule(a); }
     else if (act === 'del') { alarms.splice(alarms.indexOf(a), 1); if (snooze && snooze.alarm.id === a.id) { snooze = null; store('hc_snooze', null); } saveAlarms(); }
     else if (act === 'test') { ringStart({ kind: 'alarm', alarm: a, test: true }); return; }
-    else if (act === 'sleep') { if (!media.radio) playLast(); else if (media.paused) radioPause(); sleepSet(+b.getAttribute('data-min')); return; }
+    else if (act === 'noise') { if (noise.kind === b.getAttribute('data-kind')) noiseStop(); else { noisePlay(b.getAttribute('data-kind')); renderBar(); } }
+    else if (act === 'noiseoff') noiseStop();
+    else if (act === 'nvol') { settings.noiseVol = Math.max(10, Math.min(100, (settings.noiseVol || 60) + +b.getAttribute('data-d'))); store('hc_settings', settings); noiseLevel(); $('nVol').textContent = 'Гучність ' + settings.noiseVol + '%'; return; }
+    else if (act === 'sleep') { if (noise.kind) { /* лише таймер */ } else if (!media.radio) playLast(); else if (media.paused) radioPause(); sleepSet(+b.getAttribute('data-min')); return; }
     else if (act === 'sleepoff') { sleepSet(0); return; }
     else if (act === 'min') { newMin = Math.max(1, Math.min(600, newMin + +b.getAttribute('data-d'))); $('tMin').textContent = newMin + ' хв'; return; }
     else if (act === 'preset') { i = PRESETS[+b.getAttribute('data-i')]; addTimer(i[0], i[1]); $('tBody').scrollTop = 0; }
