@@ -4,7 +4,7 @@ import lib3
 from mathutils import Vector
 TX=HERE+'tex/'
 a=sys.argv; skin,kind,state=a[1],a[2],a[3]; K=float(a[4]); SPP=int(a[5]); tag=a[6] if len(a)>6 else ''
-L=json.load(open(HERE+'layout.json'))[{'noir':'flip'}.get(skin,skin)][kind]; W,H=L['S']; BL=60
+L=json.load(open(HERE+'layout.json'))[{'noir':'flip','dialb':'dial'}.get(skin,skin)][kind]; W,H=L['S']; BL=60
 PH=kind in ('phone','mini','wide') # екрани телефонів: тонші рамки
 TH=math.radians(12); TAN=math.tan(TH); DN=state=='dn'
 s=reset(W+2*BL,H+2*BL,k=K,env=1,spp=SPP,alpha=False)
@@ -47,6 +47,12 @@ def knob(r,cap,side,hgt=20,teeth=48,am=.9,base=None):
     if base: ring(x-5,y-5,D+10,D+10,R+5,[(0,-1),(.4,.4)]+arc(.4,.6,2.2,1.8,5)[1:]+[(4.6,1.8),(5.4,-3),(6,-6)],base,seg=64)
     sweep('kn',D,D,R,[(0,-2),(0,hgt*.72)]+arc(0,hgt*.72,R*.12,hgt,8)[1:]+[(R*.2,hgt)],side,cx,cy,0,mod=M,seg=128,sharp=75)
     sweep('kc',D*.82,D*.82,R*.82,[(0,hgt-.6)]+arc(0,hgt+.1,R*.05,hgt+R*.05,6)+[(R*.09,hgt+R*.05)]+[(R*(.09+.72*i/12),hgt+R*.05-R*.045*math.sin(i/12*math.pi/2)) for i in range(1,13)],cap,cx,cy,0,cap=True,seg=64)
+def pills(btn,wall,z=0,deep=True):
+    '''кнопки-пігулки у своїх заглибинах'''
+    for x_,y_,w_,h_ in L['keys'].values():
+        ring(x_-3,y_-3,w_+6,h_+6,h_/2+3,[(-.4,z),(.4,z-.4),(1,z-1.4),(1.2,z-22)],wall,zr=z); deep and pl(x_,y_,w_,h_,blk,z-22)
+        t=z+4.5-(6 if DN else 0); cx,cy=C(x_,y_,w_,h_,z+4.5); sweep('btn',w_,h_,h_/2,[(0,t-22),(0,t-2.6)]+arc(0,t-2.6,2.8,t,8),btn,cx,cy,0,cap=True)
+def wells(g=3): return [(k[0]-g,k[1]-g,k[2]+2*g,k[3]+2*g,k[3]/2+g) for k in L['keys'].values()]
 exec(open(HERE+'sk_'+skin+'.py').read())
 # pressed state: only the strip with the keys
 ks=list(L['keys'].values())+L.get('pre',[]); x0=min(k[0] for k in ks)-7; y0=min(k[1] for k in ks)-7; x1=max(k[0]+k[2] for k in ks)+7; y1=max(k[1]+k[3] for k in ks)+9
