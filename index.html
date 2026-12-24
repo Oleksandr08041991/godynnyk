@@ -1278,6 +1278,16 @@ html[data-flip] .rKey { -webkit-flex-direction: row; flex-direction: row; color:
 html[data-skin=noir] #retro { background: #2c2c2f; } html[data-skin=noir] .fl, html[data-skin=noir] #ringTime > span { color: #fff; }
 html[data-skin=noir] #rInfo { color: #eceded; } html[data-skin=noir] .fWx { color: #eceded; text-shadow: none; } html[data-skin=noir] .land #rInfo { border-left-color: rgba(255,255,255,.18); } html[data-skin=noir] .rKey { color: #f2f3f4; text-shadow: 0 -1px 0 rgba(0,0,0,.8); }
 
+/* «Чорний екран»: білий час і дата, меню — від чорного годинника */
+html[data-skin=mono] #retro, html[data-skin=mono] body #ring { background: #000; } html[data-skin=mono] #rStage { cursor: pointer; }
+#moBox { left: 0; right: 0; top: 0; bottom: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; color: #fff; white-space: nowrap; }
+#moBox #rHm { font-weight: 600; line-height: 1; letter-spacing: -.04em; } #moBox #rDate { margin-top: .5em; line-height: 1.2; font-weight: 500; color: #d2d3d6; cursor: pointer; }
+#moCtl { left: 0; right: 0; bottom: 0; padding: 0 20px 22px; text-align: center; } #moCtl #rInfo { max-width: 520px; margin: 0 auto 12px; text-align: left; }
+#moKeys, #moCtl #tBar { opacity: 0; visibility: hidden; -webkit-transition: opacity .35s, visibility .35s; transition: opacity .35s, visibility .35s; } .ctl #moKeys, .ctl #moCtl #tBar, #moCtl #tBar.warn { opacity: 1; visibility: visible; } /* попередження (будильник без звуку, пропущений сигнал) видно завжди */
+.moKey { display: inline-block; height: 50px; margin: 0 5px; padding: 0 20px; border: 1px solid rgba(255,255,255,.28); border-radius: 25px; background: #000; color: #fff; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; } .moKey svg { width: 20px; height: 20px; margin-right: 9px; vertical-align: -4px; fill: currentColor; } .moKey:active { background: #2a2b2d; }
+html[data-phone] #moCtl { padding: 0 10px 14px; } html[data-phone] .moKey { height: 46px; margin: 0 3px; padding: 0 13px; font-size: 14.5px; } html[data-phone] .moKey svg { width: 18px; height: 18px; margin-right: 7px; } html[data-phone=land] #moCtl { padding-bottom: 8px; } html[data-phone=land] #moCtl #tBar:not(.warn) { display: none; } #moBox #rDate { -webkit-transition: opacity .35s; transition: opacity .35s; } html[data-phone=land] .ctl #moBox #rDate { opacity: 0; pointer-events: none; } /* на низькому екрані кнопки стають на місце дати */
+html[data-skin=mono] #ring #ringTime { padding: 0; border: 0; border-image: none; color: #fff; }
+
 /* місяць і сонце під календарем: у «Панелі» — два короткі рядки, у ретро-календарі — докладно, у «Класичному» все це вже є ліворуч */
 #calSky { margin-top: 6px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; line-height: 20px; } html[data-lay=classic]:not([data-skin]) #calSky { display: none; }
 #calSky > div { display: -webkit-flex; display: flex; } #calSky p { margin: 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #calSky i { font-style: normal; opacity: .75; } #calSky span { display: none; }
@@ -1294,7 +1304,7 @@ html[data-skin=box] { --i-win: url(assets/retro/ui-box-win.png); --i-key: url(as
 html[data-skin=wood] { --i-win: url(assets/retro/ui-wood-win.png); --i-key: url(assets/retro/ui-wood-key.png); --i-on: url(assets/retro/ui-wood-keyon.png); --i-slot: url(assets/retro/ui-wood-slot.png); --i-group: url(assets/retro/ui-wood-group.png); --i-lcd: url(assets/retro/ui-wood-lcd.png); --i-card: url(assets/retro/ui-wood-card.png); --i-cardon: url(assets/retro/ui-wood-cardon.png); --i-sw0: url(assets/retro/ui-wood-sw0.png); --i-sw1: url(assets/retro/ui-wood-sw1.png); --k-fg: #3b2010; --k-onfg: #ffe8c0; --c-fg: #ffe2a6; --c-mute: #d2ab6c; --c-onfg: #33160a; --l-fg: #33160a; --w-bg: #2a130a url(assets/retro/wood.jpg) center/cover; }
 html[data-skin=deck] { --i-win: url(assets/retro/ui-deck-win.png); --i-key: url(assets/retro/ui-deck-key.png); --i-on: url(assets/retro/ui-deck-keyon.png); --i-slot: url(assets/retro/ui-deck-slot.png); --i-group: url(assets/retro/ui-deck-group.png); --i-lcd: url(assets/retro/ui-deck-lcd.png); --i-card: url(assets/retro/ui-deck-card.png); --i-cardon: url(assets/retro/ui-deck-cardon.png); --i-sw0: url(assets/retro/ui-deck-sw0.png); --i-sw1: url(assets/retro/ui-deck-sw1.png); --k-fg: #ffb070; --k-onfg: #2a0f02; --c-fg: var(--acc); --c-mute: #7fb8af; --c-onfg: #2a0f02; --l-fg: var(--acc); --w-bg: linear-gradient(180deg,#1a1c1f,#101114); }
 html[data-skin=flip] { --i-win: url(assets/retro/ui-flip-win.png); --i-key: url(assets/retro/ui-flip-key.png); --i-on: url(assets/retro/ui-flip-keyon.png); --i-slot: url(assets/retro/ui-flip-slot.png); --i-group: url(assets/retro/ui-flip-group.png); --i-lcd: url(assets/retro/ui-flip-lcd.png); --i-card: url(assets/retro/ui-flip-card.png); --i-cardon: url(assets/retro/ui-flip-cardon.png); --i-sw0: url(assets/retro/ui-flip-sw0.png); --i-sw1: url(assets/retro/ui-flip-sw1.png); --k-fg: #35332e; --k-onfg: #f3efe4; --c-fg: #f3efe4; --c-mute: #b9b4a8; --c-onfg: #2b2925; --l-fg: #f3efe4; --w-bg: linear-gradient(180deg,#e4e0d6,#d5d0c4); }
-html[data-skin=noir] { --i-win: url(assets/retro/ui-noir-win.png); --i-key: url(assets/retro/ui-noir-key.png); --i-on: url(assets/retro/ui-noir-keyon.png); --i-slot: url(assets/retro/ui-noir-slot.png); --i-group: url(assets/retro/ui-noir-group.png); --i-lcd: url(assets/retro/ui-noir-lcd.png); --i-card: url(assets/retro/ui-noir-card.png); --i-cardon: url(assets/retro/ui-noir-cardon.png); --i-sw0: url(assets/retro/ui-noir-sw0.png); --i-sw1: url(assets/retro/ui-noir-sw1.png); --k-fg: #eceded; --k-onfg: #131315; --c-fg: #fff; --c-mute: #a9abaf; --c-onfg: #131315; --l-fg: #fff; --w-bg: linear-gradient(180deg,#1d1e20,#131415 60%,#0f1011); }
+html[data-skin=noir], html[data-skin=mono] { --i-win: url(assets/retro/ui-noir-win.png); --i-key: url(assets/retro/ui-noir-key.png); --i-on: url(assets/retro/ui-noir-keyon.png); --i-slot: url(assets/retro/ui-noir-slot.png); --i-group: url(assets/retro/ui-noir-group.png); --i-lcd: url(assets/retro/ui-noir-lcd.png); --i-card: url(assets/retro/ui-noir-card.png); --i-cardon: url(assets/retro/ui-noir-cardon.png); --i-sw0: url(assets/retro/ui-noir-sw0.png); --i-sw1: url(assets/retro/ui-noir-sw1.png); --k-fg: #eceded; --k-onfg: #131315; --c-fg: #fff; --c-mute: #a9abaf; --c-onfg: #131315; --l-fg: #fff; --w-bg: linear-gradient(180deg,#1d1e20,#131415 60%,#0f1011); }
 html[data-skin] #mWrap, html[data-skin] #tWrap, html[data-skin] #modalWrap { background: rgba(0,0,0,.72); }
 html[data-skin] #mBox, html[data-skin] #modal, html[data-skin] #tBox, html[data-skin] #rCalBox { background: var(--w-bg); border: 1px solid transparent; border-radius: 6px; border-image: var(--i-win) 80 / 40px / 20px stretch; box-shadow: 0 14px 50px 22px rgba(0,0,0,.65), inset 0 6px 16px rgba(0,0,0,.55); }
 html[data-skin] #mBox { left: 28px; right: 28px; top: 28px; bottom: 28px; top: calc(28px + env(safe-area-inset-top)); bottom: calc(28px + env(safe-area-inset-bottom)); }
@@ -1359,8 +1369,8 @@ html[data-skin=flip] #modal .opt { border-top-color: rgba(53,51,46,.14); } html[
 html[data-skin=flip] #mWrap, html[data-skin=flip] #tWrap, html[data-skin=flip] #modalWrap, html[data-skin=flip] #rCalWrap { background: rgba(74,70,62,.62); }
 html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); border: 1px solid transparent; border-radius: 0; border-image: var(--i-key) 36 fill / 18px / 0 stretch; } html[data-skin] #bkText { background: none; border: 1px solid transparent; border-radius: 0; border-image: var(--i-slot) 32 fill / 16px / 0 stretch; padding: 12px 14px; }
 .theme-group { width: 100%; margin: 6px 6px 2px; font-size: 13px; font-weight: 700; color: #aebaca; }
-#modal .theme-choice.skin { width: calc(33.33% - 8px); } @media (max-width: 600px) { #modal .theme-choice.skin { width: calc(50% - 8px); } } html[data-phone=land] #modal .theme-choice.skin { width: calc(20% - 8px); }
-html[data-skin=noir] #rpTools input, html[data-skin=noir] #modal #q, html[data-skin=noir] #modal input[type=time], html[data-skin=noir] #tBody input, html[data-skin=noir] #tBody select, html[data-skin=noir] #bkText { color: #fff; }
+#modal .theme-choice.skin { width: calc(33.33% - 8px); } @media (max-width: 600px) { #modal .theme-choice.skin { width: calc(50% - 8px); } } html[data-phone=land] #modal .theme-choice.skin { width: calc(16.66% - 8px); }
+html[data-skin=noir] #rpTools input, html[data-skin=noir] #modal #q, html[data-skin=noir] #modal input[type=time], html[data-skin=noir] #tBody input, html[data-skin=noir] #tBody select, html[data-skin=noir] #bkText, html[data-skin=mono] #rpTools input, html[data-skin=mono] #modal #q, html[data-skin=mono] #modal input[type=time], html[data-skin=mono] #tBody input, html[data-skin=mono] #tBody select, html[data-skin=mono] #bkText { color: #fff; }
 .skin .theme-preview { background-position: center; background-size: cover; }
 /* вікна на горизонтальному телефоні: на всю висоту, без зайвих рядків — більше місця для вмісту */
 html[data-phone=land][data-skin] #mBox { left: 12px; right: 12px; top: 12px; bottom: 12px; left: calc(12px + env(safe-area-inset-left)); right: calc(12px + env(safe-area-inset-right)); } html[data-phone=land] #mBox { top: 6px; bottom: 6px; }
@@ -1578,7 +1588,8 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     ['wood', 'Радіола', 'Лампова, 60-ті', '#2a1208', '#6d3a1a', '#e2bd6f', '#ffc766'],
     ['deck', 'Автомагнітола', 'Табло, 90-ті', '#070b0c', '#1f3b3a', '#8fe9dc', '#5ff0dc'],
     ['flip', 'Годинник', 'Перекидний, 70-ті', '#35332e', '#8f8a7e', '#d9d4c8', '#7a6748'],
-    ['noir', 'Чорний годинник', 'Перекидний, 70-ті', '#0c0c0d', '#3a3b3e', '#e9eaec', '#e8e9ec']
+    ['noir', 'Чорний годинник', 'Перекидний, 70-ті', '#0c0c0d', '#3a3b3e', '#e9eaec', '#e8e9ec'],
+    ['mono', 'Чорний екран', 'Лише час і дата', '#000000', '#303134', '#e9eaec', '#e8e9ec']
   ];
 
   /* ================= утиліти ================= */
@@ -1700,6 +1711,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   skinAttr();
   function skinOf() { for (var i = 0; i < SKINS.length; i++) if (SKINS[i][0] === settings.skin) return SKINS[i]; return null; }
   function isFlip() { return settings.skin === 'flip' || settings.skin === 'noir'; } /* світлий і чорний: одна розмітка, різні корпуси */
+  function isMono() { return settings.skin === 'mono'; }
   function isLight() { return settings.skin ? settings.skin === 'flip' : settings.mode === 'light'; } /* з ретро-виглядів світлий лише бежевий перекидний годинник */
   function palette() { return skinOf() || themeOf(settings.theme); }
   function themeOf(key) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i][0] === key) return THEMES[i]; return THEMES[0]; }
@@ -2525,7 +2537,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   }
   function renderLay() {
     var L = settings.lay === 'classic' ? 'classic' : 'panel', M = settings.mode === 'light' ? 'light' : 'dark';
-    var cur = palette(), themeHTML = '<div class="theme-group">Ретро — повністю інший екран</div>', i, t, bg;
+    var cur = palette(), themeHTML = '<div class="theme-group">Повністю інший екран</div>', i, t, bg;
     for (i = 0; i < SKINS.length; i++) {
       t = SKINS[i];
       bg = 'url(assets/retro/look-' + t[0] + '.jpg)';
@@ -4004,6 +4016,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
       return;
     }
     skinAttr();
+    if (isMono()) { layoutMono(); return; }
     var z = skinSize(), st = LAY[skin][z.kind].S, stage = $('rStage');
     /* увесь корпус на екрані; до 4 % дотягується до країв */
     var k = Math.min(z.W / st[0], z.H / st[1]), kx = Math.min(z.W / st[0], k * 1.04), ky = Math.min(z.H / st[1], k * 1.04);
@@ -4018,7 +4031,40 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     $('rCalBox').appendChild($('pHol')); $('rCalBox').appendChild($('cal'));
     skinClass(); retroTick(new Date()); retroWeather(); retroRadio(); knobShow();
   }
+  /* ---------- «Чорний екран»: лише час і дата; кнопки й рядок з'являються від дотику й самі ховаються ---------- */
+  var monoTimer = null;
+  function layoutMono() {
+    var stage = $('rStage'), i, k = ['list', 'alarm', 'set'], out = '';
+    stage.style.cssText = 'width:100%;height:100%';
+    if (skinKind !== 'mono') {
+      $('rCalBox').appendChild($('tBar'));
+      skinKind = 'mono'; skinHm = skinDay = skinSec = skinMin = ''; dialList = []; stPick = null;
+      for (i = 0; i < 3; i++) out += '<button type="button" class="moKey" data-k="' + k[i] + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + R_KEYS[k[i]][1] + '</svg><span>' + ['Радіо', 'Будильник', 'Налашт.'][i] + '</span></button>';
+      stage.innerHTML = '<div id="moBox"><div id="rHm" class="num"></div><div id="rDate"></div></div><div id="moCtl"><div id="rInfo"></div><div id="moKeys">' + out + '</div></div>';
+      $('rInfo').appendChild($('tBar'));
+      stage.className = '';
+      if (Date.now() - startedAt > 3000) monoShow(); /* щойно вибрали — показати, де кнопки; після перезавантаження (зокрема нічного) — ні */
+    }
+    $('rCalBox').appendChild($('pHol')); $('rCalBox').appendChild($('cal'));
+    retroTick(new Date()); retroRadio(); monoFit();
+  }
+  function monoShow() {
+    $('rStage').classList.add('ctl'); clearTimeout(monoTimer);
+    monoTimer = setTimeout(function () { if (!isMono()) return; if (dialogOpen()) monoShow(); else $('rStage').classList.remove('ctl'); }, 6000);
+  }
+  /* час — на всю ширину або на стільки, скільки дозволяє висота */
+  function monoFit() {
+    var W = $('rFit').clientWidth, H = $('rFit').clientHeight, t = $('rHm'), d = $('rDate'), f;
+    t.style.fontSize = '100px'; f = Math.floor(Math.min(W * 0.92 / (t.offsetWidth || 270), H * 0.54 / 100) * 100);
+    t.style.fontSize = f + 'px';
+    d.style.fontSize = '20px'; d.style.fontSize = Math.floor(Math.min(f * 0.17, 20 * W * 0.88 / (d.offsetWidth || 200))) + 'px';
+  }
+  function monoTick(hm, day, now) {
+    if (hm !== skinHm) { skinHm = hm; $('rHm').textContent = hm; }
+    if (day !== skinDay) { skinDay = day; $('rDate').textContent = cap(DAYS[now.getDay()]) + ', ' + now.getDate() + ' ' + MONTHS_GEN[now.getMonth()]; monoFit(); }
+  }
   function skinClass() { /* розмір сцени й чи грає радіо */
+    if (isMono()) return;
     var kd = skinLay(), c = (kd === 'mini' || kd === 'wide' ? 'phone ' : '') + kd + (media.radio && !media.paused ? ' playing' : '');
     if ($('rStage').className !== c) $('rStage').className = c;
   }
@@ -4026,6 +4072,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     if (!skinKind) return;
     var serif = settings.skin === 'wood', kind = skinKind.replace(settings.skin, ''), size = SEG_H[settings.skin] && SEG_H[settings.skin][kind];
     var hm = pad(now.getHours()) + ':' + pad(now.getMinutes()), sec = settings.sec && document.body.className !== 'isnight' ? pad(now.getSeconds()) : '', day = now.toDateString();
+    if (isMono()) { monoTick(hm, day, now); return; }
     if (isFlip()) { flipTick(now, hm, sec); return; }
     if (hm !== skinHm) {
       skinHm = hm;
@@ -4043,6 +4090,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   }
   function retroWeather() {
     if (!skinKind) return;
+    if (isMono()) return;
     if (isFlip()) { flipWeather(); return; }
     var w = weather, wx = $('rWx');
     if (!w) { wx.textContent = weatherErr ? 'Немає зв’язку з погодою' : 'Оновлюю погоду…'; return; }
@@ -4088,7 +4136,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     var skin = settings.skin, kind = skinKind.replace(skin, ''), x = media.radio, on = x && !media.paused, i, n, top, list, h, b, cur, needle = $('rNeedle'), pos;
     skinClass();
     if (!stPick && !(on && !media.started && !media.failed)) sfx.tuneOff();
-    if (isFlip()) { infoIdx = 0; infoAt = Date.now(); renderBar(); return; } /* станцію видно в рядку під карткою */
+    if (isFlip() || isMono()) { infoIdx = 0; infoAt = Date.now(); renderBar(); return; } /* станцію видно в рядку під карткою */
     if ($('rOnRadio')) $('rOnRadio').className = on ? 'on' : '';
     if ($('rEye')) eyeDraw($('rEye'));
     b = $('rStage').querySelector('.rKey.play'); b.querySelector('svg').innerHTML = on ? PAUSE_IC : R_KEYS.play[1]; b.lastChild.textContent = on ? 'Пауза' : 'Грати'; b.setAttribute('aria-label', b.lastChild.textContent);
@@ -4143,7 +4191,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     var AC = window.AudioContext || window.webkitAudioContext, ac = null, out, nbuf, tune = null, idle = null, open = false, lastTick = 0;
     /* open — Safari вже дозволив звук: без цього події не з дотику накопичились би й пролунали разом */
     function ready(gesture) {
-      if (!AC || !settings.skin || settings.sfx === false || ring) return false;
+      if (!AC || !settings.skin || isMono() || settings.sfx === false || ring) return false;
       try {
         if (!ac) {
           if (!gesture) return false;
@@ -4223,7 +4271,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   /* ---------- ручки ---------- */
   function volPct() { return settings.vol === undefined ? 100 : settings.vol; }
   /* гучність ручкою діє лише там, де ручка є: в інших виглядах її нічим було б повернути */
-  function userVolume() { return settings.skin && !isFlip() ? Math.pow(volPct() / 100, 1.6) : 1; }
+  function userVolume() { return settings.skin && !isFlip() && !isMono() ? Math.pow(volPct() / 100, 1.6) : 1; }
   /* iOS не дає сторінці міняти гучність <audio> — лише WebAudio; тоді ручка чесно каже про це */
   function volumeLocked() { return aud === nativeAud && !!media.radio && !media.paused && !noise.kind && Math.abs(nativeAud.volume - fadeLevel * userVolume()) > 0.02; }
   function volumeSet(v) { if (Math.floor(volPct() / 4) !== Math.floor(v / 4)) sfx.tick(); settings.vol = Math.max(0, Math.min(100, Math.round(v))); radioVolume(fadeLevel); knobShow(); volShow(); }
@@ -4332,6 +4380,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   onEscape(function () { if (!$('rCalWrap').className) return false; calClose(); return true; });
   $('retro').addEventListener('click', function (e) {
     var b, k;
+    if (isMono()) monoShow();
     if (closest(e.target, '#tBar')) { barClick(e.target); return; }
     if (closest(e.target, '#rDate')) { calOpen(); return; }
     if ((b = closest(e.target, '[data-st]'))) { stPick = null; radioPlay(dialList[+b.getAttribute('data-st')], 'p'); return; }
@@ -4673,7 +4722,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   }
   function infoSlides() {
     var out = [], w = weather, now = placeNow(), a, i, k, di = -1, D, rise, set, d, name;
-    if (skinKind && isFlip() && media.radio) out.push(['radio', 'sound', media.radio.name, media.paused ? (media.failed ? 'Потік недоступний, торкніться ще раз' : 'Пауза, торкніться, щоб грати') : media.state === 'В ефірі' ? 'В ефірі, торкніться для паузи' : media.state]);
+    if (skinKind && (isFlip() || isMono()) && media.radio) out.push(['radio', 'sound', media.radio.name, media.paused ? (media.failed ? 'Потік недоступний, торкніться ще раз' : 'Пауза, торкніться, щоб грати') : media.state === 'В ефірі' ? 'В ефірі, торкніться для паузи' : media.state]);
     if (settings.hide && settings.hide.info) return out;
     if (w) {
       a = adviceFor(w);
