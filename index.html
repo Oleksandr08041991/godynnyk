@@ -1296,13 +1296,16 @@ html[data-dial] .land .pWx { -webkit-flex-direction: column; flex-direction: col
 html[data-dial] .land #rInfo .iDots, html[data-dial] .port #rInfo .iDots { display: none; } html[data-dial] .land #rInfo .iText b { font-size: 16px; line-height: 19px; white-space: normal; max-height: 38px; } html[data-dial] .land #rInfo .iText span { display: block; line-height: 17px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* лампи */
 html[data-skin=nixie] #retro { background: #21140b; } html[data-skin=nixie] #rHm { position: static; } html[data-skin=nixie] .pDt, html[data-skin=nixie] .pWx, html[data-skin=nixie] .pDs, html[data-skin=nixie] #rInfo { color: #ffbf7d; text-shadow: 0 0 9px rgba(255,120,30,.6); }
-.nx { position: absolute; pointer-events: none; } .nx i { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: url(assets/retro/nixie-lit.png) 0 0/1000% 100% no-repeat; opacity: 0; -webkit-transition: opacity .32s ease-out; transition: opacity .32s ease-out; } .nx i.on { opacity: 1; -webkit-transition-duration: .16s; transition-duration: .16s; }
+.nx { position: absolute; pointer-events: none; } .nx i { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: url(assets/retro/nixie-lit.png) 0 0/1000% 100% no-repeat; opacity: 0; -webkit-transition: opacity .32s ease-out; transition: opacity .32s ease-out; } #rHm.roll .nx i { -webkit-transition: none; transition: none; } .nx i.on { opacity: 1; -webkit-transition-duration: .16s; transition-duration: .16s; }
 html[data-skin=nixie] .land .pDt { -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: baseline; align-items: baseline; -webkit-justify-content: flex-start; justify-content: flex-start; line-height: 58px; } html[data-skin=nixie] .land .pDt b { font-size: 31px; margin-right: 12px; } html[data-skin=nixie] .land .pDt span { margin: 0; }
 html[data-skin=nixie] .land .pWx { -webkit-justify-content: flex-end; justify-content: flex-end; } html[data-skin=nixie] .land .pWx b { font-size: 42px; } html[data-skin=nixie] .rKey { color: #33200f; text-shadow: 0 1px 0 rgba(255,240,205,.6); }
+html[data-skin=nixie] .wide .pDt { -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: center; align-items: center; -webkit-justify-content: flex-start; justify-content: flex-start; } html[data-skin=nixie] .wide .pDt b { font-size: 18.5px; margin-right: 7px; } html[data-skin=nixie] .wide .pDt span { font-size: 15.5px; margin: 0; } html[data-skin=nixie] .wide .pWx { -webkit-justify-content: flex-end; justify-content: flex-end; } html[data-skin=nixie] .wide .pWx b { font-size: 29px; } html[data-skin=nixie] .wide .pWx span { white-space: nowrap; } html[data-skin=nixie] .wide .pWx i { display: none; }
 html[data-skin=nixie] .pDs { border-top: 1px solid rgba(255,170,90,.22); padding-top: 10px; }
 /* телефон і вертикальний планшет */
 .port .pDt b { font-size: 38px; } .port .pWx { -webkit-justify-content: flex-end; justify-content: flex-end; } .port .pWx b { font-size: 54px; }
 .phone .pDt b { font-size: 25px; } .phone .pDt span { font-size: 18px; margin-top: 2px; } .phone .pWx b { font-size: 42px; margin-right: 11px; } .phone .pWx span { font-size: 15.5px; } .phone .pWx i { font-size: 12.5px; margin-top: 2px; }
+.phone:not(.mini):not(.wide) .pDt { -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: baseline; align-items: baseline; -webkit-justify-content: space-between; justify-content: space-between; padding-top: 14px; } .phone:not(.mini):not(.wide) .pDt b { font-size: 29px; } .phone:not(.mini):not(.wide) .pDt span { font-size: 21px; margin: 0; } .phone:not(.mini):not(.wide) .pWx { -webkit-justify-content: space-between; justify-content: space-between; } .phone:not(.mini):not(.wide) .pWx span { text-align: right; }
+html[data-dial] .mini .pWx, html[data-dial] .wide .pWx { -webkit-justify-content: flex-end; justify-content: flex-end; } html[data-dial] .mini .pWx b, html[data-dial] .wide .pWx b { font-size: 37px; margin-right: 9px; } .mini .pWx span, .wide .pWx span { font-size: 14px; line-height: 1.15; } .mini .pWx i, .wide .pWx i { font-size: 12px; }
 /* табло */
 html[data-skin=board] #retro { background: #35383d; } #bCv { pointer-events: none; } html[data-skin=board] #rDate, html[data-skin=board] #rWx { cursor: pointer; }
 .bLb { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; line-height: 13px; color: #f0c33c; white-space: nowrap; } .phone .bLb { font-size: 9px; letter-spacing: .06em; margin-top: 2px; }
@@ -3866,17 +3869,17 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     },
     dial: {
       land: {S:[1024,768],clock:[34,50,668,668],date:[738,62,250,104],wx:[738,186,250,132],days:[738,336,250,92],info:[738,446,250,82],keys:{list:[738,552,250,48],alarm:[738,612,250,48],set:[738,672,250,48]},kbox:[731,545,264,184]},
-      port: {S:[768,1024],clock:[69,34,630,630],date:[72,688,330,92],wx:[412,688,284,92],days:[72,796,624,84],info:[72,888,624,56],keys:{list:[116,954,168,48],alarm:[300,954,168,48],set:[484,954,168,48]},kbox:[109,947,550,64]},
+      port: {S:[768,1024],clock:[69,34,630,630],date:[72,680,330,84],wx:[412,680,284,84],days:[72,776,624,84],info:[72,868,624,60],keys:{list:[116,954,168,48],alarm:[300,954,168,48],set:[484,954,168,48]},kbox:[109,947,550,64]},
       phone: {S:[412,892],clock:[16,34,380,380],date:[28,436,356,74],wx:[28,520,356,64],days:[28,602,356,88],info:[28,706,356,60],keys:{list:[32,796,108,58],alarm:[152,796,108,58],set:[272,796,108,58]},kbox:[25,789,362,74]},
-      mini: {S:[412,660],clock:[36,18,340,340],date:[28,372,196,66],wx:[232,372,152,66],days:[],info:[28,456,356,62],keys:{list:[32,556,108,54],alarm:[152,556,108,54],set:[272,556,108,54]},kbox:[25,549,362,70]},
-      wide: {S:[844,380],clock:[20,16,348,348],date:[410,26,210,76],wx:[634,26,180,76],days:[410,116,404,82],info:[410,212,404,60],keys:{list:[410,300,126,48],alarm:[549,300,126,48],set:[688,300,126,48]},kbox:[403,293,418,64]}
+      mini: {S:[412,660],clock:[36,18,340,340],date:[28,372,160,66],wx:[190,372,194,66],days:[],info:[28,456,356,62],keys:{list:[32,556,108,54],alarm:[152,556,108,54],set:[272,556,108,54]},kbox:[25,549,362,70]},
+      wide: {S:[844,380],clock:[20,16,348,348],date:[410,26,180,76],wx:[600,26,214,76],days:[410,116,404,82],info:[410,212,404,60],keys:{list:[410,300,126,48],alarm:[549,300,126,48],set:[688,300,126,48]},kbox:[403,293,418,64]}
     },
     nixie: {
       land: {S:[1024,768],tubes:[[62,68,150,392],[220,68,150,392],[424,68,150,392],[582,68,150,392],[760,193,102,267],[868,193,102,267]],date:[84,490,400,58],wx:[500,490,440,58],days:[],info:[84,552,856,58],keys:{list:[249,642,166,48],alarm:[429,642,166,48],set:[609,642,166,48]},kbox:[242,635,540,64]},
-      port: {S:[768,1024],tubes:[[42,88,150,392],[198,88,150,392],[420,88,150,392],[576,88,150,392]],date:[82,532,604,64],wx:[82,602,604,72],days:[82,686,604,92],info:[82,790,604,62],keys:{list:[116,888,168,50],alarm:[300,888,168,50],set:[484,888,168,50]},kbox:[109,881,550,66]},
+      port: {S:[768,1024],tubes:[[42,88,150,392],[198,88,150,392],[420,88,150,392],[576,88,150,392]],date:[82,540,300,84],wx:[392,540,294,84],days:[82,650,604,96],info:[82,774,604,66],keys:{list:[116,888,168,50],alarm:[300,888,168,50],set:[484,888,168,50]},kbox:[109,881,550,66]},
       phone: {S:[412,892],tubes:[[14,76,90,235],[106,76,90,235],[216,76,90,235],[308,76,90,235]],date:[44,356,324,68],wx:[44,434,324,76],days:[44,528,324,100],info:[44,648,324,76],keys:{list:[32,764,108,58],alarm:[152,764,108,58],set:[272,764,108,58]},kbox:[25,757,362,74]},
       mini: {S:[412,660],tubes:[[14,26,90,235],[106,26,90,235],[216,26,90,235],[308,26,90,235]],date:[44,302,324,56],wx:[44,366,324,72],days:[],info:[44,456,324,66],keys:{list:[32,560,108,54],alarm:[152,560,108,54],set:[272,560,108,54]},kbox:[25,553,362,70]},
-      wide: {S:[844,380],tubes:[[92,10,92,240],[190,10,92,240],[318,10,92,240],[416,10,92,240],[600,62,72,188],[680,62,72,188]],date:[44,266,222,40],wx:[272,266,216,40],days:[],info:[44,306,442,42],keys:{list:[518,284,92,46],alarm:[619,284,92,46],set:[720,284,92,46]},kbox:[511,277,308,62]}
+      wide: {S:[844,380],tubes:[[92,10,92,240],[190,10,92,240],[318,10,92,240],[416,10,92,240],[600,62,72,188],[680,62,72,188]],date:[44,266,216,40],wx:[262,266,226,40],days:[],info:[44,306,442,42],keys:{list:[518,284,92,46],alarm:[619,284,92,46],set:[720,284,92,46]},kbox:[511,277,308,62]}
     },
     board: {
       land: {S:[1024,768],t:[[52,48,128,186,134,2],[350,48,128,186,134,2]],ss:[628,168,51,66,54,2],tt:[758,66,51,66,54,4],tf:[758,168,51,66,54,4],lines:[[52,256,39,54,41.8,22],[52,318,39,54,41.8,22]],fc:[[52,406,39,48,41.8,22],[52,460,39,48,41.8,22],[52,514,39,48,41.8,22],[52,568,39,48,41.8,22]],info:[44,668,480,68],keys:{list:[546,678,142,48],alarm:[698,678,142,48],set:[850,678,142,48]},kbox:[539,671,460,64]},
@@ -4101,7 +4104,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     var w = weather, c, D, i, di, out = '', n = skinLay() === 'land' || /phone|wide/.test(skinLay()) ? 4 : 5;
     if (!w) { $('rWx').innerHTML = '<span>' + (weatherErr ? 'Немає зв’язку з погодою' : 'Оновлюю погоду…') + '</span>'; return; }
     c = w.current; D = w.daily; di = Math.max(0, D.time.indexOf(c.time.substr(0, 10)));
-    $('rWx').innerHTML = '<b class="num">' + deg(c.temperature_2m) + '</b><span>' + esc(WMO[c.weather_code] || '—') + '<i>' + (weatherErr ? 'немає мережі' : 'відчувається ' + deg(c.apparent_temperature)) + '</i></span>';
+    $('rWx').innerHTML = '<b class="num">' + deg(c.temperature_2m) + '</b><span>' + esc(WMO[c.weather_code] || '—') + '<i>' + (weatherErr ? 'немає мережі' : (/mini|wide/.test(skinLay()) ? 'відчув. ' : 'відчувається ') + deg(c.apparent_temperature)) + '</i></span>';
     if (!$('rDays')) return;
     for (i = di + 1; i <= di + n && i < D.time.length; i++) out += '<div class="rFc num"><b>' + DAYS_SHORT[ymd(D.time[i]).getDay()] + '</b><strong>' + deg(D.temperature_2m_max[i]) + '</strong><span>' + deg(D.temperature_2m_min[i]) + '</span></div>';
     $('rDays').innerHTML = out;
@@ -4155,13 +4158,14 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     var two = lay().tubes.length > 4, n = 0;
     if (hm !== skinHm) {
       $('rHm').setAttribute('aria-label', hm);
-      clearInterval(nxRoll); nxRoll = null;
+      clearInterval(nxRoll); nxRoll = null; $('rHm').className = '';
       /* щогодини лампи перебирають усі цифри, як справжні: так чистять катоди */
       if (skinHm && hm.substr(3) === '00' && !document.hidden && document.body.className !== 'isnight') nxRoll = setInterval(function () {
-        if (!skinKind || settings.skin !== 'nixie' || ++n > 12) { clearInterval(nxRoll); nxRoll = null; if (settings.skin === 'nixie' && skinKind) nixieShow(skinHm.replace(':', '')); return; }
+        if (!skinKind || settings.skin !== 'nixie' || ++n > 12) { clearInterval(nxRoll); nxRoll = null; if (settings.skin === 'nixie' && skinKind) { $('rHm').className = ''; nixieShow(skinHm.replace(':', '')); } return; }
+        $('rHm').className = 'roll'; /* без згасання: цифри змінюються надто швидко для нього */
         for (var i = 0, s = ''; i < 4; i++) s += (n + i * 3) % 10;
         nixieShow(s);
-      }, 110);
+      }, 130);
       else nixieShow(hm.replace(':', ''));
       skinHm = hm;
     }
@@ -4214,7 +4218,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   }
   /* комірка в мить p: 0 — стара літера a, 1 — нова b; верхня половина старої падає й стає нижньою половиною нової */
   function boardCell(o, a, b, p, last) {
-    var g = brd.g, k = brd.k, x = o.x, y = o.y, w = o.w, h = o.h, m = h / 2, im = brd.img, big = h > 100, r, s, c, top, ch, gl, H, i, n, z0, z1, dx, dy, dh, t, wf;
+    var g = brd.g, k = brd.k, x = o.x, y = o.y, w = o.w, h = o.h, m = h / 2, Y0 = Math.round((y + m) * k) / k, im = brd.img, big = h > 100, r, s, c, top, ch, gl, H, i, n, z0, z1, dx, dy, dh, t, wf;
     function still(ch, low, dy) { if (ch !== ' ') { var c = boardGlyph(ch, w, h), H = Math.round(c.height / 2); g.drawImage(c, 0, low ? H : 0, c.width, low ? c.height - H : H, x, dy, w, m); } }
     g.setTransform(k, 0, 0, k, 0, 0); i = big ? 3 : 1.3; g.clearRect(x - i, y - 1.2, w + 2 * i, h + 2.4);
     still(b, false, y); still(p >= 1 ? b : a, true, y + m);
@@ -4228,12 +4232,13 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
       /* сама картка: шматок того ж корпусу з літерою; ближчий до глядача край ширший — смужками */
       r = im.complete && im.naturalWidth / (lay().S[0] + 48); gl = ch === ' ' ? null : boardGlyph(ch, w, h); H = gl ? gl.height / 2 : 0; n = big ? 26 : 5; wf = dy * (big ? 0.042 : 0.05);
       for (i = 0; i < n; i++) { /* i = 0 — біля петлі */
-        z0 = i / n; z1 = (i + 1) / n; dx = w * wf * (z0 + z1) / 4; dh = m * s / n;
-        dy = top ? y + m - m * s * z1 : y + m + m * s * z0;
+        z0 = Math.round(m * s * k * i / n) / (m * s * k); z1 = Math.round(m * s * k * (i + 1) / n) / (m * s * k); if (z1 <= z0) continue; /* межі смужок — по цілих пікселях, інакше видно шви */
+        dx = w * wf * (z0 + z1) / 4; dh = m * s * (z1 - z0);
+        dy = top ? Y0 - m * s * z1 : Y0 + m * s * z0;
         t = top ? 1 - z1 : z0; /* смужка в самій половині, згори вниз */
-        if (r) g.drawImage(im, (x + 24) * r, (y + 24 + (top ? 0 : m) + t * m) * r, w * r, m / n * r, x - dx, dy, w + 2 * dx, dh + 0.4);
-        else { g.fillStyle = '#17181a'; g.fillRect(x - dx, dy, w + 2 * dx, dh + 0.4); }
-        if (gl) g.drawImage(gl, 0, (top ? 0 : H) + t * H, gl.width, H / n, x - dx, dy, w + 2 * dx, dh + 0.4);
+        if (r) g.drawImage(im, (x + 24) * r, (y + 24 + (top ? 0 : m) + t * m) * r, w * r, m * (z1 - z0) * r, x - dx, dy, w + 2 * dx, dh);
+        else { g.fillStyle = '#17181a'; g.fillRect(x - dx, dy, w + 2 * dx, dh); }
+        if (gl) g.drawImage(gl, 0, (top ? 0 : H) + t * H, gl.width, H * (z1 - z0), x - dx, dy, w + 2 * dx, dh);
       }
       /* світло згори: нахилена вперед картка спершу спалахує, далі темнішає; зворотний бік світлішає, лягаючи */
       dx = w * wf / 2; dy = top ? y + m - m * s : y + m; i = Math.sin(boardAngle(p, last));
@@ -4253,8 +4258,8 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
       if (o.to === ch) continue;
       o.to = ch;
       if (still) { o.q = []; o.c = ch; boardCell(o, ch, ch, 1); continue; }
-      q = []; n = /\d/.test(ch) && /\d/.test(o.c) ? (ch - o.c + 10) % 10 : 3 + Math.floor(Math.random() * 4);
-      if (/\d/.test(ch) && /\d/.test(o.c) && n < 4) for (j = 1; j < n; j++) q.push(String((+o.c + j) % 10)); /* цифри йдуть підряд */
+      q = []; n = /\d/.test(ch) && /\d/.test(o.c) ? (ch - o.c + 10) % 10 || 10 : 3 + Math.floor(Math.random() * 4);
+      if (/\d/.test(ch) && /\d/.test(o.c)) for (j = 1; j < n; j++) q.push(String((+o.c + j) % 10)); /* цифри йдуть підряд */
       else for (j = 1; j < Math.min(n, 6); j++) q.push(B_ABC.charAt(1 + Math.floor(Math.random() * (B_ABC.length - 1))));
       q.push(ch); o.q = q; o.big = o.h > 100; o.t = t + i * 26 + Math.random() * 45 + (r[1] - lay().t[0][1]) * 0.55; any = true; /* хвиля: зліва направо й згори вниз */
     }
