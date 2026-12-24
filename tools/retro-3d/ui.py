@@ -1,8 +1,9 @@
 import sys, os, json, time
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
 sk=sys.argv[1]; only=sys.argv[2].split(',') if len(sys.argv)>2 else None
+name0=sk; NOIR=sk=='noir'; sk='flip' if NOIR else sk # чорний годинник: ті самі форми, що у світлого, інші матеріали
 src=open(HERE+'scene.py').read(); head=src[:src.index("exec(open(")]
-head=head.replace("L=json.load(open(HERE+'layout.json'))[skin][kind]; W,H=L['S']; BL=60","W,H=SIZE; BL=0; L={}").replace("floor=mat('floor','#070708',0,.8,spec=.1); plane(4000,4000,floor,0,0,-60,uv=False)","").replace("alpha=False","alpha=True")
+head=head.replace("L=json.load(open(HERE+'layout.json'))[{'noir':'flip'}.get(skin,skin)][kind]; W,H=L['S']; BL=60","W,H=SIZE; BL=0; L={}").replace("floor=mat('floor','#070708',0,.8,spec=.1); plane(4000,4000,floor,0,0,-60,uv=False)","").replace("alpha=False","alpha=True")
 skin=sk
 def begin(name,w,h):
     global SIZE
@@ -24,9 +25,12 @@ def mats():
     g['ksil']=mat('ks','#c9cdd2',1,.3); g['kor']=mat('kor','#8e1a06',0,.26,coat=.6,coat_rough=.06); g['ivory']=mat('iv','#998a69',0,.26,coat=.6,coat_rough=.05); g['red']=mat('red','#4d0d06',0,.22,coat=.8,coat_rough=.05)
     g['shell']=mat('shell','#8d8a83',0,.36,coat=.3,coat_rough=.12); g['graph']=mat('graph','#1b1a19',0,.4,coat=.25,coat_rough=.15); g['flap']=mat('flap','#09090a',0,.55,spec=.25); g['bed']=mat('bed','#6f6c66',0,.6,spec=.3); g['panel']=mat('panel','#858279',0,.6,spec=.3)
     g['dkey']=mat('dkey','#1b1c1f',0,.46,noise=('bump',1.2,1.2,1.2,2),bump_d=.1,scale=.4); g['keyl']=mat('keyl','#ffffff',0,.42,img=TX+'glow.png',gain=.6,memis=.55,spec=.4)
+    if NOIR:
+        g['shell']=mat('shell','#0b0b0c',0,.3,coat=.6,coat_rough=.08); g['graph']=mat('graph','#c9c9c6',0,.4,coat=.25,coat_rough=.15); g['flap']=mat('flap','#060607',0,.5,spec=.22); g['panel']=mat('panel','#8d9094',1,.34)
+def N(a,b): return b if NOIR else a
 def out(name):
     if only and name not in only: return
-    render(f'ui-{sk}-{name}')
+    render(f'ui-{name0}-{name}')
 def want(n): return not only or n in only
 def floorp(m,z,i=0): pl(i,i,W-2*i,H-2*i,m,z)
 def capr(x,y,ww,hh,r,z,m,uv=None):
@@ -49,7 +53,7 @@ if want('win'):
     out('win')
 # --- buttons in a recess
 def well(r):
-    if sk=='flip': ring(0,0,W,H,r,[(0,-.4),(.8,-.8),(1.4,-1.8),(1.7,-6)],mat('w','#4a4842',0,.6))
+    if sk=='flip': ring(0,0,W,H,r,[(0,-.4),(.8,-.8),(1.4,-1.8),(1.7,-6)],mat('w',N('#4a4842','#8d9094'),N(0,1),N(.6,.3)))
     if sk=='box': ring(0,0,W,H,r,[(0,-.2)]+arc(0,0,.9,.9,4)+arc(.9,.9,1.8,-.4,4,-1)[1:]+[(2,-6)],gun)
     if sk=='wood': ring(0,0,W,H,r,[(0,-.2)]+arc(0,0,1,1.2,4)+arc(1,1.2,2,-.4,4,-1)[1:]+[(2.1,-6)],brs)
     if sk=='deck': ring(0,0,W,H,r,[(0,-.6)]+arc(0,-.4,.8,.3,4)+arc(.8,.3,1.7,-1,4,-1)[1:]+[(1.9,-6)],gl)
@@ -57,20 +61,20 @@ def well(r):
 bend={'flip':lambda v:0,'box':lambda v:-1.6*(1-v*v)-(max(0,v-.42)*1.72)**2*3,'wood':lambda v:-1.2*(1-v*v)-(max(0,v-.4)*1.67)**2*3,'deck':lambda v:-.7*(1-v*v)-(max(0,v-.6)*2.5)**2*.9}[sk]
 for st in ('key','keyon'):
     if want(st):
-        begin(st,80,60); mats(); on=st=='keyon'; well(10); z=1.5 if on else 4; m={'flip':(shell,graph),'box':(ksil,kor),'wood':(ivory,red),'deck':(dkey,keyl)}[sk][on]
+        begin(st,80,60); mats(); on=st=='keyon'; dk=mat('dk','#141416',0,.34,spec=.3,coat=.3,coat_rough=.12) if NOIR else shell; well(10); z=1.5 if on else 4; m={'flip':(dk,graph),'box':(ksil,kor),'wood':(ivory,red),'deck':(dkey,keyl)}[sk][on]
         cx,cy=C(3.4,2.8,W-6.8,H-7.4,4); keycap(W-6.8,H-7.4,7.4,z,z-6,m,cx,cy,bend,2.2,uv=(W,H)); out(st)
 # --- recessed field and section panel
 if want('slot'):
-    begin('slot',80,60); mats(); ring(0,0,W,H,10,[(0,-.2)]+arc(0,0,1.2,1.2,5)+arc(1.2,1.2,2.4,-1,5,-1)[1:]+[(3,-7)],{'flip':shell,'box':chrome,'wood':brass,'deck':gl}[sk]); capr(2,2,W-4,H-4,8.4,-6,mat('f',{'flip':'#64615b','box':'#0e0b06','wood':'#1a0d07','deck':'#050b0b'}[sk],0,.3,spec=.4)); out('slot')
+    begin('slot',80,60); mats(); ring(0,0,W,H,10,[(0,-.2)]+arc(0,0,1.2,1.2,5)+arc(1.2,1.2,2.4,-1,5,-1)[1:]+[(3,-7)],{'flip':N(shell,steel),'box':chrome,'wood':brass,'deck':gl}[sk]); capr(2,2,W-4,H-4,8.4,-6,mat('f',{'flip':N('#64615b','#040405'),'box':'#0e0b06','wood':'#1a0d07','deck':'#050b0b'}[sk],0,.3,spec=.4)); out('slot')
 if want('group'):
-    begin('group',100,100); mats(); ring(0,0,W,H,14,[(0,-.1)]+arc(0,0,1,1,5)+arc(1,1,2,-.6,5,-1)[1:]+[(2.6,-3)],{'flip':panel,'box':gun,'wood':brs,'deck':gl}[sk]); capr(2,2,W-4,H-4,12,-2.6,mat('f',{'flip':'#918e87','box':'#141518','wood':'#1b0e08','deck':'#0b0d0f'}[sk],0,.5,spec=.3)); out('group')
+    begin('group',100,100); mats(); ring(0,0,W,H,14,[(0,-.1)]+arc(0,0,1,1,5)+arc(1,1,2,-.6,5,-1)[1:]+[(2.6,-3)],{'flip':panel,'box':gun,'wood':brs,'deck':gl}[sk]); capr(2,2,W-4,H-4,12,-2.6,mat('f',{'flip':N('#918e87','#0b0b0c'),'box':'#141518','wood':'#1b0e08','deck':'#0b0d0f'}[sk],0,.5,spec=.3)); out('group')
 # --- small display
 if want('lcd'):
     begin('lcd',140,100); mats()
     if sk=='wood':
         ring(0,0,W,H,16,[(0,-3)]+arc(0,0,3,3.6,8)+arc(3,3.6,6,.4,6,-1)[1:]+[(7,.2),(8,-5)],brass); capr(6.6,6.6,W-13.2,H-13.2,10,-4,mat('l','#ffffff',0,.45,img=TX+'lit-clock.png',gain=.34,memis=.5,spec=.2),(W-10,H-10))
     else:
-        ring(0,0,W,H,16,[(0,-2)]+arc(0,0,2,2.6,6)+arc(2,2.6,4,0,5,-1)[1:]+[(4.2,-2)],{'box':chrome,'deck':gl,'flip':shell}[sk]); ring(3.6,3.6,W-7.2,H-7.2,12.6,[(0,.2)]+arc(0,.4,3,1.6,6)+arc(3,1.6,6,-3,6,-1)[1:]+[(6.4,-8)],pb); capr(9,9,W-18,H-18,7,-7,mat('l','#04090a' if sk=='deck' else '#0b0805',0,.25,coat=.12,coat_rough=.15,spec=.3))
+        ring(0,0,W,H,16,[(0,-2)]+arc(0,0,2,2.6,6)+arc(2,2.6,4,0,5,-1)[1:]+[(4.2,-2)],{'box':chrome,'deck':gl,'flip':N(shell,steel)}[sk]); ring(3.6,3.6,W-7.2,H-7.2,12.6,[(0,.2)]+arc(0,.4,3,1.6,6)+arc(3,1.6,6,-3,6,-1)[1:]+[(6.4,-8)],pb); capr(9,9,W-18,H-18,7,-7,mat('l','#04090a' if sk=='deck' else N('#0b0805','#050506'),0,.25,coat=.12,coat_rough=.15,spec=.3))
     out('lcd')
 # --- station cards
 for st in ('card','cardon'):
@@ -84,7 +88,7 @@ for st in ('card','cardon'):
         if sk=='wood': # dial glass, lit when playing
             ring(0,0,W,H,11,[(0,-3)]+arc(0,-.6,1.8,1.4,6)+arc(1.8,1.4,3.6,-.6,6,-1)[1:]+[(4.2,-4)],brass); capr(3.2,3.2,W-6.4,H-6.4,8,-3,mat('l','#ffffff',0,.3,img=TX+('lit-clock.png' if on else 'lit-off.png'),gain=.34 if on else .5,memis=.5 if on else .12,spec=.4,coat=.3),(W-6,H-6))
         if sk=='flip': # картка з петлею посередині
-            ring(0,0,W,H,10,[(0,-3)]+arc(0,-.6,1.4,.8,6)+arc(1.4,.8,2.8,-1.2,6,-1)[1:]+[(3,-6)],gl); m_=mat('fl','#a9a59c',0,.5) if on else flap
+            ring(0,0,W,H,10,[(0,-3)]+arc(0,-.6,1.4,.8,6)+arc(1.4,.8,2.8,-1.2,6,-1)[1:]+[(3,-6)],gl); m_=mat('fl',N('#a9a59c','#c4c4c2'),0,.5) if on else flap
             for y0,h0 in ((3,H/2-3.5),(H/2+.5,H/2-3.5)): ring(3,y0,W-6,h0,5,[(0,-5),(0,-2.2)]+arc(0,-2.2,.7,-1.5,4)[1:],m_,cap=True)
             capr(2.4,2.4,W-4.8,H-4.8,7,-4.5,blk)
         if sk=='deck':
@@ -95,8 +99,8 @@ for st in ('sw0','sw1'):
     if want(st):
         begin(st,60,34); mats(); on=st=='sw1'; kx=31 if on else 3
         if sk=='flip':
-            ring(0,0,W,H,17,[(0,-.2),(1,-.8),(2,-2),(2.4,-8)],mat('w','#4a4842',0,.6)); capr(2,2,W-4,H-4,15,-7,mat('m','#1f1e1c',0,.5) if on else mat('m','#5f5c56',0,.6))
-            cx,cy=C(kx+1,3.5,26,26,4); sweep('k',26,26,13,[(0,-6),(0,1.6)]+arc(0,1.6,2.4,4,7),shell,cx,cy,0,cap=True)
+            ring(0,0,W,H,17,[(0,-.2),(1,-.8),(2,-2),(2.4,-8)],mat('w',N('#4a4842','#8d9094'),N(0,1),N(.6,.3))); capr(2,2,W-4,H-4,15,-7,mat('m',N('#1f1e1c','#c9c9c6'),0,.5) if on else mat('m',N('#5f5c56','#101011'),0,.6))
+            cx,cy=C(kx+1,3.5,26,26,4); sweep('k',26,26,13,[(0,-6),(0,1.6)]+arc(0,1.6,2.4,4,7),mat('kn','#4c4e52',1,.3) if NOIR else shell,cx,cy,0,cap=True)
         if sk=='box':
             ring(0,0,W,H,9,[(0,-.2)]+arc(0,0,1,1.2,5)+arc(1,1.2,2,-.6,4,-1)[1:]+[(2.2,-12)],chrome); capr(2,2,W-4,H-4,7,-11,blk)
             if on: capr(5,8,24,18,3,-10,mat('m','#c02306',0,.5,emis=.5))

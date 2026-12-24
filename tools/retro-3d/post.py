@@ -2,12 +2,12 @@ import json,os,sys,numpy as np,imagequant,io
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
 S=HERE; O=S+'out/'; D=HERE+'../../assets/retro/'
-L=json.load(open(S+'layout.json')); BL=60; KEEP=24; DARK=np.array([7,7,9])/255 # світлий вигляд розчиняється у власному тлі
+L=json.load(open(S+'layout.json')); L['noir']=L['flip']; BL=60; KEEP=24; DARK=np.array([7,7,9])/255 # світлий вигляд розчиняється у власному тлі
 R=np.random.default_rng(1)
 def rd(f):
     import cv2
     a=cv2.imread(f,cv2.IMREAD_UNCHANGED); m=65535. if a.dtype==np.uint16 else 255.; a=a.astype(float)/m; return np.concatenate([a[...,2::-1],a[...,3:]],-1)
-G={'box':1.0,'wood':1.0,'deck':1.12,'flip':1.0}
+G={'box':1.0,'wood':1.0,'deck':1.12,'flip':1.0,'noir':1.0}
 def tone(a,sk): a=a*G[sk]; return np.clip(a+.035*np.sin((np.clip(a,0,1)-.5)*2*np.pi)*.55,0,1)
 def jpg(a,n,q): Image.fromarray((np.clip(a*255+R.random(a.shape),0,255)).astype(np.uint8)).save(D+n,quality=q,optimize=True,progressive=True,subsampling='4:2:0'); return os.path.getsize(D+n)//1024
 def png(a,n):
@@ -22,7 +22,7 @@ if __name__=='__main__':
             f=f'{O}{sk}-{kd}-up{tag}.png'
             if not os.path.exists(f): continue
             a=tone(rd(f)[...,:3],sk); W,H=l['S']; k=a.shape[1]/(W+2*BL); c=int(round((BL-KEEP)*k)); a=a[c:a.shape[0]-c,c:a.shape[1]-c]; h,w,_=a.shape
-            y,x=np.mgrid[0:h,0:w]; e=np.minimum(np.minimum(x,w-1-x),np.minimum(y,h-1-y))/(KEEP*k); m=np.clip(e*1.15,0,1)[...,None]; m=m*m*(3-2*m); bg=np.array([190,184,173])/255 if sk=='flip' else DARK; a=a*m+bg*(1-m)
+            y,x=np.mgrid[0:h,0:w]; e=np.minimum(np.minimum(x,w-1-x),np.minimum(y,h-1-y))/(KEEP*k); m=np.clip(e*1.15,0,1)[...,None]; m=m*m*(3-2*m); bg=np.array({'flip':[190,184,173],'noir':[44,44,47]}[sk])/255 if sk in ('flip','noir') else DARK; a=a*m+bg*(1-m)
             s=jpg(a,f'{sk}-{kd}.jpg',80); g=f'{O}{sk}-{kd}-dn{tag}.png'; t=0
             if os.path.exists(g): b=tone(rd(g)[...,:3],sk)*(.9 if sk!='deck' else 1); t=jpg(b,f'{sk}-{kd}-k.jpg',80)
             print(sk,kd,a.shape,s,'KB',t,'KB',kbox(l))

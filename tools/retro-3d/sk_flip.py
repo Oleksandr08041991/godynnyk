@@ -1,9 +1,15 @@
+NOIR=globals().get('NOIR',False) # чорний варіант (sk_noir.py): лак, хромована рамка вікна, темна стіна
 # перекидний годинник: світлий настільний корпус із козирком, у вікні — графітове табло, у кожному прорізі картка з двох половинок
 studio(s,.8,.05,(1,.995,.985),.4)
-area(-900,1250,1500,600,1.7e8,(1,.975,.95),target=(0,0,0)); area(1100,300,900,600,3e7,(.94,.97,1))
+area(-900,1250,1500,600,1.3e8 if NOIR else 1.7e8,(1,.985,.97) if NOIR else (1,.975,.95),target=(0,0,0)); area(1100,300,900,600,3e7,(.94,.97,1))
 shell=mat('shell','#8d8a83',0,.36,coat=.3,coat_rough=.12,noise=('bump',.9,.9,.9,2),bump_d=.05,scale=.4); inner=mat('inner','#7b7871',0,.5,spec=.35); wall=mat('wall','#1b1a18',0,.5); lip=mat('lip','#a9a59c',.0,.3,coat=.4)
 face=mat('face','#1c1b1a',0,.55,spec=.35,noise=('bump',.9,.9,.9,2),bump_d=.12,scale=.4); card=mat('card','#0b0b0a',0,.54,spec=.36,noise=('bump',1.1,1.1,1.1,2),bump_d=.05,scale=.3); edge=mat('edge','#7a756b',0,.5,spec=.4); pin=mat('pin','#8f8b84',1,.32); rub=mat('rub','#2b2926',0,.7)
 floor=mat('desk','#75726c',0,.75,spec=.2,noise=('bump',.5,.5,.5,2),bump_d=.06,scale=.5); plane(5000,5000,floor,0,0,-59,uv=False)
+btn=shell
+if NOIR:
+    shell=mat('shell','#0b0b0c',0,.3,coat=.7,coat_rough=.08,noise=('bump',.9,.9,.9,2),bump_d=.03,scale=.4); inner=mat('inner','#060607',0,.4,spec=.16,coat=.12,coat_rough=.25); wall=mat('wall','#8d9094',1,.28); lip=mat('lip','#c9ccd0',1,.2)
+    btn=mat('btn','#121214',0,.34,spec=.3,coat=.3,coat_rough=.12); card=mat('card','#050505',0,.5,spec=.2,noise=('bump',1.1,1.1,1.1,2),bump_d=.05,scale=.3); face=mat('face','#040404',0,.55,spec=.15,noise=('bump',.9,.9,.9,2),bump_d=.12,scale=.4); pin=mat('pin','#c4c6c9',1,.25); edge=mat('edge','#8b8c8e',0,.5,spec=.4); rub=mat('rub','#050505',0,.7)
+    floor.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.011,.0112,.0125,1)
 ph=PH; X,Y,BW,BH=L['body']; x,y,ww,hh=L['win']; RR=40 if ph else 54; E=7 if ph else 14; DP=-13
 if not ph:
     for fx in (X+BW*.12,X+BW*.88-96): ring(fx,Y+BH-14,96,28,9,[(0,-58),(0,-26)]+arc(0,-26,5,-20,6),rub,cap=True)
@@ -24,4 +30,4 @@ for a in cards:
     for px in (x_-g+.3,x_+w_+g-pw-.3): ring(px,y_+m-h2/2,pw,h2,1.6,[(0,Zc-6)]+arc(0,Zc,1.4,Zc+2.2,5),pin,zr=Zc+2,cap=True)
 for x_,y_,w_,h_ in ks.values():
     ring(x_-3,y_-3,w_+6,h_+6,h_/2+3,[(-.4,0),(.4,-.4),(1,-1.4),(1.2,-22)],wall); pl(x_,y_,w_,h_,blk,-22)
-    t=4.5-(6 if DN else 0); cx,cy=C(x_,y_,w_,h_,4.5); sweep('btn',w_,h_,h_/2,[(0,t-22),(0,t-2.6)]+arc(0,t-2.6,2.8,t,8),shell,cx,cy,0,cap=True)
+    t=4.5-(6 if DN else 0); cx,cy=C(x_,y_,w_,h_,4.5); sweep('btn',w_,h_,h_/2,[(0,t-22),(0,t-2.6)]+arc(0,t-2.6,2.8,t,8),btn,cx,cy,0,cap=True)

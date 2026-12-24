@@ -4,7 +4,7 @@ import lib3
 from mathutils import Vector
 TX=HERE+'tex/'
 a=sys.argv; skin,kind,state=a[1],a[2],a[3]; K=float(a[4]); SPP=int(a[5]); tag=a[6] if len(a)>6 else ''
-L=json.load(open(HERE+'layout.json'))[skin][kind]; W,H=L['S']; BL=60
+L=json.load(open(HERE+'layout.json'))[{'noir':'flip'}.get(skin,skin)][kind]; W,H=L['S']; BL=60
 PH=kind in ('phone','mini','wide') # екрани телефонів: тонші рамки
 TH=math.radians(12); TAN=math.tan(TH); DN=state=='dn'
 s=reset(W+2*BL,H+2*BL,k=K,env=1,spp=SPP,alpha=False)

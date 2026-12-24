@@ -1222,7 +1222,7 @@ html[data-skin=wood] .mini #rDays, html[data-skin=wood] .wide #rDays { padding: 
 
 /* ---------- перекидний годинник 70-х ---------- */
 html[data-skin=flip] #retro { background: #beb8ad; }
-html[data-skin=flip] #rHm, html[data-skin=flip] #rDate, html[data-skin=flip] #rTemp, html[data-skin=flip] #rSs, html[data-skin=flip] #rWx:not(.fWx) { position: static; }
+html[data-flip] #rHm, html[data-flip] #rDate, html[data-flip] #rTemp, html[data-flip] #rSs, html[data-flip] #rWx:not(.fWx) { position: static; }
 .fl { position: absolute; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; color: #f3efe4; }
 .fa, .fb, .fz, .fc, .fd, .fs { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden; }
 .fa { top: 0; height: 100%; } .fa.up { height: 50%; } .fb { top: 50%; }
@@ -1262,17 +1262,21 @@ html[data-skin=flip] #rHm, html[data-skin=flip] #rDate, html[data-skin=flip] #rT
 @keyframes flOpen { 0%, 16% { opacity: 0; } 24% { opacity: .72; } 36% { opacity: .5; } 60%, 100% { opacity: 0; } }
 @-webkit-keyframes flCast { 0%, 20% { opacity: 0; -webkit-transform: translateY(-100%); } 36% { opacity: .3; -webkit-transform: translateY(-82%); } 51% { opacity: .55; -webkit-transform: translateY(-52%); } 62% { opacity: .8; -webkit-transform: translateY(-22%); } 71.8%, 100% { opacity: .9; -webkit-transform: translateY(0); } }
 @keyframes flCast { 0%, 20% { opacity: 0; transform: translateY(-100%); } 36% { opacity: .3; transform: translateY(-82%); } 51% { opacity: .55; transform: translateY(-52%); } 62% { opacity: .8; transform: translateY(-22%); } 71.8%, 100% { opacity: .9; transform: translateY(0); } }
-html[data-skin=flip] #rDate, html[data-skin=flip] #rTemp, html[data-skin=flip] #rWx { cursor: pointer; }
-html[data-skin=flip] .fMoon { width: 46px; height: 46px; } html[data-skin=flip] .phone .fMoon { width: 36px; height: 36px; }
+html[data-flip] #rDate, html[data-flip] #rTemp, html[data-flip] #rWx { cursor: pointer; }
+html[data-flip] .fMoon { width: 46px; height: 46px; } html[data-flip] .phone .fMoon { width: 36px; height: 36px; }
 .fi u { position: relative; top: -.14em; text-decoration: none; }
 .fDs { font-size: 22px; line-height: 1.2; white-space: normal; padding: 0 12px; } .fDs span { display: block; font-size: 15px; font-weight: 500; opacity: .8; margin-top: 4px; } .phone .fDs { font-size: 14.5px; padding: 0 4px; } .phone .fDs span { font-size: 12px; margin-top: 2px; }
 .fl .rFc { position: absolute; left: 0; right: 0; top: 0; bottom: 0; } .fl .rFc > * { position: absolute; left: 0; right: 0; } /* день і максимум — над щілиною, мінімум і дощ — під нею */
 .fl .rFc b { top: 7%; font-size: 13.5px; line-height: 1.2; } .fl .rFc strong { bottom: 50%; margin-bottom: 5px; font-size: 29px; line-height: 1; } .fl .rFc span { top: 50%; margin-top: 11px; font-size: 16px; font-weight: 600; } .fl .rFc em { top: 50%; margin-top: 31px; font-size: 13px; font-style: normal; font-weight: 500; opacity: .65; }
 .phone .fl .rFc b { top: 9%; font-size: 11.5px; } .phone .fl .rFc strong { margin-bottom: 9px; font-size: 25px; } .phone .fl .rFc span { margin-top: 12px; font-size: 15px; } .phone .fl .rFc em { margin-top: 34px; font-size: 12px; }
 .fWx { display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; color: #35332e; text-shadow: 0 1px 0 rgba(255,255,255,.5); } .fWx b { font-size: 21px; font-weight: 700; } .fWx span { font-size: 15px; margin-top: 3px; opacity: .8; }
-html[data-skin=flip] #rInfo { color: #35332e; text-shadow: 0 1px 0 rgba(255,255,255,.5); } html[data-skin=flip] .land #rInfo { border-left: 1px solid rgba(53,51,46,.22); padding-left: 24px; }
-html[data-skin=flip] .rKey { -webkit-flex-direction: row; flex-direction: row; color: #45423b; text-shadow: 0 1px 0 rgba(255,255,255,.6); } html[data-skin=flip] .rKey svg { width: 21px; height: 21px; } html[data-skin=flip] .rKey span { display: block; font-size: 14px; font-weight: 600; letter-spacing: 0; margin: 0 0 0 8px; } html[data-skin=flip] .phone .rKey svg { display: none; } html[data-skin=flip] .phone .rKey span { margin: 0; font-size: 13.5px; }
+html[data-skin=flip] #rInfo { color: #35332e; text-shadow: 0 1px 0 rgba(255,255,255,.5); } html[data-flip] .land #rInfo { border-left: 1px solid rgba(53,51,46,.22); padding-left: 24px; }
+html[data-flip] .rKey { -webkit-flex-direction: row; flex-direction: row; color: #45423b; text-shadow: 0 1px 0 rgba(255,255,255,.6); } html[data-flip] .rKey svg { width: 21px; height: 21px; } html[data-flip] .rKey span { display: block; font-size: 14px; font-weight: 600; letter-spacing: 0; margin: 0 0 0 8px; } html[data-flip] .phone .rKey svg { display: none; } html[data-flip] .phone .rKey span { margin: 0; font-size: 13.5px; }
 #ringTime > span { display: inline-block; position: relative; margin: 0 .06em; padding: .04em .14em; border-radius: .07em; color: #f3efe4; background: linear-gradient(180deg, #3a3938, #2b2a29 49.2%, #0b0b0b 49.2%, #0b0b0b 50.6%, #302f2e 50.6%, #252423); box-shadow: 0 .03em .08em rgba(0,0,0,.45); }
+
+/* чорний варіант: лаковий корпус, чисто білі цифри */
+html[data-skin=noir] #retro { background: #2c2c2f; } html[data-skin=noir] .fl, html[data-skin=noir] #ringTime > span { color: #fff; }
+html[data-skin=noir] #rInfo { color: #eceded; } html[data-skin=noir] .fWx { color: #eceded; text-shadow: none; } html[data-skin=noir] .land #rInfo { border-left-color: rgba(255,255,255,.18); } html[data-skin=noir] .rKey { color: #f2f3f4; text-shadow: 0 -1px 0 rgba(0,0,0,.8); }
 
 /* місяць і сонце під календарем: у «Панелі» — два короткі рядки, у ретро-календарі — докладно, у «Класичному» все це вже є ліворуч */
 #calSky { margin-top: 6px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; line-height: 20px; } html[data-lay=classic]:not([data-skin]) #calSky { display: none; }
@@ -1290,6 +1294,7 @@ html[data-skin=box] { --i-win: url(assets/retro/ui-box-win.png); --i-key: url(as
 html[data-skin=wood] { --i-win: url(assets/retro/ui-wood-win.png); --i-key: url(assets/retro/ui-wood-key.png); --i-on: url(assets/retro/ui-wood-keyon.png); --i-slot: url(assets/retro/ui-wood-slot.png); --i-group: url(assets/retro/ui-wood-group.png); --i-lcd: url(assets/retro/ui-wood-lcd.png); --i-card: url(assets/retro/ui-wood-card.png); --i-cardon: url(assets/retro/ui-wood-cardon.png); --i-sw0: url(assets/retro/ui-wood-sw0.png); --i-sw1: url(assets/retro/ui-wood-sw1.png); --k-fg: #3b2010; --k-onfg: #ffe8c0; --c-fg: #ffe2a6; --c-mute: #d2ab6c; --c-onfg: #33160a; --l-fg: #33160a; --w-bg: #2a130a url(assets/retro/wood.jpg) center/cover; }
 html[data-skin=deck] { --i-win: url(assets/retro/ui-deck-win.png); --i-key: url(assets/retro/ui-deck-key.png); --i-on: url(assets/retro/ui-deck-keyon.png); --i-slot: url(assets/retro/ui-deck-slot.png); --i-group: url(assets/retro/ui-deck-group.png); --i-lcd: url(assets/retro/ui-deck-lcd.png); --i-card: url(assets/retro/ui-deck-card.png); --i-cardon: url(assets/retro/ui-deck-cardon.png); --i-sw0: url(assets/retro/ui-deck-sw0.png); --i-sw1: url(assets/retro/ui-deck-sw1.png); --k-fg: #ffb070; --k-onfg: #2a0f02; --c-fg: var(--acc); --c-mute: #7fb8af; --c-onfg: #2a0f02; --l-fg: var(--acc); --w-bg: linear-gradient(180deg,#1a1c1f,#101114); }
 html[data-skin=flip] { --i-win: url(assets/retro/ui-flip-win.png); --i-key: url(assets/retro/ui-flip-key.png); --i-on: url(assets/retro/ui-flip-keyon.png); --i-slot: url(assets/retro/ui-flip-slot.png); --i-group: url(assets/retro/ui-flip-group.png); --i-lcd: url(assets/retro/ui-flip-lcd.png); --i-card: url(assets/retro/ui-flip-card.png); --i-cardon: url(assets/retro/ui-flip-cardon.png); --i-sw0: url(assets/retro/ui-flip-sw0.png); --i-sw1: url(assets/retro/ui-flip-sw1.png); --k-fg: #35332e; --k-onfg: #f3efe4; --c-fg: #f3efe4; --c-mute: #b9b4a8; --c-onfg: #2b2925; --l-fg: #f3efe4; --w-bg: linear-gradient(180deg,#e4e0d6,#d5d0c4); }
+html[data-skin=noir] { --i-win: url(assets/retro/ui-noir-win.png); --i-key: url(assets/retro/ui-noir-key.png); --i-on: url(assets/retro/ui-noir-keyon.png); --i-slot: url(assets/retro/ui-noir-slot.png); --i-group: url(assets/retro/ui-noir-group.png); --i-lcd: url(assets/retro/ui-noir-lcd.png); --i-card: url(assets/retro/ui-noir-card.png); --i-cardon: url(assets/retro/ui-noir-cardon.png); --i-sw0: url(assets/retro/ui-noir-sw0.png); --i-sw1: url(assets/retro/ui-noir-sw1.png); --k-fg: #eceded; --k-onfg: #131315; --c-fg: #fff; --c-mute: #a9abaf; --c-onfg: #131315; --l-fg: #fff; --w-bg: linear-gradient(180deg,#1d1e20,#131415 60%,#0f1011); }
 html[data-skin] #mWrap, html[data-skin] #tWrap, html[data-skin] #modalWrap { background: rgba(0,0,0,.72); }
 html[data-skin] #mBox, html[data-skin] #modal, html[data-skin] #tBox, html[data-skin] #rCalBox { background: var(--w-bg); border: 1px solid transparent; border-radius: 6px; border-image: var(--i-win) 80 / 40px / 20px stretch; box-shadow: 0 14px 50px 22px rgba(0,0,0,.65), inset 0 6px 16px rgba(0,0,0,.55); }
 html[data-skin] #mBox { left: 28px; right: 28px; top: 28px; bottom: 28px; top: calc(28px + env(safe-area-inset-top)); bottom: calc(28px + env(safe-area-inset-bottom)); }
@@ -1340,7 +1345,7 @@ html[data-skin] #ring { background: var(--w-bg); } html[data-skin] #ringTime { c
 @media (max-width: 600px) { html[data-skin] #mBox { left: 16px; right: 16px; top: 16px; bottom: 16px; } html[data-skin] #tBox { max-height: calc(100% - 32px); } html[data-skin] #modal { top: 16px; bottom: 16px; } html[data-skin] #modal, html[data-skin] #tBox { max-width: calc(100vw - 32px); } html[data-skin] #mBox, html[data-skin] #modal, html[data-skin] #tBox, html[data-skin] #rCalBox { border-image: var(--i-win) 80 / 26px / 13px stretch; } }
 html[data-skin] .phone .iIco { display: none; }
 html[data-skin=wood] .port .wClock { padding-bottom: 16px; } html[data-skin=wood] .phone .wClock { padding-bottom: 12px; } html[data-skin=wood] .port #rSs, html[data-skin=wood] .phone #rSs { font-size: 17px; height: 20px; line-height: 20px; }
-html[data-skin=box] .phone #rInfo .iText b, html[data-skin=wood] .phone #rInfo .iText b, html[data-skin=flip] .phone #rInfo .iText b { font-size: 15px; letter-spacing: -.01em; } html[data-skin] .phone #rInfo .iSlide { padding-right: 6px; }
+html[data-skin=box] .phone #rInfo .iText b, html[data-skin=wood] .phone #rInfo .iText b, html[data-flip] .phone #rInfo .iText b { font-size: 15px; letter-spacing: -.01em; } html[data-skin] .phone #rInfo .iSlide { padding-right: 6px; }
 .phone .rKey.pre { padding-left: 2px !important; padding-right: 2px !important; } .phone .rKey.pre span { max-width: 100%; font-size: 11.5px !important; letter-spacing: -.02em; }
 @media (max-width: 600px) { html[data-skin] #tBox #tTabs .tBtn { margin: 4px 2px; font-size: 13.5px; } html[data-skin] #tBox .aDay { min-width: 0; margin: 4px 2px; } html[data-skin] .theme-choice.skin strong { font-size: 12px; letter-spacing: -.02em; } html[data-skin] #rpNow #rpName { font-size: 15px; line-height: 1.2; white-space: normal; } }
 @media (min-width: 601px) { html[data-skin] #tBody input[type=time] { width: 196px; font-size: 34px; } }
@@ -1354,7 +1359,8 @@ html[data-skin=flip] #modal .opt { border-top-color: rgba(53,51,46,.14); } html[
 html[data-skin=flip] #mWrap, html[data-skin=flip] #tWrap, html[data-skin=flip] #modalWrap, html[data-skin=flip] #rCalWrap { background: rgba(74,70,62,.62); }
 html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); border: 1px solid transparent; border-radius: 0; border-image: var(--i-key) 36 fill / 18px / 0 stretch; } html[data-skin] #bkText { background: none; border: 1px solid transparent; border-radius: 0; border-image: var(--i-slot) 32 fill / 16px / 0 stretch; padding: 12px 14px; }
 .theme-group { width: 100%; margin: 6px 6px 2px; font-size: 13px; font-weight: 700; color: #aebaca; }
-@media (max-width: 600px) { #modal .theme-choice.skin { width: calc(50% - 8px); } }
+#modal .theme-choice.skin { width: calc(33.33% - 8px); } @media (max-width: 600px) { #modal .theme-choice.skin { width: calc(50% - 8px); } } html[data-phone=land] #modal .theme-choice.skin { width: calc(20% - 8px); }
+html[data-skin=noir] #rpTools input, html[data-skin=noir] #modal #q, html[data-skin=noir] #modal input[type=time], html[data-skin=noir] #tBody input, html[data-skin=noir] #tBody select, html[data-skin=noir] #bkText { color: #fff; }
 .skin .theme-preview { background-position: center; background-size: cover; }
 /* вікна на горизонтальному телефоні: на всю висоту, без зайвих рядків — більше місця для вмісту */
 html[data-phone=land][data-skin] #mBox { left: 12px; right: 12px; top: 12px; bottom: 12px; left: calc(12px + env(safe-area-inset-left)); right: calc(12px + env(safe-area-inset-right)); } html[data-phone=land] #mBox { top: 6px; bottom: 6px; }
@@ -1363,7 +1369,7 @@ html[data-phone=land][data-skin] #mBox, html[data-phone=land][data-skin] #modal,
 html[data-phone=land] #tBox { width: 740px; max-width: calc(100vw - 48px); } html[data-phone=land] #modal { width: 740px; max-width: calc(100vw - 48px); } html[data-phone=land] #modalFoot, html[data-phone=land] .settings-header p, html[data-phone=land] #mSideEnd, html[data-phone=land] #mTitle, html[data-phone=land] #mWrap .mGroup { display: none; }
 html[data-phone=land] .settings-header { padding-top: 6px; padding-bottom: 6px; } html[data-phone=land] #mMain, html[data-phone=land][data-skin] #mMain { position: relative; padding: 10px 14px; } html[data-phone=land] #mTop { position: absolute; right: 14px; top: 10px; margin: 0; padding: 0; border: 0; z-index: 2; }
 html[data-phone=land] #rpTools { margin: 0 62px 8px 0; min-height: 48px; -webkit-flex-wrap: nowrap; flex-wrap: nowrap; } html[data-phone=land] #rpNow, html[data-phone=land][data-skin] #rpNow { min-height: 0; margin-top: 6px; padding: 5px 12px; } html[data-phone=land][data-skin] #rpNow { border-image-width: 14px; } html[data-phone=land] #rpNow button, html[data-phone=land][data-skin] #rpNow button { height: 40px; min-height: 0; }
-html[data-skin=flip] #ringTime { -webkit-animation: none; animation: none; } html[data-skin=flip] #ring #ringTime span { background: linear-gradient(180deg, #53514d 0, #35332f 24%, #1b1a18 49%, #060606 49%, #060606 51%, #4c4a46 51%, #302e2b 75%, #191816 100%); box-shadow: 0 2px 3px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,252,244,.3); }
+html[data-flip] #ringTime { -webkit-animation: none; animation: none; } html[data-flip] #ring #ringTime span { background: linear-gradient(180deg, #53514d 0, #35332f 24%, #1b1a18 49%, #060606 49%, #060606 51%, #4c4a46 51%, #302e2b 75%, #191816 100%); box-shadow: 0 2px 3px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,252,244,.3); }
 html[data-phone=land][data-skin] #ringTime { font-size: 21vh; margin-top: 4px; } html[data-phone=land][data-skin] #ringBtns { margin-top: 12px; } html[data-phone=land] #ringBtns button { min-height: 54px; }
 html[data-phone=land] #mSide { width: 150px; } html[data-phone=land] #mWrap .mTab .ic { display: none; } html[data-phone=land] #mWrap .mTab { font-size: 13.5px; padding: 11px 8px; }
 html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; margin-right: 2px; padding-left: 9px; padding-right: 9px; }
@@ -1571,7 +1577,8 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     ['box', 'Магнітола', 'Касетна, 80-ті', '#15171a', '#3c4149', '#c9cdd2', '#ffb347'],
     ['wood', 'Радіола', 'Лампова, 60-ті', '#2a1208', '#6d3a1a', '#e2bd6f', '#ffc766'],
     ['deck', 'Автомагнітола', 'Табло, 90-ті', '#070b0c', '#1f3b3a', '#8fe9dc', '#5ff0dc'],
-    ['flip', 'Годинник', 'Перекидний, 70-ті', '#35332e', '#8f8a7e', '#d9d4c8', '#7a6748']
+    ['flip', 'Годинник', 'Перекидний, 70-ті', '#35332e', '#8f8a7e', '#d9d4c8', '#7a6748'],
+    ['noir', 'Чорний годинник', 'Перекидний, 70-ті', '#0c0c0d', '#3a3b3e', '#e9eaec', '#e8e9ec']
   ];
 
   /* ================= утиліти ================= */
@@ -1685,9 +1692,15 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   document.documentElement.setAttribute('data-lay', settings.lay === 'classic' ? 'classic' : 'panel');
   if (settings.skin && !skinOf()) settings.skin = '';
   document.documentElement.setAttribute('data-mode', isLight() ? 'light' : 'dark');
-  if (settings.skin) document.documentElement.setAttribute('data-skin', settings.skin);
+  function skinAttr() {
+    var el = document.documentElement;
+    if (settings.skin) el.setAttribute('data-skin', settings.skin); else el.removeAttribute('data-skin');
+    if (isFlip()) el.setAttribute('data-flip', ''); else el.removeAttribute('data-flip');
+  }
+  skinAttr();
   function skinOf() { for (var i = 0; i < SKINS.length; i++) if (SKINS[i][0] === settings.skin) return SKINS[i]; return null; }
-  function isLight() { return settings.skin ? settings.skin === 'flip' : settings.mode === 'light'; } /* з ретро-виглядів світлий лише перекидний годинник */
+  function isFlip() { return settings.skin === 'flip' || settings.skin === 'noir'; } /* світлий і чорний: одна розмітка, різні корпуси */
+  function isLight() { return settings.skin ? settings.skin === 'flip' : settings.mode === 'light'; } /* з ретро-виглядів світлий лише бежевий перекидний годинник */
   function palette() { return skinOf() || themeOf(settings.theme); }
   function themeOf(key) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i][0] === key) return THEMES[i]; return THEMES[0]; }
   /* шпалери «Градієнт теми»: 4 варіанти напрямку; у світлому режимі — розбілені, щоб читався темний текст */
@@ -3802,6 +3815,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
       wide: {S:[844,380],win:[40,36,764,224],fl:{hh:[52,48,214,200],mm:[278,48,214,200],wd:[506,48,178,60],dd:[696,48,96,60],mo:[506,118,178,60],ss:[696,118,96,60],tt:[506,188,96,60],ds:[614,188,178,60]},info:[52,276,374,62],days:[],keys:{list:[446,284,108,46],alarm:[568,284,116,46],set:[698,284,94,46]},kbox:[439,277,360,62]}
     }
   };
+  LAY.noir = LAY.flip;
   function skinLay() { return skinKind.replace(settings.skin, ''); }
   function lay() { return LAY[settings.skin][skinLay()]; }
   function at(r) { return ' style="left:' + r[0] + 'px;top:' + r[1] + 'px;width:' + r[2] + 'px;height:' + r[3] + 'px"'; }
@@ -3829,7 +3843,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     var out = '', keys = lay().keys, n, k;
     for (n in keys) {
       k = R_KEYS[n];
-      out += keyHtml(keys[n], 'class="rKey ' + n + '" data-k="' + n + '" aria-label="' + k[0] + '"', '<svg viewBox="0 0 24 24">' + k[1] + '</svg><span>' + (n === 'set' ? 'Налашт.' : n === 'list' && settings.skin === 'flip' ? 'Радіо' : k[0]) + '</span>');
+      out += keyHtml(keys[n], 'class="rKey ' + n + '" data-k="' + n + '" aria-label="' + k[0] + '"', '<svg viewBox="0 0 24 24">' + k[1] + '</svg><span>' + (n === 'set' ? 'Налашт.' : n === 'list' && isFlip() ? 'Радіо' : k[0]) + '</span>');
     }
     return out;
   }
@@ -3895,7 +3909,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
      Картка — суцільний аркуш на петлі поверх рендера: стара верхня половина падає й стає новою нижньою.
      Її тло — фрагмент того самого корпусу, тож рухома картка не відрізняється від намальованої. */
   var FLIP_ORDER = ['hh', 'mm', 'wd', 'dd', 'mo', 'tt', 'ds', 'ss', 'd0', 'd1', 'd2', 'd3', 'd4'];
-  function flipBg(x, y) { var s = lay().S; return 'background-image:url(assets/retro/flip-' + skinLay() + '.jpg);background-size:' + (s[0] + 48) + 'px ' + (s[1] + 48) + 'px;background-position:' + -(x + 24) + 'px ' + -(y + 24) + 'px'; }
+  function flipBg(x, y) { var s = lay().S; return 'background-image:url(assets/retro/' + settings.skin + '-' + skinLay() + '.jpg);background-size:' + (s[0] + 48) + 'px ' + (s[1] + 48) + 'px;background-position:' + -(x + 24) + 'px ' + -(y + 24) + 'px'; }
   function flipCard(k, r) {
     var big = k === 'hh' || k === 'mm', f = big ? Math.round(Math.min(r[3] * 0.92, r[2] * 0.735)) : 0, tall = Math.max(1, Math.min(1.5, 1.04 * r[3] / (f || 1))).toFixed(2), w = big ? 9 : 7, y = r[1] + r[3] / 2 - (big ? 14 : 7);
     return '<div class="fl' + (big ? ' big' : '') + '" data-f="' + k + '"' + at(r) + '><div class="fa"><div class="fi"' + (big ? ' style="font-size:' + f + 'px;-webkit-transform:scaleY(' + tall + ');transform:scaleY(' + tall + ')"' : '') + '></div></div>' +
@@ -3982,14 +3996,14 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   }
   /* викликається при виборі вигляду, повороті й зміні розміру вікна */
   function layoutRetro() {
-    var skin = settings.skin, el = document.documentElement;
+    var skin = settings.skin;
     if (!skin) {
       if (!skinKind) return;
-      skinKind = ''; el.removeAttribute('data-skin'); $('rCalWrap').className = '';
+      skinKind = ''; skinAttr(); $('rCalWrap').className = '';
       $('rStage').innerHTML = ''; /* tBar і календар уже повернув applyLayout() */
       return;
     }
-    el.setAttribute('data-skin', skin);
+    skinAttr();
     var z = skinSize(), st = LAY[skin][z.kind].S, stage = $('rStage');
     /* увесь корпус на екрані; до 4 % дотягується до країв */
     var k = Math.min(z.W / st[0], z.H / st[1]), kx = Math.min(z.W / st[0], k * 1.04), ky = Math.min(z.H / st[1], k * 1.04);
@@ -3998,7 +4012,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     if (skinKind !== skin + z.kind) {
       $('rCalBox').appendChild($('tBar')); /* не загубити рядок при заміні розмітки */
       skinKind = skin + z.kind; skinHm = skinDay = skinSec = skinMin = ''; dialList = []; stPick = null;
-      stage.innerHTML = skin === 'box' ? boxHtml() : skin === 'wood' ? woodHtml() : skin === 'flip' ? flipHtml() : deckHtml();
+      stage.innerHTML = skin === 'box' ? boxHtml() : skin === 'wood' ? woodHtml() : isFlip() ? flipHtml() : deckHtml();
       $('rInfo').appendChild($('tBar'));
     }
     $('rCalBox').appendChild($('pHol')); $('rCalBox').appendChild($('cal'));
@@ -4012,7 +4026,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     if (!skinKind) return;
     var serif = settings.skin === 'wood', kind = skinKind.replace(settings.skin, ''), size = SEG_H[settings.skin] && SEG_H[settings.skin][kind];
     var hm = pad(now.getHours()) + ':' + pad(now.getMinutes()), sec = settings.sec && document.body.className !== 'isnight' ? pad(now.getSeconds()) : '', day = now.toDateString();
-    if (settings.skin === 'flip') { flipTick(now, hm, sec); return; }
+    if (isFlip()) { flipTick(now, hm, sec); return; }
     if (hm !== skinHm) {
       skinHm = hm;
       if (serif) { $('rHm').style.fontSize = SERIF_H[kind] + 'px'; $('rHm').textContent = hm; } else $('rHm').innerHTML = seg(hm, size[0]);
@@ -4029,7 +4043,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   }
   function retroWeather() {
     if (!skinKind) return;
-    if (settings.skin === 'flip') { flipWeather(); return; }
+    if (isFlip()) { flipWeather(); return; }
     var w = weather, wx = $('rWx');
     if (!w) { wx.textContent = weatherErr ? 'Немає зв’язку з погодою' : 'Оновлюю погоду…'; return; }
     var c = w.current, H = w.hourly, D = w.daily, t = deg(c.temperature_2m), desc = WMO[c.weather_code] || '—', di = Math.max(0, D.time.indexOf(c.time.substr(0, 10))), out = '', i, hi = 0, p;
@@ -4074,7 +4088,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     var skin = settings.skin, kind = skinKind.replace(skin, ''), x = media.radio, on = x && !media.paused, i, n, top, list, h, b, cur, needle = $('rNeedle'), pos;
     skinClass();
     if (!stPick && !(on && !media.started && !media.failed)) sfx.tuneOff();
-    if (skin === 'flip') { infoIdx = 0; infoAt = Date.now(); renderBar(); return; } /* станцію видно в рядку під карткою */
+    if (isFlip()) { infoIdx = 0; infoAt = Date.now(); renderBar(); return; } /* станцію видно в рядку під карткою */
     if ($('rOnRadio')) $('rOnRadio').className = on ? 'on' : '';
     if ($('rEye')) eyeDraw($('rEye'));
     b = $('rStage').querySelector('.rKey.play'); b.querySelector('svg').innerHTML = on ? PAUSE_IC : R_KEYS.play[1]; b.lastChild.textContent = on ? 'Пауза' : 'Грати'; b.setAttribute('aria-label', b.lastChild.textContent);
@@ -4164,6 +4178,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
       deck: function () { tone(0, 'square', 1960, 1960, 0.045, 0.07); hit(0, 3200, 1, 0.01, 0.25); },
       flip: function () { hit(0, 2100, 1.4, 0.016, 0.5); tone(0, 'sine', 260, 170, 0.035, 0.2); }
     };
+    KEY.noir = KEY.flip;
     var START = {
       box: function () { hit(0.05, 700, 0.9, 0.06, 1); tone(0.05, 'sine', 110, 55, 0.13, 0.8); hit(0.17, 1700, 1.6, 0.03, 0.6); tone(0.17, 'sine', 170, 90, 0.07, 0.4); },
       wood: function () { hit(0.04, 480, 0.8, 0.07, 0.9); tone(0.04, 'sine', 95, 50, 0.16, 0.8); tone(0.1, 'sine', 100, 100, 0.9, 0.09); },
@@ -4183,7 +4198,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
       /* картка падає: шурхіт і ляпас об стопку; уночі й під звуки для сну — тихо */
       flap: function () { if (document.body.className === 'isnight' || sleepAt || noise.kind || document.hidden || !ready(false)) return; hit(0, 3000, 0.8, 0.02, 0.28); hit(0.012, 900, 1.1, 0.035, 0.4); tone(0.012, 'sine', 230, 140, 0.04, 0.16); },
       tuneOn: function () {
-        if (settings.skin === 'flip' || !ready(true)) return;
+        if (isFlip() || !ready(true)) return;
         if (tune) { clearTimeout(tune.timer); tune.timer = setTimeout(tuneOff, 6000); return; }
         var t = ac.currentTime + 0.02, s = ac.createBufferSource(), f = ac.createBiquadFilter(), o = ac.createOscillator(), w = ac.createGain(), g = ac.createGain(), i;
         s.buffer = nbuf; s.loop = true; f.type = 'bandpass'; f.frequency.value = 1700; f.Q.value = 0.45;
@@ -4208,7 +4223,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   /* ---------- ручки ---------- */
   function volPct() { return settings.vol === undefined ? 100 : settings.vol; }
   /* гучність ручкою діє лише там, де ручка є: в інших виглядах її нічим було б повернути */
-  function userVolume() { return settings.skin && settings.skin !== 'flip' ? Math.pow(volPct() / 100, 1.6) : 1; }
+  function userVolume() { return settings.skin && !isFlip() ? Math.pow(volPct() / 100, 1.6) : 1; }
   /* iOS не дає сторінці міняти гучність <audio> — лише WebAudio; тоді ручка чесно каже про це */
   function volumeLocked() { return aud === nativeAud && !!media.radio && !media.paused && !noise.kind && Math.abs(nativeAud.volume - fadeLevel * userVolume()) > 0.02; }
   function volumeSet(v) { if (Math.floor(volPct() / 4) !== Math.floor(v / 4)) sfx.tick(); settings.vol = Math.max(0, Math.min(100, Math.round(v))); radioVolume(fadeLevel); knobShow(); volShow(); }
@@ -4276,7 +4291,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
 
   /* час на екрані дзвінка: у магнітоли й автомагнітоли — такими ж сегментами, як на табло */
   function ringClock(t) {
-    if (settings.skin === 'flip' && /^\d\d:\d\d$/.test(t)) $('ringTime').innerHTML = '<span>' + t.substr(0, 2) + '</span><span>' + t.substr(3) + '</span>';
+    if (isFlip() && /^\d\d:\d\d$/.test(t)) $('ringTime').innerHTML = '<span>' + t.substr(0, 2) + '</span><span>' + t.substr(3) + '</span>';
     else if ((settings.skin === 'box' || settings.skin === 'deck') && /^[\d:]+$/.test(t)) $('ringTime').innerHTML = seg(t, Math.round(Math.min(window.innerWidth * 0.17, window.innerHeight * 0.3)));
     else $('ringTime').textContent = t;
     $('ringTime').setAttribute('aria-label', t);
@@ -4658,7 +4673,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   }
   function infoSlides() {
     var out = [], w = weather, now = placeNow(), a, i, k, di = -1, D, rise, set, d, name;
-    if (skinKind && settings.skin === 'flip' && media.radio) out.push(['radio', 'sound', media.radio.name, media.paused ? (media.failed ? 'Потік недоступний, торкніться ще раз' : 'Пауза, торкніться, щоб грати') : media.state === 'В ефірі' ? 'В ефірі, торкніться для паузи' : media.state]);
+    if (skinKind && isFlip() && media.radio) out.push(['radio', 'sound', media.radio.name, media.paused ? (media.failed ? 'Потік недоступний, торкніться ще раз' : 'Пауза, торкніться, щоб грати') : media.state === 'В ефірі' ? 'В ефірі, торкніться для паузи' : media.state]);
     if (settings.hide && settings.hide.info) return out;
     if (w) {
       a = adviceFor(w);
