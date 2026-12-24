@@ -75,5 +75,5 @@ for n,(x,y,ww,hh) in L['keys'].items():
 # volume knob: knurled skirt, spun cap
 spun=mat('spun','#ccd0d5',1,.24,aniso=.75,tangent='radial'); kblk=mat('kb','#141416',0,.38,spec=.5)
 knob(L['vol'],spun,kblk,16,40,1.1,chrome)
-if kind!='phone':
+if not PH:
     for i,(px,py) in enumerate(((X+25,Y+25),(X+BW-25,Y+25),(X+25,Y+BH-25),(X+BW-25,Y+BH-25))): scr(px,py,7,steel,0,rot=.3+i*.9)

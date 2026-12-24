@@ -896,42 +896,53 @@ html[data-lay=panel] #app { padding-top: 20px; padding-top: calc(20px + env(safe
 #mWrap .mTab .ic { margin-right: 8px; }
 @media (max-height: 500px) { #mNote { display: none; } }
 @media (max-width: 800px) { #mWrap .mTab { font-size: 14px; padding: 10px 8px; } }
-/* Телефон: усе не вміщається на один екран — сторінка гортається (iPad не зачіпає). */
-@media (max-width: 600px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
-  #app { overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  #left, #right { -webkit-flex: 0 0 auto; flex: 0 0 auto; }
-  html[data-lay=panel] #pChart { -webkit-flex: 0 0 210px; flex: 0 0 210px; }
-  #daily { -webkit-flex: 0 0 auto; flex: 0 0 auto; }
-  #pChips { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
-  .pc { padding: 14px; }
-  .pc .v { font-size: 26px; }
-  #top { height: auto; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
-  #topR { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
-}
-@media (max-width: 600px) and (orientation: portrait) {
-  #app, html[data-lay=panel] #app { display: block; padding: 16px; padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
-  html[data-lay=panel] #right { display: block; padding: 14px 16px; }
-  #right { display: block; }
-  html[data-lay=panel] #pSideA { margin: 0; }
-  html[data-lay=panel] #cal { width: auto; margin-top: 12px; padding: 12px 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.08); }
-  #cal { margin-right: 0; }
-  #daily { margin-top: 14px; }
-  .dr { min-height: 46px; }
-  #pWx { max-width: 52%; }
-  html[data-lay=panel] #nowIcon, html[data-lay=panel] #nowIcon svg { width: 44px; height: 44px; }
-  html[data-lay=panel] #nowTemp { font-size: 46px; }
-  html[data-lay=panel] #date { font-size: 21px; }
-  html[data-lay=classic] #nowTemp, html[data-lay=classic] #app.pl #nowTemp { font-size: 54px; margin: 0 12px 0 4px; }
-  #nowIcon, #nowIcon svg { width: 64px; height: 64px; }
-  .pc { -webkit-flex: 1 1 42%; flex: 1 1 42%; }
-  #pcFx { -webkit-flex: 1 1 100%; flex: 1 1 100%; margin: 12px 0 0; }
-}
-@media (max-height: 500px) and (orientation: landscape) {
-  #app { -webkit-align-items: flex-start; align-items: flex-start; }
-  #app, html[data-lay=panel] #app { padding-left: calc(20px + env(safe-area-inset-left)); padding-right: calc(20px + env(safe-area-inset-right)); }
-  #left { -webkit-flex: 1 1 0; flex: 1 1 0; }
-  html[data-lay=classic] #right { -webkit-flex-basis: 320px; flex-basis: 320px; width: 320px; }
-}
+/* Телефон: один екран без гортання. Що не влізло, ховає phoneFit() (.pfOff). */
+.pfOff { display: none !important; }
+html[data-phone] #app, html[data-phone][data-lay=panel] #app { overflow: hidden; padding: 10px 14px 12px; padding: calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); }
+html[data-phone] #left, html[data-phone][data-lay=panel] #left { -webkit-flex: 1 1 0; flex: 1 1 0; min-height: 0; margin: 0; }
+html[data-phone] #left > * { -webkit-flex-shrink: 0; flex-shrink: 0; }
+html[data-phone] #left > .spacer { min-height: 0; }
+html[data-phone][data-lay=panel] #left > #pChart { -webkit-flex: 1 1 146px; flex: 1 1 146px; min-height: 146px; margin-top: 10px; }
+html[data-phone] #fxr, html[data-phone] #upd:not(.err), html[data-phone] #pcFx, html[data-phone] #plStop { display: none !important; }
+html[data-phone] #tBar, html[data-phone][data-lay=panel] #pChips, html[data-phone][data-lay=panel] #pl { margin-top: 10px; }
+html[data-phone] .hBtn { margin-left: 8px; }
+html[data-phone] #top { height: 42px; } html[data-phone] #place, html[data-phone][data-lay=panel] #place { font-size: 17px; } html[data-phone] #mBtn { font-size: 16px; padding: 0 14px 0 11px; margin-right: 0; }
+html[data-phone] #pMeta { margin: 0; -webkit-flex-wrap: nowrap; flex-wrap: nowrap; } html[data-phone] #pMeta #place { margin-right: auto; min-width: 0; }
+html[data-phone][data-lay=panel] #pTop { margin-top: 6px; -webkit-align-items: center; align-items: center; } html[data-phone] #pWx { max-width: 47%; }
+html[data-phone][data-lay=panel] #hm { font-size: 20vw; } html[data-phone][data-lay=panel] #date { font-size: 18px; margin-top: 8px; white-space: nowrap; }
+html[data-phone][data-lay=panel] #nowMeta { display: none; }
+html[data-phone][data-lay=panel] #nowIcon, html[data-phone][data-lay=panel] #nowIcon svg { width: 42px; height: 42px; } html[data-phone][data-lay=panel] #nowTemp { font-size: 42px; }
+html[data-phone][data-lay=panel] #nowDesc { font-size: 17px; margin-top: 2px; } html[data-phone][data-lay=panel] #nowFeels { font-size: 14px; margin-top: 1px; } html[data-phone][data-lay=panel] #nowHint { font-size: 13px; margin-top: 3px; }
+html[data-phone] .pc { padding: 9px 14px; border-radius: 18px; } html[data-phone] .pc .l { font-size: 15px; } html[data-phone] .pc .l span { font-size: 12px; margin-top: 0; } html[data-phone] .pc .v { font-size: 24px; }
+html[data-phone] #tBar { border-radius: 18px; -webkit-flex-wrap: nowrap; flex-wrap: nowrap; } html[data-phone] #iMain { -webkit-flex: 1 1 0; flex: 1 1 0; height: 56px; } html[data-phone] .iSlide { height: 56px; } html[data-phone] .iText b { font-size: 16px; line-height: 20px; } html[data-phone] .iText span { font-size: 13px; line-height: 15px; max-height: 30px; }
+html[data-phone] #iPins { -webkit-flex: 0 0 auto; flex: 0 0 auto; border-top: 0; } html[data-phone] .iPin { -webkit-flex: 0 0 auto; flex: 0 0 auto; min-width: 66px; height: 56px; padding: 7px 8px 0; } html[data-phone] .iPin b { font-size: 19px; } html[data-phone] .iPin span { max-width: 76px; font-size: 11px; }
+html[data-phone] #tBar.pins .iIco, html[data-phone] #tBar.pins .iDots { display: none; } html[data-phone] #rInfo #iPins:empty { display: none; }
+html[data-phone] #pl, html[data-phone][data-lay=panel] #pl { -webkit-flex-wrap: nowrap; flex-wrap: nowrap; margin-bottom: 0; padding: 7px 8px; min-height: 0 !important; border-radius: 20px; }
+html[data-phone] #plMain, html[data-phone][data-lay=panel] #plMain { -webkit-flex: 1 1 0; flex: 1 1 0; -webkit-order: 0; order: 0; margin: 0 4px 0 6px; min-height: 0; } html[data-phone] #plName, html[data-phone][data-lay=panel] #plName { font-size: 16px; } html[data-phone] #npText, html[data-phone][data-lay=panel] #npText { font-size: 13px; line-height: 18px; }
+html[data-phone] #pl .pb, html[data-phone][data-lay=panel] #pl .pb { margin: 0 0 0 5px; } html[data-phone] .plTxt { display: none !important; }
+html[data-phone] #daily, html[data-phone][data-lay=panel] #daily { -webkit-flex: 0 0 auto; flex: 0 0 auto; margin: 10px 0 0; } html[data-phone] .dr, html[data-phone][data-lay=panel] .dr { min-height: 32px; height: 32px; }
+html[data-phone=port] #daily, html[data-phone=port][data-lay=panel] #daily { padding: 4px 14px; background: rgba(12,18,30,.5); border: 1px solid rgba(255,255,255,.13); border-radius: 18px; } html[data-phone=port][data-lay=panel] #daily:before { display: none; }
+html[data-phone=port][data-mode=light] #daily { background: rgba(255,255,255,.6); border-color: rgba(255,255,255,.8); }
+html[data-phone][data-lay=classic] .dr .dn { width: 92px; font-size: 16px; } html[data-phone][data-lay=classic] .dr .lo, html[data-phone][data-lay=classic] .dr .hi { width: 40px; font-size: 16px; } html[data-phone][data-lay=classic] .dr svg { width: 26px; height: 26px; } html[data-phone][data-lay=classic] .dr .dn i { font-size: 13px; } html[data-phone][data-lay=classic] .dr .dp { font-size: 13px; }
+html[data-phone=port] #right { display: none !important; }
+html[data-phone=port] #app { -webkit-flex-direction: column; flex-direction: column; }
+/* класичний */
+html[data-phone][data-lay=classic] #clock { margin-top: 8px; } html[data-phone][data-lay=classic] #date { font-size: 25px; margin-top: 8px; white-space: nowrap; } html[data-phone] #sub { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; }
+html[data-phone][data-lay=classic] #now { margin-top: 8px; } html[data-phone][data-lay=classic] #nowIcon, html[data-phone][data-lay=classic] #nowIcon svg { width: 54px !important; height: 54px !important; } html[data-phone][data-lay=classic] #nowTemp { font-size: 48px !important; margin: 0 14px 0 6px !important; } html[data-phone][data-lay=classic] #nowDesc { font-size: 19px !important; } html[data-phone][data-lay=classic] #nowFeels, html[data-phone][data-lay=classic] #nowHint { font-size: 14px; margin-top: 1px; }
+html[data-phone][data-lay=classic] #details { margin: 8px 0 0; } html[data-phone][data-lay=classic] #hourly { margin-top: 10px; } html[data-phone][data-lay=classic] .chip { margin: 0 14px 4px 0; } html[data-phone][data-lay=classic] .chip span { font-size: 16px; }
+/* горизонтально: ліворуч час і погода, праворуч прогноз або календар */
+html[data-phone=land] #right, html[data-phone=land][data-lay=panel] #right { -webkit-flex: 0 0 41%; flex: 0 0 41%; width: 41%; box-sizing: border-box; min-height: 0; overflow: hidden; margin: 0 0 0 14px; }
+html.sidebar-left[data-phone=land] #app #right { margin: 0 14px 0 0; }
+html[data-phone=land][data-lay=panel] #right { padding: 10px 14px; border-radius: 20px; } html[data-phone=land][data-lay=panel] #cal { display: none; } html[data-phone=land][data-lay=panel] #hm { font-size: 11.5vw; }
+html[data-phone=land][data-lay=panel] #pSideA { min-height: auto; margin: 0; } html[data-phone=land][data-lay=panel] #daily { margin: 0; -webkit-flex: 1 0 auto; flex: 1 0 auto; } html[data-phone=land][data-lay=panel] .dr { height: auto; max-height: 48px; } html[data-phone=land] #pHol .ph { display: none; }
+html[data-phone=land][data-lay=classic] #hm { font-size: 13vw; } html[data-phone=land][data-lay=classic] #ss { font-size: 2.6vw; margin-top: 1vw; } html[data-phone=land][data-lay=classic] #clock { margin-top: 4px; }
+html[data-phone=land][data-lay=classic] #cal { margin: 0; padding: 8px 12px; } html[data-phone=land][data-lay=classic] #calHead { padding-bottom: 2px; } html[data-phone=land][data-lay=classic] #calTitle { font-size: 16px; } html[data-phone=land][data-lay=classic] .cnav { height: 28px; line-height: 24px; }
+html[data-phone=land] .cgrid div { height: 11vh; line-height: 11vh; font-size: 14px; } html[data-phone=land] .cgrid .wd { height: 18px; line-height: 18px; font-size: 11px; } html[data-phone=land] .cgrid .today span { width: 26px; height: 26px; line-height: 26px; border-radius: 13px; } html[data-phone=land] #calNext { font-size: 13px; padding: 4px 0 0; }
+html[data-phone=land][data-lay=classic] #daily { display: none; }
+/* календар у вікні */
+html:not([data-skin]) #rCalBox { background: var(--s-win); border-radius: 20px; } html[data-phone] #rCalBox { max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); box-sizing: border-box; padding: 14px 16px; }
+html[data-phone] #rCalBox #cal { display: block !important; } html[data-phone=land] #rCalBox { width: 660px; } html[data-phone=land] #rCalWrap.open #rCalBox { display: -webkit-flex; display: flex; }
+html[data-phone=land] #rCalBox #pHol { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; padding-right: 16px; } html[data-phone=land] #rCalBox #cal { -webkit-flex: 0 0 300px; flex: 0 0 300px; margin: 0 58px 0 0 !important; padding: 0 !important; border: 0 !important; } html[data-phone=land] #rCalBox #pHol .ph { display: block; padding: 2px 0 8px; } html[data-phone=land] #rCalBox #calSky { display: none; }
 
 /* Назва станції займає всю вільну ширину плеєра. */
 #plMain{display:-webkit-flex;display:flex;-webkit-flex:1 1 0;flex:1 1 0;-webkit-align-items:center;align-items:center;-webkit-align-self:stretch;align-self:stretch;min-width:0;min-height:44px;overflow:hidden;margin-right:8px}
@@ -1192,6 +1203,22 @@ html[data-skin=deck] .rKey.pre b { font-size: 23px; line-height: 1.1; } html[dat
 .phone .dSt { font-size: 24px; } .phone .dClk #rDate { font-size: 21px; margin-top: 12px; } .phone .dWx #rDays { margin-top: 12px; }
 .phone .dClk .side { margin-left: 8px; } .phone .dClk .side p { margin-top: 6px; font-size: 11px; letter-spacing: 0; } .phone .vfd #rInfo, .port .vfd #rInfo { border-top: 0; }
 
+/* ---------- телефон: короткий вертикальний (.mini) і горизонтальний (.wide) корпуси; клас .phone у них теж є ---------- */
+.phone.mini .xLcd { padding: 8px 14px 2px; } .mini .xClk #rSs { margin: 2px 0 0 14px; } .phone.mini .xLcd #rDate { font-size: 17px; padding: 5px 0 1px; } .phone.mini .xWx { padding: 3px 0 2px; } .phone.mini .xWx .t { font-size: 12.5px; line-height: 1.3; } .phone.mini .xWx .t b { font-size: 16px; }
+.phone.wide .xLcd { padding: 9px 16px 2px; grid-template-columns: auto minmax(0,1fr); grid-template-rows: auto auto minmax(0,1fr); grid-template-areas: "clk wx" "date date" "info info"; grid-column-gap: 9px; } .wide .xClk #rSs { margin: 2px 0 0 7px; }
+.phone.wide .xWx { padding: 4px 0 0 9px; border-left: 1px solid rgba(255,190,90,.16); } .phone.wide .xWx .t { margin-left: 9px; font-size: 11.5px; line-height: 1.35; } .phone.wide .xWx .t b { font-size: 15px; } .phone.wide .xLcd #rDate { font-size: 17px; padding: 8px 0 5px; }
+.wide .xCells .rCell:nth-child(2) { display: block !important; } .wide .rCell { padding: 0 2px; }
+.mini #rInfo #iMain, .wide #rInfo #iMain, .mini #rInfo .iSlide, .wide #rInfo .iSlide { height: 46px; } .mini #rInfo .iPin, .wide #rInfo .iPin { height: 46px; padding-top: 3px; }
+html[data-skin] .phone.mini #rInfo .iText b, html[data-skin] .phone.wide #rInfo .iText b { font-size: 14.5px; line-height: 17px; } html[data-skin] .phone.mini #rInfo .iText span, html[data-skin] .phone.wide #rInfo .iText span { font-size: 12px; line-height: 13.5px; max-height: 27px; }
+.mini .wGauge .v span, .wide .wGauge .v span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mini .wGauge .v { left: 2em; right: 2em; top: 14.4em; } .mini .wGauge .v b { font-size: 4.4em; } .mini .wGauge .v span { font-size: 2.1em; }
+html[data-skin=wood] .phone.mini #rDate, html[data-skin=wood] .phone.wide #rDate { font-size: 20px; } html[data-skin=wood] .phone.mini .wClock, html[data-skin=wood] .phone.wide .wClock { padding-bottom: 4px; } html[data-skin=wood] .mini #rSs, html[data-skin=wood] .wide #rSs { font-size: 14px; height: 16px; }
+.mini .wNames, .mini .wNames button { height: 30px; } .wide .wDial { padding: 0 16px; } .wide .wNames, .wide .wNames button { height: 36px; } .wide .wDial #rNeedle { top: 29px; }
+html[data-skin=wood] .mini #rDays, html[data-skin=wood] .wide #rDays { padding: 7px 4px 0; } html[data-skin=wood] .mini #rDays .rFc, html[data-skin=wood] .wide #rDays .rFc { height: 58px; } html[data-skin=wood] .mini #rDays .rFc strong, html[data-skin=wood] .wide #rDays .rFc strong { font-size: 22px; } html[data-skin=wood] .mini #rDays .rFc span, html[data-skin=wood] .wide #rDays .rFc span { font-size: 11.5px; } html[data-skin] .mini .knob span, html[data-skin] .wide .knob span { margin-top: 10px; font-size: 9px; } html[data-skin=deck] .mini .knob span { margin-top: 17px; font-size: 11px; } html[data-skin=deck] .wide .knob span { margin-top: 14px; }
+.phone.phone.mini .vfd { padding: 8px 12px 4px; grid-template-rows: auto auto 44px minmax(0,1fr); grid-gap: 5px; } .mini .vfd #rDays { display: none; } .mini .dSt { padding-top: 4px; font-size: 21px; line-height: 38px; } .phone.mini .dClk #rDate { font-size: 18px; margin-top: 9px; } .phone.mini .dWx { padding-top: 8px; } .phone.mini .dWx .t { font-size: 13px; line-height: 1.3; } .phone.mini .dWx .t b { font-size: 16px; }
+.phone.phone.wide .vfd { padding: 7px 16px 3px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); grid-template-areas: "clk wx" "st info"; grid-gap: 5px 20px; } .phone.wide .dWx { border-top: 0; border-left: 1px solid rgba(95,240,220,.16); padding: 0 0 0 20px; } .wide .dWx .t { font-size: 13px; line-height: 1.3; } .wide .dWx .t b { font-size: 16px; }
+.phone.wide .dWx #rDays { margin-top: 7px; } .wide .dWx .rFc span { display: none; } .wide .dWx .rFc b { font-size: 12px; } .wide .dWx .rFc strong { font-size: 19px; line-height: 1.15; } .wide .dSt { padding-top: 3px; font-size: 22px; line-height: 40px; } .phone.wide .dClk #rDate { font-size: 19px; margin-top: 8px; } .phone.wide .vfd #rInfo { padding: 0; }
+.mini .rKey.pre b, .wide .rKey.pre b { font-size: 16px !important; } .phone .fl.big { letter-spacing: 0; }
+
 /* ---------- перекидний годинник 70-х ---------- */
 html[data-skin=flip] #retro { background: #beb8ad; }
 html[data-skin=flip] #rHm, html[data-skin=flip] #rDate, html[data-skin=flip] #rTemp, html[data-skin=flip] #rSs, html[data-skin=flip] #rWx:not(.fWx) { position: static; }
@@ -1213,17 +1240,21 @@ html[data-skin=flip] #rHm, html[data-skin=flip] #rDate, html[data-skin=flip] #rT
 .fc .fs { background: linear-gradient(180deg, #000, rgba(0,0,0,.5)); -webkit-animation-name: flDim; animation-name: flDim; } /* нахиляється від світла */
 .fd .fs { background: linear-gradient(0deg, rgba(255,250,238,.9), rgba(255,250,238,.45)); -webkit-animation-name: flLit; animation-name: flLit; } /* ловить світло згори */
 .fa.up .fs { background: linear-gradient(0deg, #000, rgba(0,0,0,.35)); -webkit-animation-name: flOpen; animation-name: flOpen; }
-.fb .fs { background: linear-gradient(180deg, #000, rgba(0,0,0,.25)); -webkit-animation-name: flCast; animation-name: flCast; } /* тінь на нижній половині */
+.fb .fs { background: linear-gradient(180deg, rgba(0,0,0,.95) 0, rgba(0,0,0,.8) 70%, rgba(0,0,0,0) 100%); height: 140%; -webkit-animation-name: flCast; animation-name: flCast; } /* тінь на нижній половині */
+.fa:after, .fb:after, .fc:after, .fd:after { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,252,244,.1) 0, rgba(255,252,244,0) 34%, rgba(0,0,0,.09) 62%, rgba(0,0,0,.38) 100%); }
+.fa:after { background: linear-gradient(180deg, rgba(255,252,244,.1) 0, rgba(255,252,244,0) 17%, rgba(0,0,0,.09) 31%, rgba(0,0,0,.38) 50%, rgba(255,252,244,.13) 50%, rgba(255,252,244,0) 67%, rgba(0,0,0,.09) 81%, rgba(0,0,0,.38) 100%); } .fa.up:after { background: linear-gradient(180deg, rgba(255,252,244,.1) 0, rgba(255,252,244,0) 34%, rgba(0,0,0,.09) 62%, rgba(0,0,0,.38) 100%); }
+.fc { box-shadow: inset 0 1px 0 rgba(255,252,244,.5); } .fd { box-shadow: inset 0 -1px 0 rgba(255,252,244,.32), inset 0 1px 0 rgba(255,252,244,.1); } /* зріз картки */
+.fGlass { z-index: 6; pointer-events: none; border-radius: 26px; background: linear-gradient(112deg, rgba(255,255,255,.12) 0, rgba(255,255,255,.035) 27%, rgba(255,255,255,0) 27.2%, rgba(255,255,255,0) 58%, rgba(255,255,255,.045) 58.2%, rgba(255,255,255,.015) 71%, rgba(255,255,255,0) 71.2%), linear-gradient(180deg, rgba(0,0,0,.42) 0, rgba(0,0,0,.12) 14px, rgba(0,0,0,0) 34px), linear-gradient(90deg, rgba(0,0,0,.2) 0, rgba(0,0,0,0) 16px); } .phone .fGlass { border-radius: 20px; } /* скло вікна й тінь від його рами */
 @-webkit-keyframes flFall { 0% { -webkit-transform: rotateX(-0.0deg); } 5.1% { -webkit-transform: rotateX(-0.5deg); } 10.3% { -webkit-transform: rotateX(-1.9deg); } 15.4% { -webkit-transform: rotateX(-4.4deg); } 20.5% { -webkit-transform: rotateX(-8.3deg); } 25.6% { -webkit-transform: rotateX(-13.8deg); } 30.8% { -webkit-transform: rotateX(-21.8deg); } 35.9% { -webkit-transform: rotateX(-32.3deg); } 41% { -webkit-transform: rotateX(-46.3deg); } 46.2% { -webkit-transform: rotateX(-64.2deg); } 51.3% { -webkit-transform: rotateX(-85.5deg); } 56.4% { -webkit-transform: rotateX(-109.4deg); } 61.5% { -webkit-transform: rotateX(-134.4deg); } 66.7% { -webkit-transform: rotateX(-159.0deg); } 71.8% { -webkit-transform: rotateX(-180.0deg); } 75.3% { -webkit-transform: rotateX(-176.4deg); } 78.8% { -webkit-transform: rotateX(-175.0deg); } 82.4% { -webkit-transform: rotateX(-176.6deg); } 85.9% { -webkit-transform: rotateX(-180.0deg); } 89.4% { -webkit-transform: rotateX(-179.0deg); } 92.9% { -webkit-transform: rotateX(-178.6deg); } 96.5% { -webkit-transform: rotateX(-179.0deg); } 100% { -webkit-transform: rotateX(-180.0deg); } }
 @keyframes flFall { 0% { transform: rotateX(-0.0deg); } 5.1% { transform: rotateX(-0.5deg); } 10.3% { transform: rotateX(-1.9deg); } 15.4% { transform: rotateX(-4.4deg); } 20.5% { transform: rotateX(-8.3deg); } 25.6% { transform: rotateX(-13.8deg); } 30.8% { transform: rotateX(-21.8deg); } 35.9% { transform: rotateX(-32.3deg); } 41% { transform: rotateX(-46.3deg); } 46.2% { transform: rotateX(-64.2deg); } 51.3% { transform: rotateX(-85.5deg); } 56.4% { transform: rotateX(-109.4deg); } 61.5% { transform: rotateX(-134.4deg); } 66.7% { transform: rotateX(-159.0deg); } 71.8% { transform: rotateX(-180.0deg); } 75.3% { transform: rotateX(-176.4deg); } 78.8% { transform: rotateX(-175.0deg); } 82.4% { transform: rotateX(-176.6deg); } 85.9% { transform: rotateX(-180.0deg); } 89.4% { transform: rotateX(-179.0deg); } 92.9% { transform: rotateX(-178.6deg); } 96.5% { transform: rotateX(-179.0deg); } 100% { transform: rotateX(-180.0deg); } }
-@-webkit-keyframes flDim { 0% { opacity: 0; } 25% { opacity: .05; } 52% { opacity: .62; } 100% { opacity: .62; } }
-@keyframes flDim { 0% { opacity: 0; } 25% { opacity: .05; } 52% { opacity: .62; } 100% { opacity: .62; } }
-@-webkit-keyframes flLit { 0%, 51% { opacity: .34; } 62% { opacity: .16; } 71.8% { opacity: 0; } 78.8% { opacity: .05; } 85.9%, 100% { opacity: 0; } }
-@keyframes flLit { 0%, 51% { opacity: .34; } 62% { opacity: .16; } 71.8% { opacity: 0; } 78.8% { opacity: .05; } 85.9%, 100% { opacity: 0; } }
+@-webkit-keyframes flDim { 0% { opacity: 0; } 25% { opacity: .1; } 40% { opacity: .42; } 52% { opacity: .82; } 100% { opacity: .82; } }
+@keyframes flDim { 0% { opacity: 0; } 25% { opacity: .1; } 40% { opacity: .42; } 52% { opacity: .82; } 100% { opacity: .82; } }
+@-webkit-keyframes flLit { 0%, 51% { opacity: .2; } 57% { opacity: .5; } 64% { opacity: .22; } 71.8% { opacity: 0; } 78.8% { opacity: .1; } 85.9%, 100% { opacity: 0; } }
+@keyframes flLit { 0%, 51% { opacity: .2; } 57% { opacity: .5; } 64% { opacity: .22; } 71.8% { opacity: 0; } 78.8% { opacity: .1; } 85.9%, 100% { opacity: 0; } }
 @-webkit-keyframes flOpen { 0% { opacity: .75; } 36% { opacity: .5; } 60%, 100% { opacity: 0; } }
 @keyframes flOpen { 0% { opacity: .75; } 36% { opacity: .5; } 60%, 100% { opacity: 0; } }
-@-webkit-keyframes flCast { 0%, 20% { opacity: 0; } 46% { opacity: .35; } 71.8%, 100% { opacity: .85; } }
-@keyframes flCast { 0%, 20% { opacity: 0; } 46% { opacity: .35; } 71.8%, 100% { opacity: .85; } }
+@-webkit-keyframes flCast { 0%, 20% { opacity: 0; -webkit-transform: translateY(-100%); } 36% { opacity: .3; -webkit-transform: translateY(-82%); } 51% { opacity: .55; -webkit-transform: translateY(-52%); } 62% { opacity: .8; -webkit-transform: translateY(-22%); } 71.8%, 100% { opacity: .9; -webkit-transform: translateY(0); } }
+@keyframes flCast { 0%, 20% { opacity: 0; transform: translateY(-100%); } 36% { opacity: .3; transform: translateY(-82%); } 51% { opacity: .55; transform: translateY(-52%); } 62% { opacity: .8; transform: translateY(-22%); } 71.8%, 100% { opacity: .9; transform: translateY(0); } }
 html[data-skin=flip] #rDate, html[data-skin=flip] #rTemp, html[data-skin=flip] #rWx { cursor: pointer; }
 html[data-skin=flip] .fMoon { width: 46px; height: 46px; } html[data-skin=flip] .phone .fMoon { width: 36px; height: 36px; }
 .fi u { position: relative; top: -.14em; text-decoration: none; }
@@ -1318,6 +1349,18 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
 .theme-group { width: 100%; margin: 6px 6px 2px; font-size: 13px; font-weight: 700; color: #aebaca; }
 @media (max-width: 600px) { #modal .theme-choice.skin { width: calc(50% - 8px); } }
 .skin .theme-preview { background-position: center; background-size: cover; }
+/* вікна на горизонтальному телефоні: на всю висоту, без зайвих рядків — більше місця для вмісту */
+html[data-phone=land][data-skin] #mBox { left: 12px; right: 12px; top: 12px; bottom: 12px; left: calc(12px + env(safe-area-inset-left)); right: calc(12px + env(safe-area-inset-right)); } html[data-phone=land] #mBox { top: 6px; bottom: 6px; }
+html[data-phone=land][data-skin] #modal { top: 12px; bottom: 12px; } html[data-phone=land][data-skin] #tBox { min-height: 0; height: auto; max-height: calc(100% - 24px); }
+html[data-phone=land][data-skin] #mBox, html[data-phone=land][data-skin] #modal, html[data-phone=land][data-skin] #tBox, html[data-phone=land][data-skin] #rCalBox { border-image: var(--i-win) 80 / 26px / 11px stretch; }
+html[data-phone=land] #tBox { width: 740px; max-width: calc(100vw - 48px); } html[data-phone=land] #modal { width: 740px; max-width: calc(100vw - 48px); } html[data-phone=land] #modalFoot, html[data-phone=land] .settings-header p, html[data-phone=land] #mSideEnd, html[data-phone=land] #mTitle, html[data-phone=land] #mWrap .mGroup { display: none; }
+html[data-phone=land] .settings-header { padding-top: 6px; padding-bottom: 6px; } html[data-phone=land] #mMain, html[data-phone=land][data-skin] #mMain { position: relative; padding: 10px 14px; } html[data-phone=land] #mTop { position: absolute; right: 14px; top: 10px; margin: 0; padding: 0; border: 0; z-index: 2; }
+html[data-phone=land] #rpTools { margin: 0 62px 8px 0; min-height: 48px; -webkit-flex-wrap: nowrap; flex-wrap: nowrap; } html[data-phone=land] #rpNow, html[data-phone=land][data-skin] #rpNow { min-height: 0; margin-top: 6px; padding: 5px 12px; } html[data-phone=land][data-skin] #rpNow { border-image-width: 14px; } html[data-phone=land] #rpNow button, html[data-phone=land][data-skin] #rpNow button { height: 40px; min-height: 0; }
+html[data-skin=flip] #ringTime { -webkit-animation: none; animation: none; } html[data-skin=flip] #ring #ringTime span { background: linear-gradient(180deg, #53514d 0, #35332f 24%, #1b1a18 49%, #060606 49%, #060606 51%, #4c4a46 51%, #302e2b 75%, #191816 100%); box-shadow: 0 2px 3px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,252,244,.3); }
+html[data-phone=land][data-skin] #ringTime { font-size: 21vh; margin-top: 4px; } html[data-phone=land][data-skin] #ringBtns { margin-top: 12px; } html[data-phone=land] #ringBtns button { min-height: 54px; }
+html[data-phone=land] #mSide { width: 150px; } html[data-phone=land] #mWrap .mTab .ic { display: none; } html[data-phone=land] #mWrap .mTab { font-size: 13.5px; padding: 11px 8px; }
+html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; margin-right: 2px; padding-left: 9px; padding-right: 9px; }
+
 </style>
 
 </head>
@@ -2167,8 +2210,8 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
       P.push(H.precipitation_probability ? (H.precipitation_probability[hi + i] || 0) : 0);
       lo = Math.min(lo, T[i]); up = Math.max(up, T[i]);
     }
-    var big = Hh > 230, lt = 30, lh = big ? 44 : 30, span = Math.max(2, up - lo);
-    var py = lt + lh + 26, bt = py + 8, bb = Hh - 26, bh = Math.max(24, bb - bt);
+    var big = Hh > 230, low = Hh < 145, lt = low ? 23 : 30, lh = big ? 44 : low ? 20 : 30, span = Math.max(2, up - lo);
+    var py = lt + lh + (low ? 21 : 26), bt = py + 8, bb = Hh - 26, bh = Math.max(24, bb - bt);
     var bw = Math.min(20, dx * 0.42), s = '', pts = [];
     for (i = 0; i < n; i++) pts.push([(dx * (i + 0.5)).toFixed(1), (lt + (up - T[i]) / span * lh).toFixed(1)]);
     s += '<path class="cl" d="M' + pts.join(' L') + '"/>';
@@ -2398,12 +2441,41 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
     setTimeout(fitClock, 50);
   }
   function applySidebarOrder(){var app=$('app'),l=$('left'),r=$('right');document.documentElement.classList.toggle('sidebar-left',!!settings.sidebarLeft);if(settings.sidebarLeft)app.insertBefore(r,l);else app.appendChild(r);setTimeout(fitClock,70);}
+  /* Телефон: усе на одному екрані без гортання. Блоки показуються, поки є місце; зайві ховаються від найменш потрібних.
+     Календар і свята відкриваються дотиком до дати. */
+  var phone = '';
+  function phoneFit() {
+    if (!phone || settings.skin) return;
+    var panel = settings.lay !== 'classic', all = $('app').querySelectorAll('.pfOff'), i, st = getComputedStyle($('app')), bottom = $('app').clientHeight - parseFloat(st.paddingBottom) + 1;
+    for (i = 0; i < all.length; i++) all[i].classList.remove('pfOff');
+    function over(col) { /* чи вилазить останній видимий блок колонки за край */
+      var c = col.children, n = c.length, b;
+      while (n--) { b = c[n].getBoundingClientRect(); if (b.height && c[n].className !== 'spacer') return b.bottom + (col === $('right') && panel ? 10 : 0) > bottom; }
+      return col.scrollHeight > col.clientHeight + 1;
+    }
+    function trim(col, list) {
+      var i, r, n;
+      for (i = 0; i < list.length && over(col); i++) {
+        if (list[i] !== 'daily') { $(list[i]).classList.add('pfOff'); continue; }
+        for (r = $('daily').children, n = r.length; n > 3 && over(col); n--) r[n - 1].classList.add('pfOff'); /* прогноз коротшає по дню, але не менш як до трьох */
+        if (over(col)) $('daily').classList.add('pfOff');
+      }
+    }
+    if (phone === 'port') trim($('left'), panel ? ['daily', 'pChips', 'pChart', 'tBar'] : ['details', 'daily', 'sub', 'hourly', 'tBar']);
+    else {
+      trim($('left'), panel ? ['pChart', 'pChips', 'tBar'] : ['details', 'hourly', 'sub', 'tBar']);
+      trim($('right'), panel ? ['pHol', 'daily'] : ['daily', 'calNext']);
+    }
+  }
   function applyLayout() {
     var panel = settings.lay !== 'classic', L = $('left'), R = $('right'), sp = L.querySelector('.spacer');
     document.documentElement.setAttribute('data-lay', panel ? 'panel' : 'classic');
     document.documentElement.setAttribute('data-mode', isLight() ? 'light' : 'dark');
     applyTheme();
     function put(parent, ids) { for (var j = 0; j < ids.length; j++) parent.appendChild($(ids[j])); }
+    phone = phoneKind();
+    if (phone) document.documentElement.setAttribute('data-phone', phone); else document.documentElement.removeAttribute('data-phone');
+    $('pWx').appendChild($('pMeta'));
     if (panel) {
       put($('pTimeBox'), ['clock', 'date']);
       $('pWx').insertBefore($('now'), $('pMeta'));
@@ -2421,6 +2493,11 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
     }
     applySidebarOrder();
     applyPlayerOrder();
+    if (phone) {
+      L.insertBefore($(panel ? 'pMeta' : 'top'), L.firstChild);
+      if (phone === 'port') { L.insertBefore($('daily'), $(panel ? 'top' : 'pTop')); if (!settings.playerAboveClock) L.appendChild($('pl')); }
+      else if (!settings.playerAboveClock) L.appendChild($('pl'));
+    }
     layoutRetro();
     npShow();
     fitClock();
@@ -2463,7 +2540,7 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
     for (i = 0; i < ZB.length; i++) $(ZB[i]).style.zoom = '';
     $('left').className = '';
     hm.style.fontSize = ''; ss.style.fontSize = ''; ss.style.marginTop = '';
-    scaleClockDate();
+    scaleClockDate(); phoneFit();
     var cw = clock.scrollWidth, bw = box.clientWidth;
     if (cw && cw > bw) {
       var k = (bw - 6) / cw, hb = parseFloat(getComputedStyle(hm).fontSize), sb = parseFloat(getComputedStyle(ss).fontSize);
@@ -2484,9 +2561,9 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
     for (zi = 0; zi < ZB.length; zi++) $(ZB[zi]).style.zoom = '';
     left.className = '';
     hm.style.fontSize = ''; ss.style.fontSize = ''; ss.style.marginTop = '';
-    scaleClockDate();
+    scaleClockDate(); phoneFit();
     var spacer = left.querySelector('.spacer');
-    if (settings.clockScale === 100 && settings.dateScale === 100 && getComputedStyle(app).overflowY !== 'auto') setTimeout(fitBlocks, 0);
+    if (settings.clockScale === 100 && settings.dateScale === 100 && !phone) setTimeout(fitBlocks, 0);
     var base = parseFloat(getComputedStyle(hm).fontSize), sBase = parseFloat(getComputedStyle(ss).fontSize);
     var ch = clock.offsetHeight, cw = clock.scrollWidth;
     /* широкий шрифт не вміщається — зменшити годинник до ширини колонки */
@@ -2495,7 +2572,6 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
       hm.style.fontSize = Math.floor(base * kw) + 'px'; ss.style.fontSize = Math.floor(sBase * kw) + 'px';
       base = base * kw; sBase = sBase * kw; ch = clock.offsetHeight; cw = clock.scrollWidth;
     }
-    if (getComputedStyle(app).overflowY === 'auto') return; /* телефон: сторінка гортається, висота не обмежує */
     var free = spacer.offsetHeight - 10;
     /* місця бракує (наприклад, увімкнено плеєр) — годинник трохи менший */
     var lack = app.scrollHeight - app.clientHeight;
@@ -2996,8 +3072,7 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
       return n ? { date: String(x.date || ''), data: out } : null;
     }
     function about(d) {
-      var f = 0, k, t = [], a = (d.hc_alarms || []).length;
-      for (k in d.hc_radio_favorites || {}) f++;
+      var t = [], a = (d.hc_alarms || []).length, f = Object.keys(d.hc_radio_favorites || {}).length;
       if (d.hc_place) t.push('місто ' + d.hc_place.name);
       t.push('будильників: ' + a, 'обраних станцій: ' + f);
       return t.join(', ');
@@ -3668,6 +3743,7 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
       if (el.id === 'tBar') { barClick(e.target); return; }
       if (el.id === 'upd') { fetchWeather(); $('upd').textContent = 'Оновлюю…'; return; }
       if (el.id === 'cal') { calClick(e.target); return; }
+      if (el.id === 'date' && phone && $('resizeFrame').className !== 'on') { calOpen(); return; }
       if (el.id === 'clock' || el.id === 'date') return; /* їх довго натискають, щоб змінити розмір */
       el = el.parentNode;
     }
@@ -3685,30 +3761,38 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
     set: ['Налаштування', '<path fill-rule="evenodd" d="M10 2h4l.6 3 2.6 1.5 2.9-1 2 3.5-2.3 2v3l2.3 2-2 3.5-2.9-1-2.6 1.5-.6 3h-4l-.6-3-2.6-1.5-2.9 1-2-3.5 2.3-2v-3l-2.3-2 2-3.5 2.9 1L9.4 5zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>']
   };
   /* висоти семисегментних цифр: години, секунди, температура */
-  var SEG_H = { box: { land: [130, 44, 72], port: [122, 36, 46], phone: [94, 28, 50] }, deck: { land: [152, 54, 74], port: [190, 58, 78], phone: [88, 29, 52] } };
-  var SERIF_H = { land: 146, port: 142, phone: 80 };
+  var SEG_H = { box: { land: [130, 44, 72], port: [122, 36, 46], phone: [94, 28, 50], mini: [78, 26, 38], wide: [78, 24, 40] }, deck: { land: [152, 54, 74], port: [190, 58, 78], phone: [88, 29, 52], mini: [80, 26, 44], wide: [88, 28, 44] } };
+  var SERIF_H = { land: 146, port: 142, phone: 80, mini: 68, wide: 74 };
   /* Розкладки: S — розмір сцени, решта — [x, y, ширина, висота] у її пікселях. За цими ж числами відрендерено
      assets/retro/<вигляд>-<розкладка>.jpg, тож міняти їх можна лише разом із картинками. kbox — межі файлу з натиснутими клавішами. */
   var LAY = {
     box: {
       land: {S:[1024,768],lcd:[42,50,940,206],tuner:[312,270,324,60],tape:[312,338,400,198],alarmcell:[142,554,156,66],fxcell:[726,554,156,66],fc:[42,642,940,92],keys:{alarm:[42,552,84,66],prev:[314,552,76,66],play:[394,552,76,66],next:[474,552,76,66],stop:[554,552,76,66],list:[634,552,76,66],set:[898,552,84,66]},vol:[648,268,64,64],kbox:[35,545,954,82]},
       port: {S:[768,1024],lcd:[42,50,684,264],tuner:[190,328,312,60],tape:[190,396,388,192],cells:[42,606,684,66],fc:[42,798,684,176],keys:{alarm:[46,692,90,80],prev:[144,692,92,80],play:[240,692,92,80],next:[336,692,92,80],stop:[432,692,92,80],list:[528,692,92,80],set:[632,692,90,80]},vol:[513,326,64,64],kbox:[39,685,690,96]},
-      phone: {S:[412,892],lcd:[18,36,376,306],tuner:[18,354,294,54],tape:[18,416,376,186],cells:[18,616,376,54],fc:[18,770,376,94],keys:{alarm:[22,686,48,62],prev:[76,686,50,62],play:[129,686,50,62],next:[182,686,50,62],stop:[235,686,50,62],list:[288,686,50,62],set:[343,686,47,62]},vol:[326,352,58,58],kbox:[15,679,382,78]}
+      phone: {S:[412,892],lcd:[18,36,376,306],tuner:[18,354,294,54],tape:[18,416,376,186],cells:[18,616,376,54],fc:[18,770,376,94],keys:{alarm:[22,686,48,62],prev:[76,686,50,62],play:[129,686,50,62],next:[182,686,50,62],stop:[235,686,50,62],list:[288,686,50,62],set:[343,686,47,62]},vol:[326,352,58,58],kbox:[15,679,382,78]},
+      mini: {S:[412,660],lcd:[18,24,376,240],tuner:[18,274,294,52],tape:[18,334,376,170],cells:[18,580,376,52],keys:{alarm:[22,516,48,48],prev:[76,516,50,48],play:[129,516,50,48],next:[182,516,50,48],stop:[235,516,50,48],list:[288,516,50,48],set:[343,516,47,48]},vol:[327,272,56,56],kbox:[15,509,382,64]},
+      wide: {S:[844,380],lcd:[20,24,470,202],tuner:[504,24,248,56],tape:[504,90,320,198],cells:[20,236,470,52],keys:{alarm:[26,302,104,48],prev:[142,302,110,48],play:[256,302,110,48],next:[370,302,110,48],stop:[484,302,110,48],list:[598,302,110,48],set:[720,302,98,48]},vol:[765,23,58,58],kbox:[19,295,806,64]}
     },
     wood: {
       land: {S:[1024,768],clock:[66,48,490,256],gauge:[594,48,256,256],eye:[878,130,92,92],info:[66,328,892,68],dial:[44,440,936,114],days:[206,574,612,82],vol:[46,584,132,132],st:[846,584,132,132],keys:{prev:[208,672,82,60],play:[296,672,82,60],next:[384,672,82,60],stop:[472,672,82,60],list:[560,672,82,60],alarm:[648,672,82,60],set:[736,672,82,60]},kbox:[201,665,624,76]},
       port: {S:[768,1024],clock:[56,48,656,218],gauge:[184,280,232,232],eye:[482,350,96,96],info:[56,526,656,64],dial:[34,632,700,114],days:[34,766,700,84],vol:[44,866,118,118],st:[606,866,118,118],keys:{prev:[196,868,86,56],play:[290,868,86,56],next:[384,868,86,56],stop:[478,868,86,56],list:[243,940,86,56],alarm:[337,940,86,56],set:[431,940,86,56]},kbox:[189,861,382,144]},
-      phone: {S:[412,892],clock:[32,32,348,148],gauge:[36,192,200,200],eye:[270,244,96,96],info:[30,404,352,62],dial:[16,494,380,106],days:[16,612,380,80],vol:[66,779,78,78],st:[268,779,78,78],keys:{prev:[18,704,48,54],play:[72,704,48,54],next:[126,704,48,54],stop:[180,704,48,54],list:[234,704,48,54],alarm:[288,704,48,54],set:[342,704,50,54]},kbox:[11,697,388,70]}
+      phone: {S:[412,892],clock:[32,32,348,148],gauge:[36,192,200,200],eye:[270,244,96,96],info:[30,404,352,62],dial:[16,494,380,106],days:[16,612,380,80],vol:[66,779,78,78],st:[268,779,78,78],keys:{prev:[18,704,48,54],play:[72,704,48,54],next:[126,704,48,54],stop:[180,704,48,54],list:[234,704,48,54],alarm:[288,704,48,54],set:[342,704,50,54]},kbox:[11,697,388,70]},
+      mini: {S:[412,660],clock:[32,30,348,126],gauge:[42,164,132,132],eye:[246,182,96,96],info:[28,302,356,52],dial:[16,374,380,102],days:[112,560,188,74],vol:[24,560,70,70],st:[318,560,70,70],keys:{prev:[18,488,48,48],play:[72,488,48,48],next:[126,488,48,48],stop:[180,488,48,48],list:[234,488,48,48],alarm:[288,488,48,48],set:[342,488,50,48]},kbox:[11,481,388,64]},
+      wide: {S:[844,380],clock:[32,28,336,134],gauge:[380,28,192,192],info:[32,170,336,52],dial:[14,244,572,118],days:[604,18,222,78],vol:[618,116,80,80],st:[732,116,80,80],keys:{prev:[601,234,50,52],play:[656,234,50,52],next:[711,234,50,52],stop:[766,234,50,52],list:[628,306,50,52],alarm:[683,306,50,52],set:[738,306,50,52]},kbox:[594,227,229,140]}
     },
     deck: {
       land: {S:[1024,768],vfd:[28,56,968,470],vol:[36,552,164,164],pre:[[236,552,120,82],[364,552,120,82],[492,552,120,82],[620,552,120,82],[748,552,120,82],[876,552,120,82]],keys:{prev:[236,656,101,78],play:[346,656,101,78],next:[456,656,101,78],stop:[566,656,101,78],list:[676,656,101,78],alarm:[786,656,101,78],set:[896,656,100,78]},kbox:[229,545,774,198]},
       port: {S:[768,1024],vfd:[26,56,716,640],vol:[36,742,164,164],pre:[[230,720,164,76],[404,720,164,76],[578,720,164,76],[230,810,164,76],[404,810,164,76],[578,810,164,76]],keys:{prev:[230,910,66,80],play:[304,910,66,80],next:[378,910,66,80],stop:[452,910,66,80],list:[526,910,66,80],alarm:[600,910,66,80],set:[674,910,68,80]},kbox:[223,713,526,286]},
-      phone: {S:[412,892],vfd:[16,42,380,478],vol:[158,534,96,96],pre:[[18,664,120,54],[146,664,120,54],[274,664,120,54],[18,730,120,54],[146,730,120,54],[274,730,120,54]],keys:{prev:[18,804,48,62],play:[73,804,48,62],next:[128,804,48,62],stop:[183,804,48,62],list:[238,804,48,62],alarm:[293,804,48,62],set:[348,804,46,62]},kbox:[11,657,390,218]}
+      phone: {S:[412,892],vfd:[16,42,380,478],vol:[158,534,96,96],pre:[[18,664,120,54],[146,664,120,54],[274,664,120,54],[18,730,120,54],[146,730,120,54],[274,730,120,54]],keys:{prev:[18,804,48,62],play:[73,804,48,62],next:[128,804,48,62],stop:[183,804,48,62],list:[238,804,48,62],alarm:[293,804,48,62],set:[348,804,46,62]},kbox:[11,657,390,218]},
+      mini: {S:[412,660],vfd:[16,36,380,322],vol:[34,400,104,104],pre:[[166,374,111,50],[285,374,111,50],[166,432,111,50],[285,432,111,50],[166,490,111,50],[285,490,111,50]],keys:{prev:[18,562,48,74],play:[73,562,48,74],next:[128,562,48,74],stop:[183,562,48,74],list:[238,562,48,74],alarm:[293,562,48,74],set:[348,562,46,74]},kbox:[11,367,392,278]},
+      wide: {S:[844,380],vfd:[16,32,812,208],vol:[34,262,84,84],pre:[[150,256,106,46],[264,256,106,46],[378,256,106,46],[492,256,106,46],[606,256,106,46],[720,256,106,46]],keys:{prev:[150,310,90,52],play:[248,310,90,52],next:[346,310,90,52],stop:[444,310,90,52],list:[542,310,90,52],alarm:[640,310,90,52],set:[738,310,90,52]},kbox:[143,249,692,122]}
     },
     flip: {
-      land: {S:[1024,768],fl:{hh:[88,80,418,328],mm:[518,80,418,328],wd:[88,422,240,90],dd:[340,422,104,90],mo:[456,422,220,90],tt:[688,422,136,90],ss:[836,422,100,90]},wx:[72,558,330,62],info:[418,558,534,62],days:[],keys:{list:[272,630,150,46],alarm:[437,630,150,46],set:[602,630,150,46]},kbox:[265,623,494,62]},
-      port: {S:[768,1024],fl:{hh:[80,76,298,316],mm:[390,76,298,316],wd:[80,406,250,92],dd:[342,406,104,92],mo:[458,406,230,92],tt:[80,512,140,84],ds:[232,512,342,84],ss:[586,512,102,84]},info:[70,776,628,66],days:[[80,610,116,110],[203,610,116,110],[326,610,116,110],[449,610,116,110],[572,610,116,110]],keys:{list:[116,884,168,50],alarm:[300,884,168,50],set:[484,884,168,50]},kbox:[109,877,550,66]},
-      phone: {S:[412,892],fl:{hh:[40,42,160,262],mm:[212,42,160,262],wd:[40,316,146,68],dd:[196,316,58,68],mo:[264,316,108,68],tt:[40,396,82,68],ds:[132,396,170,68],ss:[312,396,60,68]},info:[32,646,348,64],days:[[40,476,64,132],[107,476,64,132],[174,476,64,132],[241,476,64,132],[308,476,64,132]],keys:{list:[32,756,108,58],alarm:[152,756,108,58],set:[272,756,108,58]},kbox:[25,749,362,74]}
+      land: {S:[1024,768],win:[64,58,896,476],fl:{hh:[88,80,418,328],mm:[518,80,418,328],wd:[88,422,240,90],dd:[340,422,104,90],mo:[456,422,220,90],tt:[688,422,136,90],ss:[836,422,100,90]},wx:[72,558,330,62],info:[418,558,534,62],days:[],keys:{list:[272,630,150,46],alarm:[437,630,150,46],set:[602,630,150,46]},kbox:[265,623,494,62]},
+      port: {S:[768,1024],win:[58,54,652,688],fl:{hh:[80,76,298,316],mm:[390,76,298,316],wd:[80,406,250,92],dd:[342,406,104,92],mo:[458,406,230,92],tt:[80,512,140,84],ds:[232,512,342,84],ss:[586,512,102,84]},info:[70,776,628,66],days:[[80,610,116,110],[203,610,116,110],[326,610,116,110],[449,610,116,110],[572,610,116,110]],keys:{list:[116,884,168,50],alarm:[300,884,168,50],set:[484,884,168,50]},kbox:[109,877,550,66]},
+      phone: {S:[412,892],win:[30,32,352,588],fl:{hh:[40,42,160,262],mm:[212,42,160,262],wd:[40,316,146,68],dd:[196,316,58,68],mo:[264,316,108,68],tt:[40,396,82,68],ds:[132,396,170,68],ss:[312,396,60,68]},info:[32,646,348,64],days:[[40,476,64,132],[107,476,64,132],[174,476,64,132],[241,476,64,132],[308,476,64,132]],keys:{list:[32,756,108,58],alarm:[152,756,108,58],set:[272,756,108,58]},kbox:[25,749,362,74]},
+      mini: {S:[412,660],win:[30,32,352,404],fl:{hh:[40,42,160,226],mm:[212,42,160,226],wd:[40,280,146,66],dd:[196,280,58,66],mo:[264,280,108,66],tt:[40,358,82,68],ds:[132,358,170,68],ss:[312,358,60,68]},info:[32,460,348,62],days:[],keys:{list:[32,546,108,54],alarm:[152,546,108,54],set:[272,546,108,54]},kbox:[25,539,362,70]},
+      wide: {S:[844,380],win:[40,36,764,224],fl:{hh:[52,48,214,200],mm:[278,48,214,200],wd:[506,48,178,60],dd:[696,48,96,60],mo:[506,118,178,60],ss:[696,118,96,60],tt:[506,188,96,60],ds:[614,188,178,60]},info:[52,276,374,62],days:[],keys:{list:[446,284,108,46],alarm:[568,284,116,46],set:[698,284,94,46]},kbox:[439,277,360,62]}
     }
   };
   function skinLay() { return skinKind.replace(settings.skin, ''); }
@@ -3773,15 +3857,15 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
   }
   function boxHtml() {
     var L = lay(), s = L.S;
-    return backHtml() + (skinLay() === 'phone' ? '' : '<div class="xTop rRow"' + at([46, 24, s[0] - 92, 16]) + '><span>СТЕРЕО · МАГНІТОЛА</span><span>ІНТЕРНЕТ-РАДІО</span></div>') +
+    return backHtml() + (phoneKind() ? '' : '<div class="xTop rRow"' + at([46, 24, s[0] - 92, 16]) + '><span>СТЕРЕО · МАГНІТОЛА</span><span>ІНТЕРНЕТ-РАДІО</span></div>') +
       '<div class="lcd xLcd"' + at(L.lcd) + '><div class="xClk rRow"><div id="rHm"></div><div id="rSs"></div></div><div class="xWx rRow"><div id="rTemp"></div><div class="t" id="rWx"></div></div><div id="rDate"></div><div id="rInfo"></div></div>' +
       tunerHtml(L.tuner) + knobHtml('vol', 'ГУЧНІСТЬ') + tapeHtml(L.tape) +
       (L.cells ? '<div class="xCells lcd rRow"' + at(L.cells) + '>' + cellHtml('alarm') + cellHtml('hum') + cellHtml('air') + cellHtml('fx') + '</div>' : cellHtml('alarm', L.alarmcell) + cellHtml('fx', L.fxcell)) +
-      keysHtml() + '<div class="lcd xFc rRow"' + at(L.fc) + '><div id="rDays" class="rRow"></div><div id="rHours" class="rRow"></div></div>';
+      keysHtml() + (L.fc ? '<div class="lcd xFc rRow"' + at(L.fc) + '><div id="rDays" class="rRow"></div><div id="rHours" class="rRow"></div></div>' : '');
   }
   var G_MIN = -30, G_DEG = 240 / 70; /* шкала термометра: −30…40° на 240 градусів */
   function woodHtml() {
-    var L = lay(), t = '', i, a, r, d = L.gauge[2], e = L.eye[2] - 20;
+    var L = lay(), t = '', i, a, r, d = L.gauge[2], e = L.eye ? L.eye[2] - 20 : 0;
     for (i = 0; i <= 35; i++) {
       a = (-120 + i * 2 * G_DEG) * Math.PI / 180; r = i % 5 ? 102 : 95;
       t += '<line x1="' + (128 + r * Math.sin(a)).toFixed(1) + '" y1="' + (128 - r * Math.cos(a)).toFixed(1) + '" x2="' + (128 + 109 * Math.sin(a)).toFixed(1) + '" y2="' + (128 - 109 * Math.cos(a)).toFixed(1) + '" stroke="#4a2110" stroke-width="' + (i % 5 ? 1.5 : 3) + '"/>';
@@ -3790,7 +3874,7 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
     return backHtml() + '<div class="wClock"' + at(L.clock) + '><div id="rHm"></div><div id="rDate"></div><div id="rSs" class="num"></div></div>' +
       '<div class="wGauge"' + at(L.gauge).replace('left', 'font-size:' + (d / 25.6).toFixed(2) + 'px;left') + '><svg viewBox="0 0 256 256" aria-hidden="true">' + t + '</svg><div class="v" id="rWx"></div>' +
       '<div class="wHand"><div id="rHand"><svg viewBox="0 0 12 126"><path d="M6 0L8.6 100L11 126H1L3.4 100Z" fill="#b3261a"/><path d="M6 0L8.6 100L11 126H6Z" fill="#7c140c"/></svg></div></div><div class="wPin"></div></div>' +
-      '<div class="wEye"' + at(L.eye) + '><canvas id="rEye" width="' + 2 * e + '" height="' + 2 * e + '" style="width:' + e + 'px;height:' + e + 'px"></canvas></div><div id="rInfo"' + at(L.info) + '></div>' +
+      (e ? '<div class="wEye"' + at(L.eye) + '><canvas id="rEye" width="' + 2 * e + '" height="' + 2 * e + '" style="width:' + e + 'px;height:' + e + 'px"></canvas></div>' : '') + '<div id="rInfo"' + at(L.info) + '></div>' +
       '<div class="wDial"' + at(L.dial) + '><div class="wNames rRow" id="rNames1"></div><div class="wTicks"></div><div class="wNames low rRow" id="rNames2"></div><div id="rNeedle"></div></div>' +
       knobHtml('vol', 'ГУЧНІСТЬ') + knobHtml('st', 'СТАНЦІЯ') + '<div id="rDays" class="rRow"' + at(L.days) + '></div>' + keysHtml();
   }
@@ -3815,7 +3899,7 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
     for (i = 0; i < L.days.length; i++) d += flipCard('d' + i, L.days[i]);
     return backHtml() + '<div id="rHm" role="img">' + flipCard('hh', f.hh) + flipCard('mm', f.mm) + '</div><div id="rDate">' + flipCard('wd', f.wd) + flipCard('dd', f.dd) + flipCard('mo', f.mo) + '</div>' +
       '<div id="rTemp">' + flipCard('tt', f.tt) + '</div><div id="rSs">' + flipCard('ss', f.ss) + '</div>' + (f.ds ? '<div id="rWx">' + flipCard('ds', f.ds) + '</div>' : '<div id="rWx" class="fWx"' + at(L.wx) + '></div>') +
-      d + '<div id="rInfo"' + at(L.info) + '></div>' + keysHtml();
+      d + '<div class="fGlass"' + at(L.win) + '></div><div id="rInfo"' + at(L.info) + '></div>' + keysHtml();
   }
   /* розмір напису — щоб найдовше слово вмістилося в картку */
   function flipText(k, s) {
@@ -3880,9 +3964,13 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
       flipSet('d' + i, '<div class="rFc num"><b>' + (i ? DAYS_SHORT[ymd(D.time[di + i]).getDay()] : 'Сьогодні') + '</b><strong>' + deg(D.temperature_2m_max[di + i]) + '</strong><span>' + deg(D.temperature_2m_min[di + i]) + '</span>' + (p === null ? '' : '<em>' + p + '%</em>') + '</div>', 90 * i);
     }
   }
+  /* телефон: '' | 'port' | 'land' — на ньому все вміщається без гортання, тож розкладки свої */
+  function phoneKind() { var W = window.innerWidth, H = window.innerHeight; return W < H ? (W <= 600 ? 'port' : '') : H <= 500 ? 'land' : ''; }
   function skinSize() {
-    var W = $('rFit').clientWidth, H = $('rFit').parentNode.clientHeight || window.innerHeight;
-    return { W: W || window.innerWidth, H: H, scroll: Math.min(window.innerWidth, window.innerHeight) <= 540, kind: Math.min(window.innerWidth, window.innerHeight) <= 540 ? (window.innerWidth < window.innerHeight ? 'phone' : 'land') : (window.innerWidth < window.innerHeight ? 'port' : 'land') };
+    var W = $('rFit').clientWidth || window.innerWidth, H = $('rFit').clientHeight || window.innerHeight, ph = phoneKind(), L = LAY[settings.skin];
+    /* вертикальний телефон: високий чи короткий корпус — який заповнить більше екрана */
+    function area(s) { return Math.pow(Math.min(W / s[0], H / s[1]), 2) * s[0] * s[1]; }
+    return { W: W, H: H, kind: ph === 'land' ? 'wide' : ph ? (area(L.phone.S) > area(L.mini.S) ? 'phone' : 'mini') : window.innerWidth > window.innerHeight ? 'land' : 'port' };
   }
   /* викликається при виборі вигляду, повороті й зміні розміру вікна */
   function layoutRetro() {
@@ -3894,17 +3982,11 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
       return;
     }
     el.setAttribute('data-skin', skin);
-    var z = skinSize(), st = LAY[skin][z.kind].S, k = z.W / st[0], stage = $('rStage'), scroll = z.scroll, h;
-    var kx = k, ky = k;
-    if (!scroll) { /* планшет: увесь корпус на екрані, до 4 % дотягується до країв; телефон — гортається */
-      k = Math.min(k, z.H / st[1]);
-      kx = Math.min(z.W / st[0], k * 1.04); ky = Math.min(z.H / st[1], k * 1.04);
-    }
-    h = scroll ? Math.max(z.H, Math.floor(st[1] * k)) : z.H;
+    var z = skinSize(), st = LAY[skin][z.kind].S, stage = $('rStage');
+    /* увесь корпус на екрані; до 4 % дотягується до країв */
+    var k = Math.min(z.W / st[0], z.H / st[1]), kx = Math.min(z.W / st[0], k * 1.04), ky = Math.min(z.H / st[1], k * 1.04);
     stage.style.width = st[0] + 'px'; stage.style.height = st[1] + 'px';
-    stage.style.webkitTransform = stage.style.transform = 'translate(' + ((z.W - st[0] * kx) / 2).toFixed(1) + 'px,' + ((h - st[1] * ky) / 2).toFixed(1) + 'px) scale(' + kx.toFixed(4) + ',' + ky.toFixed(4) + ')';
-    $('retro').style.overflowY = scroll ? 'auto' : 'hidden';
-    $('rFit').style.height = scroll ? h + 'px' : '';
+    stage.style.webkitTransform = stage.style.transform = 'translate(' + ((z.W - st[0] * kx) / 2).toFixed(1) + 'px,' + ((z.H - st[1] * ky) / 2).toFixed(1) + 'px) scale(' + kx.toFixed(4) + ',' + ky.toFixed(4) + ')';
     if (skinKind !== skin + z.kind) {
       $('rCalBox').appendChild($('tBar')); /* не загубити рядок при заміні розмітки */
       skinKind = skin + z.kind; skinHm = skinDay = skinSec = skinMin = ''; dialList = []; stPick = null;
@@ -3915,7 +3997,7 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
     skinClass(); retroTick(new Date()); retroWeather(); retroRadio(); knobShow();
   }
   function skinClass() { /* розмір сцени й чи грає радіо */
-    var c = skinKind.replace(settings.skin, '') + (media.radio && !media.paused ? ' playing' : '');
+    var kd = skinLay(), c = (kd === 'mini' || kd === 'wide' ? 'phone ' : '') + kd + (media.radio && !media.paused ? ' playing' : '');
     if ($('rStage').className !== c) $('rStage').className = c;
   }
   function retroTick(now) {
@@ -3951,15 +4033,16 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
       $('rTemp').innerHTML = seg(Math.round(c.temperature_2m) + '°', SEG_H[settings.skin][skinKind.replace(settings.skin, '')][2]);
       wx.innerHTML = '<b>' + esc(desc) + '</b>відчувається ' + deg(c.apparent_temperature) + '<br>' + esc(place.name) + (weatherErr ? ' · немає мережі' : '');
     }
-    for (i = di; i < di + 5 && i < D.time.length; i++) {
+    var few = settings.skin === 'wood' && /mini|wide/.test(skinKind) ? 3 : 5; /* вузьке віконце радіоли на телефоні */
+    for (i = di; $('rDays') && i < di + few && i < D.time.length; i++) {
       p = D.precipitation_probability_max ? D.precipitation_probability_max[i] : null;
-      out += '<div class="rFc num"><b>' + (i === di && settings.skin !== 'deck' ? 'Сьогодні' : DAYS_SHORT[ymd(D.time[i]).getDay()]) + '</b><strong>' + deg(D.temperature_2m_max[i]) + '</strong>' +
+      out += '<div class="rFc num"><b>' + (i === di && settings.skin !== 'deck' && few > 3 ? 'Сьогодні' : DAYS_SHORT[ymd(D.time[i]).getDay()]) + '</b><strong>' + deg(D.temperature_2m_max[i]) + '</strong>' +
         (settings.skin === 'deck' ? '<span>' + deg(D.temperature_2m_min[i]) + '</span><span>' + (p === null ? '' : p + '%') + '</span>' : '<span>' + deg(D.temperature_2m_min[i]) + (p === null ? '' : ' · ' + p + '%') + '</span>') + '</div>';
     }
-    $('rDays').innerHTML = out;
+    if ($('rDays')) $('rDays').innerHTML = out;
     retroCells();
     if (!$('rHours')) return;
-    var deck = settings.skin === 'deck', step = deck && skinKind !== 'deckphone' ? 1 : 2;
+    var deck = settings.skin === 'deck', step = deck && !phoneKind() ? 1 : 2;
     for (i = 0; i < H.time.length; i++) if (H.time[i].substr(0, 13) === c.time.substr(0, 13)) { hi = i; break; }
     for (out = '', i = hi + 1; i <= hi + 11 && i < H.time.length; i += step) {
       p = H.precipitation_probability ? H.precipitation_probability[i] : null;
@@ -3992,7 +4075,7 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
       i = x ? CH.p.indexOf(x) : -1; if (i < 0 && x) i = CH.p.indexOf(stationByName(x.name));
       pos = 16.5 + (lay().tuner[2] - 50) * (i < 0 ? 0.5 : 0.06 + 0.88 * i / Math.max(1, CH.p.length - 1));
     } else {
-      n = skin === 'deck' ? 6 : kind === 'phone' ? 4 : kind === 'port' ? 8 : 11;
+      n = skin === 'deck' ? 6 : kind === 'phone' || kind === 'mini' ? 4 : kind === 'wide' ? 6 : kind === 'port' ? 8 : 11;
       list = stPick && dialList.length ? dialList : dialStations(n);
       if (!sameList(list, dialList)) {
         dialList = list;
@@ -4214,7 +4297,11 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
     gr = g.createRadialGradient(R, R, R * 0.72, R, R, R); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.6)');
     g.fillStyle = gr; g.fillRect(0, 0, 2 * R, 2 * R); g.restore();
   }
-  function calClose() { if (!$('rCalWrap').className) return; $('rCalWrap').className = ''; overlayClosedAt = Date.now(); calReset(); }
+  function calOpen() { /* на телефоні календаря на екрані немає — він тут, поки відкритий */
+    if (!settings.skin) { $('rCalBox').appendChild($('pHol')); $('rCalBox').appendChild($('cal')); $('pHol').classList.remove('pfOff'); $('calNext').classList.remove('pfOff'); }
+    $('rCalWrap').className = 'open';
+  }
+  function calClose() { if (!$('rCalWrap').className) return; $('rCalWrap').className = ''; overlayClosedAt = Date.now(); calReset(); if (!settings.skin) applyLayout(); }
   $('rCalWrap').addEventListener('click', function (e) {
     if (e.target === this || closest(e.target, '#rCalClose')) { calClose(); return; }
     calClick(e.target);
@@ -4223,7 +4310,7 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
   $('retro').addEventListener('click', function (e) {
     var b, k;
     if (closest(e.target, '#tBar')) { barClick(e.target); return; }
-    if (closest(e.target, '#rDate')) { $('rCalWrap').className = 'open'; return; }
+    if (closest(e.target, '#rDate')) { calOpen(); return; }
     if ((b = closest(e.target, '[data-st]'))) { stPick = null; radioPlay(dialList[+b.getAttribute('data-st')], 'p'); return; }
     if ((b = closest(e.target, '[data-k]'))) {
       k = b.getAttribute('data-k'); stPick = null;
@@ -4236,9 +4323,10 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
 
   /* поворот екрана — перемалювати кількість годин */
   var resizeTimer = null;
-  function relayout() { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { layoutRetro(); renderWeather(); fitClock(); }, 350); }
+  function relayout() { clearTimeout(resizeTimer); resizeTimer = setTimeout(function () { if (phoneKind() !== phone) applyLayout(); else layoutRetro(); renderWeather(); fitClock(); }, 350); }
   window.addEventListener('orientationchange', relayout);
-  window.addEventListener('resize', relayout);
+  /* клавіатура телефона теж міняє висоту вікна — поки вводять текст, нічого не переставляємо */
+  window.addEventListener('resize', function () { if (!(dialogOpen() && /INPUT|TEXTAREA/.test((document.activeElement || {}).tagName))) relayout(); });
 
   /* повернулися у вкладку після сну — оновити */
   document.addEventListener('visibilitychange', function () {
@@ -4615,7 +4703,7 @@ html[data-skin] .bkRow .btn:not(.main) { background: none; color: var(--k-fg); b
       if (same) $('iMain').firstChild.style.webkitAnimation = $('iMain').firstChild.style.animation = 'none';
       else infoAt = Date.now();
     }
-    cls = 'glass' + (html || pins ? ' on' : '') + (warn ? ' warn' : '');
+    cls = 'glass' + (html || pins ? ' on' : '') + (pins ? ' pins' : '') + (warn ? ' warn' : '');
     if (pins !== pinsHtml || cls !== bar.className) {
       if (pins !== pinsHtml) { pinsHtml = pins; $('iPins').innerHTML = pins; }
       bar.className = cls;

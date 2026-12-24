@@ -7,7 +7,7 @@ from PIL import Image
 keyl=mat('keyl','#ffffff',0,.42,img=TX+'glow.png',gain=.6,memis=.55,spec=.4)
 vf=L['vfd']; sl=L['slot']; allk=[('k',k) for k in L['keys'].values()]+[('p',k) for k in L['pre']]; kv=L['vol']
 hol=[(vf[0]+4,vf[1]+4,vf[2]-8,vf[3]-8,14),(sl[0],sl[1],sl[2],sl[3],sl[3]/2-1)]+[(x-2,y-2,ww+4,hh+4,10) for _,(x,y,ww,hh) in allk]
-slab((X,Y,BW,BH,22 if kind!='phone' else 16),hol,abs_,0,40,3.2)
+slab((X,Y,BW,BH,22 if not PH else 16),hol,abs_,0,40,3.2)
 pl(X+8,Y+8,BW-16,BH-16,blk,-40)
 bezel(*vf,18,13,gl,4.5,11,wall); ring(vf[0]+9.5,vf[1]+9.5,vf[2]-19,vf[3]-19,9,[(0,-1),(.2,1.1)]+arc(.2,1.1,.8,1.5,4)+[(1.4,1.2),(1.8,-2)],trim)
 pl(vf[0]+9,vf[1]+9,vf[2]-18,vf[3]-18,mat('vg','#04090a',0,.2,coat=.15,coat_rough=.12,spec=.3),-9)

@@ -11,7 +11,7 @@
 pip install bpy numpy scipy pillow imagequant opencv-python-headless
 # карти освітлення (CC0): *.exr з пакета @pmndrs/assets скопіювати в assets_dl/
 python tex.py
-python scene.py box land up 2 64 -F     # вигляд: box|wood|deck|flip, екран: land|port|phone (для phone масштаб 2.5)
+python scene.py box land up 2 64 -F     # вигляд: box|wood|deck|flip, екран: land|port — планшет; phone (високий), mini (короткий), wide (горизонтальний) — телефон, для них масштаб 2.5
 python scene.py box land dn 2 64 -F     # ті самі клавіші натиснутими
 python ui.py box
 python post.py -F            # усі вигляди; python post.py -F flip — лише один
