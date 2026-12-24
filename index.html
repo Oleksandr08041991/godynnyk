@@ -1232,12 +1232,16 @@ html[data-skin=flip] #rHm, html[data-skin=flip] #rDate, html[data-skin=flip] #rT
 /* щілина між половинками й петлі: завжди поверх картки, що падає */
 .fl:after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: #0b0b0b; box-shadow: 0 1px 0 rgba(255,255,255,.1); z-index: 3; pointer-events: none; } .fl.big:after { height: 4px; margin-top: -2px; left: 1.8%; right: 1.8%; }
 .fp { position: absolute; z-index: 4; top: 50%; left: -4px; width: 7px; height: 14px; margin-top: -7px; } .fp + .fp { left: auto; right: -4px; } .big .fp { width: 9px; height: 28px; margin-top: -14px; }
-/* картка: один суцільний аркуш на петлі, спереду — стара верхня половина, ззаду — нова нижня.
+/* картка: спереду — стара верхня половина (.fc), що падає до ребра; далі її місце займає нова нижня (.fd) від ребра донизу.
+   Без backface-visibility і preserve-3d: Safari 12 плутає там лицьовий бік зі зворотним. До свого виходу .fd лежить майже прозора, а не ребром: поставлену ребром Safari не малює наперед і вона запізнюється.
    Кадри пораховано як падіння стрижня під вагою (tools/retro-3d/flap.py): відрив, розгін, удар на 71,8 % і два підскоки */
-.fz { top: 0; z-index: 2; overflow: visible; -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; -webkit-animation: flFall .52s linear both; animation: flFall .52s linear both; }
-.big .fz { -webkit-animation-duration: .62s; animation-duration: .62s; } .fl.big { -webkit-perspective: 1300px; perspective: 1300px; } .fl { -webkit-perspective: 520px; perspective: 520px; }
-.fc, .fd { top: 0; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 5px 5px 0 0; } .fd { border-radius: 0 0 5px 5px; -webkit-transform: rotateX(180deg); transform: rotateX(180deg); }
-.fs { top: 0; height: 100%; opacity: 0; -webkit-animation: .52s linear both; animation: .52s linear both; } .big .fs { -webkit-animation-duration: .62s; animation-duration: .62s; }
+.fz { top: 0; height: 100%; z-index: 2; overflow: visible; -webkit-perspective: 520px; perspective: 520px; } .big .fz { -webkit-perspective: 1300px; perspective: 1300px; }
+.fc { top: 0; border-radius: 5px 5px 0 0; -webkit-transform-origin: 50% 100%; transform-origin: 50% 100%; -webkit-animation: flFall .52s linear both; animation: flFall .52s linear both; }
+.fd { top: 50%; border-radius: 0 0 5px 5px; -webkit-transform-origin: 50% 0; transform-origin: 50% 0; -webkit-animation: flLand .52s linear both; animation: flLand .52s linear both; }
+.fs { top: 0; height: 100%; opacity: 0; -webkit-animation: .52s linear both; animation: .52s linear both; }
+.big .fc, .big .fd, .big .fs { -webkit-animation-duration: .62s; animation-duration: .62s; }
+/* секунди малі й міняються щомиті: довший хід, без майже нерухомого початку, і ближча перспектива — щоб падіння було видно */
+[data-f=ss] .fz { -webkit-perspective: 260px; perspective: 260px; } [data-f=ss] .fc, [data-f=ss] .fd, [data-f=ss] .fs { -webkit-animation-duration: .92s; animation-duration: .92s; -webkit-animation-delay: -.14s; animation-delay: -.14s; }
 .fc .fs { background: linear-gradient(180deg, #000, rgba(0,0,0,.5)); -webkit-animation-name: flDim; animation-name: flDim; } /* нахиляється від світла */
 .fd .fs { background: linear-gradient(0deg, rgba(255,250,238,.9), rgba(255,250,238,.45)); -webkit-animation-name: flLit; animation-name: flLit; } /* ловить світло згори */
 .fa.up .fs { background: linear-gradient(0deg, #000, rgba(0,0,0,.35)); -webkit-animation-name: flOpen; animation-name: flOpen; }
@@ -1246,14 +1250,16 @@ html[data-skin=flip] #rHm, html[data-skin=flip] #rDate, html[data-skin=flip] #rT
 .fa:after { background: linear-gradient(180deg, rgba(255,252,244,.1) 0, rgba(255,252,244,0) 17%, rgba(0,0,0,.09) 31%, rgba(0,0,0,.38) 50%, rgba(255,252,244,.13) 50%, rgba(255,252,244,0) 67%, rgba(0,0,0,.09) 81%, rgba(0,0,0,.38) 100%); } .fa.up:after { background: linear-gradient(180deg, rgba(255,252,244,.1) 0, rgba(255,252,244,0) 34%, rgba(0,0,0,.09) 62%, rgba(0,0,0,.38) 100%); }
 .fc { box-shadow: inset 0 1px 0 rgba(255,252,244,.5); } .fd { box-shadow: inset 0 -1px 0 rgba(255,252,244,.32), inset 0 1px 0 rgba(255,252,244,.1); } /* зріз картки */
 .fGlass { z-index: 6; pointer-events: none; border-radius: 26px; background: linear-gradient(112deg, rgba(255,255,255,.12) 0, rgba(255,255,255,.035) 27%, rgba(255,255,255,0) 27.2%, rgba(255,255,255,0) 58%, rgba(255,255,255,.045) 58.2%, rgba(255,255,255,.015) 71%, rgba(255,255,255,0) 71.2%), linear-gradient(180deg, rgba(0,0,0,.42) 0, rgba(0,0,0,.12) 14px, rgba(0,0,0,0) 34px), linear-gradient(90deg, rgba(0,0,0,.2) 0, rgba(0,0,0,0) 16px); } .phone .fGlass { border-radius: 20px; } /* скло вікна й тінь від його рами */
-@-webkit-keyframes flFall { 0% { -webkit-transform: rotateX(-0.0deg); } 5.1% { -webkit-transform: rotateX(-0.5deg); } 10.3% { -webkit-transform: rotateX(-1.9deg); } 15.4% { -webkit-transform: rotateX(-4.4deg); } 20.5% { -webkit-transform: rotateX(-8.3deg); } 25.6% { -webkit-transform: rotateX(-13.8deg); } 30.8% { -webkit-transform: rotateX(-21.8deg); } 35.9% { -webkit-transform: rotateX(-32.3deg); } 41% { -webkit-transform: rotateX(-46.3deg); } 46.2% { -webkit-transform: rotateX(-64.2deg); } 51.3% { -webkit-transform: rotateX(-85.5deg); } 56.4% { -webkit-transform: rotateX(-109.4deg); } 61.5% { -webkit-transform: rotateX(-134.4deg); } 66.7% { -webkit-transform: rotateX(-159.0deg); } 71.8% { -webkit-transform: rotateX(-180.0deg); } 75.3% { -webkit-transform: rotateX(-176.4deg); } 78.8% { -webkit-transform: rotateX(-175.0deg); } 82.4% { -webkit-transform: rotateX(-176.6deg); } 85.9% { -webkit-transform: rotateX(-180.0deg); } 89.4% { -webkit-transform: rotateX(-179.0deg); } 92.9% { -webkit-transform: rotateX(-178.6deg); } 96.5% { -webkit-transform: rotateX(-179.0deg); } 100% { -webkit-transform: rotateX(-180.0deg); } }
-@keyframes flFall { 0% { transform: rotateX(-0.0deg); } 5.1% { transform: rotateX(-0.5deg); } 10.3% { transform: rotateX(-1.9deg); } 15.4% { transform: rotateX(-4.4deg); } 20.5% { transform: rotateX(-8.3deg); } 25.6% { transform: rotateX(-13.8deg); } 30.8% { transform: rotateX(-21.8deg); } 35.9% { transform: rotateX(-32.3deg); } 41% { transform: rotateX(-46.3deg); } 46.2% { transform: rotateX(-64.2deg); } 51.3% { transform: rotateX(-85.5deg); } 56.4% { transform: rotateX(-109.4deg); } 61.5% { transform: rotateX(-134.4deg); } 66.7% { transform: rotateX(-159.0deg); } 71.8% { transform: rotateX(-180.0deg); } 75.3% { transform: rotateX(-176.4deg); } 78.8% { transform: rotateX(-175.0deg); } 82.4% { transform: rotateX(-176.6deg); } 85.9% { transform: rotateX(-180.0deg); } 89.4% { transform: rotateX(-179.0deg); } 92.9% { transform: rotateX(-178.6deg); } 96.5% { transform: rotateX(-179.0deg); } 100% { transform: rotateX(-180.0deg); } }
+@-webkit-keyframes flFall { 0% { -webkit-transform: rotateX(0deg); } 5.1% { -webkit-transform: rotateX(-0.5deg); } 10.3% { -webkit-transform: rotateX(-1.9deg); } 15.4% { -webkit-transform: rotateX(-4.4deg); } 20.5% { -webkit-transform: rotateX(-8.3deg); } 25.6% { -webkit-transform: rotateX(-13.8deg); } 30.8% { -webkit-transform: rotateX(-21.8deg); } 35.9% { -webkit-transform: rotateX(-32.3deg); } 41% { -webkit-transform: rotateX(-46.3deg); } 46.2% { -webkit-transform: rotateX(-64.2deg); } 51.3% { -webkit-transform: rotateX(-85.5deg); } 52.3% { -webkit-transform: rotateX(-90deg); } 100% { -webkit-transform: rotateX(-90deg); } }
+@keyframes flFall { 0% { transform: rotateX(0deg); } 5.1% { transform: rotateX(-0.5deg); } 10.3% { transform: rotateX(-1.9deg); } 15.4% { transform: rotateX(-4.4deg); } 20.5% { transform: rotateX(-8.3deg); } 25.6% { transform: rotateX(-13.8deg); } 30.8% { transform: rotateX(-21.8deg); } 35.9% { transform: rotateX(-32.3deg); } 41% { transform: rotateX(-46.3deg); } 46.2% { transform: rotateX(-64.2deg); } 51.3% { transform: rotateX(-85.5deg); } 52.3% { transform: rotateX(-90deg); } 100% { transform: rotateX(-90deg); } }
+@-webkit-keyframes flLand { 0%, 52.1% { opacity: .01; -webkit-transform: rotateX(0deg); } 52.2% { opacity: .01; -webkit-transform: rotateX(90deg); } 52.3% { opacity: 1; -webkit-transform: rotateX(90deg); } 56.4% { -webkit-transform: rotateX(70.6deg); } 61.5% { -webkit-transform: rotateX(45.6deg); } 66.7% { -webkit-transform: rotateX(21deg); } 71.8% { -webkit-transform: rotateX(0deg); } 75.3% { -webkit-transform: rotateX(3.6deg); } 78.8% { -webkit-transform: rotateX(5deg); } 82.4% { -webkit-transform: rotateX(3.4deg); } 85.9% { -webkit-transform: rotateX(0deg); } 89.4% { -webkit-transform: rotateX(1deg); } 92.9% { -webkit-transform: rotateX(1.4deg); } 96.5% { -webkit-transform: rotateX(1deg); } 100% { -webkit-transform: rotateX(0deg); } }
+@keyframes flLand { 0%, 52.1% { opacity: .01; transform: rotateX(0deg); } 52.2% { opacity: .01; transform: rotateX(90deg); } 52.3% { opacity: 1; transform: rotateX(90deg); } 56.4% { transform: rotateX(70.6deg); } 61.5% { transform: rotateX(45.6deg); } 66.7% { transform: rotateX(21deg); } 71.8% { transform: rotateX(0deg); } 75.3% { transform: rotateX(3.6deg); } 78.8% { transform: rotateX(5deg); } 82.4% { transform: rotateX(3.4deg); } 85.9% { transform: rotateX(0deg); } 89.4% { transform: rotateX(1deg); } 92.9% { transform: rotateX(1.4deg); } 96.5% { transform: rotateX(1deg); } 100% { transform: rotateX(0deg); } }
 @-webkit-keyframes flDim { 0% { opacity: 0; } 25% { opacity: .1; } 40% { opacity: .42; } 52% { opacity: .82; } 100% { opacity: .82; } }
 @keyframes flDim { 0% { opacity: 0; } 25% { opacity: .1; } 40% { opacity: .42; } 52% { opacity: .82; } 100% { opacity: .82; } }
 @-webkit-keyframes flLit { 0%, 51% { opacity: .2; } 57% { opacity: .5; } 64% { opacity: .22; } 71.8% { opacity: 0; } 78.8% { opacity: .1; } 85.9%, 100% { opacity: 0; } }
 @keyframes flLit { 0%, 51% { opacity: .2; } 57% { opacity: .5; } 64% { opacity: .22; } 71.8% { opacity: 0; } 78.8% { opacity: .1; } 85.9%, 100% { opacity: 0; } }
-@-webkit-keyframes flOpen { 0% { opacity: .75; } 36% { opacity: .5; } 60%, 100% { opacity: 0; } }
-@keyframes flOpen { 0% { opacity: .75; } 36% { opacity: .5; } 60%, 100% { opacity: 0; } }
+@-webkit-keyframes flOpen { 0%, 16% { opacity: 0; } 24% { opacity: .72; } 36% { opacity: .5; } 60%, 100% { opacity: 0; } }
+@keyframes flOpen { 0%, 16% { opacity: 0; } 24% { opacity: .72; } 36% { opacity: .5; } 60%, 100% { opacity: 0; } }
 @-webkit-keyframes flCast { 0%, 20% { opacity: 0; -webkit-transform: translateY(-100%); } 36% { opacity: .3; -webkit-transform: translateY(-82%); } 51% { opacity: .55; -webkit-transform: translateY(-52%); } 62% { opacity: .8; -webkit-transform: translateY(-22%); } 71.8%, 100% { opacity: .9; -webkit-transform: translateY(0); } }
 @keyframes flCast { 0%, 20% { opacity: 0; transform: translateY(-100%); } 36% { opacity: .3; transform: translateY(-82%); } 51% { opacity: .55; transform: translateY(-52%); } 62% { opacity: .8; transform: translateY(-22%); } 71.8%, 100% { opacity: .9; transform: translateY(0); } }
 html[data-skin=flip] #rDate, html[data-skin=flip] #rTemp, html[data-skin=flip] #rWx { cursor: pointer; }
@@ -3888,7 +3894,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   /* ---------- перекидний годинник ----------
      Картка — суцільний аркуш на петлі поверх рендера: стара верхня половина падає й стає новою нижньою.
      Її тло — фрагмент того самого корпусу, тож рухома картка не відрізняється від намальованої. */
-  var FLIP_ORDER = ['hh', 'mm', 'wd', 'dd', 'mo', 'tt', 'ds', 'ss', 'd0', 'd1', 'd2', 'd3', 'd4'], FLIP_CALM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FLIP_ORDER = ['hh', 'mm', 'wd', 'dd', 'mo', 'tt', 'ds', 'ss', 'd0', 'd1', 'd2', 'd3', 'd4'];
   function flipBg(x, y) { var s = lay().S; return 'background-image:url(assets/retro/flip-' + skinLay() + '.jpg);background-size:' + (s[0] + 48) + 'px ' + (s[1] + 48) + 'px;background-position:' + -(x + 24) + 'px ' + -(y + 24) + 'px'; }
   function flipCard(k, r) {
     var big = k === 'hh' || k === 'mm', f = big ? Math.round(Math.min(r[3] * 0.92, r[2] * 0.735)) : 0, tall = Math.max(1, Math.min(1.5, 1.04 * r[3] / (f || 1))).toFixed(2), w = big ? 9 : 7, y = r[1] + r[3] / 2 - (big ? 14 : 7);
@@ -3920,17 +3926,18 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     if (!el || el.fv === html) return;
     old = el.fv; el.fv = html;
     if (el.ft) flipEnd(el, old); /* попередня ще падає */
-    if (FLIP_CALM || document.hidden || document.body.className === 'isnight' || dialogOpen() || !el.offsetWidth) { flipEnd(el, html); return; }
+    /* «Зменшення руху» не вимикає перекидання: це сам показ часу в цьому вигляді, а рухається лише маленька картка */
+    if (document.hidden || document.body.className === 'isnight' || dialogOpen() || !el.offsetWidth) { flipEnd(el, html); return; }
     if (old === undefined) { old = ''; wait = 300 + FLIP_ORDER.indexOf(k) * 85; loud = false; } /* перше відкриття: табло набирається каскадом */
-    a = el.firstChild; x = el.offsetLeft; y = el.offsetTop; wait = wait || 0; ms = el.className === 'fl big' ? 620 : 520;
+    a = el.firstChild; x = el.offsetLeft; y = el.offsetTop; wait = wait || 0; ms = k === 'ss' ? (wait ? 920 : 780) : el.className === 'fl big' ? 620 : 520;
     fz = document.createElement('div'); fz.className = 'fz';
     fz.appendChild(flipHalf('fc', a.firstChild, old, flipBg(x, y))); fz.appendChild(flipHalf('fd', a.firstChild, html, flipBg(x, y + el.offsetHeight / 2)));
     a.firstChild.innerHTML = html; a.className = 'fa up'; s = document.createElement('div'); s.className = 'fs'; a.appendChild(s); /* угорі вже наступна картка, внизу ще стара */
     el.fd = [flipHalf('fb', a.firstChild, old), fz];
     for (i = 0; i < 2; i++) el.insertBefore(el.fd[i], a.nextSibling);
-    if (wait) { fz.style.webkitAnimationDelay = fz.style.animationDelay = wait + 'ms'; b = el.querySelectorAll('.fs'); for (i = 0; i < b.length; i++) b[i].style.webkitAnimationDelay = b[i].style.animationDelay = wait + 'ms'; }
+    if (wait) { b = el.querySelectorAll('.fc,.fd,.fs'); for (i = 0; i < b.length; i++) b[i].style.webkitAnimationDelay = b[i].style.animationDelay = wait + 'ms'; }
     if (loud) setTimeout(sfx.flap, wait + ms * 0.7);
-    el.ft = setTimeout(function () { flipEnd(el, el.fv); }, wait + ms + 30);
+    el.ft = setTimeout(function () { flipEnd(el, el.fv); }, wait + ms + 80);
   }
   function flipEnd(el, html) {
     var a = el.firstChild, i;

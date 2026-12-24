@@ -16,4 +16,8 @@ ks=sorted({round(hit/T*100*i/14,1) for i in range(15)}|{round((hit+(T-hit)*i/8)/
 def when(deg): return next(p[0] for p in pts if p[1]>=deg)/T*100
 if __name__=='__main__':
     print('/* T=%.3f hit=%.1f%% t90=%.1f%% */'%(T,hit/T*100,when(90)))
-    print(' '.join('%s%% { transform: rotateX(-%.1fdeg); }'%(('%.1f'%k).rstrip('0').rstrip('.'),at(k*T/100) if k<100 else 180) for k in ks))
+    # дві половинки: flFall — стара верхня падає до ребра, flLand — нова нижня опускається від ребра
+    e=round(when(90),1); P=[(k,at(k*T/100) if k<100 else 180) for k in ks]
+    F=[(k,-a) for k,a in P if a<90]+[(e,-90),(100,-90)]; D=[(0,90),(e,90)]+[(k,180-a) for k,a in P if a>90]
+    # у index.html перший кадр flLand — opacity .01 і rotateX(0) до ребра: Safari 12 не малює наперед аркуш, що стоїть ребром
+    for n,K in (('flFall',F),('flLand',D)): print('@keyframes %s { %s }'%(n,' '.join('%s%% { transform: rotateX(%.1fdeg); }'%(('%.1f'%k).rstrip('0').rstrip('.'),a) for k,a in K)))
