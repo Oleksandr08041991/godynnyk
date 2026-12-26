@@ -5182,13 +5182,14 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     out.msg = String((d.attention && d.attention.text) || '').replace(/<[^>]*>/g, ' ').substr(0, 600);
     return out;
   }
+  var LIGHT_EVERY = 5 * 60000 - 10000; /* раз на 5 хв; перевіряємо щохвилини, тож невеликий запас, щоб не чекати шостої */
   function lightFetch(force) {
     var reg = lightReg(), now = Date.now();
     if (!reg || lightBusy === reg || (!settings.lightGr && !lightOpen())) return;
-    if (!force && ((light && light.r === reg && Math.abs(now - light.at) < 10 * 60000) || Math.abs(now - lightTry) < 110000)) return;
+    if (!force && ((light && light.r === reg && Math.abs(now - light.at) < LIGHT_EVERY) || Math.abs(now - lightTry) < 110000)) return;
     lightTry = now; lightBusy = reg;
     function done(ok) { if (lightBusy !== reg) return; lightBusy = ''; lightErr = !ok; renderBar(); lightView(); }
-    getJSON(LIGHT_URL + reg + '.json', function (d) {
+    getJSON(LIGHT_URL + reg + '.json?t=' + Math.floor(now / 60000), function (d) { /* мітка часу — щоб Safari не віддавав копію зі свого кешу */
       if (lightBusy !== reg) return; /* тим часом вибрали іншу область */
       try { light = lightParse(reg, d); } catch (e) { done(false); return; }
       store('hc_light', light); done(true);
