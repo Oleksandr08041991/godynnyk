@@ -424,7 +424,7 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
   position: relative; height: 6px; border-radius: 3px; background: rgba(255,255,255,.16);
 }
 .bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
-html:not([data-classic]) .bar i { background-image: linear-gradient(90deg, rgba(0,0,0,.2), rgba(255,255,255,.3)) !important; background-color: var(--acc); }
+html:not([data-classic]) .bar i { background-image: none !important; background-color: var(--acc); }
 .bar b {
   position: absolute; top: -3px; width: 11px; height: 11px; margin-left: -5px;
   border-radius: 6px; background: #fff; border: 2px solid var(--acc);
@@ -575,13 +575,13 @@ html[data-lay=panel] #upd { font-size: 13px; margin-left: 10px; }
 html[data-lay=panel] #pChart { display: block; position: relative; overflow: hidden; margin-top: 14px; -webkit-flex: 1 1 auto; flex: 1 1 auto; min-height: 150px; }
 #pChart svg { position: absolute; left: 10px; top: 8px; overflow: visible; }
 #pChart .cl { fill: none; stroke: currentColor; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
-#pChart .ca { fill: url(#gTemp); } #pChart .cn { fill: currentColor; opacity: .08; } #pChart .g1 { stop-color: var(--acc); stop-opacity: .3; } #pChart .g2 { stop-color: var(--acc); stop-opacity: 0; } #pChart .g3 { stop-color: var(--acc); } #pChart .g4 { stop-color: var(--acc); stop-opacity: .55; }
+#pChart .ca { fill: url(#gTemp); } #pChart .cn { fill: currentColor; opacity: .08; } #pChart .g1 { stop-color: var(--acc); stop-opacity: .2; } #pChart .g2 { stop-color: var(--acc); stop-opacity: 0; }
 #pChart .cd { fill: currentColor; }
 #pChart .ct { fill: currentColor; font-size: 14px; font-weight: 700; }
 #pChart .ch { fill: currentColor; font-size: 14px; font-weight: 700; opacity: .85; }
 #pChart .cp { fill: var(--acc-t); font-size: 12px; font-weight: 700; }
 #pChart .cb { fill: rgba(255,255,255,.12); }
-#pChart .cf { fill: url(#gRain); }
+#pChart .cf { fill: var(--acc); }
 /* плитки: вологість, повітря, курс */
 html[data-lay=panel] #pChips { display: -webkit-flex; display: flex; margin-top: 12px; -webkit-flex: 0 0 auto; flex: 0 0 auto; }
 .pc {
@@ -589,7 +589,7 @@ html[data-lay=panel] #pChips { display: -webkit-flex; display: flex; margin-top:
   display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: space-between; justify-content: space-between;
 }
 .pc:first-child { margin-left: 0; }
-.pc .tk { position: absolute; left: 16px; right: 16px; bottom: 7px; height: 5px; border-radius: 3px; background: rgba(140,155,175,.26); overflow: hidden; } .pc i.f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background-color: var(--acc); background-image: linear-gradient(90deg, rgba(0,0,0,.18), rgba(255,255,255,.28)); }
+.pc .tk { position: absolute; left: 16px; right: 16px; bottom: 7px; height: 5px; border-radius: 3px; background: rgba(140,155,175,.26); overflow: hidden; } .pc i.f { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background-color: var(--acc); }
 html[data-tight] .pc .tk { bottom: 4px; height: 4px; }
 .pc .l { position: relative; font-size: 17px; font-weight: 700; white-space: nowrap; }
 .pc .l span { display: block; font-size: 14px; font-weight: 600; opacity: .7; margin-top: 2px; }
@@ -655,20 +655,9 @@ html[data-lay=panel] #calNext { font-size: 13px; padding: 6px 2px 0; }
 .h-hourly #pChart, .h-details #pChips, .h-fxr #pcFx { display: none !important; }
 #layOpts { margin: 6px -4px 0; }
 
-/* ================= об’єм: світло згори на картках і кнопках (лише звичайний вигляд, корпуси мають своє) ================= */
-html[data-lay]:not([data-skin])[data-mode] .glass, html[data-lay=panel]:not([data-skin])[data-mode] #right, html[data-lay=panel]:not([data-skin])[data-mode] #pl {
-  background-image: linear-gradient(180deg, rgba(255,255,255,.13) 0, rgba(255,255,255,.035) 46%, rgba(0,0,0,.07) 100%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 8px 22px rgba(0,0,0,.2);
-}
-html[data-lay=panel]:not([data-skin])[data-mode] #right { background-image: linear-gradient(180deg, rgba(255,255,255,.085) 0, rgba(255,255,255,.015) 30%, rgba(0,0,0,.12) 100%); }
-html[data-lay]:not([data-skin])[data-mode=light] .glass { background-image: linear-gradient(180deg, rgba(255,255,255,.6) 0, rgba(255,255,255,.1) 60%, rgba(255,255,255,0) 100%); box-shadow: inset 0 1px 0 #fff, 0 7px 20px rgba(40,55,90,.13); }
-html[data-lay=panel]:not([data-skin])[data-mode] #right .glass { background-image: none; box-shadow: none; }
-html:not([data-skin]) #pl .pb, html:not([data-skin]) .hBtn, html:not([data-skin]) .cnav { background-image: linear-gradient(180deg, rgba(255,255,255,.15), rgba(255,255,255,0)); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 2px 5px rgba(0,0,0,.2); }
-html:not([data-skin]) #pl .pb.big { background-image: linear-gradient(180deg, rgba(255,255,255,.34) 0, rgba(255,255,255,.04) 55%, rgba(0,0,0,.13) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 12px rgba(0,0,0,.34); }
-html:not([data-skin]) .cgrid .today span { background-image: linear-gradient(180deg, rgba(255,255,255,.3), rgba(0,0,0,.08)); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 2px 7px rgba(0,0,0,.3); }
-html[data-lay=panel]:not([data-skin]) #pHol .ev { background-image: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0)); box-shadow: inset 0 1px 0 rgba(255,255,255,.09); }
-html:not([data-skin]) .iIco { box-shadow: inset 0 1px 0 rgba(255,255,255,.16); }
-html[data-mode=dark]:not([data-skin]) #nowIcon svg { -webkit-filter: drop-shadow(0 3px 5px rgba(0,0,0,.28)); filter: drop-shadow(0 3px 5px rgba(0,0,0,.28)); }
+/* ================= пласкі поверхні: без блиску, тіней і рамок (корпуси мають своє) ================= */
+html[data-lay]:not([data-skin])[data-mode=dark] .glass { border-color: transparent; }
+html[data-lay=panel]:not([data-skin]) .hBtn { border-color: transparent; }
 /* ================= світлий режим: темний текст на світлому тлі ================= */
 html[data-mode=light], html[data-mode=light] body { color: #0f1a26; }
 html[data-mode=light] #app { text-shadow: none; }
@@ -1078,24 +1067,21 @@ html[data-lay=panel] #plMain{-webkit-order:4;order:4;margin:0 6px 0 16px}
 @media (max-height: 500px) { #ringTime { font-size: 30vh; } #ringBtns { margin-top: 8px; } #ringBtns button { min-height: 60px; } }
 @media (max-width: 600px) { #tBox { padding: 0 10px; } #tBox .tBtn { padding: 8px 11px; font-size: 15px; } #tBox #tTabs .tBtn, #tBox .aDay { padding: 8px 0; } #tBody input[type=time] { width: 140px; font-size: 34px; } .aSound, .tCard .left { -webkit-flex: 1 0 100%; flex: 1 0 100%; } .aSound { width: calc(100% - 8px); -webkit-flex-basis: calc(100% - 8px); flex-basis: calc(100% - 8px); } .tCard .aSound ~ .tBtn, .tCard .left ~ .tBtn { -webkit-flex: 1 1 0; flex: 1 1 0; } #tBox .tPre { min-width: 29% !important; } }
 #nVol { min-width: 120px; text-align: center; font-weight: 700; }
-/* шкала світла: суцільна доба; є — зелене з об’ємом, немає — темний проміжок зі штрихуванням, можливо — жовте штрихування: читається й без кольорів */
-#tBar, #tBox { --lg-on: #63cf8c; --lg-soon: #ffb02e; --lg-off: #ff8475; --lg-maybe: #ffd95a; --lg-ink: #0b3a20; --lg-pit: rgba(255,110,95,.13); --lg-hat: rgba(255,120,105,.3); --lg-myb: rgba(255,217,90,.16); --lg-mhat: rgba(255,217,90,.42); --lg-trk: rgba(4,8,14,.42); --lg-past: rgba(10,15,24,.5); }
-html[data-mode=light]:not([data-skin]) #tBar, html[data-skin=wood] #tBar, html[data-ui=flip] #tBar, html[data-ui=flip] #tBox { --lg-on: #2f8a52; --lg-soon: #b05a00; --lg-off: #b8322a; --lg-maybe: #8f6b00; --lg-ink: #fff; --lg-pit: rgba(184,50,42,.09); --lg-hat: rgba(184,50,42,.27); --lg-myb: rgba(160,120,0,.12); --lg-mhat: rgba(160,120,0,.36); --lg-trk: rgba(60,50,40,.14); --lg-past: rgba(236,230,218,.52); }
+/* шкала світла: пласкі відрізки доби — є (зелений), немає (кораловий, приглушений), можливо (жовтий); минуле блідіше, у відрізках значки, тож читається й без кольорів */
+#tBar, #tBox { --lg-on: #57d39b; --lg-soon: #ffb02e; --lg-off: #ff8a7d; --lg-maybe: #ffd66b; --lg-ink: #0a3324; --lg-pit: rgba(255,120,105,.24); --lg-myb: rgba(255,214,107,.26); }
+html[data-mode=light]:not([data-skin]) #tBar, html[data-skin=wood] #tBar, html[data-ui=flip] #tBar, html[data-ui=flip] #tBox { --lg-on: #2f9a66; --lg-soon: #b05a00; --lg-off: #c03a30; --lg-maybe: #8f6b00; --lg-ink: #fff; --lg-pit: rgba(210,60,48,.17); --lg-myb: rgba(190,145,0,.22); }
 .lgc-on { color: var(--lg-on) !important; } .lgc-soon { color: var(--lg-soon) !important; } .lgc-off, .lgc-emer { color: var(--lg-off) !important; } .lgc-maybe { color: var(--lg-maybe) !important; }
 .iIco.lgc-soon svg, .iPin .lgc-soon svg, #lgHead .lgc-soon svg, .iPin .lgc-emer svg { -webkit-animation: lgPulse 1.4s ease-in-out infinite alternate; animation: lgPulse 1.4s ease-in-out infinite alternate; }
 @-webkit-keyframes lgPulse { from { opacity: 1; } to { opacity: .35; } } @keyframes lgPulse { from { opacity: 1; } to { opacity: .35; } }
 .iPin b.lgT { white-space: nowrap; font-size: 19px; line-height: 27px; } .iPin b.lgT svg { width: 21px; height: 21px; margin: -3px 4px 0 -3px; vertical-align: middle; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .lgT.lgc-soon svg, .iIco.lgc-soon svg, #lgHead .lgc-soon svg { fill: currentColor !important; }
 .lgBar { position: relative; height: 100%; }
-.lgTr { position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 8px; overflow: hidden; background: var(--lg-trk); -webkit-transform: translateZ(0); transform: translateZ(0); }
-.lgTr:after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: inherit; box-shadow: inset 0 1px 3px rgba(0,0,0,.45), inset 0 0 0 1px rgba(0,0,0,.16); }
-.lgTr i { position: absolute; top: 0; bottom: 0; box-sizing: border-box; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; overflow: hidden; font-style: normal; color: var(--lg-off); }
-.lgTr i.s1 { background: var(--lg-on); background-image: linear-gradient(180deg, rgba(255,255,255,.36) 0, rgba(255,255,255,.08) 46%, rgba(0,0,0,0) 54%, rgba(0,0,0,.17) 100%); } .lgTr i.s1 { color: var(--lg-ink); }
-.lgTr i.s0 { background: var(--lg-pit); background-image: repeating-linear-gradient(135deg, var(--lg-hat) 0, var(--lg-hat) 1.5px, transparent 1.5px, transparent 7px); }
-.lgTr i.sm { background: var(--lg-myb); background-image: repeating-linear-gradient(135deg, var(--lg-mhat) 0, var(--lg-mhat) 3px, transparent 3px, transparent 7px); } .lgTr i.sm { color: var(--lg-maybe); }
-.lgTr s { position: absolute; top: 0; left: 0; bottom: 0; background: var(--lg-past); }
-.lgTr svg { -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; } .lgTr i.s1 svg { fill: currentColor; fill-opacity: .22; }
-.lgBar u { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.45), 0 1px 5px rgba(0,0,0,.5); text-decoration: none; }
-.lgBar u b { position: absolute; left: 50%; bottom: 100%; width: 52px; margin: 0 0 2px -26px; border-radius: 9px; background: #fff; color: #14181f; font-size: 13px; font-weight: 700; line-height: 19px; text-align: center; text-shadow: none; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.lgTr { position: absolute; top: 0; left: -1.5px; right: -1.5px; bottom: 0; }
+.lgTr i { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border: 0 solid transparent; border-width: 0 1.5px; border-radius: 9px; background-clip: padding-box !important; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; overflow: hidden; font-style: normal; }
+.lgTr i.s1 { background: var(--lg-on); color: var(--lg-ink); } .lgTr i.s0 { background: var(--lg-pit); color: var(--lg-off); } .lgTr i.sm { background: var(--lg-myb); color: var(--lg-maybe); } .lgTr i.sx { background: rgba(140,155,175,.2); } .lgTr i.p { opacity: .38; }
+.lgTr svg { -webkit-flex: 0 0 auto; flex: 0 0 auto; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.lgBar u { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #fff; text-decoration: none; }
+html[data-mode=light]:not([data-skin]) .lgBar u, html[data-skin=wood] .lgBar u, html[data-ui=flip] .lgBar u { background: #14181f; } html[data-mode=light]:not([data-skin]) #tBox .lgBar u { background: #fff; } html[data-ui=flip] .lgBar u b { background: #14181f; color: #fff; }
+.lgBar u b { position: absolute; left: 50%; bottom: 100%; width: 52px; margin: 0 0 2px -26px; border-radius: 9px; background: #fff; color: #14181f; font-size: 13px; font-weight: 700; line-height: 19px; text-align: center; text-shadow: none; }
 .lgOld .lgBar { opacity: .3; }
 .lgHrs { position: relative; height: 16px; margin-top: 7px; font-size: 13px; font-weight: 700; line-height: 16px; font-variant-numeric: tabular-nums; }
 .lgHrs span { position: absolute; width: 44px; margin-left: -22px; text-align: center; } .lgHrs span.z { width: 20px; margin-left: 0; font-weight: 400; opacity: .6; text-align: left; } .lgHrs span.y { margin-left: -20px; text-align: right; }
@@ -1105,7 +1091,7 @@ html[data-mode=light]:not([data-skin]) #tBar, html[data-skin=wood] #tBar, html[d
 html[data-phone] #tBar.lit, html[data-skin] #tBar.lit { -webkit-flex-wrap: nowrap; flex-wrap: nowrap; } html[data-phone]:not([data-skin]) #tBar.lit { padding-bottom: 12px; } html[data-phone] #tBar.lit.warn { padding-bottom: 0; }
 html[data-phone] #tBar.lit #iLight, html[data-skin] #tBar.lit #iLight { position: absolute; left: 0; right: 0; bottom: 0; padding: 0; } html[data-phone]:not([data-skin]) #tBar.lit #iLight { left: 14px; right: 14px; bottom: 6px; }
 html[data-phone] #iLight .lgBox, html[data-skin] #iLight .lgBox { height: 5px; } html[data-phone] #iLight .lgHrs, html[data-skin] #iLight .lgHrs, html[data-phone] #iLight em, html[data-skin] #iLight em { display: none; } html[data-phone] .lgTwo > div + div, html[data-skin] .lgTwo > div + div { margin-left: 12px; }
-html[data-phone] #iLight .lgTr, html[data-skin] #iLight .lgTr { border-radius: 3px; } html[data-phone] #iLight .lgTr svg, html[data-skin] #iLight .lgTr svg, html[data-phone] #iLight .lgTr:after, html[data-skin] #iLight .lgTr:after { display: none; }
+html[data-phone] #iLight .lgTr i, html[data-skin] #iLight .lgTr i { border-radius: 4px; border-width: 0 1px; } html[data-phone] #iLight .lgTr svg, html[data-skin] #iLight .lgTr svg { display: none; }
 html[data-phone] #iLight .lgTr i.s0, html[data-skin] #iLight .lgTr i.s0 { top: 2px; bottom: 1px; background: var(--lg-off); } html[data-phone] #iLight .lgTr i.sm, html[data-skin] #iLight .lgTr i.sm { background: var(--lg-maybe); background-image: none; opacity: .8; }
 html[data-phone] #iLight .lgBar u, html[data-skin] #iLight .lgBar u { top: -3px; bottom: -1px; }
 html[data-phone] #tBar.lit .iPin > i, html[data-skin] #tBar.lit .iPin > i { bottom: 8px; } #tBar.warn #iLight { display: none !important; }
@@ -1126,7 +1112,7 @@ html[data-skin] .phone.mini #rInfo .iSlide.big .iText b, html[data-skin] .phone.
 html[data-phone] #iLight .lgBox, html[data-skin] #iLight .lgBox { height: 7px; } html[data-skin] .phone.mini #iLight .lgBox, html[data-skin] .phone.wide #iLight .lgBox, html[data-skin=wood] .phone #iLight .lgBox { height: 5px; } html[data-skin=wood] .phone #rInfo .iSlide.big .iText b { line-height: 20px; } html[data-skin=wood] .phone #rInfo .iSlide.big .iText span { line-height: 16px; }
 @media (min-height: 740px) { html[data-phone=port]:not([data-skin]) #tBar.lit { -webkit-flex-wrap: wrap; flex-wrap: wrap; padding-bottom: 8px; } html[data-phone=port]:not([data-skin]) #tBar.lit #iMain { -webkit-flex-basis: 180px; flex-basis: 180px; } html[data-phone=port]:not([data-skin]) #tBar.lit #iLight { position: relative; left: 0; right: 0; bottom: 0; padding: 0 14px; }
  html[data-phone=port]:not([data-skin]) .lgTwo { display: block; } html[data-phone=port]:not([data-skin]) .lgTwo > div + div { margin: 6px 0 0; } html[data-phone=port]:not([data-skin]) #iLight em { display: block; width: 66px; margin-right: 6px; line-height: 22px; } html[data-phone=port]:not([data-skin]) #iLight .lgBox { height: 22px; } html[data-phone=port]:not([data-skin]) #iLight .lgHrs { display: block; height: 16px; margin-top: 3px; font-size: 13.5px; line-height: 16px; }
- html[data-phone=port]:not([data-skin]) #iLight .lgTr { border-radius: 8px; } html[data-phone=port]:not([data-skin]) #iLight .lgTr svg { display: block; width: 16px; height: 16px; } html[data-phone=port]:not([data-skin]) #iLight .lgTr i.s0 { top: 0; bottom: 0; background: var(--lg-pit); background-image: repeating-linear-gradient(135deg, var(--lg-hat) 0, var(--lg-hat) 1.5px, transparent 1.5px, transparent 7px); } }
+ html[data-phone=port]:not([data-skin]) #iLight .lgTr i { border-radius: 8px; } html[data-phone=port]:not([data-skin]) #iLight .lgTr svg { display: block; width: 16px; height: 16px; } html[data-phone=port]:not([data-skin]) #iLight .lgTr i.s0 { top: 0; bottom: 0; background: var(--lg-pit); } html[data-phone=port]:not([data-skin]) #iLight .lgTr i.sm { background: var(--lg-myb); opacity: 1; } html[data-phone=port]:not([data-skin]) #iLight .lgTr i.p { opacity: .38; } }
 /* планшет із нижчим екраном (рядок стану, вкладки Safari): блоки ущільнюються по черзі, див. tightFit() */
 html[data-tight][data-lay=panel] #pChart { min-height: 118px; }
 html[data-tight="2"] #pChips .pc, html[data-tight="3"] #pChips .pc, html[data-tight="4"] #pChips .pc { padding-top: 9px; padding-bottom: 9px; }
@@ -1137,8 +1123,8 @@ html[data-tight="4"] #iLight .lgHrs { display: none; } html[data-tight="4"][data
 html[data-tight][data-lay=classic] #iLight .lgHrs { display: none; } html[data-tight="2"][data-lay=classic] #sub, html[data-tight="3"][data-lay=classic] #sub, html[data-tight="3"][data-lay=classic] #details { display: none; }
 #lgHead b { display: block; font-size: 25px; line-height: 1.2; } #lgHead { margin: 4px 4px 14px; font-size: 16px; line-height: 1.4; overflow: hidden; }
 .lgBig { float: left; position: relative; width: 54px; height: 54px; margin-right: 14px; border-radius: 16px; overflow: hidden; } .lgBig:before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: currentColor; opacity: .16; } .lgBig svg { position: absolute; top: 11px; left: 11px; width: 32px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.lgDay { margin: 0 4px 20px; } .lgDay p { margin: 0 0 9px; font-weight: 700; } .lgDay p span { float: right; font-weight: 400; opacity: .8; } .lgDay.now p { margin-bottom: 30px; } .lgDay .lgBox { height: 58px; } .lgDay .lgTr { border-radius: 14px; } .lgDay .lgTr i { -webkit-flex-direction: column; flex-direction: column; } .lgDay .lgTr svg { width: 24px; height: 24px; stroke-width: 1.8; } .lgDay .lgTr b { font-size: 13px; line-height: 16px; white-space: nowrap; } .lgDay .lgBar u { top: -5px; bottom: -5px; }
-.lgOff { margin-top: 9px; font-size: 15px; line-height: 1.5; } .lgCh { display: inline-block; margin: 3px 7px 3px 0; padding: 3px 11px; border: 1px solid currentColor; border-radius: 13px; font-weight: 700; white-space: nowrap; }
+.lgDay { margin: 0 4px 20px; } .lgDay p { margin: 0 0 9px; font-weight: 700; } .lgDay p span { float: right; font-weight: 400; opacity: .8; } .lgDay.now p { margin-bottom: 30px; } .lgDay .lgBox { height: 58px; } .lgDay .lgTr i { border-radius: 15px; } .lgDay .lgTr i { -webkit-flex-direction: column; flex-direction: column; } .lgDay .lgTr svg { width: 24px; height: 24px; stroke-width: 1.8; } .lgDay .lgTr b { font-size: 13px; line-height: 16px; white-space: nowrap; } .lgDay .lgBar u { top: -5px; bottom: -5px; }
+.lgOff { margin-top: 9px; font-size: 15px; line-height: 1.5; } .lgCh { display: inline-block; margin: 3px 7px 3px 0; padding: 4px 12px; border-radius: 13px; font-weight: 700; white-space: nowrap; }
 .lgWarn { margin: 0 4px 16px; padding: 11px 14px; border: 1px solid currentColor; border-radius: 12px; font-size: 15px; line-height: 1.4; }
 html[data-phone=port] #tBox #tTabs .tBtn { -webkit-flex: 1 1 auto; flex: 1 1 auto; margin: 4px 2px; padding: 8px 3px; font-size: 14px; letter-spacing: -.01em; } @media (max-width: 374px) { html[data-phone=port] #tBox #tTabs .tBtn { padding: 8px 0; font-size: 12.5px; } html[data-phone=port] #tHead .xBtn { margin-left: 2px; } }
 .lgHrs sup { font-size: 72%; line-height: 0; vertical-align: 32%; margin-left: 1px; }
@@ -1150,7 +1136,7 @@ html[data-lay=classic] #iLight .lgDuo .lgHrs { font-size: 12px; } html[data-phon
 #lgHead { font-size: 20px; } #lgHead b { font-size: 33px; } .lgBig { width: 68px; height: 68px; } .lgBig svg { top: 13px; left: 13px; width: 42px; height: 42px; }
 .lgDay p { font-size: 20px; } .lgDay .lgBox { height: 72px; } .lgDay .lgTr svg { width: 29px; height: 29px; } .lgDay .lgTr b { font-size: 17px; line-height: 21px; } .lgDay .lgHrs { height: 22px; font-size: 18px; line-height: 22px; } .lgDay .lgHrs span { width: 56px; margin-left: -28px; } .lgDay .lgHrs span.z { width: 24px; margin-left: 0; } .lgDay .lgHrs span.y { margin-left: -24px; }
 .lgDay.now p { margin-bottom: 35px; } .lgBar u b { width: 62px; margin-left: -31px; font-size: 17px; line-height: 24px; border-radius: 12px; }
-.lgOff { font-size: 18px; } .lgCh { margin: 3px 0 3px 8px; font-size: 19px; line-height: 27px; border-radius: 17px; }
+.lgCh.lgc-off { background: var(--lg-pit); } .lgCh.lgc-maybe { background: var(--lg-myb); } .lgOff { font-size: 18px; } .lgCh { margin: 3px 0 3px 8px; font-size: 19px; line-height: 27px; border-radius: 17px; }
 @media (max-width: 600px) { #lgHead { font-size: 17px; } #lgHead b { font-size: 25px; } .lgBig { width: 58px; height: 58px; } .lgBig svg { top: 11px; left: 11px; width: 36px; height: 36px; } .lgDay p { font-size: 17px; } .lgDay .lgBox { height: 64px; } .lgDay .lgTr svg { width: 24px; height: 24px; } .lgDay .lgTr b { font-size: 13.5px; line-height: 18px; } .lgDay .lgHrs { font-size: 15px; } .lgDay .lgHrs span { width: 46px; margin-left: -23px; } .lgOff { font-size: 16px; } .lgCh { margin: 3px 7px 3px 0; font-size: 17px; } }
 #tBody .lgSel { -webkit-flex: 1 1 200px; flex: 1 1 200px; min-width: 0; }
 /* ================= ретро-вигляди: магнітола, радіола, автомагнітола =================
@@ -1526,9 +1512,9 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
 <div id="dim"></div>
 
 <svg id="wxDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#f1f5fb"/><stop offset="1" stop-color="#b4c4d9"/></linearGradient>
-  <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d3e0"/><stop offset="1" stop-color="#7f90a8"/></linearGradient>
-  <radialGradient id="gSun" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff0a8"/><stop offset=".45" stop-color="#ffcf3f"/><stop offset="1" stop-color="#ff9d1c"/></radialGradient>
+  <linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7f1"/></linearGradient>
+  <linearGradient id="gDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c5d5"/><stop offset="1" stop-color="#9dacc0"/></linearGradient>
+  <radialGradient id="gSun" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffd75a"/><stop offset="1" stop-color="#ffbf2e"/></radialGradient>
   <linearGradient id="gMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c7e6"/></linearGradient>
   <linearGradient id="gBolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe88a"/><stop offset="1" stop-color="#ffad1f"/></linearGradient>
 </defs></svg>
@@ -2399,7 +2385,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     /* плавна лінія, під нею — м’яка заливка; стовпець «Зараз» підсвічено */
     var d = 'M' + pts[0], mx;
     for (i = 1; i < n; i++) { mx = ((+pts[i - 1][0] + +pts[i][0]) / 2).toFixed(1); d += ' C' + mx + ',' + pts[i - 1][1] + ' ' + mx + ',' + pts[i][1] + ' ' + pts[i]; }
-    s += '<defs><linearGradient id="gTemp" x1="0" y1="0" x2="0" y2="1"><stop class="g1" offset="0"/><stop class="g2" offset="1"/></linearGradient><linearGradient id="gRain" x1="0" y1="0" x2="0" y2="1"><stop class="g3" offset="0"/><stop class="g4" offset="1"/></linearGradient></defs>';
+    s += '<defs><linearGradient id="gTemp" x1="0" y1="0" x2="0" y2="1"><stop class="g1" offset="0"/><stop class="g2" offset="1"/></linearGradient></defs>';
     s += '<rect class="cn" x="' + (dx * 0.5 - Math.min(dx, 60) / 2 + 1).toFixed(1) + '" y="-3" width="' + (Math.min(dx, 60) - 2).toFixed(1) + '" height="' + (Hh + 6) + '" rx="13"/>';
     s += '<path class="ca" d="' + d + ' L' + pts[n - 1][0] + ',' + (Hh - 20) + ' L' + pts[0][0] + ',' + (Hh - 20) + ' Z"/><path class="cl" d="' + d + '"/>';
     for (i = 0; i < n; i++) {
@@ -5190,6 +5176,14 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     out.msg = String((d.attention && d.attention.text) || '').replace(/<[^>]*>/g, ' ').substr(0, 600);
     return out;
   }
+  /* джерело буває тимчасово порожнім: уже відомі сьогодні й завтра не забуваємо, доки не прийде новий графік на той самий день */
+  function lightKeep(old, now) {
+    var k, today = dayKey(kyivNow(Date.now()));
+    if (!old || old.r !== now.r) return now;
+    if (!Object.keys(now.d).length) { now.up = old.up || now.up; now.g = old.g; }
+    for (k in old.d) if (k >= today && !now.d[k]) now.d[k] = old.d[k];
+    return now;
+  }
   var LIGHT_EVERY = 5 * 60000 - 10000; /* раз на 5 хв; перевіряємо щохвилини, тож невеликий запас, щоб не чекати шостої */
   function lightFetch(force) {
     var reg = lightReg(), now = Date.now();
@@ -5199,7 +5193,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     function done(ok) { if (lightBusy !== reg) return; lightBusy = ''; lightErr = !ok; renderBar(); lightView(); }
     getJSON(LIGHT_URL + reg + '.json?t=' + Math.floor(now / 60000), function (d) { /* мітка часу — щоб Safari не віддавав копію зі свого кешу */
       if (lightBusy !== reg) return; /* тим часом вибрали іншу область */
-      try { light = lightParse(reg, d); } catch (e) { done(false); return; }
+      try { light = lightKeep(light, lightParse(reg, d)); } catch (e) { done(false); return; }
       store('hc_light', light); done(true);
     }, function () { done(false); });
   }
@@ -5242,15 +5236,17 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   }
   /* шкала доби; під нею — години, коли світло вмикають чи вимикають. gap — найменша відстань між підписами в півгодинах */
   function lightBar(s, mark, gap, big) {
-    var seg = '', ax = '', i, e, c, w, n, pad1, P = 100 / 48, last = 0, now = kyivNow(Date.now()), x = (now % DAY_MS / DAY_MS * 100).toFixed(1), IC = { 1: 'bulb', 0: 'dark', m: 'ask' };
+    var seg = '', ax = '', i, e, c, w, n, k, a, b, cutAt, side, P = 100 / 48, last = 0, now = kyivNow(Date.now()), x = (now % DAY_MS / DAY_MS * 100).toFixed(1), IC = { 1: 'bulb', 0: 'dark', m: 'ask' };
     for (i = 0; i < 48; i = e) {
       c = s.charAt(i); for (e = i; e < 48 && s.charAt(e) === c;) e++; w = e - i;
-      pad1 = ''; n = now % DAY_MS / 1800000; /* значок відрізка, що триває, — у більшій його частині, щоб бігунок не закривав */
-      if (mark && n > i && n < e) { if (n - i < e - n) { pad1 = ';padding-left:' + ((n - i) * P).toFixed(2) + '%'; w = e - n; } else { pad1 = ';padding-right:' + ((e - n) * P).toFixed(2) + '%'; w = n - i; } }
-      seg += '<i class="s' + c + '" style="left:' + (i * P).toFixed(2) + '%;width:' + ((e - i) * P).toFixed(2) + '%' + pad1 + '">' + (w > 3 && IC[c] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[IC[c]] + '</svg>' : '') + (big && w > 5 && IC[c] ? '<b>' + String((e - i) / 2).replace('.', ',') + ' год</b>' : '') + '</i>';
+      n = now % DAY_MS / 1800000; cutAt = mark && n > i && n < e ? n : 0; side = cutAt ? (n - i > e - n ? 0 : 1) : -1; /* відрізок, що триває, ділить бігунок; значок — у більшій частині */
+      for (k = cutAt ? 0 : 1; k < 2; k++) {
+        a = cutAt && k ? cutAt : i; b = cutAt && !k ? cutAt : e;
+        seg += '<i class="s' + c + (mark && b <= n ? ' p' : '') + '" style="left:' + (a * P).toFixed(2) + '%;width:' + ((b - a) * P).toFixed(2) + '%">' + (side < 0 || side === k ? (b - a > 3 && IC[c] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICO[IC[c]] + '</svg>' : '') + (big && b - a > 5 && IC[c] ? '<b>' + String(w / 2).replace('.', ',') + ' год</b>' : '') : '') + '</i>';
+      }
       if (i - last >= gap && 48 - i >= gap) { last = i; ax += '<span style="left:' + (i * P).toFixed(2) + '%">' + (big ? slotText(i) : Math.floor(i / 2) + (i % 2 ? '<sup>30</sup>' : gap > 4 ? '' : '<sup>00</sup>')) + '</span>'; }
     }
-    return '<div class="lgBox"><div class="lgBar"><div class="lgTr">' + seg + (mark ? '<s style="width:' + x + '%"></s>' : '') + '</div>' + (mark ? '<u style="left:' + x + '%">' + (big ? '<b>' + new Date(now).toISOString().substr(11, 5) + '</b>' : '') + '</u>' : '') + '</div></div><div class="lgHrs"><span class="z" style="left:0">0</span>' + ax + '<span class="z y" style="left:100%">24</span></div>';
+    return '<div class="lgBox"><div class="lgBar"><div class="lgTr">' + seg + '</div>' + (mark ? '<u style="left:' + x + '%">' + (big ? '<b>' + new Date(now).toISOString().substr(11, 5) + '</b>' : '') + '</u>' : '') + '</div></div><div class="lgHrs"><span class="z" style="left:0">0</span>' + ax + '<span class="z y" style="left:100%">24</span></div>';
   }
   /* смужка на головному екрані: сьогодні, а щойно опублікують — поруч завтра */
   function lightStrip() {
@@ -5288,7 +5284,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     }
     if (v.innerHTML !== out && v._h !== out) { v._h = out; v.innerHTML = out; }
     l = lightGroups(); if (l !== lightList) { lightList = l; $('lgGr').innerHTML = l; }
-    $('lgInfo').textContent = (light && light.r === lightReg() && light.up ? 'Оновлено ' + light.up + '. ' : '') + (lightErr ? 'Зараз немає зв’язку з джерелом. ' : '') + 'Це графік, а не фактичний стан мережі. Дані операторів збирає проєкт outage-data-ua.';
+    $('lgInfo').textContent = (light && light.r === lightReg() && light.up ? 'Оновлено ' + light.up + '. ' : '') + (lightErr ? 'Зараз немає зв’язку з джерелом' + (lightDay(0) || lightDay(1) ? ', показано збережений графік. ' : '. ') : '') + 'Це графік, а не фактичний стан мережі. Дані операторів збирає проєкт outage-data-ua.';
   }
   function lightTab() {
     var reg = lightReg(), out = '<div id="lgView"></div><div class="tRow"><select id="lgReg" class="lgSel" aria-label="Область"><option value="">Оберіть область</option>', i;
@@ -5569,6 +5565,8 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   window.addEventListener('load', function () { setTimeout(fitClock, 1500); setTimeout(fitClock, 6000); });
   $('lgOpen').addEventListener('click', function () { closeModal(); openTimers('light'); });
   lightNote(); lightFetch(false);
+  /* копія сторінки, щоб годинник відкривався й без інтернету */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
   setInterval(function () { lightFetch(false); lightView(); }, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { lightFetch(false); renderBar(); lightView(); } });
   setTimeout(checkUpdate, 20000);
