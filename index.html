@@ -2103,7 +2103,9 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     $('pcFx').style.display = '';
     $('pcFx').innerHTML = '<div class="l">Курс<span>НБУ</span></div><div class="v s"><b>USD</b>' + fmtRate(rates.usd) + '<br><b>EUR</b>' + fmtRate(rates.eur) + '</div>';
   }
+  var ratesTimer = null;
   function fetchRates() {
+    clearTimeout(ratesTimer);
     getJSON('https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange?json', function (list) {
       var r = {};
       for (var i = 0; i < (list || []).length; i++) {
@@ -2111,8 +2113,8 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
         if (list[i].cc === 'EUR') r.eur = list[i].rate;
       }
       if (r.usd && r.eur) { rates = r; store('hc_rates', r); renderRates(); retroCells(); }
-      setTimeout(fetchRates, 3 * 3600000);
-    }, function () { setTimeout(fetchRates, 10 * 60000); });
+      clearTimeout(ratesTimer); ratesTimer = setTimeout(fetchRates, 3 * 3600000);
+    }, function () { clearTimeout(ratesTimer); ratesTimer = setTimeout(fetchRates, 10 * 60000); });
   }
 
   /* ---------- якість повітря (European AQI) ---------- */
@@ -2216,6 +2218,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   var lastOk = weather ? weather._at : 0;
   var refreshTimer = null, weatherReq = 0, weatherErr = false;
 
+  var weatherFails = 0;
   function fetchWeather() {
     clearTimeout(refreshTimer);
     var req = ++weatherReq; /* відповідь на застарілий запит (інше місто, повторне оновлення) ігнорується */
@@ -2227,7 +2230,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     getJSON(url, function (d) {
       if (req !== weatherReq) return;
       if (!d || !d.current || !d.hourly || !d.daily) { onFail(); return; }
-      weatherErr = false;
+      weatherErr = false; weatherFails = 0;
       d._lat = place.lat; d._lon = place.lon; d._at = Date.now();
       weather = d; lastOk = d._at;
       store('hc_weather', d);
@@ -2241,7 +2244,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
       weatherErr = true;
       setStatus(true);
       if (!bg.cat) updateBackground(false);
-      refreshTimer = setTimeout(fetchWeather, 2 * 60000);
+      refreshTimer = setTimeout(fetchWeather, Math.min(120, 20 * ++weatherFails) * 1000); /* після обриву пробуємо частіше, далі — раз на 2 хв */
     }
   }
 
@@ -4683,11 +4686,25 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   function applyUpdate() { if (busy()) { renderBar(); return; } var t = updWaiting; updWaiting = 0; if (!updTried(t)) freshReload(); }
   /* сторінка відкривається зі збереженої копії (sw.js), тож перед перезавантаженням кладемо туди нову */
   function freshReload() {
-    function go() { location.reload(); }
     var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
-    if (!sw || !window.caches || !window.fetch) { go(); return; }
-    fetch(location.pathname + '?v=' + Date.now()).then(function (res) { return res.ok ? caches.open('godynnyk-2').then(function (c) { return c.put(sw.scriptURL.replace(/sw\.js.*$/, ''), res); }) : null; }).then(go, go);
+    if (!window.fetch) { location.reload(); return; }
+    fetch(location.pathname + '?v=' + Date.now()).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return sw && window.caches ? caches.open('godynnyk-3').then(function (c) { return c.put(sw.scriptURL.replace(/sw\.js.*$/, ''), res); }) : res.text();
+    }).then(function () { location.reload(); }, function () { /* мережа зникла — лишаємося на робочій сторінці й пробуємо згодом */
+      try { sessionStorage.removeItem('hc_upd'); } catch (e) {}
+      updLastCheck = 0;
+    });
   }
+  /* копія сторінки (sw.js): відкривається одразу й без інтернету */
+  function keepCopy() { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {}); }
+  /* інтернет повернувся: одразу освіжаємо все, що не завантажилось; друга спроба — бо подія часто випереджає справжній зв'язок */
+  function netBack() {
+    if (weatherErr || !weather) fetchWeather();
+    if (!rates) fetchRates();
+    lightTry = 0; lightFetch(lightErr); keepCopy();
+  }
+  window.addEventListener('online', function () { setTimeout(netBack, 1500); setTimeout(netBack, 12000); });
   function busy() { return (media.radio && !media.paused) || !!noise.kind || dialogOpen() || soundArmed(); }
   function checkUpdate() {
     if (updWaiting) { applyUpdate(); return; } /* радіо і відкриті меню не перериваємо — чекаємо, поки звільниться */
@@ -5426,8 +5443,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   window.addEventListener('load', function () { setTimeout(fitClock, 1500); setTimeout(fitClock, 6000); });
   $('lgOpen').addEventListener('click', function () { closeModal(); openTimers('light'); });
   lightNote(); lightFetch(false);
-  /* копія сторінки, щоб годинник відкривався й без інтернету */
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  keepCopy();
   setInterval(function () { lightFetch(false); lightView(); }, 60000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { lightFetch(false); renderBar(); lightView(); } });
   setTimeout(checkUpdate, 20000);
