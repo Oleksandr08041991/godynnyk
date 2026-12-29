@@ -8,7 +8,7 @@ def rd(f):
     import cv2
     a=cv2.imread(f,cv2.IMREAD_UNCHANGED); m=65535. if a.dtype==np.uint16 else 255.; a=a.astype(float)/m; return np.concatenate([a[...,2::-1],a[...,3:]],-1)
 G={'box':1.0,'wood':1.0,'deck':1.12,'flip':1.0,'noir':1.0}
-EDGE={'flip':[190,184,173],'noir':[44,44,47],'dial':[200,193,178],'dialb':[48,50,54],'nixie':[33,20,11],'board':[53,56,61]} # тло сторінки, у яке розчиняється край
+EDGE={'flip':[190,184,173],'noir':[44,44,47],'dial':[200,193,178],'dialb':[48,50,54],'nixie':[33,20,11]} # тло сторінки, у яке розчиняється край
 def tone(a,sk): a=a*G.get(sk,1.); return np.clip(a+.035*np.sin((np.clip(a,0,1)-.5)*2*np.pi)*.55,0,1)
 def jpg(a,n,q): Image.fromarray((np.clip(a*255+R.random(a.shape),0,255)).astype(np.uint8)).save(D+n,quality=q,optimize=True,progressive=True,subsampling='4:2:0'); return os.path.getsize(D+n)//1024
 def png(a,n):

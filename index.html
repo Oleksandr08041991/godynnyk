@@ -106,19 +106,16 @@ body.isnight #npText.run { -webkit-animation: none; animation: none; }
 }
 @-webkit-keyframes fall { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(0,140vh,0); } }
 @keyframes fall { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,140vh,0); } }
-.flake {
-  position: absolute; top: -4%;
-  -webkit-animation: snowfall linear infinite; animation: snowfall linear infinite;
-}
-.flake i {
-  display: block; border-radius: 50%; background: #fff;
+.flake { /* падіння й гойдання — в одній анімації: удвічі менше шарів для старої графіки */
+  position: absolute; top: -4%; border-radius: 50%; background: #fff;
   box-shadow: 0 0 0 1px rgba(15,26,38,.55), 0 0 6px rgba(255,255,255,.72);
-  -webkit-animation: sway ease-in-out infinite alternate; animation: sway ease-in-out infinite alternate;
 }
-@-webkit-keyframes snowfall { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(0,110vh,0); } }
-@keyframes snowfall { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,110vh,0); } }
-@-webkit-keyframes sway { from { -webkit-transform: translate3d(-16px,0,0); } to { -webkit-transform: translate3d(16px,0,0); } }
-@keyframes sway { from { transform: translate3d(-16px,0,0); } to { transform: translate3d(16px,0,0); } }
+@-webkit-keyframes snowA { 0% { -webkit-transform: translate3d(0px,0vh,0); } 4.17% { -webkit-transform: translate3d(11.3px,4.58vh,0); } 8.33% { -webkit-transform: translate3d(16px,9.17vh,0); } 12.5% { -webkit-transform: translate3d(11.3px,13.75vh,0); } 16.67% { -webkit-transform: translate3d(0px,18.33vh,0); } 20.83% { -webkit-transform: translate3d(-11.3px,22.92vh,0); } 25% { -webkit-transform: translate3d(-16px,27.5vh,0); } 29.17% { -webkit-transform: translate3d(-11.3px,32.08vh,0); } 33.33% { -webkit-transform: translate3d(-0px,36.67vh,0); } 37.5% { -webkit-transform: translate3d(11.3px,41.25vh,0); } 41.67% { -webkit-transform: translate3d(16px,45.83vh,0); } 45.83% { -webkit-transform: translate3d(11.3px,50.42vh,0); } 50% { -webkit-transform: translate3d(0px,55vh,0); } 54.17% { -webkit-transform: translate3d(-11.3px,59.58vh,0); } 58.33% { -webkit-transform: translate3d(-16px,64.17vh,0); } 62.5% { -webkit-transform: translate3d(-11.3px,68.75vh,0); } 66.67% { -webkit-transform: translate3d(-0px,73.33vh,0); } 70.83% { -webkit-transform: translate3d(11.3px,77.92vh,0); } 75% { -webkit-transform: translate3d(16px,82.5vh,0); } 79.17% { -webkit-transform: translate3d(11.3px,87.08vh,0); } 83.33% { -webkit-transform: translate3d(0px,91.67vh,0); } 87.5% { -webkit-transform: translate3d(-11.3px,96.25vh,0); } 91.67% { -webkit-transform: translate3d(-16px,100.83vh,0); } 95.83% { -webkit-transform: translate3d(-11.3px,105.42vh,0); } 100% { -webkit-transform: translate3d(-0px,110vh,0); } }
+@keyframes snowA { 0% { transform: translate3d(0px,0vh,0); } 4.17% { transform: translate3d(11.3px,4.58vh,0); } 8.33% { transform: translate3d(16px,9.17vh,0); } 12.5% { transform: translate3d(11.3px,13.75vh,0); } 16.67% { transform: translate3d(0px,18.33vh,0); } 20.83% { transform: translate3d(-11.3px,22.92vh,0); } 25% { transform: translate3d(-16px,27.5vh,0); } 29.17% { transform: translate3d(-11.3px,32.08vh,0); } 33.33% { transform: translate3d(-0px,36.67vh,0); } 37.5% { transform: translate3d(11.3px,41.25vh,0); } 41.67% { transform: translate3d(16px,45.83vh,0); } 45.83% { transform: translate3d(11.3px,50.42vh,0); } 50% { transform: translate3d(0px,55vh,0); } 54.17% { transform: translate3d(-11.3px,59.58vh,0); } 58.33% { transform: translate3d(-16px,64.17vh,0); } 62.5% { transform: translate3d(-11.3px,68.75vh,0); } 66.67% { transform: translate3d(-0px,73.33vh,0); } 70.83% { transform: translate3d(11.3px,77.92vh,0); } 75% { transform: translate3d(16px,82.5vh,0); } 79.17% { transform: translate3d(11.3px,87.08vh,0); } 83.33% { transform: translate3d(0px,91.67vh,0); } 87.5% { transform: translate3d(-11.3px,96.25vh,0); } 91.67% { transform: translate3d(-16px,100.83vh,0); } 95.83% { transform: translate3d(-11.3px,105.42vh,0); } 100% { transform: translate3d(-0px,110vh,0); } }
+@-webkit-keyframes snowB { 0% { -webkit-transform: translate3d(17.3px,0vh,0); } 4.17% { -webkit-transform: translate3d(9.9px,4.58vh,0); } 8.33% { -webkit-transform: translate3d(-0.1px,9.17vh,0); } 12.5% { -webkit-transform: translate3d(-10.1px,13.75vh,0); } 16.67% { -webkit-transform: translate3d(-17.4px,18.33vh,0); } 20.83% { -webkit-transform: translate3d(-20px,22.92vh,0); } 25% { -webkit-transform: translate3d(-17.3px,27.5vh,0); } 29.17% { -webkit-transform: translate3d(-9.9px,32.08vh,0); } 33.33% { -webkit-transform: translate3d(0.1px,36.67vh,0); } 37.5% { -webkit-transform: translate3d(10.1px,41.25vh,0); } 41.67% { -webkit-transform: translate3d(17.4px,45.83vh,0); } 45.83% { -webkit-transform: translate3d(20px,50.42vh,0); } 50% { -webkit-transform: translate3d(17.3px,55vh,0); } 54.17% { -webkit-transform: translate3d(9.9px,59.58vh,0); } 58.33% { -webkit-transform: translate3d(-0.1px,64.17vh,0); } 62.5% { -webkit-transform: translate3d(-10.1px,68.75vh,0); } 66.67% { -webkit-transform: translate3d(-17.4px,73.33vh,0); } 70.83% { -webkit-transform: translate3d(-20px,77.92vh,0); } 75% { -webkit-transform: translate3d(-17.3px,82.5vh,0); } 79.17% { -webkit-transform: translate3d(-9.9px,87.08vh,0); } 83.33% { -webkit-transform: translate3d(0.1px,91.67vh,0); } 87.5% { -webkit-transform: translate3d(10.1px,96.25vh,0); } 91.67% { -webkit-transform: translate3d(17.4px,100.83vh,0); } 95.83% { -webkit-transform: translate3d(20px,105.42vh,0); } 100% { -webkit-transform: translate3d(17.3px,110vh,0); } }
+@keyframes snowB { 0% { transform: translate3d(17.3px,0vh,0); } 4.17% { transform: translate3d(9.9px,4.58vh,0); } 8.33% { transform: translate3d(-0.1px,9.17vh,0); } 12.5% { transform: translate3d(-10.1px,13.75vh,0); } 16.67% { transform: translate3d(-17.4px,18.33vh,0); } 20.83% { transform: translate3d(-20px,22.92vh,0); } 25% { transform: translate3d(-17.3px,27.5vh,0); } 29.17% { transform: translate3d(-9.9px,32.08vh,0); } 33.33% { transform: translate3d(0.1px,36.67vh,0); } 37.5% { transform: translate3d(10.1px,41.25vh,0); } 41.67% { transform: translate3d(17.4px,45.83vh,0); } 45.83% { transform: translate3d(20px,50.42vh,0); } 50% { transform: translate3d(17.3px,55vh,0); } 54.17% { transform: translate3d(9.9px,59.58vh,0); } 58.33% { transform: translate3d(-0.1px,64.17vh,0); } 62.5% { transform: translate3d(-10.1px,68.75vh,0); } 66.67% { transform: translate3d(-17.4px,73.33vh,0); } 70.83% { transform: translate3d(-20px,77.92vh,0); } 75% { transform: translate3d(-17.3px,82.5vh,0); } 79.17% { transform: translate3d(-9.9px,87.08vh,0); } 83.33% { transform: translate3d(0.1px,91.67vh,0); } 87.5% { transform: translate3d(10.1px,96.25vh,0); } 91.67% { transform: translate3d(17.4px,100.83vh,0); } 95.83% { transform: translate3d(20px,105.42vh,0); } 100% { transform: translate3d(17.3px,110vh,0); } }
+@-webkit-keyframes snowC { 0% { -webkit-transform: translate3d(-11.3px,0vh,0); } 4.17% { -webkit-transform: translate3d(-11.2px,4.58vh,0); } 8.33% { -webkit-transform: translate3d(0.1px,9.17vh,0); } 12.5% { -webkit-transform: translate3d(11.3px,13.75vh,0); } 16.67% { -webkit-transform: translate3d(11.2px,18.33vh,0); } 20.83% { -webkit-transform: translate3d(-0.1px,22.92vh,0); } 25% { -webkit-transform: translate3d(-11.3px,27.5vh,0); } 29.17% { -webkit-transform: translate3d(-11.2px,32.08vh,0); } 33.33% { -webkit-transform: translate3d(0.1px,36.67vh,0); } 37.5% { -webkit-transform: translate3d(11.3px,41.25vh,0); } 41.67% { -webkit-transform: translate3d(11.2px,45.83vh,0); } 45.83% { -webkit-transform: translate3d(-0.1px,50.42vh,0); } 50% { -webkit-transform: translate3d(-11.3px,55vh,0); } 54.17% { -webkit-transform: translate3d(-11.2px,59.58vh,0); } 58.33% { -webkit-transform: translate3d(0.1px,64.17vh,0); } 62.5% { -webkit-transform: translate3d(11.3px,68.75vh,0); } 66.67% { -webkit-transform: translate3d(11.2px,73.33vh,0); } 70.83% { -webkit-transform: translate3d(-0.1px,77.92vh,0); } 75% { -webkit-transform: translate3d(-11.3px,82.5vh,0); } 79.17% { -webkit-transform: translate3d(-11.2px,87.08vh,0); } 83.33% { -webkit-transform: translate3d(0.1px,91.67vh,0); } 87.5% { -webkit-transform: translate3d(11.3px,96.25vh,0); } 91.67% { -webkit-transform: translate3d(11.2px,100.83vh,0); } 95.83% { -webkit-transform: translate3d(-0.1px,105.42vh,0); } 100% { -webkit-transform: translate3d(-11.3px,110vh,0); } }
+@keyframes snowC { 0% { transform: translate3d(-11.3px,0vh,0); } 4.17% { transform: translate3d(-11.2px,4.58vh,0); } 8.33% { transform: translate3d(0.1px,9.17vh,0); } 12.5% { transform: translate3d(11.3px,13.75vh,0); } 16.67% { transform: translate3d(11.2px,18.33vh,0); } 20.83% { transform: translate3d(-0.1px,22.92vh,0); } 25% { transform: translate3d(-11.3px,27.5vh,0); } 29.17% { transform: translate3d(-11.2px,32.08vh,0); } 33.33% { transform: translate3d(0.1px,36.67vh,0); } 37.5% { transform: translate3d(11.3px,41.25vh,0); } 41.67% { transform: translate3d(11.2px,45.83vh,0); } 45.83% { transform: translate3d(-0.1px,50.42vh,0); } 50% { transform: translate3d(-11.3px,55vh,0); } 54.17% { transform: translate3d(-11.2px,59.58vh,0); } 58.33% { transform: translate3d(0.1px,64.17vh,0); } 62.5% { transform: translate3d(11.3px,68.75vh,0); } 66.67% { transform: translate3d(11.2px,73.33vh,0); } 70.83% { transform: translate3d(-0.1px,77.92vh,0); } 75% { transform: translate3d(-11.3px,82.5vh,0); } 79.17% { transform: translate3d(-11.2px,87.08vh,0); } 83.33% { transform: translate3d(0.1px,91.67vh,0); } 87.5% { transform: translate3d(11.3px,96.25vh,0); } 91.67% { transform: translate3d(11.2px,100.83vh,0); } 95.83% { transform: translate3d(-0.1px,105.42vh,0); } 100% { transform: translate3d(-11.3px,110vh,0); } }
 .band {
   position: absolute; left: -40%; width: 180%;
   -webkit-animation: drift ease-in-out infinite alternate; animation: drift ease-in-out infinite alternate;
@@ -1362,13 +1359,13 @@ html[data-pill] .rKey { -webkit-flex-direction: row; flex-direction: row; color:
 html[data-skin=noir] #retro { background: #2c2c2f; } html[data-skin=noir] .fl, html[data-skin=noir] #ringTime > span { color: #fff; }
 html[data-skin=noir] #rInfo { color: #eceded; } html[data-skin=noir] .fWx { color: #eceded; text-shadow: none; } html[data-skin=noir] .land #rInfo { border-left-color: rgba(255,255,255,.18); } html[data-skin=noir] .rKey { color: #f2f3f4; text-shadow: 0 -1px 0 rgba(0,0,0,.8); }
 
-/* ---------- стрілочний годинник, лампи, вокзальне табло ---------- */
+/* ---------- стрілочний годинник, лампи ---------- */
 .pDt { cursor: pointer; white-space: nowrap; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: center; justify-content: center; line-height: 1.15; } .pDt b { font-size: 41px; font-weight: 700; letter-spacing: -.02em; } .pDt span { font-size: 27px; font-weight: 500; opacity: .8; margin-top: 4px; }
 .pWx { cursor: pointer; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; line-height: 1.2; } .pWx b { font-size: 60px; font-weight: 600; letter-spacing: -.04em; margin-right: 16px; } .pWx span { font-size: 19px; font-weight: 600; } .pWx i { display: block; font-style: normal; font-weight: 500; font-size: 15px; opacity: .75; margin-top: 4px; }
 .pDs { display: -webkit-flex; display: flex; } .pDs .rFc { -webkit-flex: 1 1 0; flex: 1 1 0; text-align: center; } .pDs .rFc strong { font-weight: 700; }
 html[data-skin=dial] #retro { background: #c8c1b2; } html[data-skin=dialb] #retro { background: #303236; }
 html[data-skin=dial] .pDt, html[data-skin=dial] .pWx, html[data-skin=dial] .pDs, html[data-skin=dial] #rInfo { color: #2f2d29; } html[data-skin=dial] .rKey { color: #3b3832; }
-html[data-skin=dialb] .pDt, html[data-skin=dialb] .pWx, html[data-skin=dialb] .pDs, html[data-skin=dialb] #rInfo, html[data-skin=board] #rInfo { color: #eceded; } html[data-skin=dialb] .rKey, html[data-skin=board] .rKey { color: #f2f3f4; text-shadow: 0 -1px 0 rgba(0,0,0,.8); }
+html[data-skin=dialb] .pDt, html[data-skin=dialb] .pWx, html[data-skin=dialb] .pDs, html[data-skin=dialb] #rInfo { color: #eceded; } html[data-skin=dialb] .rKey { color: #f2f3f4; text-shadow: 0 -1px 0 rgba(0,0,0,.8); }
 #rHm > .dHd, #dDay, .dCap { position: absolute; box-sizing: border-box; } #dDay { text-align: center; font-weight: 600; color: #1d1d1f; } html[data-skin=dialb] #dDay { color: #f2f1ec; }
 .dHd { border-radius: 2px; will-change: transform; background: linear-gradient(90deg,#48484c,#1c1c1f 48%,#0e0e10 52%,#2b2b2e); } html[data-skin=dialb] .dHd { background: linear-gradient(90deg,#fff,#e9e8e4 48%,#c9c8c4 52%,#e2e1dc); }
 .dHd.dS, html[data-skin=dialb] .dHd.dS { background: #d23c22; border-radius: 1px; } html[data-skin=dialb] .dHd.dS { background: #ff5b38; }
@@ -1390,9 +1387,6 @@ html[data-skin=nixie] .pDs { border-top: 1px solid rgba(255,170,90,.22); padding
 .phone .pDt b { font-size: 25px; } .phone .pDt span { font-size: 18px; margin-top: 2px; } .phone .pWx b { font-size: 42px; margin-right: 11px; } .phone .pWx span { font-size: 15.5px; } .phone .pWx i { font-size: 12.5px; margin-top: 2px; }
 .phone:not(.mini):not(.wide) .pDt { -webkit-flex-direction: row; flex-direction: row; -webkit-align-items: baseline; align-items: baseline; -webkit-justify-content: space-between; justify-content: space-between; padding-top: 14px; } .phone:not(.mini):not(.wide) .pDt b { font-size: 29px; } .phone:not(.mini):not(.wide) .pDt span { font-size: 21px; margin: 0; } .phone:not(.mini):not(.wide) .pWx { -webkit-justify-content: space-between; justify-content: space-between; } .phone:not(.mini):not(.wide) .pWx span { text-align: right; }
 html[data-dial] .mini .pWx, html[data-dial] .wide .pWx { -webkit-justify-content: flex-end; justify-content: flex-end; } html[data-dial] .mini .pWx b, html[data-dial] .wide .pWx b { font-size: 37px; margin-right: 9px; } .mini .pWx span, .wide .pWx span { font-size: 14px; line-height: 1.15; } .mini .pWx i, .wide .pWx i { font-size: 12px; }
-/* табло */
-html[data-skin=board] #retro { background: #35383d; } #bCv { pointer-events: none; } html[data-skin=board] #rDate, html[data-skin=board] #rWx { cursor: pointer; }
-.bLb { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; line-height: 13px; color: #f0c33c; white-space: nowrap; } .phone .bLb { font-size: 9px; letter-spacing: .06em; margin-top: 2px; }
 
 /* «Чорний екран»: білий час і дата, меню — від чорного годинника */
 html[data-skin=mono] #retro, html[data-skin=mono] body #ring { background: #000; } html[data-skin=mono] #rStage { cursor: pointer; }
@@ -1718,7 +1712,6 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     ['dial', 'Стрілочний', 'Білий', '#35332e', '#8f8a7e', '#e4e0d6', '#b23a24'],
     ['dialb', 'Стрілочний', 'Чорний', '#0c0c0d', '#3a3b3e', '#e9eaec', '#ff6a4a'],
     ['nixie', 'Лампи', 'Неонові, 60-ті', '#1b0d06', '#6d3a1a', '#ffb066', '#ff9a4a'],
-    ['board', 'Табло', 'Вокзальне', '#0c0d0e', '#33363a', '#e9eaec', '#ffcf4a'],
     ['mono', 'Чорний екран', 'Лише час і дата', '#000000', '#303134', '#e9eaec', '#e8e9ec']
   ];
 
@@ -1836,7 +1829,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   function skinAttr() {
     var el = document.documentElement;
     if (settings.skin) el.setAttribute('data-skin', settings.skin); else el.removeAttribute('data-skin');
-    if (settings.skin) el.setAttribute('data-ui', { mono: 'noir', dial: 'flip', dialb: 'noir', nixie: 'wood', board: 'noir' }[settings.skin] || settings.skin); else el.removeAttribute('data-ui'); /* чиї деталі меню */
+    if (settings.skin) el.setAttribute('data-ui', { mono: 'noir', dial: 'flip', dialb: 'noir', nixie: 'wood' }[settings.skin] || settings.skin); else el.removeAttribute('data-ui'); /* чиї деталі меню */
     if (isFlip()) el.setAttribute('data-flip', ''); else el.removeAttribute('data-flip');
     if (isDial()) el.setAttribute('data-dial', ''); else el.removeAttribute('data-dial');
     if (settings.skin && !isSet() && !isMono()) el.setAttribute('data-pill', ''); else el.removeAttribute('data-pill');
@@ -2024,6 +2017,8 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
   var lastSec = null;
   function tick() {
     var now = new Date();
+    /* графік погоди перемалювати, якщо його блок змінив розмір (догрузилися шрифти, фото, поворот); читаємо до змін тексту, щоб не рахувати розкладку двічі за секунду */
+    if (settings.lay !== 'classic' && weather) { var ce = $('pChart'); if (ce.offsetWidth && ce.clientWidth + 'x' + ce.clientHeight !== chartSz) renderChart(); }
     var hh = now.getHours(), mm = now.getMinutes();
     if (mm !== lastMinute) {
       lastMinute = mm;
@@ -2038,8 +2033,6 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     alarmTick(now);
     checkNight(now);
     retroTick(now);
-    /* графік перемалювати, якщо його блок змінив розмір (догрузилися шрифти, фото, поворот) */
-    if (settings.lay !== 'classic' && weather) { var ce = $('pChart'); if (ce.offsetWidth && ce.clientWidth + 'x' + ce.clientHeight !== chartSz) renderChart(); }
     var key = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
     if (key !== lastDateKey) {
       lastDateKey = key;
@@ -2447,10 +2440,9 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
       for (i = 0; i < n; i++) {
         s = rnd(4.5, 11); d = rnd(9, 18) * (5 / (s + 2)); /* дрібні — повільніші */
         dl = rnd(0, d);
-        var sw = rnd(2.5, 5);
-        h += '<div class="flake" style="left:' + rnd(0, 100).toFixed(1) + '%;-webkit-animation-duration:' + d.toFixed(1) + 's;animation-duration:' + d.toFixed(1) +
-          's;-webkit-animation-delay:-' + dl.toFixed(1) + 's;animation-delay:-' + dl.toFixed(1) + 's"><i style="width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) +
-          'px;opacity:' + rnd(0.5, 0.95).toFixed(2) + ';-webkit-animation-duration:' + sw.toFixed(1) + 's;animation-duration:' + sw.toFixed(1) + 's"></i></div>';
+        var sw = 'snow' + 'ABC'.charAt(i % 3);
+        h += '<div class="flake" style="left:' + rnd(0, 100).toFixed(1) + '%;width:' + s.toFixed(1) + 'px;height:' + s.toFixed(1) + 'px;opacity:' + rnd(0.5, 0.95).toFixed(2) +
+          ';-webkit-animation:' + sw + ' ' + d.toFixed(1) + 's linear -' + dl.toFixed(1) + 's infinite;animation:' + sw + ' ' + d.toFixed(1) + 's linear -' + dl.toFixed(1) + 's infinite"></div>';
       }
     } else if (kind === 'fog' || kind === 'clouds') {
       var bands = kind === 'fog'
@@ -3588,24 +3580,32 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     $('rpStatus').textContent = media.radio ? (media.state || (media.paused ? 'Пауза' : 'Підключення…')) : 'Оберіть станцію';
     $('rpPlay').textContent = media.radio && !media.paused ? 'Ⅱ' : '▸';
   }
+  var mHtml = '', mRest = null, M_FIRST = 24;
+  function mFill(parts, scroll) {
+    var el = $('mList'), all = parts.join('');
+    if (all === mHtml) return;
+    mHtml = all; clearTimeout(mRest);
+    if (scroll || parts.length <= M_FIRST * 1.5) { el.innerHTML = all; el.scrollTop = scroll; return; }
+    el.innerHTML = parts.slice(0, M_FIRST).join('');
+    mRest = setTimeout(function () { el.insertAdjacentHTML('beforeend', parts.slice(M_FIRST).join('')); }, 60);
+  }
   function mRender() {
-    var list = CH[media.tab] || CH.p, h = '', i, x, count = 0, catalog = media.tab === 'p';
+    var list = CH[media.tab] || CH.p, h = [], i, x, count = 0, catalog = media.tab === 'p';
     var q = $('rpSearch').value.toLowerCase().replace(/^\s+|\s+$/g, '');
     var oldScroll = $('mList').scrollTop;
     for (i = 0; i < list.length; i++) {
       x = list[i];
-      if (typeof x === 'string') { h += '<div class="mGroup">' + esc(x) + '</div>'; continue; }
+      if (typeof x === 'string') { h.push('<div class="mGroup">' + esc(x) + '</div>'); continue; }
       if (catalog && ((rpOnlyFav && !rpFav[x.name]) || (q && (x.name+' '+x.desc).toLowerCase().indexOf(q) === -1))) continue;
       count++;
       var cur = x === media.radio;
       if (catalog) {
-        h += '<div class="rpCard' + (cur ? ' on' : '') + '"><button type="button" class="rpStation" data-m="' + i + '"><span class="rpMark">' + (cur && !media.paused ? 'Ⅱ' : '▸') + '</span><span class="rpStationText"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + ' · ' + (chk.bad[x.name] ? 'не відповідає' : bitrate(x)) + '</small></span></button><button type="button" class="rpHeart' + (rpFav[x.name] ? ' on' : '') + '" data-fav="' + i + '" aria-label="Обране: ' + esc(x.name) + '" aria-pressed="' + (!!rpFav[x.name]) + '">' + (rpFav[x.name] ? '♥\uFE0E' : '♡') + '</button></div>';
+        h.push('<div class="rpCard' + (cur ? ' on' : '') + '"><button type="button" class="rpStation" data-m="' + i + '"><span class="rpMark">' + (cur && !media.paused ? 'Ⅱ' : '▸') + '</span><span class="rpStationText"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + ' · ' + (chk.bad[x.name] ? 'не відповідає' : bitrate(x)) + '</small></span></button><button type="button" class="rpHeart' + (rpFav[x.name] ? ' on' : '') + '" data-fav="' + i + '" aria-label="Обране: ' + esc(x.name) + '" aria-pressed="' + (!!rpFav[x.name]) + '">' + (rpFav[x.name] ? '♥\uFE0E' : '♡') + '</button></div>');
       } else {
-        h += '<div class="mItem' + (cur ? ' on' : '') + (chk.bad[x.name] ? ' dead' : '') + '" data-m="' + i + '"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + ' · ' + bitrate(x) + '</small></div>';
+        h.push('<div class="mItem' + (cur ? ' on' : '') + (chk.bad[x.name] ? ' dead' : '') + '" data-m="' + i + '"><b>' + esc(x.name) + '</b><small>' + esc(x.desc) + ' · ' + bitrate(x) + '</small></div>');
       }
     }
-    $('mList').innerHTML = h || '<div class="rpEmpty">' + (rpOnlyFav ? 'Тут будуть твої обрані станції. Натисни сердечко біля станції.' : 'Нічого не знайдено. Зміни запит.') + '</div>';
-    $('mList').scrollTop = oldScroll;
+    mFill(h.length ? h : ['<div class="rpEmpty">' + (rpOnlyFav ? 'Тут будуть твої обрані станції. Натисни сердечко біля станції.' : 'Нічого не знайдено. Зміни запит.') + '</div>'], oldScroll);
     $('mList').className = catalog ? 'rpCatalog' : '';
     $('rpTools').style.display = catalog ? 'flex' : 'none';
     $('rpFilter').className = rpOnlyFav ? 'on' : '';
@@ -4002,13 +4002,6 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
       phone: {S:[412,892],tubes:[[14,76,90,235],[106,76,90,235],[216,76,90,235],[308,76,90,235]],date:[44,356,324,68],wx:[44,434,324,76],days:[44,528,324,100],info:[44,648,324,76],keys:{list:[32,764,108,58],alarm:[152,764,108,58],set:[272,764,108,58]},kbox:[25,757,362,74]},
       mini: {S:[412,660],tubes:[[14,26,90,235],[106,26,90,235],[216,26,90,235],[308,26,90,235]],date:[44,302,324,56],wx:[44,366,324,72],days:[],info:[44,456,324,66],keys:{list:[32,560,108,54],alarm:[152,560,108,54],set:[272,560,108,54]},kbox:[25,553,362,70]},
       wide: {S:[844,380],tubes:[[92,10,92,240],[190,10,92,240],[318,10,92,240],[416,10,92,240],[600,62,72,188],[680,62,72,188]],date:[44,266,216,40],wx:[262,266,226,40],days:[],info:[44,306,442,42],keys:{list:[518,284,92,46],alarm:[619,284,92,46],set:[720,284,92,46]},kbox:[511,277,308,62]}
-    },
-    board: {
-      land: {S:[1024,768],t:[[52,48,128,186,134,2],[350,48,128,186,134,2]],ss:[628,168,51,66,54,2],tt:[758,66,51,66,54,4],tf:[758,168,51,66,54,4],lines:[[52,256,39,54,41.8,22],[52,318,39,54,41.8,22]],fc:[[52,406,39,48,41.8,22],[52,460,39,48,41.8,22],[52,514,39,48,41.8,22],[52,568,39,48,41.8,22]],info:[44,668,480,68],keys:{list:[546,678,142,48],alarm:[698,678,142,48],set:[850,678,142,48]},kbox:[539,671,460,64]},
-      port: {S:[768,1024],t:[[32,54,140,212,146,2],[352,54,140,212,146,2]],ss:[656,206,38,60,41,2],lines:[[32,292,36.6,56,39.4,18],[32,356,36.6,56,39.4,18],[32,420,36.6,56,39.4,18]],fc:[[32,510,36.6,52,39.4,18],[32,570,36.6,52,39.4,18],[32,630,36.6,52,39.4,18],[32,690,36.6,52,39.4,18],[32,750,36.6,52,39.4,18]],info:[48,846,672,64],keys:{list:[116,930,168,50],alarm:[300,930,168,50],set:[484,930,168,50]},kbox:[109,923,550,66]},
-      phone: {S:[412,892],t:[[20,42,83,134,86,2],[223,42,83,134,86,2]],lines:[[20,194,24.6,46,26.65,14],[20,246,24.6,46,26.65,14],[20,298,24.6,46,26.65,14]],fc:[[20,384,24.6,46,26.65,14],[20,436,24.6,46,26.65,14],[20,488,24.6,46,26.65,14],[20,540,24.6,46,26.65,14],[20,592,24.6,46,26.65,14]],info:[28,688,356,64],keys:{list:[32,786,108,58],alarm:[152,786,108,58],set:[272,786,108,58]},kbox:[25,779,362,74]},
-      mini: {S:[412,660],t:[[20,34,83,120,86,2],[223,34,83,120,86,2]],lines:[[20,168,24.6,40,26.65,14],[20,213,24.6,40,26.65,14],[20,258,24.6,40,26.65,14]],fc:[[20,322,24.6,40,26.65,14],[20,367,24.6,40,26.65,14],[20,412,24.6,40,26.65,14]],info:[28,482,356,60],keys:{list:[32,566,108,54],alarm:[152,566,108,54],set:[272,566,108,54]},kbox:[25,559,362,70]},
-      wide: {S:[844,380],t:[[30,32,83,136,86,2],[233,32,83,136,86,2]],lines:[[444,32,24.6,42,26.65,14],[444,79,24.6,42,26.65,14],[444,126,24.6,42,26.65,14]],fc:[[30,194,24.6,38,26.65,14],[444,194,24.6,38,26.65,14],[30,237,24.6,38,26.65,14],[444,237,24.6,38,26.65,14]],info:[30,302,396,62],keys:{list:[444,308,114,48],alarm:[572,308,114,48],set:[700,308,114,48]},kbox:[437,301,384,64]}
     }
   };
   LAY.noir = LAY.flip; LAY.dialb = LAY.dial;
@@ -4209,11 +4202,11 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     if (skinKind !== skin + z.kind) {
       $('rCalBox').appendChild($('tBar')); /* не загубити рядок при заміні розмітки */
       skinKind = skin + z.kind; skinHm = skinDay = skinSec = skinMin = ''; dialList = []; stPick = null;
-      stage.innerHTML = skin === 'box' ? boxHtml() : skin === 'wood' ? woodHtml() : isFlip() ? flipHtml() : isDial() ? dialHtml() : skin === 'nixie' ? nixieHtml() : skin === 'board' ? boardHtml() : deckHtml();
+      stage.innerHTML = skin === 'box' ? boxHtml() : skin === 'wood' ? woodHtml() : isFlip() ? flipHtml() : isDial() ? dialHtml() : skin === 'nixie' ? nixieHtml() : deckHtml();
       $('rInfo').appendChild($('tBar'));
     }
     $('rCalBox').appendChild($('pHol')); $('rCalBox').appendChild($('cal'));
-    if (skin === 'board') boardFit(kx, ky);
+
     skinClass(); retroTick(new Date()); retroWeather(); retroRadio(); knobShow();
   }
   /* ---------- спільне для стрілочного годинника й ламп: дата, погода, прогноз ---------- */
@@ -4295,145 +4288,6 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     if (day !== skinDay) { skinDay = day; plainDate(now); if (weather) retroWeather(); }
   }
 
-  /* ---------- вокзальне табло: порожні картки — на рендері, літери й падіння половинок малює canvas ---------- */
-  var brd = null, B_ABC = ' АБВГДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ0123456789',
-    WMO_S = { 0: 'ЯСНО', 1: 'ЯСНО', 2: 'ХМАРКИ', 3: 'ХМАРНО', 45: 'ТУМАН', 48: 'ТУМАН', 51: 'МРЯКА', 53: 'МРЯКА', 55: 'МРЯКА', 56: 'МРЯКА', 57: 'МРЯКА', 71: 'СНІГ', 73: 'СНІГ', 75: 'СНІГ', 77: 'КРУПА', 81: 'ЗЛИВА', 82: 'ЗЛИВА', 85: 'СНІГ', 86: 'СНІГ', 95: 'ГРОЗА', 96: 'ГРОЗА', 99: 'ГРОЗА' };
-  function boardHtml() {
-    var L = lay(), S = L.S, out = '', f = L.fc[0], c = [0, 3, 11, 15, 19], n = ['ДЕНЬ', 'ПОГОДА', 'УДЕНЬ', 'УНОЧІ', 'ОПАДИ'], i, j;
-    function lab(x, y, t) { return '<div class="bLb" style="left:' + x + 'px;top:' + (y - 17) + 'px">' + t + '</div>'; }
-    for (j = 0; j < (skinLay() === 'wide' ? 2 : 1); j++) for (i = 0; i < 5; i++) if (c[i] < f[5]) out += lab(L.fc[j][0] + c[i] * f[4] + 1, f[1], n[i]);
-    if (L.ss) out += lab(L.ss[0] + 1, L.ss[1], 'СЕКУНДИ');
-    if (L.tt) out += lab(L.tt[0] + 1, L.tt[1], 'ТЕМПЕРАТУРА') + lab(L.tf[0] + 1, L.tf[1], 'ВІДЧУВАЄТЬСЯ');
-    i = L.lines[0]; j = L.tt || i;
-    return backHtml() + '<canvas id="bCv" role="img" style="left:0;top:0;width:' + S[0] + 'px;height:' + S[1] + 'px"></canvas>' + out +
-      '<div id="rDate"' + at([i[0], i[1], i[4] * i[5], i[3]]) + '></div><div id="rWx"' + at(L.tt ? [j[0], j[1], j[4] * j[5], 168] : [i[0], L.lines[2][1], i[4] * i[5], i[3]]) + '></div><div id="rInfo"' + at(L.info) + '></div>' + keysHtml();
-  }
-  function boardFit(kx, ky) {
-    var cv = $('bCv'), S = lay().S, k = Math.min(3, Math.max(1, (window.devicePixelRatio || 1) * Math.max(kx, ky))), i;
-    if (brd && brd.cv === cv && Math.abs(brd.k - k) < 0.02) return;
-    var old = brd && brd.cv === cv ? brd.cells : {};
-    cv.width = Math.round(S[0] * k); cv.height = Math.round(S[1] * k);
-    brd = { cv: cv, g: cv.getContext('2d'), k: k, cells: old, gl: {}, run: false, img: $('rStage').querySelector('.rBack') };
-    for (i in old) { old[i].q = []; boardCell(old[i], old[i].c, old[i].c, 1); }
-  }
-  /* готова літера; щілину петлі прорізано, верхня половина до неї темнішає */
-  function boardGlyph(ch, w, h) {
-    var key = ch + w + 'x' + h, c = brd.gl[key], g, k = brd.k, f, m, s;
-    if (c) return c;
-    c = brd.gl[key] = document.createElement('canvas'); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); g = c.getContext('2d'); g.scale(k, k);
-    f = Math.min(h * (h > 100 ? 0.93 : 0.8), w * (/\d/.test(ch) ? 1.46 : 1.3)); g.font = '700 ' + f + 'px "Helvetica Neue", Helvetica, Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#f4f1e8';
-    m = g.measureText(ch).width; s = Math.min(1, w * 0.86 / (m || 1));
-    g.save(); g.translate(w / 2, h / 2 + f * 0.358); g.scale(s, 1); g.fillText(ch, 0, 0); g.restore();
-    g.globalCompositeOperation = 'source-atop'; m = g.createLinearGradient(0, 0, 0, h);
-    m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(0.49, 'rgba(0,0,0,.26)'); m.addColorStop(0.5, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,.14)'); g.fillStyle = m; g.fillRect(0, 0, w, h);
-    s = h > 100 ? 1.8 : 1.3; g.globalCompositeOperation = 'source-over'; g.clearRect(0, h / 2 - s / 2, w, s);
-    return c;
-  }
-  /* Кут картки від 0 (стоїть) до π (лягла): маятник, що падає від петлі, — спершу ледь рушає, унизу найшвидший.
-     Останній ланцюжок закінчується відскоком: картка вдаряється об стопку, трохи підіймається й лягає. */
-  var B_FALL = (function () { var a = 0.16, v = 0, t = [a], i; for (i = 0; i < 4000 && a < Math.PI; i++) { v += Math.sin(a) * 0.004; a += v * 0.02; if (i % 8 === 7) t.push(Math.min(Math.PI, a)); } t.push(Math.PI); return t; })();
-  function boardAngle(p, last) {
-    var e = last ? 0.74 : 1, i, q;
-    if (p < e) { q = p / e; i = q * (B_FALL.length - 1); q = i - Math.floor(i); i = Math.floor(i); return (B_FALL[i] + ((B_FALL[i + 1] || Math.PI) - B_FALL[i]) * q) - 0.16 * (1 - p / e); }
-    q = (p - e) / (1 - e);
-    return Math.PI - (q < 0.62 ? 0.24 * Math.sin(q / 0.62 * Math.PI) : 0.07 * Math.sin((q - 0.62) / 0.38 * Math.PI));
-  }
-  /* комірка в мить p: 0 — стара літера a, 1 — нова b; верхня половина старої падає й стає нижньою половиною нової */
-  function boardCell(o, a, b, p, last) {
-    var g = brd.g, k = brd.k, x = o.x, y = o.y, w = o.w, h = o.h, m = h / 2, Y0 = Math.round((y + m) * k) / k, im = brd.img, big = h > 100, r, s, c, top, ch, gl, H, i, n, z0, z1, dx, dy, dh, t, wf;
-    function still(ch, low, dy) { if (ch !== ' ') { var c = boardGlyph(ch, w, h), H = Math.round(c.height / 2); g.drawImage(c, 0, low ? H : 0, c.width, low ? c.height - H : H, x, dy, w, m); } }
-    g.setTransform(k, 0, 0, k, 0, 0); i = big ? 3 : 1.3; g.clearRect(x - i, y - 1.2, w + 2 * i, h + 2.4);
-    still(b, false, y); still(p >= 1 ? b : a, true, y + m);
-    if (p >= 1) return;
-    t = boardAngle(p, last); c = Math.cos(t); s = Math.abs(c); top = c > 0; ch = top ? a : b;
-    /* тінь картки: згори — на щойно відкритій половині, знизу — на старій; що нижче картка, то густіша */
-    if (top) { g.fillStyle = 'rgba(0,0,0,' + (0.5 * s).toFixed(3) + ')'; g.fillRect(x, y, w, m); }
-    dy = Math.sin(t); n = g.createLinearGradient(0, y + m, 0, y + h); n.addColorStop(0, 'rgba(0,0,0,' + (0.62 * dy).toFixed(3) + ')'); n.addColorStop(1, 'rgba(0,0,0,' + (0.62 * dy * (top ? 0.25 : 0.8)).toFixed(3) + ')');
-    g.fillStyle = n; g.fillRect(x, y + m, w, m);
-    if (m * s > 0.6) {
-      /* сама картка: шматок того ж корпусу з літерою; ближчий до глядача край ширший — смужками */
-      r = im.complete && im.naturalWidth / (lay().S[0] + 48); gl = ch === ' ' ? null : boardGlyph(ch, w, h); H = gl ? gl.height / 2 : 0; n = big ? 26 : 5; wf = dy * (big ? 0.042 : 0.05);
-      for (i = 0; i < n; i++) { /* i = 0 — біля петлі */
-        z0 = Math.round(m * s * k * i / n) / (m * s * k); z1 = Math.round(m * s * k * (i + 1) / n) / (m * s * k); if (z1 <= z0) continue; /* межі смужок — по цілих пікселях, інакше видно шви */
-        dx = w * wf * (z0 + z1) / 4; dh = m * s * (z1 - z0);
-        dy = top ? Y0 - m * s * z1 : Y0 + m * s * z0;
-        t = top ? 1 - z1 : z0; /* смужка в самій половині, згори вниз */
-        if (r) g.drawImage(im, (x + 24) * r, (y + 24 + (top ? 0 : m) + t * m) * r, w * r, m * (z1 - z0) * r, x - dx, dy, w + 2 * dx, dh);
-        else { g.fillStyle = '#17181a'; g.fillRect(x - dx, dy, w + 2 * dx, dh); }
-        if (gl) g.drawImage(gl, 0, (top ? 0 : H) + t * H, gl.width, H * (z1 - z0), x - dx, dy, w + 2 * dx, dh);
-      }
-      /* світло згори: нахилена вперед картка спершу спалахує, далі темнішає; зворотний бік світлішає, лягаючи */
-      dx = w * wf / 2; dy = top ? y + m - m * s : y + m; i = Math.sin(boardAngle(p, last));
-      if (top) { g.fillStyle = 'rgba(255,255,255,' + (0.17 * Math.sin(Math.min(1, i * 1.25) * Math.PI)).toFixed(3) + ')'; g.fillRect(x - dx, dy, w + 2 * dx, m * s); }
-      g.fillStyle = 'rgba(0,0,0,' + ((top ? 0.5 : 0.66) * i * i).toFixed(3) + ')'; g.fillRect(x - dx, dy, w + 2 * dx, m * s);
-      dy = top ? y + m - m * s : y + m + m * s; n = big ? 1.5 : 0.8; g.fillStyle = 'rgba(226,228,232,' + (0.15 + 0.45 * i).toFixed(3) + ')'; g.fillRect(x - w * wf / 2, dy - n / 2, w * (1 + wf), n); /* торець картки */
-    } else { g.fillStyle = '#8f9296'; g.fillRect(x - w * 0.035, y + m - 0.9, w * 1.07, 1.8); }
-    n = big ? 5 : 2.4; i = big ? 12.5 : 4.8; if (phoneKind()) { n *= 0.72; i *= 0.72; }
-    g.clearRect(x - 0.4, y + m - i, n, 2 * i); g.clearRect(x + w - n + 0.4, y + m - i, n, 2 * i); /* петлі — перед картками */
-  }
-  /* r — рядок комірок, str — напис; still — без руху */
-  function boardSet(r, str, loud) {
-    var i, o, ch, id, n, q, j, still = document.hidden || document.body.className === 'isnight' || dialogOpen(), t = Date.now(), any = false;
-    for (i = 0; i < r[5]; i++) {
-      ch = str.charAt(i) || ' '; id = r[0] + ',' + r[1] + ',' + i; o = brd.cells[id];
-      if (!o) o = brd.cells[id] = { x: r[0] + i * r[4], y: r[1], w: r[2], h: r[3], c: ' ', to: ' ', q: [] };
-      if (o.to === ch) continue;
-      o.to = ch;
-      if (still) { o.q = []; o.c = ch; boardCell(o, ch, ch, 1); continue; }
-      q = []; n = /\d/.test(ch) && /\d/.test(o.c) ? (ch - o.c + 10) % 10 || 10 : 3 + Math.floor(Math.random() * 4);
-      if (/\d/.test(ch) && /\d/.test(o.c)) for (j = 1; j < n; j++) q.push(String((+o.c + j) % 10)); /* цифри йдуть підряд */
-      else for (j = 1; j < Math.min(n, 6); j++) q.push(B_ABC.charAt(1 + Math.floor(Math.random() * (B_ABC.length - 1))));
-      q.push(ch); o.q = q; o.big = o.h > 100; o.t = t + i * 26 + Math.random() * 45 + (r[1] - lay().t[0][1]) * 0.55; any = true; /* хвиля: зліва направо й згори вниз */
-    }
-    if (any && loud) setTimeout(sfx.flap, 430);
-    if (any && !brd.run) { brd.run = true; requestAnimationFrame(boardRun); }
-  }
-  function boardRun() {
-    var b = brd, t = Date.now(), i, o, p, n, busy = false;
-    if (!b || settings.skin !== 'board' || b.cv !== $('bCv')) { if (b) b.run = false; return; }
-    for (i in b.cells) {
-      o = b.cells[i]; if (!o.q.length) continue;
-      busy = true;
-      /* перебір швидкий, остання картка падає повільніше й підскакує */
-      while (o.q.length && (p = (t - o.t) / (n = o.q.length === 1 ? (o.big ? 620 : 430) : o.big ? 130 : 95)) >= 1) { o.c = o.q.shift(); o.t += n; }
-      if (!o.q.length) boardCell(o, o.c, o.c, 1); else if (p > 0) boardCell(o, o.c, o.q[0], p, o.q.length === 1);
-    }
-    if (busy) requestAnimationFrame(boardRun); else b.run = false;
-  }
-  function boardLR(a, b, n) { /* a ліворуч, b праворуч; не влазить — лишається a */
-    a = a.substr(0, n); if (a.length + b.length > n) return a;
-    while (a.length + b.length < n) a += ' ';
-    return a + b;
-  }
-  function boardDeg(t) { return deg(t).replace('°', ''); }
-  function boardTick(now, hm, sec, day) {
-    var L = lay(), d, f = skinHm === '';
-    if (hm !== skinHm) { skinHm = hm; $('bCv').setAttribute('aria-label', hm); boardSet(L.t[1], hm.substr(3), !f); boardSet(L.t[0], hm.substr(0, 2)); }
-    if (day !== skinDay) { skinDay = day; boardWeather(); }
-    d = L.ss ? sec : sec + day; /* на телефоні секунди — в кінці рядка з датою, якщо влазять */
-    if (d === skinSec) return;
-    skinSec = d;
-    if (L.ss) { boardSet(L.ss, sec); return; }
-    d = now.getDate() + ' ' + MONTHS_GEN[now.getMonth()].toUpperCase();
-    boardSet(L.lines[1], sec && d.length + 3 <= L.lines[1][5] ? boardLR(d, sec, L.lines[1][5]) : d);
-  }
-  function boardWeather() {
-    var L = lay(), now = new Date(), w = weather, n = L.lines[0][5], wd = DAYS[now.getDay()].toUpperCase(), dt = now.getDate() + ' ' + MONTHS_GEN[now.getMonth()].toUpperCase(), c, D, di, i, desc = weatherErr ? 'НЕМАЄ ЗВ’ЯЗКУ' : 'ОНОВЛЮЮ ПОГОДУ', t = '', k, row, s;
-    if (w) { c = w.current; D = w.daily; t = deg(c.temperature_2m); desc = (WMO[c.weather_code] || '').toUpperCase(); if (desc.length > n) desc = WMO_S[c.weather_code] || 'ДОЩ'; }
-    if (L.tt) { boardSet(L.lines[0], wd + ' ' + dt); boardSet(L.lines[1], desc); boardSet(L.tt, boardLR('', t, 4)); boardSet(L.tf, w ? boardLR('', deg(c.apparent_temperature), 4) : ''); }
-    else { boardSet(L.lines[0], boardLR(wd, t, n)); if (L.ss) boardSet(L.lines[1], dt); boardSet(L.lines[2], desc); }
-    if (!w) return;
-    di = Math.max(0, D.time.indexOf(c.time.substr(0, 10)));
-    for (i = 0; i < L.fc.length; i++) {
-      k = di + 1 + i; row = L.fc[i]; s = '';
-      if (k < D.time.length) {
-        s = boardLR(boardLR(DAYS_SHORT[ymd(D.time[k]).getDay()].toUpperCase() + ' ' + (WMO_S[D.weather_code[k]] || 'ДОЩ'), '', 11), boardLR('', boardDeg(D.temperature_2m_max[k]), 3), 14);
-        if (row[5] > 14) s += ' ' + boardLR('', boardDeg(D.temperature_2m_min[k]), 3);
-        if (row[5] > 18) s += ' ' + boardLR('', D.precipitation_probability_max && D.precipitation_probability_max[k] !== null ? String(D.precipitation_probability_max[k]) : '', 3);
-      }
-      boardSet(row, s);
-    }
-  }
   /* ---------- «Чорний екран»: лише час і дата; кнопки й рядок з'являються від дотику й самі ховаються ---------- */
   var monoTimer = null;
   function layoutMono() {
@@ -4479,7 +4333,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     if (isFlip()) { flipTick(now, hm, sec); return; }
     if (isDial()) { dialTick(now, day); return; }
     if (settings.skin === 'nixie') { nixieTick(now, hm, sec, day); return; }
-    if (settings.skin === 'board') { boardTick(now, hm, sec, day); return; }
+
     if (hm !== skinHm) {
       skinHm = hm;
       if (serif) { $('rHm').style.fontSize = SERIF_H[kind] + 'px'; $('rHm').textContent = hm; } else $('rHm').innerHTML = seg(hm, size[0]);
@@ -4498,7 +4352,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     if (!skinKind) return;
     if (isMono()) return;
     if (isFlip()) { flipWeather(); return; }
-    if (settings.skin === 'board') { boardWeather(); return; }
+
     if (!isSet()) { plainWeather(); return; }
     var w = weather, wx = $('rWx');
     if (!w) { wx.textContent = weatherErr ? 'Немає зв’язку з погодою' : 'Оновлюю погоду…'; return; }
@@ -4634,7 +4488,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
       deck: function () { tone(0, 'square', 1960, 1960, 0.045, 0.07); hit(0, 3200, 1, 0.01, 0.25); },
       flip: function () { hit(0, 2100, 1.4, 0.016, 0.5); tone(0, 'sine', 260, 170, 0.035, 0.2); }
     };
-    KEY.noir = KEY.dial = KEY.dialb = KEY.board = KEY.flip; KEY.nixie = KEY.wood;
+    KEY.noir = KEY.dial = KEY.dialb = KEY.flip; KEY.nixie = KEY.wood;
     var START = {
       box: function () { hit(0.05, 700, 0.9, 0.06, 1); tone(0.05, 'sine', 110, 55, 0.13, 0.8); hit(0.17, 1700, 1.6, 0.03, 0.6); tone(0.17, 'sine', 170, 90, 0.07, 0.4); },
       wood: function () { hit(0.04, 480, 0.8, 0.07, 0.9); tone(0.04, 'sine', 95, 50, 0.16, 0.8); tone(0.1, 'sine', 100, 100, 0.9, 0.09); },
@@ -4826,7 +4680,14 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     } catch (e) { return true; }
   }
   /* з увімкненим будильником сторінка сама не перезавантажується (після цього Safari вимагає дотику для звуку) — пропонуємо кнопкою */
-  function applyUpdate() { if (busy()) { renderBar(); return; } var t = updWaiting; updWaiting = 0; if (!updTried(t)) location.reload(); }
+  function applyUpdate() { if (busy()) { renderBar(); return; } var t = updWaiting; updWaiting = 0; if (!updTried(t)) freshReload(); }
+  /* сторінка відкривається зі збереженої копії (sw.js), тож перед перезавантаженням кладемо туди нову */
+  function freshReload() {
+    function go() { location.reload(); }
+    var sw = navigator.serviceWorker && navigator.serviceWorker.controller;
+    if (!sw || !window.caches || !window.fetch) { go(); return; }
+    fetch(location.pathname + '?v=' + Date.now()).then(function (res) { return res.ok ? caches.open('godynnyk-2').then(function (c) { return c.put(sw.scriptURL.replace(/sw\.js.*$/, ''), res); }) : null; }).then(go, go);
+  }
   function busy() { return (media.radio && !media.paused) || !!noise.kind || dialogOpen() || soundArmed(); }
   function checkUpdate() {
     if (updWaiting) { applyUpdate(); return; } /* радіо і відкриті меню не перериваємо — чекаємо, поки звільниться */
@@ -5373,7 +5234,7 @@ html[data-phone=port] #tBox [data-do=min] { min-width: 0; margin-left: 2px; marg
     if (act === 'next') infoNext();
     else if (act === 'missed') { missed = ''; renderBar(); }
     else if (act === 'radio') radioPause();
-    else if (act === 'update') location.reload();
+    else if (act === 'update') freshReload();
     else if (act === 'snooze') { snooze = null; store('hc_snooze', null); renderBar(); }
     else if (act !== 'unlock') openTimers(act);
   }
